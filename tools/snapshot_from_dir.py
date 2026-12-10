@@ -13,7 +13,7 @@ Delete the folder before exporting, so that documents removed from the database 
 import json, pathlib, subprocess, sys, tempfile
 
 HERE = pathlib.Path(__file__).resolve().parent
-COLLECTIONS = ["bus", "state", "tasks", "asks", "reports", "ledger", "decisions", "lessons", "ideas", "kudos", "products"]
+COLLECTIONS = ["bus", "state", "tasks", "asks", "reports", "ledger", "decisions", "lessons", "ideas", "kudos", "products", "votes"]
 
 
 def main():

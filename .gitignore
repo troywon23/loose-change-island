@@ -5,3 +5,4 @@ node_modules/
 secrets/
 research/apify/store.jsonl
 research/apify/chunk-*.json
+__pycache__/

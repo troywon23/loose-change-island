@@ -1,6 +1,6 @@
 ---
 name: story-room
-description: How Loose Change Island writes, screens and judges its narrated Roblox-style story clips in the one-rule form (one strange rule, a simple answer with a sting, one person the rule treats differently, 500 to 550 words, 2:30 to 2:45, never 2:59). Load before pitching premises, writing or editing a story script, judging one, briefing writers, or running Marlow's study routine. Holds the shareholder's five verdicts word for word, the beat plan, the evidence-labelled moves, the classics shelf of one-rule engines, the judging sheet, the originality checks and the drawer of old forms.
+description: How Loose Change Island writes, screens and judges its narrated Roblox-style story clips in the one-rule form (one strange rule, a simple answer with a sting, one person the rule treats differently, 595 to 620 words, 2:30 to 2:45, never 2:59). Load before pitching premises, writing or editing a story script, judging one, briefing writers, or running Marlow's study routine. Holds the shareholder's five verdicts word for word, the beat plan, the evidence-labelled moves, the classics shelf of one-rule engines, the judging sheet, the originality checks and the drawer of old forms.
 ---
 
 # The story room's playbook
@@ -50,7 +50,7 @@ Hard limits:
 - A young teen can repeat the rule and the answer after one hearing. If you need "but also", it is two rules. Cut one.
 - At most three named characters. No scheming villain, no rigged prop, no five-step plot. The rule is the pressure; people only carry it out.
 - Ordinary modern places we can stage: school, home, park, playground, the stone maze. No castles, kings or swords.
-- **500 to 550 words, never over 560.** Measure the real narration: it must land between 2:30 and 2:45 and never reach 2:59. At 3.4 words a second, 500 words is only 2:27, so aim at 525 to 550; if the voice runs fast, stay near 550 and let pauses carry it, never past 560. Longer means more moments, not more machinery.
+- **595 to 620 words, never over 630.** This is measured, not guessed: the shareholder's voice read our two scripts at 3.7 to 3.9 words a second, so 525 words came out at only 2:15 to 2:22. Record first, measure the real narration (it must land between 2:30 and 2:45 and never reach 2:59), and only then stage.
 - Clean: no gore, no romance, no real brands or people, nothing that makes a dangerous stunt look fun. Peril is fine. Young teens, never small children.
 
 ## How to fill 2:45 without getting complicated
@@ -144,7 +144,7 @@ What counts as a lesson: a claim you can label MEASURED, FIRST-PARTY or RESEARCH
 
 - **The adventure shape**, parked tonight: a nobody with a big secret, a cheating rival, someone loved who is hurt, a public showdown, a win, a funny last line. Its timings are in `what-performs.md` §6 and `why-we-watch.md` #10. Use only if the shareholder asks for it by name.
 - **Two parked scripts:** The Hound (`products/story-clips/stories/n10-draft-3.md`) and The Hollow Fork (`n01-draft-3.md` in the same folder). Not to be pitched again in the one-rule form.
-- If the adventure comes back, it still runs at 500 to 550 words: the old 800-word length is dead.
+- If the adventure comes back, it still runs at 595 to 620 words: the old 800-word length is dead.
 
 ## Lessons
 
