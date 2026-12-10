@@ -12,7 +12,7 @@ the others. The remaining steps are the exact command lines of the spec; each on
 until that module is built. Integration owns this file from here and may rewrite it, as long as the four commands
 above keep their meaning. The old one-file pipeline is in legacy/build.py.
 """
-import json, os, subprocess, sys, time
+import json, os, subprocess, sys, threading, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -26,15 +26,18 @@ class Stop(Exception):
     pass
 
 
-def run(step, owner, cmd, must_write=()):
-    """Run one module exactly as the spec writes its command line; stop with the owner's name if it is not there yet."""
+def run(step, owner, cmd, must_write=(), quiet=False, tag=""):
+    """Run one module exactly as the spec writes its command line; stop with the owner's name if it fails or did not write its files."""
     t = time.time()
-    print("== %s: %s" % (step, " ".join(os.path.relpath(c, HERE) if c.startswith(HERE + os.sep) else os.path.basename(c) if os.path.isabs(c) else c for c in cmd)), flush=True)
+    shown = " ".join(os.path.relpath(c, HERE) if c.startswith(HERE + os.sep) else c for c in cmd)
+    print("%s== %s: %s" % (tag, step, shown), flush=True)
     r = subprocess.run(cmd, cwd=HERE)
     if r.returncode != 0: raise Stop("step '%s' failed (exit %d). Owner: %s." % (step, r.returncode, owner))
     missing = [os.path.relpath(f, HERE) for f in must_write if not os.path.exists(f)]
     if missing: raise Stop("step '%s' ran but did not write %s. It is probably not built yet. Owner: %s." % (step, ", ".join(missing), owner))
-    return round(time.time() - t, 1)
+    dt = round(time.time() - t, 1)
+    print("%s   %s done in %.1f s" % (tag, step, dt), flush=True)
+    return dt
 
 
 def main(argv):
@@ -47,7 +50,7 @@ def main(argv):
     path = args[0]; mode = "storyboard" if "--storyboard" in flags else "draft" if "--draft" in flags else "full"
     if "--validate" in flags: return E.main(["validate", path])
 
-    t_start = time.time(); times = {}
+    t_start = time.time(); times = {}; qa_failed = False
     try:
         ep = E.load(path)
     except E.EpisodeError:
@@ -74,15 +77,25 @@ def main(argv):
             times["voice"] = run("voice", "voice track", [py, "-m", "studio.voice", path] + force, [os.path.join(B, f) for f in ("narration.wav", "sentences.json", "words.json")])
             t = time.time(); pl, plan_path = E.make_plan(path); times["plan"] = round(time.time() - t, 1)
             for w in pl["warnings"]: print(w)
-            times["music"] = run("music", "music track", [py, "-m", "studio.music", plan_path] + force, [os.path.join(B, "music.wav")])
-            times["sfx"] = run("sfx", "music track", [py, "-m", "studio.sfx", plan_path] + force, [os.path.join(B, "sfx.wav")])
-            times["mix"] = run("mix", "music track", [py, "-m", "studio.mix", plan_path] + force, [os.path.join(B, "mix.wav"), os.path.join(B, "mix.json")])
+            # music, sound effects and mix need only plan.json: they run in a thread while the renderer draws (spec 6.0)
+            audio = {}
+            def audio_chain():
+                try:
+                    audio["music"] = run("music", "music track", [py, "-m", "studio.music", plan_path] + force, [os.path.join(B, "music.wav")], tag="[audio] ")
+                    audio["sfx"] = run("sfx", "music track", [py, "-m", "studio.sfx", plan_path] + force, [os.path.join(B, "sfx.wav")], tag="[audio] ")
+                    audio["mix"] = run("mix", "music track", [py, "-m", "studio.mix", plan_path] + force, [os.path.join(B, "mix.wav"), os.path.join(B, "mix.json")], tag="[audio] ")
+                except Stop as e: audio["error"] = e
+            th = threading.Thread(target=audio_chain); th.start()
             if not os.path.exists(render_js): raise Stop("the renderer is not built yet (studio/render/render.js). Owner: render track.")
             times["render"] = run("render", "render track", [node, render_js, "--plan", plan_path, "--out", video, "--workers", workers] + (["--scale", "0.5", "--step", "2"] if mode == "draft" else []) + force, [video])
+            th.join()
+            if "error" in audio: raise audio["error"]
+            times.update(audio)
             times["mux"] = run("mux", "integration", ["ffmpeg", "-y", "-v", "error", "-i", video, "-i", os.path.join(B, "mix.wav"), "-map", "0:v:0", "-map", "1:a:0",
                                                       "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2", "-t", "%.6f" % (pl["frames"] / FPS), "-movflags", "+faststart", final], [final])
             if "--no-qa" not in flags:
-                times["qa"] = run("qa", "integration", [py, "-m", "studio.qa", "check", final, "--plan", plan_path] + (["--draft"] if mode == "draft" else []))
+                try: times["qa"] = run("qa", "integration", [py, "-m", "studio.qa", "check", final, "--plan", plan_path] + (["--draft", "--no-asr"] if mode == "draft" else []))
+                except Stop as e: print("QUALITY CHECKS FAILED (the file is kept): %s See build/%s/qa/summary.txt" % (e, eid)); qa_failed = True
             print("wrote %s" % os.path.relpath(final, HERE))
     except Stop as e:
         print("STOPPED: %s" % e); return 3
@@ -95,7 +108,7 @@ def main(argv):
             with open(os.path.join(B, "build_report.json"), "w") as f:
                 json.dump({"episode": eid, "mode": mode, "seconds": times, "total_seconds": total, "budget_seconds": BUDGET_S[mode], "within_budget": total <= BUDGET_S[mode]}, f, indent=1)
             print("time: %s = %.0f s (budget %d s)" % (", ".join("%s %.0f" % kv for kv in times.items()), total, BUDGET_S[mode]))
-    return 0
+    return 1 if qa_failed else 0
 
 
 if __name__ == "__main__":

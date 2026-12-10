@@ -1,0 +1,52 @@
+{
+ "samples": 1611200,
+ "cues": [
+  {
+   "sound": "whoosh",
+   "t": 13.427,
+   "hit_sample": 644496,
+   "gain": 0,
+   "pan": 0,
+   "peak_db": -14.0,
+   "start_s": 13.177
+  },
+  {
+   "sound": "hit",
+   "t": 13.827,
+   "hit_sample": 663696,
+   "gain": 0,
+   "pan": 0,
+   "peak_db": -18.0,
+   "start_s": 13.827
+  },
+  {
+   "sound": "coin",
+   "t": 15.68,
+   "hit_sample": 752640,
+   "gain": 6,
+   "pan": 0.3,
+   "peak_db": -6.0,
+   "start_s": 15.68
+  },
+  {
+   "sound": "riser",
+   "t": 21.798,
+   "hit_sample": 1046304,
+   "gain": 0,
+   "pan": 0,
+   "peak_db": -14.0,
+   "start_s": 20.298
+  },
+  {
+   "sound": "ding",
+   "t": 31.42,
+   "hit_sample": 1508160,
+   "gain": -6,
+   "pan": 0,
+   "peak_db": -23.0,
+   "start_s": 31.42
+  }
+ ],
+ "peak_db": -4.86,
+ "rescaled_to_keep_peak": 0.0
+}

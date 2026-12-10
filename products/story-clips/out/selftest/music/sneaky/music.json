@@ -1,0 +1,36 @@
+{
+ "tempo": 88.0,
+ "key": "F",
+ "seed": 3,
+ "bars": 18,
+ "max_stretch_pct": 0.0,
+ "sections": [
+  {
+   "mood": "sneaky",
+   "start": 0.0,
+   "end": 45.0
+  }
+ ],
+ "cues": [
+  {
+   "cue": "lift",
+   "asked": 22.5,
+   "landed": 22.5,
+   "on_bar_line": true
+  },
+  {
+   "cue": "end",
+   "asked": 43.4,
+   "landed": 43.4,
+   "on_bar_line": false
+  }
+ ],
+ "lufs": -20.0,
+ "true_peak": -3.3,
+ "peak_db": -3.3,
+ "gain_db": 7.0,
+ "samples": 2160000,
+ "licence": "FluidR3_GM.sf2: 'I hereby release Fluid under the MIT license, as described in COPYING.' (Frank Wen, /usr/share/doc/fluid-soundfont-gm/copyright)",
+ "stamp": "e748077fd650244381ade07b8ca613e2c0719070",
+ "mid": "music.mid"
+}

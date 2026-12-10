@@ -1,0 +1,74 @@
+{
+ "tempo": 108.0,
+ "key": "C",
+ "seed": 5,
+ "bars": 78,
+ "max_stretch_pct": 0.05,
+ "sections": [
+  {
+   "mood": "playful",
+   "start": 0.0,
+   "end": 28.9
+  },
+  {
+   "mood": "mystery",
+   "start": 28.9,
+   "end": 55.576
+  },
+  {
+   "mood": "tense",
+   "start": 55.576,
+   "end": 97.814
+  },
+  {
+   "mood": "triumph",
+   "start": 97.814,
+   "end": 129.465
+  },
+  {
+   "mood": "sad",
+   "start": 129.465,
+   "end": 170.0
+  }
+ ],
+ "cues": [
+  {
+   "cue": "sting",
+   "asked": 55.0,
+   "landed": 55.0,
+   "on_bar_line": false
+  },
+  {
+   "cue": "build",
+   "asked": 88.0,
+   "landed": 88.0,
+   "on_bar_line": false
+  },
+  {
+   "cue": "lift",
+   "asked": 98.37,
+   "landed": 98.37,
+   "on_bar_line": true
+  },
+  {
+   "cue": "drop_out",
+   "asked": 148.2,
+   "landed": 148.2,
+   "on_bar_line": false
+  },
+  {
+   "cue": "end",
+   "asked": 168.2,
+   "landed": 168.2,
+   "on_bar_line": false
+  }
+ ],
+ "lufs": -20.1,
+ "true_peak": -3.3,
+ "peak_db": -3.3,
+ "gain_db": 7.0,
+ "samples": 8160000,
+ "licence": "FluidR3_GM.sf2: 'I hereby release Fluid under the MIT license, as described in COPYING.' (Frank Wen, /usr/share/doc/fluid-soundfont-gm/copyright)",
+ "stamp": "f92f3e16d8279688870f60d38dcca15e47fc5f78",
+ "mid": "music.mid"
+}

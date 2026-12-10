@@ -1,0 +1,296 @@
+[
+ {
+  "name": "playful",
+  "lufs": -20.0,
+  "true_peak": -3.3,
+  "in_key": 1.0,
+  "notes_per_bar": 26.9,
+  "longest_silence_s": 0.4,
+  "resolves": true,
+  "tempo": 108.0,
+  "key": "C",
+  "stretch_pct": 1.25,
+  "cues": {
+   "lift": {
+    "t": 22.5,
+    "rms_before": -23.9,
+    "rms_after": -18.9,
+    "gain_db": 5.0,
+    "centroid_before": 1921,
+    "centroid_after": 2213,
+    "on_bar_line": true
+   },
+   "end": {
+    "t": 43.4,
+    "last_0.15s_max_dbfs": -180.0,
+    "attack_offset_ms": 8.0,
+    "midi_final_chord_error_ms": 0.4
+   }
+  }
+ },
+ {
+  "name": "mystery",
+  "lufs": -20.0,
+  "true_peak": -5.5,
+  "in_key": 1.0,
+  "notes_per_bar": 17.2,
+  "longest_silence_s": 0.45,
+  "resolves": true,
+  "tempo": 80.0,
+  "key": "D",
+  "stretch_pct": 0.0,
+  "cues": {
+   "lift": {
+    "t": 22.5,
+    "rms_before": -24.8,
+    "rms_after": -18.8,
+    "gain_db": 6.1,
+    "centroid_before": 1918,
+    "centroid_after": 2174,
+    "on_bar_line": true
+   },
+   "end": {
+    "t": 43.4,
+    "last_0.15s_max_dbfs": -180.0,
+    "attack_offset_ms": 2.0,
+    "midi_final_chord_error_ms": -0.0
+   }
+  }
+ },
+ {
+  "name": "eerie",
+  "lufs": -20.0,
+  "true_peak": -6.3,
+  "in_key": 1.0,
+  "notes_per_bar": 16.8,
+  "longest_silence_s": 0.4,
+  "resolves": true,
+  "tempo": 64.0,
+  "key": "E",
+  "stretch_pct": 0.0,
+  "cues": {
+   "lift": {
+    "t": 22.5,
+    "rms_before": -24.2,
+    "rms_after": -20.1,
+    "gain_db": 4.1,
+    "centroid_before": 2141,
+    "centroid_after": 2331,
+    "on_bar_line": true
+   },
+   "end": {
+    "t": 43.4,
+    "last_0.15s_max_dbfs": -180.0,
+    "attack_offset_ms": 2.0,
+    "midi_final_chord_error_ms": 0.4
+   }
+  }
+ },
+ {
+  "name": "tense",
+  "lufs": -20.0,
+  "true_peak": -4.3,
+  "in_key": 1.0,
+  "notes_per_bar": 21.3,
+  "longest_silence_s": 0.4,
+  "resolves": true,
+  "tempo": 92.0,
+  "key": "A",
+  "stretch_pct": 1.47,
+  "cues": {
+   "lift": {
+    "t": 22.5,
+    "rms_before": -24.6,
+    "rms_after": -21.0,
+    "gain_db": 3.6,
+    "centroid_before": 2053,
+    "centroid_after": 1729,
+    "on_bar_line": true
+   },
+   "end": {
+    "t": 43.4,
+    "last_0.15s_max_dbfs": -180.0,
+    "attack_offset_ms": 4.0,
+    "midi_final_chord_error_ms": -0.6
+   }
+  }
+ },
+ {
+  "name": "sad",
+  "lufs": -20.0,
+  "true_peak": -3.4,
+  "in_key": 1.0,
+  "notes_per_bar": 16.4,
+  "longest_silence_s": 0.4,
+  "resolves": true,
+  "tempo": 66.0,
+  "key": "D",
+  "stretch_pct": 1.0,
+  "cues": {
+   "lift": {
+    "t": 22.5,
+    "rms_before": -26.2,
+    "rms_after": -20.5,
+    "gain_db": 5.7,
+    "centroid_before": 2270,
+    "centroid_after": 2058,
+    "on_bar_line": true
+   },
+   "end": {
+    "t": 43.4,
+    "last_0.15s_max_dbfs": -180.0,
+    "attack_offset_ms": 6.0,
+    "midi_final_chord_error_ms": 0.6
+   }
+  }
+ },
+ {
+  "name": "warm",
+  "lufs": -20.0,
+  "true_peak": -3.3,
+  "in_key": 1.0,
+  "notes_per_bar": 24.9,
+  "longest_silence_s": 0.4,
+  "resolves": true,
+  "tempo": 84.0,
+  "key": "G",
+  "stretch_pct": 1.56,
+  "cues": {
+   "lift": {
+    "t": 22.5,
+    "rms_before": -23.4,
+    "rms_after": -19.2,
+    "gain_db": 4.2,
+    "centroid_before": 1632,
+    "centroid_after": 2553,
+    "on_bar_line": true
+   },
+   "end": {
+    "t": 43.4,
+    "last_0.15s_max_dbfs": -180.0,
+    "attack_offset_ms": 6.0,
+    "midi_final_chord_error_ms": 0.4
+   }
+  }
+ },
+ {
+  "name": "triumph",
+  "lufs": -20.0,
+  "true_peak": -3.8,
+  "in_key": 1.0,
+  "notes_per_bar": 27.6,
+  "longest_silence_s": 0.4,
+  "resolves": true,
+  "tempo": 100.0,
+  "key": "D",
+  "stretch_pct": 1.32,
+  "cues": {
+   "lift": {
+    "t": 22.5,
+    "rms_before": -24.2,
+    "rms_after": -20.6,
+    "gain_db": 3.6,
+    "centroid_before": 1727,
+    "centroid_after": 2081,
+    "on_bar_line": true
+   },
+   "end": {
+    "t": 43.4,
+    "last_0.15s_max_dbfs": -180.0,
+    "attack_offset_ms": 6.0,
+    "midi_final_chord_error_ms": 0.1
+   }
+  }
+ },
+ {
+  "name": "sneaky",
+  "lufs": -20.0,
+  "true_peak": -3.3,
+  "in_key": 1.0,
+  "notes_per_bar": 20.4,
+  "longest_silence_s": 0.4,
+  "resolves": true,
+  "tempo": 88.0,
+  "key": "F",
+  "stretch_pct": 0.0,
+  "cues": {
+   "lift": {
+    "t": 22.5,
+    "rms_before": -22.3,
+    "rms_after": -19.6,
+    "gain_db": 2.7,
+    "centroid_before": 1585,
+    "centroid_after": 1668,
+    "on_bar_line": true
+   },
+   "end": {
+    "t": 43.4,
+    "last_0.15s_max_dbfs": -180.0,
+    "attack_offset_ms": 2.0,
+    "midi_final_chord_error_ms": 0.6
+   }
+  }
+ },
+ {
+  "name": "calm",
+  "lufs": -20.0,
+  "true_peak": -3.3,
+  "in_key": 1.0,
+  "notes_per_bar": 15.8,
+  "longest_silence_s": 0.4,
+  "resolves": true,
+  "tempo": 68.0,
+  "key": "F",
+  "stretch_pct": 1.92,
+  "cues": {
+   "lift": {
+    "t": 22.5,
+    "rms_before": -22.0,
+    "rms_after": -18.4,
+    "gain_db": 3.6,
+    "centroid_before": 1917,
+    "centroid_after": 2228,
+    "on_bar_line": true
+   },
+   "end": {
+    "t": 43.4,
+    "last_0.15s_max_dbfs": -180.0,
+    "attack_offset_ms": 6.0,
+    "midi_final_chord_error_ms": 0.9
+   }
+  }
+ },
+ {
+  "name": "cue-mapped 170 s",
+  "lufs": -20.1,
+  "true_peak": -3.3,
+  "in_key": 1.0,
+  "notes_per_bar": 16.7,
+  "longest_silence_s": 19.85,
+  "resolves": true,
+  "tempo": 108.0,
+  "key": "C",
+  "stretch_pct": 0.05,
+  "cues": {
+   "lift": {
+    "t": 98.37,
+    "rms_before": -23.2,
+    "rms_after": -19.2,
+    "gain_db": 3.9,
+    "centroid_before": 1648,
+    "centroid_after": 1924,
+    "on_bar_line": true
+   },
+   "drop_out": {
+    "t": 148.2,
+    "max_dbfs_0.25_to_0.5s_after": -180.0
+   },
+   "end": {
+    "t": 168.2,
+    "last_0.15s_max_dbfs": -180.0,
+    "attack_offset_ms": 4.0,
+    "midi_final_chord_error_ms": 0.0
+   }
+  }
+ }
+]

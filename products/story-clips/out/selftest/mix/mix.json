@@ -1,0 +1,66 @@
+{
+ "lufs": -14.1,
+ "true_peak_db": -1.1,
+ "lra": 1.6,
+ "lra_before_gain": 1.6,
+ "lra_kept_pct": 100.0,
+ "voice_rms_db": -20.04,
+ "music_under_voice_db": 21.8,
+ "music_under_voice_worst_db": 18.7,
+ "music_under_voice_spans": 13,
+ "music_in_pauses_db": -11.9,
+ "pauses_measured": 3,
+ "gain_db": 3.5,
+ "normalization": "linear",
+ "samples": 1611200,
+ "last_0.15s_max_dbfs": -180.0,
+ "peak_sample": 27098,
+ "speech_spans": 14,
+ "duck": {
+  "speech_gain_db": -15.5,
+  "local_cap_active_pct": 22.7
+ },
+ "music_speech_band_change_db": -1.8,
+ "sfx": [
+  {
+   "sound": "whoosh",
+   "t": 13.427,
+   "level_db": -24.6,
+   "allowed_db": -28.0,
+   "overlaps_speech": true,
+   "turned_down_db": -3.4
+  },
+  {
+   "sound": "hit",
+   "t": 13.827,
+   "level_db": -25.0,
+   "allowed_db": -28.0,
+   "overlaps_speech": true,
+   "turned_down_db": -3.1
+  },
+  {
+   "sound": "coin",
+   "t": 15.68,
+   "level_db": -18.7,
+   "allowed_db": -28.0,
+   "overlaps_speech": true,
+   "turned_down_db": -9.3
+  },
+  {
+   "sound": "riser",
+   "t": 21.798,
+   "level_db": -24.8,
+   "allowed_db": -28.0,
+   "overlaps_speech": true,
+   "turned_down_db": -3.3
+  },
+  {
+   "sound": "ding",
+   "t": 31.42,
+   "level_db": -30.6,
+   "allowed_db": -24.0,
+   "overlaps_speech": false,
+   "turned_down_db": 0.0
+  }
+ ]
+}
