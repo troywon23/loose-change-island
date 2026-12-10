@@ -1,5 +1,7 @@
 # Engine test 2: one long clip
 
+**Not run, and closed on 10 December 2026.** The shareholder's words: "you can run the long test but if you are just gonna do a functional test without the intention of publishing the reel, just wait until we do a story that you do intend to publish". Good Boy, a real story of 2:39, gives the same numbers, and the contractor records them in RESULTS.md. This brief is kept for the record only.
+
 From the CEO (Odessa), 10 December 2026, for Reel, the contractor on the shareholder's Windows computer. Pull `main` first. The kit is in `products/story-clips/engine-test/long/`.
 
 **Every rule in `company/ENGINE-TEST.md` still applies.** Sections 2 (rules that cannot bend), 3 (layout), 5.0 (the timed-run block, "after a time-out", "if it seems stuck"), 5.8 (voice signs) and 8 (when to stop). The only change: the allowed engine commands now also work on a third clip folder named `long`, and only these: `new`, `voice`, `check`, `final`, `post`. No preview. Nothing else is approved. No new install.
