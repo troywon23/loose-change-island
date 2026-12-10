@@ -1,7 +1,9 @@
-The lantern flickered twice, then went out. "Who's there?" whispered Mara, gripping the old brass key. Nothing answered but the wind. Then, from the cellar, came a knock: slow, patient, three times. "Open the door," said a small voice. Mara laughed, shaky and bright. "Oh! You're only a cat! Come in, you silly thing, before the whole island hears us!"
+I found the note on a Tuesday. It was taped to my locker, and it had my name on it. "Don't open it," said Mina. "What if it's a prank?" I opened it anyway. Inside were six words: You have one wish. Choose carefully. I laughed. Then I stopped laughing, because the note was getting warm in my hand. That night I could not sleep. What would you wish for? I thought about money. I thought about my grandmother. And then, very quietly, I said it out loud.
 
-af_heart      22.6 s  162 wpm  WER  0.0%  pitch spread 9.5 st  misheard: none
-am_michael    24.8 s  148 wpm  WER  0.0%  pitch spread 8.9 st  misheard: none
-bf_emma       22.3 s  165 wpm  WER  1.7%  pitch spread 5.8 st  misheard: oh->no
-af_bella      22.9 s  160 wpm  WER  0.0%  pitch spread 7.4 st  misheard: none
-bm_george     26.5 s  138 wpm  WER  1.7%  pitch spread 12.0 st  misheard: oh->own
+Nobody on staff heard these files; the numbers below are machine measurements.
+01_kokoro_af_heart.mp3              32.2 s 170 wpm  WER  1.1%  pitch spread  9.4 st  longest pause 0.62 s  misheard: said->set
+02_kokoro_am_michael.mp3            31.8 s 172 wpm  WER  0.0%  pitch spread  9.8 st  longest pause 0.66 s  misheard: none
+03_kokoro_bm_george.mp3             32.3 s 169 wpm  WER  0.0%  pitch spread 13.8 st  longest pause 0.57 s  misheard: none
+04_kokoro_af_bella.mp3              33.4 s 163 wpm  WER  0.0%  pitch spread  7.2 st  longest pause 0.60 s  misheard: none
+05_kokoro_bf_isabella.mp3           31.8 s 171 wpm  WER  0.0%  pitch spread  7.2 st  longest pause 0.60 s  misheard: none
+06_kokoro_am_puck.mp3               32.0 s 172 wpm  WER  1.1%  pitch spread  9.3 st  longest pause 0.75 s  misheard: grandmother->grandmothers

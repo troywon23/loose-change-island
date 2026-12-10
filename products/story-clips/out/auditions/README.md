@@ -1,0 +1,16 @@
+# Narrator auditions (10 December 2026)
+
+Six free Kokoro voices read the same 88-word passage (a question, quoted speech, a shock line, a quiet ending). **File 01 is our default.** The voices are Kokoro-82M, licence Apache-2.0 (the model card says `license: apache-2.0`), so clips made with any of them can be published and monetised. None is a copy of a real person.
+
+| File | Voice | Character in three words (from numbers, not ears) | Pace (words a minute) | Our measurements |
+|---|---|---|---|---|
+| `01_kokoro_af_heart.mp3` | af_heart | female, lively, mid-pitched | 170 with pauses, 210 while speaking | 32.2 s long; recogniser misheard said->set (1.1%); pitch 208 Hz, spread 9.4 semitones; brightness 1587 Hz; longest pause 0.62 s; -20.4 LUFS, no clipping |
+| `02_kokoro_am_michael.mp3` | am_michael | male, low, steady | 172 with pauses, 216 while speaking | 31.8 s long; recogniser misheard no word (0.0%); pitch 120 Hz, spread 9.8 semitones; brightness 1646 Hz; longest pause 0.66 s; -20.4 LUFS, no clipping |
+| `03_kokoro_bm_george.mp3` | bm_george | British, male, most varied | 169 with pauses, 206 while speaking | 32.3 s long; recogniser misheard no word (0.0%); pitch 148 Hz, spread 13.8 semitones; brightness 1584 Hz; longest pause 0.57 s; -20.4 LUFS, no clipping |
+| `04_kokoro_af_bella.mp3` | af_bella | female, calm, smoothest | 163 with pauses, 202 while speaking | 33.4 s long; recogniser misheard no word (0.0%); pitch 202 Hz, spread 7.2 semitones; brightness 1460 Hz; longest pause 0.60 s; -20.4 LUFS, no clipping |
+| `05_kokoro_bf_isabella.mp3` | bf_isabella | British, female, brightest | 171 with pauses, 211 while speaking | 31.8 s long; recogniser misheard no word (0.0%); pitch 210 Hz, spread 7.2 semitones; brightness 1669 Hz; longest pause 0.60 s; -20.4 LUFS, no clipping |
+| `06_kokoro_am_puck.mp3` | am_puck | male, low, darkest | 172 with pauses, 222 while speaking | 32.0 s long; recogniser misheard grandmother->grandmothers (1.1%); pitch 121 Hz, spread 9.3 semitones; brightness 1386 Hz; longest pause 0.75 s; -20.4 LUFS, no clipping |
+
+Measured by `python3 -m studio.ears` (a speech recogniser plus pitch and loudness meters). "Spread" is how far the pitch travels (5th to 95th percentile): a flat read scores low, a lively one high. "Brightness" is the average spectral centre of the voice; it rises with pitch, so only compare voices of similar pitch. Every sentence has a natural pause (0.2 to 0.35 s) and the last line is held back by a longer beat (about 0.6 s). The default was chosen from 12 voices and 6 blends: intelligibility first, then pitch variation and pauses, then stability over a 284-word read (all six below 1.8% errors there; `af_heart` 0.35%).
+
+**What we could and could not judge.** We could measure that every voice is understood almost perfectly by a recogniser, reads at the same brisk pace, keeps natural pauses, never clips and sits at the same loudness, and that their pitch and brightness really differ. We could not hear any of them, so whether a voice sounds warm, natural, young, old or pleasant, and which one you would rather listen to for three minutes, is yours to decide; the character words above are guesses from pitch and brightness alone.

@@ -1,64 +1,172 @@
-[
- {
-  "voice": "af_heart",
-  "seconds": 22.606,
-  "wpm": 162.48420292471562,
-  "words": 60,
-  "wer": 0.0,
-  "wrong": [],
-  "pitch_st": 9.451100006834096,
-  "timing_ms": 122.01863064750104
- },
- {
-  "voice": "am_michael",
-  "seconds": 24.846,
-  "wpm": 147.56517461878997,
-  "words": 60,
-  "wer": 0.0,
-  "wrong": [],
-  "pitch_st": 8.866056101987724,
-  "timing_ms": 142.97932444846936
- },
- {
-  "voice": "bf_emma",
-  "seconds": 22.286,
-  "wpm": 164.8653599560359,
-  "words": 60,
-  "wer": 0.016666666666666666,
-  "wrong": [
-   [
-    "oh",
-    "no",
-    "\"Oh!"
-   ]
-  ],
-  "pitch_st": 5.825121926042897,
-  "timing_ms": 142.26036292955493
- },
- {
-  "voice": "af_bella",
-  "seconds": 22.926,
-  "wpm": 160.1708489054992,
-  "words": 60,
-  "wer": 0.0,
-  "wrong": [],
-  "pitch_st": 7.391872756101378,
-  "timing_ms": 131.38148820218075
- },
- {
-  "voice": "bm_george",
-  "seconds": 26.467333333333332,
-  "wpm": 138.369292266694,
-  "words": 60,
-  "wer": 0.016666666666666666,
-  "wrong": [
-   [
-    "oh",
-    "own",
-    "\"Oh!"
-   ]
-  ],
-  "pitch_st": 12.003455561573205,
-  "timing_ms": 144.9250705933997
- }
-]
+{
+ "text": "I found the note on a Tuesday. It was taped to my locker, and it had my name on it. \"Don't open it,\" said Mina. \"What if it's a prank?\" I opened it anyway. Inside were six words: You have one wish. Choose carefully. I laughed. Then I stopped laughing, because the note was getting warm in my hand. That night I could not sleep. What would you wish for? I thought about money. I thought about my grandmother. And then, very quietly, I said it out loud.",
+ "note": "Measured by machine. Nobody here heard these files.",
+ "rows": [
+  {
+   "file": "01_kokoro_af_heart.mp3",
+   "voice": "af_heart",
+   "seconds": 32.167,
+   "wpm_total": 169.7,
+   "wpm_speaking": 209.8,
+   "wer": 0.0114,
+   "misheard": [
+    "said->set"
+   ],
+   "pitch": {
+    "voiced_fraction": 0.465,
+    "median_hz": 207.8,
+    "sd_st": 3.01,
+    "spread_p5_p95_st": 9.38,
+    "sentence_median_sd_st": 0.91,
+    "contour_diff_st": 3.32,
+    "within_sentence_range_st": 9.63,
+    "sentences_measured": 14
+   },
+   "longest_pause_s": 0.62,
+   "longest_inside_sentence_s": 0.39,
+   "clipped": 0,
+   "brightness_hz": 1587.0,
+   "join_step_ratio_max": 0.0,
+   "sentence_pauses_s": null,
+   "lufs": -20.4,
+   "licence": "Apache-2.0"
+  },
+  {
+   "file": "02_kokoro_am_michael.mp3",
+   "voice": "am_michael",
+   "seconds": 31.8,
+   "wpm_total": 171.7,
+   "wpm_speaking": 215.8,
+   "wer": 0.0,
+   "misheard": [],
+   "pitch": {
+    "voiced_fraction": 0.406,
+    "median_hz": 120.3,
+    "sd_st": 2.98,
+    "spread_p5_p95_st": 9.78,
+    "sentence_median_sd_st": 1.2,
+    "contour_diff_st": 3.18,
+    "within_sentence_range_st": 10.21,
+    "sentences_measured": 14
+   },
+   "longest_pause_s": 0.66,
+   "longest_inside_sentence_s": 0.47,
+   "clipped": 0,
+   "brightness_hz": 1646.0,
+   "join_step_ratio_max": 0.0,
+   "sentence_pauses_s": null,
+   "lufs": -20.4,
+   "licence": "Apache-2.0"
+  },
+  {
+   "file": "03_kokoro_bm_george.mp3",
+   "voice": "bm_george",
+   "seconds": 32.333,
+   "wpm_total": 168.6,
+   "wpm_speaking": 205.8,
+   "wer": 0.0,
+   "misheard": [],
+   "pitch": {
+    "voiced_fraction": 0.587,
+    "median_hz": 148.1,
+    "sd_st": 3.92,
+    "spread_p5_p95_st": 13.83,
+    "sentence_median_sd_st": 1.07,
+    "contour_diff_st": 3.34,
+    "within_sentence_range_st": 13.1,
+    "sentences_measured": 14
+   },
+   "longest_pause_s": 0.57,
+   "longest_inside_sentence_s": 0.33,
+   "clipped": 0,
+   "brightness_hz": 1584.0,
+   "join_step_ratio_max": 0.0,
+   "sentence_pauses_s": null,
+   "lufs": -20.4,
+   "licence": "Apache-2.0"
+  },
+  {
+   "file": "04_kokoro_af_bella.mp3",
+   "voice": "af_bella",
+   "seconds": 33.4,
+   "wpm_total": 163.2,
+   "wpm_speaking": 201.8,
+   "wer": 0.0,
+   "misheard": [],
+   "pitch": {
+    "voiced_fraction": 0.509,
+    "median_hz": 202.5,
+    "sd_st": 2.23,
+    "spread_p5_p95_st": 7.2,
+    "sentence_median_sd_st": 0.5,
+    "contour_diff_st": 2.45,
+    "within_sentence_range_st": 7.36,
+    "sentences_measured": 14
+   },
+   "longest_pause_s": 0.6,
+   "longest_inside_sentence_s": 0.47,
+   "clipped": 0,
+   "brightness_hz": 1460.0,
+   "join_step_ratio_max": 0.0,
+   "sentence_pauses_s": null,
+   "lufs": -20.4,
+   "licence": "Apache-2.0"
+  },
+  {
+   "file": "05_kokoro_bf_isabella.mp3",
+   "voice": "bf_isabella",
+   "seconds": 31.833,
+   "wpm_total": 171.2,
+   "wpm_speaking": 211.2,
+   "wer": 0.0,
+   "misheard": [],
+   "pitch": {
+    "voiced_fraction": 0.504,
+    "median_hz": 210.5,
+    "sd_st": 2.4,
+    "spread_p5_p95_st": 7.2,
+    "sentence_median_sd_st": 0.41,
+    "contour_diff_st": 2.63,
+    "within_sentence_range_st": 8.44,
+    "sentences_measured": 14
+   },
+   "longest_pause_s": 0.6,
+   "longest_inside_sentence_s": 0.38,
+   "clipped": 0,
+   "brightness_hz": 1669.0,
+   "join_step_ratio_max": 0.0,
+   "sentence_pauses_s": null,
+   "lufs": -20.4,
+   "licence": "Apache-2.0"
+  },
+  {
+   "file": "06_kokoro_am_puck.mp3",
+   "voice": "am_puck",
+   "seconds": 32.033,
+   "wpm_total": 172.0,
+   "wpm_speaking": 221.8,
+   "wer": 0.0114,
+   "misheard": [
+    "grandmother->grandmothers"
+   ],
+   "pitch": {
+    "voiced_fraction": 0.442,
+    "median_hz": 121.2,
+    "sd_st": 2.91,
+    "spread_p5_p95_st": 9.28,
+    "sentence_median_sd_st": 1.4,
+    "contour_diff_st": 2.49,
+    "within_sentence_range_st": 8.89,
+    "sentences_measured": 14
+   },
+   "longest_pause_s": 0.75,
+   "longest_inside_sentence_s": 0.75,
+   "clipped": 0,
+   "brightness_hz": 1386.0,
+   "join_step_ratio_max": 0.0,
+   "sentence_pauses_s": null,
+   "lufs": -20.4,
+   "licence": "Apache-2.0"
+  }
+ ]
+}
