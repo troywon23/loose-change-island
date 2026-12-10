@@ -2,6 +2,17 @@
 
 Written by Paige (record keeper), 2026-12-10, evening. Reason: several long jobs are in flight and the session has been cut off twice today by the usage limit. Read this instead of rereading the records. Delete it when every item under "In flight" is finished or written into the island's records.
 
+## Status: paused by the shareholder
+
+**All development is paused.** The shareholder sent a video and a web page about a free engine, published on 28 November 2026, that makes these story clips with Claude and Blender ("Town Story Engine": 33 Roblox-style characters, moving figures, automatic camera, captions, free or ElevenLabs voice, music, MIT licence for the code, characters "subject to asset terms"). It overlaps most of the studio and the Roblox camera work. The CEO has read the page; the engine's repository could not be opened from the cloud session (attaching it was refused by the permission check, and its host is not on the network allowlist). Start nothing until the shareholder decides: adopt that engine, keep our Roblox Studio camera, or compare both. The contractor has been asked on the radio to hold.
+
+Everything under "In flight" below is stopped, and three of its jobs were cut off by the usage limit near their ends:
+
+- Premises: finished except the second judge. Eighteen cards in `products/story-clips/stories/premises-002.md`. Not yet checked against YouTube.
+- Narrator in the studio: built and committed; `out/the-tag.audio.mp3` and a draft exist locally (kept out of the repository). No characters were spent. An independent review is still owed, and two small quality faults are listed in the draft's report.
+- Clover's round twelve: all four paper tests fail and the two new lanes are weak; in the log. Juno's closing review did not run.
+- The town (shells, pay, shop) and the Schoolhouse exist in the records, the handbook and two skills (`.claude/skills/story-room`, `.claude/skills/island-records`). The island page does not show them yet: no map buildings, no Town or School tab, and the new residents (`writer`, `aud`, `teach`, `contractor`) have no home on the map.
+
 ## What we are working towards
 
 Goal: $25 a month of real, withdrawable money, from $0, spending nothing without the shareholder's yes. One active test: short story clips as an audience bet (idea i010, decisions d012 and d013). A second idea is being researched and none is chosen.
