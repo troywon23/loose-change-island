@@ -17,11 +17,14 @@ Goal: $25 a month of real, withdrawable money, from $0, spending nothing. One ac
 
 ## In flight, in this order
 
-1. **Story for the redo.** Marlow's six candidates: `products/story-clips/stories/candidates-001.md`. Tully's edit goes to `stories/edit-001.md`. Then Juno reviews (originality check by search included) and the CEO picks.
-2. **Sound.** Rivet is replacing the voice with Kokoro (free, open licence), adding music and sound effects composed in code, and making voice auditions in `products/story-clips/out/auditions/` for the shareholder to judge by ear.
-3. **Picture.** Build our own close-up cartoon characters with expressive faces and simple illustrated sets, in our own look, not Roblox's. Then build the chosen story as `out/episode-002.mp4` and more episodes after it.
-4. **Second option.** The CEO chooses one and records the decision.
-5. **Publish after each step:** refresh `island/data/snapshot.json`, commit, push `main` and `main:gh-pages`.
+The shareholder asked for the stories, the picture and the sound to be redone as multi-agent workflows. Two run side by side from 10 December, about 09:00 UTC. The earlier one-off agents were stopped; what they left on disk was kept as a starting point.
+
+1. **Story room** (workflow `story-room`). Eight writers pitch about forty loud premises, four judges screen them, six go forward plus a rebuilt ending for "The Vending Machine". Each is drafted, edited, read blind by two readers, checked for originality by search, revised, and re-tested on its ending up to twice more. Five judges rank the results. Finished stories land in `products/story-clips/stories/final/<title>.md` with narration, cast, a 60 to 90 shot screenplay and sound cues.
+   - The shareholder's three notes drive it: stories must be interesting with a hook; long enough to build (their reference runs a little under three minutes, so 420 to 500 words); endings easy to understand; endings that provoke thought and are not a cliche.
+2. **Clip studio** (workflow `clip-studio`). An architect writes `products/story-clips/STUDIO_SPEC.md`. Then three tracks: a voice bake-off of free engines (Kokoro, Chatterbox, Pocket TTS and one more) with a measuring tool in place of ears; original music, sound effects and mix; a new close-up renderer in our own "paper people" look, with packs of sets, props and cast. Then one-command build, a demo clip `out/demo-studio.mp4`, and up to three rounds of independent checks and fixes. Voice auditions for the shareholder: `out/auditions/`.
+3. **Production, after both finish.** Turn the top-ranked stories into episode files, build them, check every shot by looking at contact sheets, fix, and deliver `out/<story>.mp4`. The CEO picks which stories from the ranking.
+4. **Second option.** The CEO chooses one and records the decision. Not started.
+5. **Publish after each step:** refresh `island/data/snapshot.json`, commit, push `main` and `main:gh-pages`. Do not commit `models/`, `build/` or `.venvs/`.
 
 ## Waiting on the shareholder
 
