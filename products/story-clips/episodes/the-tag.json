@@ -1,0 +1,379 @@
+// The Tag. Story: stories/final/p21-the-price-tag.md (466 words, S1 to S53).
+// Storyboard notes:
+//  - Price tags are drawn as floating labels ("label" overlays) over a head or a prop, or as a "note" prop
+//    in an insert. Falling prices are "counter" overlays.
+//  - No bike, sneaker, car or house prop exists: a box marked SNEAKERS, a sign marked RED BIKE, and the car-lot
+//    and house signs with their prices stand in (see vocabulary gaps).
+//  - The shoe shop, bike shop and pharmacy are all the "shop" set, told apart by props (box / sign / counter table
+//    and the FAMILY ONLY sign). Mom's bedroom has a chair and a lamp; Nico's bedroom has a desk (table) and a box.
+//  - Mom wears three outfits in the story, so she is three cast entries with the same face and hair:
+//    mom_out (shop, rose coat), mom (sick: pale blue pajamas), mom_well (kitchen and doorway: yellow, apron).
+//    The three "same outline" validator warnings for mom / mom_well / mom_out are INTENDED: same woman, three outfits.
+//    Renderer team: draw one Mom outline; the outfit colours tell the costume apart.
+//
+//   python3 build.py --validate episodes/the-tag.json
+//   python3 -m studio.episode words episodes/the-tag.json
+{
+  "meta": { "id": "the-tag", "title": "The Tag" },
+
+  "narration": [
+    { "id": "S1",  "text": "One morning, every price tag started reading minds." },
+    { "id": "S2",  "text": "The more you wanted something, the more it cost you." },
+    { "id": "S3",  "text": "My tag for a pair of sneakers said two thousand four hundred dollars." },
+    { "id": "S4",  "text": "The bored man next to me paid three.", "emphasis": ["three"] },
+    { "id": "S5",  "text": "My mom laughed at the tags." },
+    { "id": "S6",  "text": "She said, \"Now we finally know what everybody loves.\"" },
+    { "id": "S7",  "text": "I'm Nico, I'm thirteen, and since spring my mom has been sick in bed.", "say": { "Nico": "Neeko" } },
+    { "id": "S8",  "text": "On my birthday, I wanted a red bike so badly it cost six hundred dollars." },
+    { "id": "S9",  "text": "You can't lie to a tag." },
+    { "id": "S10", "text": "You can only change what you really feel." },
+    { "id": "S11", "text": "So I trained myself to stop wanting." },
+    { "id": "S12", "text": "I stared at chocolate cake until it was just brown." },
+    { "id": "S13", "text": "I gave my comics away." },
+    { "id": "S14", "text": "A week later, the red bike cost six dollars." },
+    { "id": "S15", "text": "Then neighbors started paying me to shop for them." },
+    { "id": "S16", "text": "A forty thousand dollar car cost me twelve dollars, and I earned five hundred." },
+    { "id": "S17", "text": "A half million dollar house cost me nine dollars, and I earned five thousand." },
+    { "id": "S18", "text": "Every job, I had to want a little less of everything." },
+    { "id": "S19", "text": "First, food stopped tasting like anything." },
+    { "id": "S20", "text": "Then my best friend Dev stopped coming over, and I didn't miss him." },
+    { "id": "S21", "text": "By June, I had twenty thousand dollars in a shoebox." },
+    { "id": "S22", "text": "Then Mom got worse." },
+    { "id": "S23", "text": "The doctor's note said one new medicine, one bottle every month, for the rest of her life." },
+    { "id": "S24", "text": "The pharmacy sign said family only." },
+    { "id": "S25", "text": "Dad's tag said two million dollars, because he loved her that much." },
+    { "id": "S26", "text": "Mine said three hundred thousand." },
+    { "id": "S27", "text": "Even after all my practice, I still loved her.", "emphasis": ["still"] },
+    { "id": "S28", "text": "The shoebox couldn't pay that." },
+    { "id": "S29", "text": "That night, I pulled a chair up to her bed and practiced not loving her." },
+    { "id": "S30", "text": "On Monday, the tag said three hundred thousand." },
+    { "id": "S31", "text": "On Wednesday, it said forty thousand." },
+    { "id": "S32", "text": "I stopped saying goodnight." },
+    { "id": "S33", "text": "On Friday, it said four dollars." },
+    { "id": "S34", "text": "I looked at my mom and felt what I feel about a chair." },
+    { "id": "S35", "text": "I paid with four coins.", "pause_after": 0.7 },
+    { "id": "S36", "text": "A week later, Mom was standing in the kitchen, making pancakes." },
+    { "id": "S37", "text": "Then she found the receipt." },
+    { "id": "S38", "text": "Four dollars. Dad's tag for the same bottle still said two million." },
+    { "id": "S39", "text": "She knew what it meant." },
+    { "id": "S40", "text": "Cheap means you don't love it." },
+    { "id": "S41", "text": "She held my face and said, \"Love me again, even if it kills me.\"" },
+    { "id": "S42", "text": "Dad was crying. He said, \"Do what she asks.\"" },
+    { "id": "S43", "text": "I said, \"No.\"", "emphasis": ["No"], "pause_after": 0.8 },
+    { "id": "S44", "text": "If I still loved her, I would do whatever she asked." },
+    { "id": "S45", "text": "I don't, so I can do what keeps her alive." },
+    { "id": "S46", "text": "Some nights, a little of the love grows back." },
+    { "id": "S47", "text": "I sit by her bed until it's gone." },
+    { "id": "S48", "text": "She still says goodnight." },
+    { "id": "S49", "text": "I never answer.", "pause_after": 0.7 },
+    { "id": "S50", "text": "On the first of every month, Dad leaves four coins on my desk." },
+    { "id": "S51", "text": "He never says a word about them.", "pause_after": 1.3 },
+    { "id": "S52", "text": "In our house, I'm the only one who doesn't love her.", "emphasis": ["only"], "pause_after": 1.3 },
+    { "id": "S53", "text": "That's why she's still alive." },
+  ],
+
+  // Family: Nico = teen, spiky black hair, orange hoodie. Mom = adult, long brown hair + green headband.
+  // Dad = adult, crop brown hair + beard (stubble), navy work coat. Three different outlines, three different tops.
+  "cast": {
+    "nico":       { "name": "Nico", "age": "teen", "skin": "light", "hair": "spiky black", "costume": "hoodie",
+                    "outfit": { "top": "#F28C28", "bottom": "grey", "shoes": "coral_dark" } },
+    "mom":        { "name": "Mom (sick)", "note": "same woman as mom_well and mom_out: the same-outline warnings are intended", "age": "adult", "skin": "light", "hair": "long brown", "accessory": "headband", "costume": "pajamas",
+                    "outfit": { "top": "sky", "bottom": "sky", "shoes": "cream" } },
+    "mom_well":   { "name": "Mom (well)", "age": "adult", "skin": "light", "hair": "long brown", "accessory": "headband", "costume": "apron",
+                    "outfit": { "top": "gold", "bottom": "sand", "shoes": "wood_dark" } },
+    "mom_out":    { "name": "Mom (shop)", "age": "adult", "skin": "light", "hair": "long brown", "accessory": "headband", "costume": "coat",
+                    "outfit": { "top": "rose", "bottom": "navy", "shoes": "wood_dark" } },
+    "dad":        { "name": "Dad", "age": "adult", "skin": "light", "hair": "crop brown", "accessory": "beard", "costume": "coat",
+                    "outfit": { "top": "navy", "bottom": "grey_dark", "shoes": "wood_dark" }, "height": 1.08 },
+    "bored":      { "name": "Bored Man", "age": "adult", "skin": "tan", "hair": "bald grey", "costume": "coat",
+                    "outfit": { "top": "sand", "bottom": "grey_dark", "shoes": "ink" } },
+    "dev":        { "name": "Dev", "age": "teen", "skin": "brown", "hair": "curly black", "accessory": "headphones", "costume": "tee",
+                    "outfit": { "top": "leaf", "bottom": "navy", "shoes": "white" } },
+    "neighbor":   { "name": "Neighbor", "age": "adult", "skin": "pale", "hair": "bob blonde", "costume": "hoodie",
+                    "outfit": { "top": "plum", "bottom": "plum", "shoes": "white" } },
+    "pharmacist": { "name": "Pharmacist", "age": "adult", "skin": "olive", "hair": "bun black", "accessory": "glasses", "costume": "uniform",
+                    "outfit": { "top": "teal_light", "bottom": "grey_dark", "shoes": "ink" } },
+    "doctor":     { "name": "Doctor", "age": "adult", "skin": "pale", "hair": "short ginger", "costume": "coat",
+                    "outfit": { "top": "white", "bottom": "teal_dark", "shoes": "ink" } },
+  },
+
+  "shots": [
+    // ===== HOOK: the whole premise inside S1 =====
+    // 1. Nico at the shoe shop shelf, reaching for the sneakers.
+    { "at": "S1", "set": "shop", "time": "day", "cam": "cu push on nico",
+      "chars": { "nico": "grin reach faces_right" } },
+    // 2. Both men, both tags, held big for the rest of S1: $2,400 for Nico, $3 for the bored man.
+    { "at": "S1:price", "cam": "medium snap on all",
+      "chars": { "nico": "shock+sweat left holds:tag1", "bored": "tired right holds:tag2" },
+      "props": { "tag1": { "type": "note", "text": "$2,400", "scale": 1.8 }, "tag2": { "type": "note", "text": "$3", "scale": 1.8 },
+                 "sneakers": { "type": "box", "text": "SNEAKERS", "pos": [0, 40] } },
+      "fx": "flash", "note": "the premise in one picture: same sneakers, two tags side by side, both big" },
+
+    // S2: the rule.
+    { "at": "S2", "cam": "cu push on nico", "chars": { "nico": "love+sparkle" },
+      "overlays": [ { "label": "WANTS IT", "on": "nico", "color": "coral" } ] },
+    { "at": "S2:cost", "cam": "insert snap", "props": { "sneakers": { "type": "box", "text": "SNEAKERS" } },
+      "overlays": [ { "counter": [3, 2400], "prefix": "$", "on": "sneakers" } ], "fx": "glow on sneakers" },
+
+    // S3
+    { "at": "S3", "cam": "medium on nico", "chars": { "nico": "worried hold holds:sneakers" },
+      "props": { "sneakers": { "type": "box", "text": "SNEAKERS" } },
+      "overlays": [ { "label": "WANTS IT", "on": "nico", "color": "coral" } ] },
+    { "at": "S3:two", "cam": "insert snap", "props": { "tag": { "type": "note", "text": "$2,400" } }, "fx": "darken" },
+
+    // S4
+    { "at": "S4", "cam": "ots on bored over nico", "chars": { "bored": "tired holds:sneakers", "nico": "shock" },
+      "props": { "sneakers": { "type": "box", "text": "SNEAKERS" } },
+      "overlays": [ { "label": "$3", "on": "bored", "color": "leaf" } ] },
+    // S5 to S6: Mom, well, laughing at the tags.
+    { "at": "S5", "cam": "medium on all", "tint": "warm",
+      "chars": { "nico": "embarrassed left", "mom_out": "laugh right point" },
+      "overlays": [ { "label": "$2,400", "on": "nico", "color": "coral" } ] },
+    { "at": "S6", "cam": "cu on mom_out", "chars": { "mom_out": "happy talk" } },
+    // "what everybody loves": the two men and their tags, held for the line.
+    { "at": "S6:what", "cam": "medium static on all",
+      "chars": { "nico": "grin left", "bored": "tired right" },
+      "overlays": [ { "label": "$2,400", "on": "nico", "color": "coral" }, { "label": "$3", "on": "bored", "color": "leaf" } ],
+      "fx": { "type": "glow", "color": "gold", "strength": 0.4 } },
+
+    // S7: who we are. Then Mom in bed.
+    { "at": "S7", "set": "void", "tint": "none", "cam": "medium push on nico", "chars": { "nico": "happy wave talk" },
+      "overlays": [ { "label": "NICO, 13", "on": "nico", "color": "gold" } ] },
+    { "at": "S7:spring", "set": "bedroom", "tint": "sad", "cam": "medium on all",
+      "chars": { "mom": "tired+pale lie right", "nico": "worried sit left" },
+      "props": { "lamp": { "state": "on" } } },
+    // ===== Learning to stop wanting =====
+    // S8: birthday at the bike shop, afternoon.
+    { "at": "S8", "set": "shop", "tint": "warm", "cam": "medium on nico",
+      "chars": { "nico": "grin arms_up" }, "props": { "banner": "HAPPY 13TH NICO" }, "fx": "confetti", "sfx": "pop" },
+    { "at": "S8:red", "cam": "insert snap", "props": { "bike": { "type": "sign", "text": "RED BIKE $600" } }, "fx": "sparkles" },
+    { "at": "S8:cost", "cam": "cu shake on nico", "chars": { "nico": "shock+sweat hands_face" },
+      "overlays": [ { "label": "$600", "on": "nico", "color": "coral" } ] },
+    // S9: the tag cannot be argued with.
+    { "at": "S9", "cam": "insert shake", "props": { "tag": { "type": "note", "text": "$600", "scale": 1.5 } },
+      "fx": { "type": "vignette", "strength": 0.5 } },
+    // S10: the realisation.
+    { "at": "S10", "set": "void", "tint": "dream", "cam": "ecu push on nico", "chars": { "nico": "thinking" } },
+    // S11
+    { "at": "S11", "set": "bedroom", "time": "night", "tint": "none", "cam": "cu on nico", "chars": { "nico": "determined fists" } },
+    // S12: chocolate cake until it is just brown.
+    { "at": "S12", "set": "kitchen", "time": "day", "cam": "medium on all",
+      "chars": { "nico": "love+sparkle sit left looks:cake" },
+      "props": { "table": {}, "cake": { "type": "plate", "state": "full" } },
+      "overlays": [ { "label": "CHOCOLATE CAKE", "on": "cake" } ] },
+    { "at": "S12:until", "cam": "insert push", "props": { "cake": { "type": "plate", "state": "full" } },
+      "overlays": [ { "label": "JUST BROWN", "on": "cake", "at": "S12:brown" } ],
+      "fx": { "type": "darken", "strength": 0.5, "at": "S12:just" } },
+    // S13
+    { "at": "S13", "set": "bedroom", "time": "night", "cam": "medium on nico",
+      "chars": { "nico": "sad kneel holds:comics" }, "props": { "comics": { "type": "box", "text": "COMICS", "state": "open" } } },
+    // S14: a week later, the bike falls from $600 to $6, big.
+    { "at": "S14", "set": "shop", "time": "day", "cam": "insert snap", "props": { "bike": { "type": "sign", "text": "RED BIKE" } },
+      "overlays": [ { "counter": [600, 6], "prefix": "$", "on": "bike", "until": "S14:six" },
+                    { "label": "$6", "on": "bike", "color": "leaf", "at": "S14:six" } ],
+      "fx": { "type": "sparkles", "at": "S14:six" } },
+
+    // ===== The shopping business =====
+    { "at": "S15", "set": "street", "cam": "medium on all",
+      "chars": { "neighbor": "happy right talk holds:keys", "nico": "proud left" }, "props": { "keys": { "type": "key" } } },
+    // S16: the car. One wide to place it, then the sign and Nico's tag side by side.
+    { "at": "S16", "cam": "wide pan_right", "chars": { "nico": "happy left" },
+      "props": { "carlot": { "type": "sign", "text": "CAR $40,000", "pos": "right" } } },
+    { "at": "S16:cost", "cam": { "frame": "insert", "move": "snap", "on": "all" },
+      "props": { "carlot": { "type": "sign", "text": "$40,000", "pos": [-22, 40] }, "tag": { "type": "note", "text": "$12", "pos": [24, 40], "scale": 1.4 } },
+      "note": "the gap: big sign on the left, tiny price on the right" },
+    { "at": "S16:earned", "cam": "insert snap", "props": { "envelope": { "type": "letter", "text": "THANKS! $500" } } },
+    // S17: the house.
+    { "at": "S17", "set": "front_door", "cam": "medium on all", "chars": { "nico": "grin left" },
+      "props": { "house": { "type": "sign", "text": "HOUSE $500,000", "pos": "right", "scale": 1.3 } } },
+    { "at": "S17:cost", "cam": { "frame": "insert", "move": "snap", "on": "all" },
+      "props": { "house": { "type": "sign", "text": "$500,000", "pos": [-22, 40] }, "tag": { "type": "note", "text": "$9", "pos": [24, 40], "scale": 1.4 } } },
+    { "at": "S17:earned", "cam": "cu push on nico", "chars": { "nico": "proud+sparkle holds:envelope" },
+      "props": { "envelope": { "type": "letter", "text": "THANKS! $5,000" } }, "fx": "glow on envelope" },
+
+    // ===== The cost =====
+    // S18: wanting drains away.
+    { "at": "S18", "set": "bedroom", "time": "night", "tint": "cold", "cam": "medium on nico",
+      "chars": { "nico": "neutral sit holds:money" }, "props": { "money": { "type": "cash", "text": "$5,000" } },
+      "overlays": [ { "meter": [0.6, 0.1], "title": "WANTING", "on": "nico" } ] },
+    { "at": "S18:less", "cam": "ecu static on nico", "chars": { "nico": "tired" } },
+    // S19: blank by here, and from here on.
+    { "at": "S19", "set": "kitchen", "time": "day", "cam": "cu static on nico",
+      "chars": { "nico": "blank sit" }, "props": { "plate": { "state": "full" } }, "fx": { "type": "darken", "strength": 0.3 } },
+    // S20: Dev leaves.
+    { "at": "S20", "set": "front_door", "time": "dusk", "tint": "cold", "cam": "cu on dev", "chars": { "dev": "sad" } },
+    { "at": "S20:stopped", "cam": "medium on all",
+      "chars": { "nico": "blank left", "dev": "sad right faces_right walk_out@S20:coming" }, "props": { "door": { "state": "open", "pos": "far_left" } } },
+    { "at": "S20:didn't", "cam": "ecu static on nico", "chars": { "nico": "blank" } },
+    // S21: the shoebox.
+    { "at": "S21", "set": "bedroom", "time": "night", "cam": "medium on nico",
+      "chars": { "nico": "blank kneel" }, "props": { "shoebox": { "type": "box", "text": "SAVINGS $20,000", "pos": "right" } } },
+    { "at": "S21:twenty", "cam": "insert snap", "props": { "shoebox": { "type": "box", "text": "SAVINGS $20,000" } },
+      "fx": "glow on shoebox" },
+
+    // ===== Mom gets worse =====
+    { "at": "S22", "time": "day", "tint": "sad", "cam": "medium push on all",
+      "chars": { "mom": "tired+pale lie left", "dad": "worried right looks:mom" }, "props": { "lamp": { "state": "off" } } },
+    { "at": "S23", "cam": "medium on doctor", "chars": { "doctor": "sad talk holds:docnote", "mom": "tired lie left" },
+      "props": { "docnote": { "type": "paper", "text": "NEW MEDICINE.\n1 BOTTLE EVERY MONTH.\nFOR LIFE." } } },
+    { "at": "S23:medicine", "cam": "insert snap",
+      "props": { "docnote": { "type": "paper", "text": "NEW MEDICINE.\n1 BOTTLE EVERY MONTH.\nFOR LIFE." } } },
+    { "at": "S23:for", "cam": "cu on dad", "chars": { "dad": "worried+sweat hands_face" } },
+    // S24: the pharmacy counter. Two words of wide, then the sign, held.
+    { "at": "S24", "set": "shop", "tint": "none", "cam": "wide drift on all",
+      "chars": { "pharmacist": "neutral right", "dad": "worried left", "nico": "blank center" },
+      "props": { "counter": { "type": "table", "pos": "right" }, "famsign": { "type": "sign", "text": "PRESCRIPTIONS: FAMILY ONLY", "slot": "wall", "pos": [0, 100] } } },
+    { "at": "S24:sign", "cam": "insert push", "props": { "famsign": { "type": "sign", "text": "PRESCRIPTIONS: FAMILY ONLY" } } },
+    // S25: Dad's tag, big.
+    { "at": "S25", "cam": "cu snap on dad", "chars": { "dad": "worried" },
+      "overlays": [ { "label": "$2,000,000", "on": "dad", "color": "coral" } ] },
+    { "at": "S25:two", "cam": "insert snap", "props": { "dadtag": { "type": "note", "text": "$2,000,000", "scale": 1.4 } } },
+    { "at": "S25:because", "cam": "ecu push on dad", "chars": { "dad": "teary" }, "fx": { "type": "glow", "color": "rose", "strength": 0.4, "on": "dad" } },
+    // S26: Nico's tag, big.
+    { "at": "S26", "cam": "insert snap", "props": { "nicotag": { "type": "note", "text": "$300,000", "scale": 1.4 } } },
+    // S27: he still loves her.
+    { "at": "S27", "cam": "medium on all", "chars": { "dad": "sad left looks:nico", "nico": "neutral right" },
+      "overlays": [ { "label": "$300,000", "on": "nico", "color": "coral" } ] },
+    { "at": "S27:still", "set": "void", "cam": "cu push on nico", "chars": { "nico": "neutral" },
+      "overlays": [ { "label": "LOVES HER", "on": "nico", "color": "rose" } ], "fx": { "type": "glow", "color": "rose", "strength": 0.5, "on": "nico" } },
+    // S28
+    { "at": "S28", "set": "bedroom", "time": "night", "tint": "cold", "cam": "insert", "props": { "shoebox": { "type": "box", "text": "SAVINGS $20,000" } },
+      "overlays": [ { "words": "NEED $300,000", "style": "stamp", "pos": "top" } ] },
+
+    // ===== Training on his mother =====
+    // S29: the chair pulled up to her bed.
+    { "at": "S29", "cam": "wide drift on all",
+      "chars": { "mom": "asleep lie right", "nico": "blank left faces_right walk_in" },
+      "props": { "chair": { "pos": "center" }, "lamp": { "state": "on", "pos": "far_right" } } },
+    { "at": "S29:up", "cam": "cu on mom", "chars": { "mom": "asleep lie" } },
+    { "at": "S29:practiced", "cam": "cu push on nico", "chars": { "nico": "neutral sit" },
+      "overlays": [ { "label": "LOVES HER", "on": "nico", "color": "rose" } ] },
+    // S30 to S33: Monday, Wednesday, Friday. Each price is the calendar insert, big.
+    { "at": "S30", "cam": "insert snap", "props": { "cal": { "type": "calendar", "text": "MON $300,000" } }, "sfx": "tick" },
+    { "at": "S31", "cam": "insert push", "sfx": "tick", "props": { "cal": { "type": "calendar", "text": "WED $40,000" } },
+      "overlays": [ { "counter": [300000, 40000], "prefix": "$", "on": "cal", "at": "S31:said", "until": "S31:end" } ] },
+    { "at": "S32", "cam": "cu static on nico", "note": "he no longer says goodnight; the music has just dropped out", "chars": { "nico": "blank sit" },
+      "overlays": [ { "label": "LO", "on": "nico", "color": "rose" } ] },
+    { "at": "S33", "cam": "insert snap", "props": { "cal": { "type": "calendar", "text": "FRI $4" } },
+      "overlays": [ { "counter": [40000, 4], "prefix": "$", "on": "cal", "until": "S33:end" } ] },
+    // S34: a chair. The thesis image, held.
+    { "at": "S34", "cam": "ots on mom over nico", "chars": { "mom": "asleep lie", "nico": "blank sit" } },
+    { "at": "S34:and", "cam": "cu static on nico", "chars": { "nico": "blank sit" } },
+    { "at": "S34:feel", "cam": "insert push", "props": { "chair": {} }, "fx": { "type": "darken", "strength": 0.2 } },
+    // S35: four coins at the pharmacy counter.
+    { "at": "S35", "set": "shop", "time": "day", "tint": "none", "cam": "medium on all",
+      "chars": { "nico": "blank left holds:coin1", "pharmacist": "neutral right" },
+      "props": { "coin1": { "type": "coin" }, "counter": { "type": "table", "pos": "right" } },
+      "overlays": [ { "label": "$4", "on": "nico", "color": "leaf" } ] },
+    { "at": "S35:coins", "cam": { "frame": "insert", "move": "snap", "on": "all" },
+      "props": { "c1": { "type": "coin", "pos": [-24, 40], "scale": 1.5 }, "c2": { "type": "coin", "pos": [-8, 40], "scale": 1.5 },
+                 "c3": { "type": "coin", "pos": [8, 40], "scale": 1.5 }, "c4": { "type": "coin", "pos": [24, 40], "scale": 1.5 } },
+      "note": "all four coins must be in frame" },
+
+    // ===== The turn =====
+    // S36: Mom alive, making pancakes.
+    { "at": "S36", "set": "kitchen", "tint": "warm", "cam": "medium on mom_well", "transition": "fade",
+      "chars": { "mom_well": "happy holds:pancakes" },
+      "props": { "pancakes": { "type": "plate", "state": "full" } }, "fx": "sparkles" },
+    { "at": "S36:standing", "cam": "cu push on mom_well", "chars": { "mom_well": "love holds:pancakes" },
+      "props": { "pancakes": { "type": "plate", "state": "full" } }, "fx": { "type": "glow", "color": "gold", "strength": 0.5 } },
+    // S37: the receipt.
+    { "at": "S37", "tint": "none", "cam": "medium on mom_well", "chars": { "mom_well": "thinking holds:receipt" },
+      "props": { "receipt": { "type": "note", "text": "MEDICINE - $4.00" } } },
+    { "at": "S37:receipt", "cam": "insert snap", "props": { "receipt": { "type": "note", "text": "MEDICINE - $4.00" } } },
+    // S38: THE KEY FRAME.
+    { "at": "S38:Dad's", "id": "keyframe", "cam": "medium static on all",
+      "chars": { "mom_well": "shock left holds:receipt", "nico": "blank center", "dad": "cry right" },
+      "props": { "receipt": { "type": "note", "text": "MEDICINE - $4.00", "scale": 1.8 } },
+      "overlays": [ { "label": "$4.00", "on": "receipt", "color": "leaf" }, { "label": "$2,000,000", "on": "dad", "color": "coral" } ],
+      "fx": "spotlight on nico",
+      "note": "the story's most important frame: receipt (big, with its $4.00 tag) in Mom's hand on one side, Dad's $2,000,000 tag on the other, Nico calm and empty between them" },
+    { "at": "S38:two", "cam": "cu static on dad", "chars": { "dad": "cry+tears" },
+      "overlays": [ { "label": "$2,000,000", "on": "dad", "color": "coral" } ] },
+    // S39 to S40
+    { "at": "S39", "cam": "cu push on mom_well", "chars": { "mom_well": "shock+pale" } },
+    { "at": "S40", "cam": { "frame": "insert", "move": "push", "on": "all" },
+      "props": { "receipt": { "type": "note", "text": "$4.00", "pos": [-22, 40], "scale": 1.3 }, "dadtag": { "type": "note", "text": "$2,000,000", "pos": [24, 40], "scale": 1.3 } },
+      "note": "cheap means you don't love it: the two prices side by side" },
+    // S41: "Love me again."
+    { "at": "S41", "tint": "sad", "cam": "medium on all",
+      "chars": { "mom_well": "teary reach left looks:nico", "nico": "blank right" } },
+    { "at": "S41:Love", "cam": "cu push on mom_well", "chars": { "mom_well": "cry+tears reach talk" } },
+    // S42: Dad.
+    { "at": "S42", "cam": "cu push on dad", "chars": { "dad": "cry+tears talk" } },
+    // S43: "No." Isolated in the void.
+    { "at": "S43", "set": "void", "cam": "cu static on nico", "chars": { "nico": "blank" }, "fx": ["spotlight on nico", "vignette"] },
+    // S44 to S45: his reason.
+    { "at": "S44", "set": "kitchen", "cam": "medium pull on all",
+      "chars": { "mom_well": "cry left", "nico": "blank center", "dad": "cry right" } },
+    { "at": "S44:whatever", "cam": "cu on mom_well", "chars": { "mom_well": "teary" } },
+    { "at": "S45", "set": "void", "cam": "ecu push on nico", "chars": { "nico": "blank" }, "fx": "spotlight on nico" },
+
+    // ===== The monthly sitting =====
+    { "at": "S46", "set": "bedroom", "time": "night", "tint": "cold", "cam": "medium on all",
+      "chars": { "mom": "asleep lie right", "nico": "neutral sit left" }, "props": { "chair": { "pos": "left" }, "lamp": { "state": "on", "pos": "far_right" } } },
+    { "at": "S46:a", "tint": "warm", "cam": "cu push on nico", "chars": { "nico": "neutral sit" },
+      "overlays": [ { "label": "LOVE", "on": "nico", "color": "rose" } ], "fx": { "type": "glow", "color": "rose", "strength": 0.4, "on": "nico" } },
+    { "at": "S47", "tint": "cold", "cam": "wide static on all",
+      "chars": { "mom": "asleep lie right", "nico": "blank sit left" }, "props": { "chair": { "pos": "left" }, "clock": { "text": "3:00" } } },
+    { "at": "S48", "cam": "cu on mom", "chars": { "mom": "sad lie talk looks:camera" } },
+    { "at": "S49", "cam": "ecu static on nico", "chars": { "nico": "blank" } },
+
+    // ===== The coins =====
+    { "at": "S50", "time": "day", "tint": "none", "transition": "dip_black", "cam": "insert static",
+      "props": { "cal": { "type": "calendar", "text": "1ST", "scale": 1.4 } } },
+    { "at": "S50:Dad", "cam": "medium on dad", "chars": { "dad": "neutral hold holds:coin1" },
+      "props": { "coin1": { "type": "coin" }, "desk": { "type": "table", "pos": "right" } } },
+    { "at": "S50:coins", "cam": { "frame": "insert", "move": "static", "on": "all" },
+      "props": { "c1": { "type": "coin", "pos": [-30, 40], "scale": 1.5 }, "c2": { "type": "coin", "pos": [-18, 40], "scale": 1.5 },
+                 "c3": { "type": "coin", "pos": [-6, 40], "scale": 1.5 }, "c4": { "type": "coin", "pos": [6, 40], "scale": 1.5 },
+                 "cal": { "type": "calendar", "text": "1ST", "pos": [26, 40] } },
+      "note": "four coins and the 1ST page at the same height, all in frame" },
+    { "at": "S51", "cam": "cu push on dad", "chars": { "dad": "neutral turn_away@S51:never" } },
+    { "at": "S52", "cam": "cu static on nico", "chars": { "nico": "blank" } },
+    // Mom alive, seen through Nico's open door.
+    { "at": "S52:only", "cam": "medium on mom_well",
+      "chars": { "mom_well": "happy far center" }, "props": { "door": { "state": "open", "pos": "center" } } },
+    { "at": "S52:love", "cam": "ecu static on nico", "chars": { "nico": "blank" } },
+    // THE LAST FRAME: Nico's blank face, the four coins and the 1ST page low and large on the desk, Mom alive through the door behind.
+    { "at": "S53", "cam": "cu static on nico",
+      "chars": { "nico": "blank reach near", "mom_well": "happy far x:40" },
+      "props": { "desk": { "type": "table", "pos": -6 }, "c1": { "type": "coin", "pos": [-20, 42], "scale": 1.6 }, "c2": { "type": "coin", "pos": [-13, 42], "scale": 1.6 },
+                 "c3": { "type": "coin", "pos": [-6, 42], "scale": 1.6 }, "c4": { "type": "coin", "pos": [1, 42], "scale": 1.6 },
+                 "cal": { "type": "calendar", "text": "1ST", "pos": [14, 50], "scale": 1.6 }, "door": { "state": "open", "pos": 40 } },
+      "note": "check on the first render: coins and 1ST below the caption band, face above it, Mom small and far through the door" },
+  ],
+
+  "music": {
+    "sections": [ ["S1", "mystery"], ["S6", "warm"], ["S7", "mystery"], ["S8", "playful"], ["S18", "mystery"], ["S22", "tense"],
+                  ["S36", "warm"], ["S38", "tense"], ["S41", "sad"] ],
+    "cues": [
+      ["S6:everybody", "sting"],
+      ["S7:sick", "sting"],
+      ["S16", "build"], ["S17:earned", "sting"],
+      ["S32", "drop_out"], ["S35", "resume"],
+      ["S36", "lift"],
+      ["S37:receipt", "drop_out"], ["S38:Dad's", "resume"],
+      ["S43:No", "drop_out"], ["S44", "resume"],
+      ["S46:grows", "sting"],
+      ["S52", "drop_out"],
+      ["S53:end+0.1", "end"],
+    ],
+  },
+
+  "sfx": [
+    "S1:price ding",
+    "S4:three cash -3",
+    "S8:cost ding -3",
+    "S14:six ding",
+    "S16:earned cash -3",
+    "S17:earned cash",
+    "S21:twenty hit -6",
+    "S26:three ding -3",
+    "S33:four ding",
+    "S35:coins cash -3",
+    "S38:Four thud -3",
+    "S43:No hit",
+    "S50:coins cash -9",
+  ],
+}
