@@ -21,6 +21,7 @@ What this means for us:
 - **Then a simple answer with a sting.** One sentence. A ten-year-old can repeat it.
 - **Then one person the rule treats differently**, and what happens to them. No scheming villain, no rigged prop, no five-step plot, no more than three named characters.
 - **Younger audience.** Plain words, short sentences, clean. Aim at young teens; never shape a story for small children.
+- **Length, in the shareholder's words:** "increase length to 2:45. 2 min 30 seconds but 2:59 is the HARD limit." So a clip runs 2:30 to 2:45 and never reaches 3:00. Their voice reads 3.2 to 3.7 words a second: write 500 to 550 words, never more than 560, and measure the real narration before anything is staged. Longer means more moments, not more machinery.
 - What we got wrong: we heard "high stakes" and built machinery. The stakes live inside the rule.
 - From our own numbers tonight (research/story-craft/what-performs.md): opening with "In this town" neither helps nor hurts, and the lane is crowded, so the rule itself must be fresh. Titles that promise a feeling (sad, love, heart) get about twice the views their age predicts; titles about kings, swords and heroes get about half.
 - The two scripts written tonight (The Hound, The Hollow Fork) stay in the drawer.
