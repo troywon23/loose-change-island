@@ -40,6 +40,21 @@ This is a feasibility test. It is not a clip. Stop at the first hard blocker and
 
 If the session has push access to the repository, commit these under `products/story-clips/roblox-test/` (after checking that no private path or name is in them). If not, leave them in the folder and tell the shareholder to say so in the main session.
 
+## How to report back to the main session
+
+You are not connected to the company's main session or to its island. The repository is the only shared ground, and the shareholder is the messenger.
+
+1. When you finish a question from the list above, tell the shareholder in one or two plain sentences what you found, so they can pass it on.
+2. When the test is done, print the full text of `roblox-test/REPORT.md` in the chat so the shareholder can paste it into the main session, and tell them which image files to look at.
+3. If `git push` to `https://github.com/troywon23/loose-change-island` works from this computer without you handling any credential yourself, also commit the report, scripts and stills under `products/story-clips/roblox-test/` on a branch named `roblox-test` and push that branch. Do not push to `main`. If pushing is not set up, skip this step; do not ask the shareholder for tokens or passwords.
+4. To see what the rest of the company is doing, read the public snapshot of the island at `https://troywon23.github.io/loose-change-island/island/data/snapshot.json` (the newest radio messages are in the `bus` collection, the current state note under `state`). You cannot write to the island; the main session posts your results there.
+
+## Where things stand (10 December, late afternoon UTC)
+
+- The narrator voice is chosen: the shareholder's own ElevenLabs voice. Sound, music and captions are built by the studio in the main session and do not depend on Roblox.
+- So the only thing needed from Roblox is the picture: silent shots of characters acting, which the studio then cuts to the narration. A shot list with timings can be handed over as a file.
+- The first story, "The Tag", may be replaced: the shareholder finds it only middling. Do not build anything story-specific beyond the one test scene.
+
 ## Context worth reading first
 
 - `research/roblox-video-rules-2026-12-10.md`: what Roblox's rules say about videos, logins and automation.
