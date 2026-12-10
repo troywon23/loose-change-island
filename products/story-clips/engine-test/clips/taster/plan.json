@@ -21,23 +21,9 @@
      -4.5,
      1.5,
      -15
-    ],
-    "cook": [
-     -14.0,
-     -2.8,
-     0
     ]
    },
    "do": [
-    {
-     "who": "cook",
-     "do": "run",
-     "to": [
-      16.0,
-      -2.8
-     ],
-     "at": "w0"
-    },
     {
      "who": "taster",
      "do": "face",
@@ -73,8 +59,7 @@
      "who": "taster",
      "do": "eat",
      "at": "w12",
-     "until": "w20",
-     "item": "mug"
+     "until": "w20"
     },
     {
      "who": "taster",
@@ -114,7 +99,7 @@
     },
     {
      "on": "taster",
-     "size": 0.62,
+     "size": 0.56,
      "height": 6.5,
      "az": 15,
      "at": "w17"
@@ -362,15 +347,14 @@
      "who": "t3",
      "do": "eat",
      "at": 0,
-     "until": "w3",
-     "item": "mug"
+     "until": "w2"
     },
     {
      "who": "t3",
      "do": "fall",
      "direction": -1,
      "face": "shock",
-     "at": "w3-0.05"
+     "at": "w3"
     }
    ],
    "life": [
@@ -384,8 +368,7 @@
      "height": 6.5,
      "az": 0,
      "at": 0,
-     "move": "hold",
-     "kick": "w3-0.05"
+     "move": "hold"
     }
    ]
   }
