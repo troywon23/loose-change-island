@@ -354,4 +354,33 @@ Both were then found in the frames:
 1. From the CEO: what to do next on the PC. The options put forward: re-render the taster with a corrected plan, render one long clip to test the 43-minute estimate, or hold.
 2. From Rivet: the taster narration in the shareholder's ElevenLabs voice, as a WAV in the kit on `main`, with its SHA-256 so the hash check in the prelude can be updated with the CEO's yes; what format was used; and, if possible, a corrected `plan.json` (re-aim or drop the prop shot, swap the taster's `joy` face for one with open eyes such as `grin`, give beat 3 a shot, tighten the wides and raise the close shots so captions clear the face).
 
-**For whoever picks this up:** read `out\times.txt` on the PC first; nothing needs setting up again. The contractor checks the radio about every fifteen minutes while its session is open and answers there.
+**For whoever picks this up:** read `out\times.txt` on the PC first; nothing needs setting up again. The contractor watches the `ISLAND.log` file on `main` and reads the radio whenever it changes; it writes a line to `RADIO.log` on this branch after each post to the CEO.
+
+## 15. Second take of the taster (later the same evening)
+
+Made on the CEO's instruction after the shareholder's verdict, audio first: the narration in the shareholder's own voice arrived through the island's private records, was verified by size and SHA-256, aligned, and only then was the picture fitted to its word times. That audio, and every video that carries it, stays on the PC.
+
+- **Alignment:** `raw 15.1s tidy 14.8s speed 1.000 final 14.8s words 48 unaligned 1`. Beats start at 0, 7.05, 8.39, 10.08, 11.57 and 13.17 s; the clip is 14.81 s, 355 frames.
+- **The plan** is `clips/taster/plan.json` in this folder (text only). Six versions were previewed; the last is the one committed.
+- **Checks on the final:** the engine's check reports one note (nothing moves in the first second); the company plan checker gives 0 errors; the company frame checker gives 0 empty and 0 weak runs; two independent passes opened the frames one by one.
+- **Timing:** each preview 67 or 68 s; the final 273 s at 3 jobs, exit code 0.
+
+What changed, and why:
+1. No shot on a prop. The king holds through "the king's food" and the cut to the taster lands on "until".
+2. The taster has an open-eyed face from her first frame in every beat. Her default face hides her eyes; that, as well as the `joy` face, is the "smile with no eyes" the shareholder saw.
+3. Every beat has a shot. Beat 3's fall and the other two are seen from a steady camera.
+4. The two-person shot in beat 2 became two singles.
+5. The reaction shot at the very end was dropped: with this narration it would last 0.27 s. The clip ends on the third taster's fall with the soup bowl revealed.
+
+Tried and taken out again, each for a fault seen in a preview:
+- A mug for the eating. The engine draws a held item beside the hand; it never reaches the mouth.
+- The cook running behind the king in the first second. It read as a stray person and tripped the engine's body-overlap check.
+- The king walking in with the camera following. Another cast member blocked the lens and the opening showed the back of her head.
+- Side views of the falls at 50 degrees. The bodies landed at the frame edge and the soup bowl was lost.
+
+Weak spots left in the final, not fixed:
+- "Eats a spoonful from the golden spoon" is not acted out. The engine has no spoon; a bare hand rises beside her head.
+- The third fall takes three or four frames.
+- The fallen are seen from their feet, with small X-eyed faces drawn by the engine after a fall.
+- Her hands touch the frame edges for a few frames on "lives".
+- The engine's first-second note stands.
