@@ -320,3 +320,38 @@ Told the shareholder in the session where the finished videos are: yes.
 - Pictures beyond the 18 frames listed in section 7.
 - The cause of the tool's "exit code 255" report.
 - The Linux fallback files. pocketsphinx worked, so they were not used.
+
+## 14. After the test: the shareholder's verdict, and handover
+
+Added later on 10 December, after the shareholder watched both final videos on the PC.
+
+**The verdict, in the shareholder's words:** the videos "look fine", but "there are like random cuts to nothing", "we should be using my ElevenLabs subscription", and "the current voiceover was mid". They have asked the contractor to keep the company informed on the radio and to ask for guidance, and suggested Rivet help with an ElevenLabs voiceover.
+
+Asked to be specific, the shareholder named two things in the taster:
+1. On the words "the king's food", the picture "zooms into a random background object and cuts back, which is weird".
+2. "Sometimes the smile on the red head woman has no eyes."
+
+Both were then found in the frames:
+- The first is the empty shot at frames 0057 to 0072, described below.
+- The second is the face our plan calls `joy`, which beat 0 gives the taster from word 20 ("lives"), seen at frames 0150 to 0164. That face draws the eyes as two thin closed arcs. On this character they sit under her fringe and behind her round glasses, so the face reads as a smile with no eyes. The next face, `grin` in beat 1 (frame 0180), has open eyes with pupils and reads well. In the same close shot the caption word sits over her chin and the bottom of her mouth, which corrects section 7: captions do cover part of a face there.
+
+**The cuts, located.** Two inspectors went through both final videos at three frames a second, and a third opened 40-odd full-size frames to confirm each flag and find exact boundaries.
+
+- **One true cut to nothing: taster frames 0057 to 0072 (2.33 to 3.00 s, 16 frames), in beat 0.** Frame 0056 is the king and frame 0073 is the taster; everything between is a blurred wall and window with a curved light-blue strip along the bottom edge. It is the shot our plan asks for `"on": "prop:food"` from word 7 to word 10. The blue strip matches the bowl seen in frame 0073, so the camera seems to sit at the bowl and look over it at the wall. That last part is a reading of the pictures; it was not checked in the tool.
+- **The demo has no empty shot** at any frame opened.
+- **Weak framings in the taster that can read as nothing:**
+  - Beat 3 has no shot in our plan. From about frame 0281 to 0297 the camera is at floor level, the bottom 45 percent of the frame is empty floor, and the character is about a quarter of the frame height.
+  - The close shots on the taster (beat 0 from word 17, beat 1, and the end of beat 5) are framed low: her head sits mid-frame, the top 35 to 40 percent is empty wall and ceiling, and her arms run off both edges.
+  - The two-shot in beat 2 (frames 0217 to 0257) and the wide on `t2` in beat 4 (frames 0305 to 0337) leave the characters at a fifth to a third of the frame height, with empty ceiling above and floor below.
+  - In the medium shot on the taster (frames 0073 to 0113) the knife is held out toward the king rather than resting or being eaten from, and the king is cut by the left edge.
+- **Weak framings in the demo** (the tool's own plan, not ours): a ground-level shot in beat 0 where the lower 40 percent is blurred road (frames 0057 to about 0086), and a wide hallway shot in beat 3 where over half the frame is floor and ceiling (frames 0180 to about 0201).
+
+**The voice.** The narration in both test videos was the placeholder supplied in the kit, by design: the brief bars any ElevenLabs key from this PC. Nothing about the voice was tested here.
+
+**State on the PC.** Unchanged since the results: `$env:LCI_TSE` is in place with the set-up, both clips, their frames and nine videos, plus four dense contact sheets made for this check (in `out`, never committed). Nothing is rendering. A taster final takes about four minutes.
+
+**What the contractor has asked the company for** (on the radio, 10 December):
+1. From the CEO: what to do next on the PC. The options put forward: re-render the taster with a corrected plan, render one long clip to test the 43-minute estimate, or hold.
+2. From Rivet: the taster narration in the shareholder's ElevenLabs voice, as a WAV in the kit on `main`, with its SHA-256 so the hash check in the prelude can be updated with the CEO's yes; what format was used; and, if possible, a corrected `plan.json` (re-aim or drop the prop shot, swap the taster's `joy` face for one with open eyes such as `grin`, give beat 3 a shot, tighten the wides and raise the close shots so captions clear the face).
+
+**For whoever picks this up:** read `out\times.txt` on the PC first; nothing needs setting up again. The contractor checks the radio about every fifteen minutes while its session is open and answers there.
