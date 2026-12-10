@@ -27,6 +27,8 @@
   --bad: #C9382A;
   --chip: #E6F0F5;
   --shadow: 0 6px 22px rgba(21, 50, 74, .16);
+  --sky-clear: #BFE9F7; --sky-grey: #C9D3DA; --cloud: #F4F7F9; --hill: #8AD172; --road: #F1DCA8; --road-edge: #B9965C;
+  --play: #7B5BC4; --play-soft: #EFE9FB;
   --display: "Bagel Fat One", "Arial Rounded MT Bold", "Trebuchet MS", system-ui, sans-serif;
   --body: "Figtree", "Segoe UI", system-ui, -apple-system, sans-serif;
   color-scheme: light;
@@ -36,6 +38,8 @@
     --sea: #154C74; --sea-deep: #0B2A47; --paper: #0B1827; --panel: #12243A; --ink: #E9F2F8; --muted: #9CB3C4;
     --line: #25405A; --coral: #FF8468; --coral-soft: #3A2026; --gold: #F5C348; --gold-fill: #F3B92B;
     --good: #5CCB8C; --warn: #F0B04A; --bad: #FF7C6E; --chip: #1B324B; --shadow: 0 6px 22px rgba(0, 0, 0, .45);
+    --sky-clear: #2C5F86; --sky-grey: #33404D; --cloud: #5A6878; --hill: #3E7A4A; --road: #9C8A66; --road-edge: #6E5C3E;
+    --play: #B9A2F2; --play-soft: #2A2342;
     color-scheme: dark;
   }
 }
@@ -43,6 +47,8 @@
   --sea: #154C74; --sea-deep: #0B2A47; --paper: #0B1827; --panel: #12243A; --ink: #E9F2F8; --muted: #9CB3C4;
   --line: #25405A; --coral: #FF8468; --coral-soft: #3A2026; --gold: #F5C348; --gold-fill: #F3B92B;
   --good: #5CCB8C; --warn: #F0B04A; --bad: #FF7C6E; --chip: #1B324B; --shadow: 0 6px 22px rgba(0, 0, 0, .45);
+  --sky-clear: #2C5F86; --sky-grey: #33404D; --cloud: #5A6878; --hill: #3E7A4A; --road: #9C8A66; --road-edge: #6E5C3E;
+  --play: #B9A2F2; --play-soft: #2A2342;
   color-scheme: dark;
 }
 
@@ -54,7 +60,7 @@ button:focus-visible, textarea:focus-visible, [tabindex]:focus-visible { outline
 h1, h2, h3, p, ol, ul { margin: 0; padding: 0; }
 ol, ul { list-style: none; }
 
-#app { height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr); }
+#app { height: 100%; display: grid; grid-template-rows: auto auto minmax(0, 1fr); }
 
 /* ---------- HUD ---------- */
 .hud { display: flex; align-items: center; gap: 18px; padding: 10px 16px; background: var(--panel); border-bottom: 1px solid var(--line); flex-wrap: wrap; }
@@ -79,6 +85,18 @@ ol, ul { list-style: none; }
 .needs[data-open="true"] b { background: #fff; color: #B5301A; }
 claude-header { display: flex; align-items: center; gap: 6px; --claude-height: 34px; --claude-radius: 999px; --claude-font-family: var(--body); }
 
+/* ---------- ticker: the last five happenings ---------- */
+.ticker { background: var(--panel); border-bottom: 1px solid var(--line); padding: 6px 12px; min-width: 0; }
+.ticker ol { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.tick { width: 100%; border: 0; background: var(--chip); border-radius: 10px; padding: 5px 9px; display: flex; align-items: baseline; gap: 6px; text-align: left; font-size: 12.5px; min-width: 0; }
+.tick:hover { background: color-mix(in srgb, var(--chip) 70%, var(--line)); }
+.tick b { flex: none; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .4px; color: var(--muted); }
+.tick b[data-k="town"] { color: var(--play); }
+.tick b[data-k="archive"] { color: var(--gold); }
+.tick b[data-k="honesty"] { color: var(--good); }
+.tick span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.tick-empty { color: var(--muted); font-size: 12.5px; grid-column: 1 / -1; }
+
 /* ---------- stage ---------- */
 .stage { display: grid; grid-template-columns: minmax(0, 1fr) 430px; min-height: 0; }
 .map { position: relative; min-height: 0; overflow: hidden; background: radial-gradient(120% 90% at 50% 45%, var(--sea) 0%, var(--sea-deep) 100%); user-select: none; -webkit-user-select: none; }
@@ -93,6 +111,13 @@ claude-header { display: flex; align-items: center; gap: 6px; --claude-height: 3
 .sign[aria-pressed="true"] { background: var(--ink); color: var(--panel); }
 .sign[aria-pressed="true"] span { color: inherit; opacity: .75; }
 .map[data-tiny="true"] .sign span { display: none; }
+.sign.place { background: var(--paper); font-weight: 600; font-style: italic; }
+.sign.place i { border-radius: 2px; transform: rotate(45deg); width: 8px; height: 8px; }
+.map[data-tiny="true"] .sign.place { font-size: 11px; padding: 2px 7px 2px 6px; }
+.chat { position: absolute; left: 0; top: 0; max-width: 170px; padding: 3px 8px 4px; border-radius: 10px; background: #fff; color: #15324A; border: 2px solid var(--c, #15324A); box-shadow: 0 3px 8px rgba(10, 30, 50, .22); font-size: 11.5px; font-weight: 600; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; will-change: transform; pointer-events: none; }
+.chat::after { content: ""; position: absolute; left: var(--tail, 50%); bottom: -6px; width: 9px; height: 9px; background: #fff; border-right: 2px solid var(--c, #15324A); border-bottom: 2px solid var(--c, #15324A); transform: translateX(-50%) rotate(45deg); }
+.chat.off { visibility: hidden; }
+.map[data-tiny="true"] .chat { max-width: 128px; font-size: 10.5px; }
 @keyframes pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.7); opacity: .55; } }
 
 .bubble { position: absolute; left: 0; top: 0; max-width: 240px; min-width: 60px; padding: 8px 11px 9px; border-radius: 14px; background: #fff; color: #15324A; border: 2.5px solid var(--c, #15324A); box-shadow: 0 6px 16px rgba(10, 30, 50, .28); font-size: 13px; font-weight: 600; line-height: 1.3; will-change: transform; opacity: 0; transition: opacity .18s ease; }
@@ -140,8 +165,8 @@ claude-header { display: flex; align-items: center; gap: 6px; --claude-height: 3
 
 /* ---------- panel ---------- */
 .panel { display: grid; grid-template-rows: auto minmax(0, 1fr); background: var(--panel); border-left: 1px solid var(--line); min-height: 0; }
-.tabs { display: flex; gap: 2px; padding: 8px 8px 0; border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
-.tabs button { border: 0; background: none; padding: 8px 9px 10px; font-weight: 700; font-size: 13.5px; color: var(--muted); border-bottom: 3px solid transparent; white-space: nowrap; display: inline-flex; gap: 6px; align-items: center; }
+.tabs { display: flex; flex-wrap: wrap; gap: 0 2px; padding: 6px 8px 0; border-bottom: 1px solid var(--line); }
+.tabs button { border: 0; background: none; padding: 7px 8px 8px; font-weight: 700; font-size: 13.5px; color: var(--muted); border-bottom: 3px solid transparent; white-space: nowrap; display: inline-flex; gap: 6px; align-items: center; }
 .tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--coral); }
 .tabs button b { font-size: 11px; background: var(--coral); color: #fff; border-radius: 999px; min-width: 18px; height: 18px; display: inline-grid; place-items: center; padding: 0 5px; }
 .tabs button b:empty { display: none; }
@@ -195,6 +220,34 @@ claude-header { display: flex; align-items: center; gap: 6px; --claude-height: 3
 .ledger td.amt[data-t="expense"] { color: var(--bad); }
 .tablewrap { overflow-x: auto; }
 .spark { width: 100%; height: 70px; display: block; margin-top: 6px; }
+.roadbox { margin: 4px 0 6px; }
+.road { width: 100%; height: auto; display: block; border-radius: 14px; }
+.road-t { font: 700 11px var(--body); fill: var(--ink); }
+.meta-line { font-size: 12.5px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
+.playnote { font-size: 13px; font-weight: 600; color: var(--play); background: var(--play-soft); border-radius: 12px; padding: 8px 10px; margin-bottom: 6px; }
+.pane h4.sub { font-size: 13px; margin: 12px 0 4px; color: var(--ink); }
+.items { display: grid; gap: 2px; }
+.items li { padding: 6px 4px; border-bottom: 1px solid var(--line); }
+.item-top { display: flex; gap: 8px; align-items: baseline; justify-content: space-between; flex-wrap: wrap; }
+.item-top b { font-size: 13.5px; overflow-wrap: anywhere; }
+.price { font-size: 12.5px; font-weight: 700; color: var(--play); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.item-sub { display: block; font-size: 12.5px; color: var(--muted); overflow-wrap: anywhere; }
+.ballots { display: grid; gap: 8px; margin-top: 4px; }
+.ballot { border: 1px solid var(--line); border-left: 5px solid var(--c, var(--line)); border-radius: 12px; padding: 8px 10px; }
+.ballot-head { display: flex; gap: 8px; align-items: baseline; justify-content: space-between; flex-wrap: wrap; font-size: 13.5px; margin-bottom: 2px; }
+.ballot p { font-size: 13.5px; overflow-wrap: anywhere; white-space: pre-line; margin-top: 3px; }
+.vote { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .4px; padding: 1px 8px; border-radius: 999px; background: var(--chip); color: var(--muted); }
+.vote[data-v="keep"] { background: color-mix(in srgb, var(--good) 18%, transparent); color: var(--good); }
+.vote[data-v="replace"] { background: color-mix(in srgb, var(--bad) 16%, transparent); color: var(--bad); }
+details.day-vote summary { cursor: pointer; font-size: 13.5px; }
+details.day-vote summary .note { font-weight: 600; }
+details.day-vote .ballots { margin-top: 8px; }
+.proofs { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; margin-top: 5px; }
+.ptag { font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 999px; background: color-mix(in srgb, var(--good) 18%, transparent); color: var(--good); }
+.ptag.none { background: var(--chip); color: var(--muted); border: 1px solid var(--line); }
+.proof { font: 600 12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--chip); border-radius: 6px; padding: 1px 6px; overflow-wrap: anywhere; word-break: break-all; color: var(--ink); }
+a.proof { color: var(--coral); }
+.task.honest b { text-decoration: none; color: var(--ink); font-weight: 700; }
 
 .task { display: grid; grid-template-columns: 10px minmax(0, 1fr); gap: 9px; padding: 8px 4px; border-bottom: 1px solid var(--line); }
 .task i { width: 10px; height: 10px; border-radius: 50%; background: var(--c, var(--muted)); margin-top: 5px; }
@@ -239,10 +292,24 @@ textarea { width: 100%; min-height: 68px; resize: vertical; font: inherit; font-
   .pane { overflow: visible; }
   .goal { margin-left: 0; flex: 1 1 200px; }
   .phases { order: 5; overflow-x: auto; max-width: 100%; }
+  .ticker { padding: 6px 0; }
+  .ticker ol { display: flex; overflow-x: auto; scroll-snap-type: x proximity; padding: 0 12px; scrollbar-width: none; }
+  .ticker li { flex: 0 0 min(78vw, 300px); scroll-snap-align: start; }
+}
+/* Phone map: until the reader zooms in, leave out the standing speech bubbles and the building signs (the buildings
+   themselves can still be tapped), and keep the name signs and replay bubbles small, so the town stays readable. */
+@media (max-width: 560px) {
+  .map[data-zoomed="false"] .chat, .map[data-zoomed="false"] .sign.place { display: none; }
+  .map[data-zoomed="false"] .sign { font-size: 10.5px; padding: 2px 7px 2px 5px; gap: 4px; }
+  .map[data-zoomed="false"] .sign i { width: 7px; height: 7px; }
+  .sign.place { min-height: 32px; min-width: 32px; }
+  .bubble { max-width: 172px; font-size: 11.5px; padding: 6px 9px 7px; }
+  .bubble small { font-size: 9.5px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .sign i, .pill i, .chipbtn em { animation: none !important; }
   .goal-bar i, .bubble { transition: none; }
+  .tick { transition: none; }
 }
 </style>
 </head>
@@ -271,6 +338,7 @@ textarea { width: 100%; min-height: 68px; resize: vertical; font: inherit; font-
     <button class="needs" id="needsBtn" type="button" data-open="false">Needs you <b id="needsN">0</b></button>
     <claude-header></claude-header>
   </header>
+  <nav class="ticker" aria-label="The last five things that happened"><ol id="ticker"></ol></nav>
 
   <main class="stage">
     <section class="map" id="map" aria-label="Island map">
@@ -299,6 +367,9 @@ textarea { width: 100%; min-height: 68px; resize: vertical; font: inherit; font-
         <button role="tab" type="button" id="tab-board" data-tab="board" aria-selected="false" aria-controls="pane-board">Board</button>
         <button role="tab" type="button" id="tab-archive" data-tab="archive" aria-selected="false" aria-controls="pane-archive">Archive</button>
         <button role="tab" type="button" id="tab-mail" data-tab="mail" aria-selected="false" aria-controls="pane-mail">Mail <b id="badgeMail"></b></button>
+        <button role="tab" type="button" id="tab-hall" data-tab="hall" aria-selected="false" aria-controls="pane-hall">Town hall</button>
+        <button role="tab" type="button" id="tab-town" data-tab="town" aria-selected="false" aria-controls="pane-town">Town (play money)</button>
+        <button role="tab" type="button" id="tab-honesty" data-tab="honesty" aria-selected="false" aria-controls="pane-honesty">Honesty</button>
       </div>
       <div class="pane" id="pane-radio" role="tabpanel" aria-labelledby="tab-radio" data-on="true">
         <div class="filters" id="filters" aria-label="Filter messages by resident"></div>
@@ -309,6 +380,9 @@ textarea { width: 100%; min-height: 68px; resize: vertical; font: inherit; font-
       <div class="pane" id="pane-board" role="tabpanel" aria-labelledby="tab-board"></div>
       <div class="pane" id="pane-archive" role="tabpanel" aria-labelledby="tab-archive"></div>
       <div class="pane" id="pane-mail" role="tabpanel" aria-labelledby="tab-mail"></div>
+      <div class="pane" id="pane-hall" role="tabpanel" aria-labelledby="tab-hall"></div>
+      <div class="pane" id="pane-town" role="tabpanel" aria-labelledby="tab-town"></div>
+      <div class="pane" id="pane-honesty" role="tabpanel" aria-labelledby="tab-honesty"></div>
     </aside>
   </main>
 </div>

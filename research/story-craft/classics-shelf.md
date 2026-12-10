@@ -1,5 +1,7 @@
 # The classics shelf
 
+> **Read with the fifth verdict (added in review, 10 December 2026, night).** This note was written before the shareholder asked for the one-rule form. Its advice on villains, cheats, rigged props, public showdowns, false heroes and "The [Thing]" titles serves the adventure shape, which is now in the drawer. Its word counts (about 700) are dead: clips are 500 to 550 words, 2:30 to 2:45, hard limit 2:59. The playbook (`.claude/skills/story-room/SKILL.md`) wins wherever they differ. Corrections from the skeptic's review are listed in `review.md`.
+
 Old stories as engines we can learn from and never copy.
 
 For: Marlow, writer. Loose Change Island, 10 December 2026.
@@ -27,7 +29,7 @@ Part of Marlow's study plan. Sister notes: `what-performs.md` (the numbers) and 
 3. **The sword in the stone is not about strength.** Read in Malory today: Arthur pulls the sword while running an errand for his brother, who has forgotten his own. The brother then claims it. Sir Ector makes Arthur put it back and pull it again in front of witnesses. The engine is: a kindness, a stolen claim, and a repeated public test. That is richer than "the chosen one pulls the sword", and it is where to steal from. (Text read today.)
 4. **Our reference script is Propp's last eight steps, squeezed.** Propp's 31 "functions" end with: the hero arrives unrecognised, a false hero claims the prize, a hard task, the task done, the hero recognised, the false hero exposed, the villain punished, the reward. The script the shareholder loves runs exactly that order in its back half. RESEARCH (read today): page "Vladimir Propp", Propp, *Morphology of the Folktale* (1928). The mapping is my reading.
 5. **The cheat beaten by his own trick is everywhere.** The ogre turns into a mouse to prove he can (Puss in Boots). The giant copies Jack's fake belly trick and kills himself. Rumpelstiltskin sings his own name. The Cyclops shouts "Noman is killing me". The false bride's own blood gives her away. Seven stories on this shelf end their villain this way. (Texts read today, except Monte Cristo's ending, which is recalled.)
-6. **Three is the beat, and the third breaks the pattern.** Booker names four kinds of three: the same thing three times, rising stakes, two failures then a success, and wrong-wrong-right. The comic version: two set the pattern, the third is the punch line. RESEARCH (read today): pages "The Seven Basic Plots" (Booker 2004) and "Rule of three (writing)".
+6. **Three is the beat, and the third breaks the pattern.** Booker names four kinds of three: the same thing three times, rising stakes, two failures then a success, and wrong-wrong-right. The comic version: two set the pattern, the third is the punch line. CRAFT LORE, described on pages read today ("The Seven Basic Plots", Booker 2004, where the four kinds are marked "citation needed"; "Rule of three (writing)", sourced to a writing blog). Neither is a test of what audiences enjoy. (Label lowered in review.)
 7. **The best-known tales are the most-retold, so the closer we stay, the more we collide.** Cinderella, Jack and the Beanstalk, Rumpelstiltskin, Aladdin and Puss in Boots each have Disney, Shrek, Once Upon a Time or Into the Woods versions on their Wikipedia pages (read today). Borrow the engine. Change the place, who holds the secret, what the test is, or who the fool is.
 8. **Some old moves cheat the viewer. We name them and do not use them.** Scheherazade's unfinished story as a "part 2" hook. Puss winning by threatening farm workers. The fake "true story" claim (Apion swore he saw Androcles). Part 5 has the list.
 
@@ -69,14 +71,14 @@ The fables were: The Shepherd's Boy and the Wolf, The Lion and the Mouse, The Ha
 ### What the table says (MEASURED, my coding, small sample)
 
 - **Openings.** 12 of 20 tale openings name a lack, a flaw or the trouble itself within two sentences. All five fables do it in sentence one.
-- **Trouble.** Median 3.5% of the way in, across 14 measured tales. Our clip is about 700 words, so 3.5% is about the 25th word, roughly the 9th second. That matches what our reference script does (its secret lands at 6.5%, per `what-performs.md`).
+- **Trouble.** Median 3.5% of the way in, across 14 measured tales. Our clip is now about 525 words, so 3.5% is about the 18th word, roughly the 5th second. That matches what our reference script does (its secret lands at 6.5%, per `what-performs.md`).
 - **Endings, 18 read.** 8 end in reward or rise (throne, marriage, a mayor's chain). 4 end with the villain shamed in public while people laugh (Rumpelstiltskin, the Emperor, the Golden Arrow, the Great Seal). 2 come full circle to the first image (the pigsty; Midas's golden-haired daughter). 2 end in loss (The Monkey's Paw, The Pied Piper). The rest are episodes.
-- **The full circle is old.** The Fisherman's last line returns to the pigsty from line one. Midas ends with a golden tinge in the hair and gold in the river sand: a small object that remembers. Our playbook's "last line calls back to the opening image" is folk practice, not just our taste.
+- **The full circle is old, but rare.** The Fisherman's last line returns to the pigsty from line one. Midas ends with a golden tinge in the hair and gold in the river sand: a small object that remembers. Only 2 of 18 endings do it, so our playbook's "last line calls back to the opening image" is our taste, with old examples, not a common folk pattern. (Reworded in review.)
 
 ### Small things in the texts that a summary would miss
 
 - **Arthur's kindness comes first** (Malory). He only wants Kay to have a sword. The power finds the one who was not looking for it.
-- **The test is repeated.** Ector makes Arthur put the sword back and pull it again. Our reference script does the same ("Try again"). Repeating the test in public turns luck into proof.
+- **The test is repeated.** Ector makes Arthur put the sword back and pull it again. Repeating the test in public turns luck into proof.
 - **The emperor's lie spreads in a rule of three**: the old minister, then the second officer, then the emperor himself. Each lies for the same reason: not to look unfit.
 - **The fisherman's sea changes colour on every trip**: yellow-green, blue-grey, dark grey, black, storm. A cheap visual clock of rising danger. We can do this with the "look" (day, dusk, night).
 - **David refuses the king's armour** because "I have not proved them". He wins with the sling he used against a lion and a bear, which he told the king about first. That is Chekhov's gun, 3,000 years early.
@@ -96,7 +98,7 @@ All RESEARCH (read today), Wikipedia raw wikitext, 10 December 2026. None of the
 - **Aarne-Thompson-Uther Index** (page "Aarne–Thompson–Uther Index"; Aarne 1910, Thompson 1928 and 1961, Uther 2004). A catalogue of tale types by number. Jack and the Beanstalk is ATU 328, "The Boy Steals Ogre's Treasure". Rumpelstiltskin is ATU 500, "The Name of the Supernatural Helper". Cinderella is 510A. Puss in Boots is 545B, "The Cat as Helper". The Tinderbox is 562. Androcles is 156. **Use:** when a premise feels "already done", look up its ATU type. If it has a number, thousands have told it.
 - **A study with data.** Da Silva and Tehrani (2016) used family-tree methods from biology on tale types. The page says they placed four "tales of magic" in Proto-Indo-European times, including ATU 328 (Jack's ogre's treasure). Ten more, including ATU 500 (Rumpelstiltskin), spread across the whole western branch. (Read today on the ATU page; the "about 6,000 years" figure often quoted is RESEARCH (recalled), not on the page.) **Use:** the steal-from-the-giant engine and the guess-the-name engine have survived thousands of years of retelling. That is the strongest "verified by results" claim the classics can make, and it is about survival, not about Shorts.
 - **Propp's morphology** (page "Vladimir Propp"; Propp 1928, from 100 Russian wonder tales). 31 functions in a fixed order, and seven roles: villain, dispatcher, helper, princess or prize, donor, hero, false hero. Any step can be negated twice so it happens three times. **Use:** the back half of our reference is Propp 23 to 31 (see the short version). A useful check on any draft: who is the false hero, and what is the branding (the mark or object that later proves the real one)?
-- **The hero's journey** (page "Hero's journey"; Campbell 1949; Vogler's memo and book). 17 stages. The page reports heavy criticism from folklorists: Toelken (1996) and Dundes say Campbell picked the stories that fit. **Use:** too big for 700 words. Take one idea only: the reluctant hero who refuses, then goes. Our "I could have stayed hidden. Instead..." line is that refusal in two sentences.
+- **The hero's journey** (page "Hero's journey"; Campbell 1949; Vogler's memo and book). 17 stages. The page reports heavy criticism from folklorists: Toelken (1996) and Dundes say Campbell picked the stories that fit. **Use:** too big for 700 words. Take one idea only: the reluctant hero who refuses, then goes. The choice beat (they could hide; they act for someone else) is that refusal in two sentences.
 - **The Seven Basic Plots** (page "The Seven Basic Plots"; Booker 2004). Overcoming the Monster, Rags to Riches, the Quest, Voyage and Return, Comedy, Tragedy, Rebirth. Reviewers called it too rigid. Its four kinds of three are the most useful part (short version, point 6). **Use:** our lane is Overcoming the Monster plus Rags to Riches, ended as Comedy ("a single clarifying event").
 - **Rags to riches** (page "Rags to riches"). Cinderella, Aladdin, Whittington, Sir Gareth the kitchen boy. The page notes critics call the real-life version survivorship bias. **Use:** the rise must be earned on screen by a skill or a kindness we saw, not by luck. That is what keeps it from feeling like a lottery.
 - **Trickster** (page "Trickster"; Lewis Hyde). A boundary-crosser who uses wit or secret knowledge to break rules and "re-establish [life] on a new basis". Hermes, Loki, Anansi, Brer Rabbit, Coyote. **Use:** the small clever one. Our hero can be a trickster as long as the trick lands on the bully, not on the weak.
@@ -325,7 +327,7 @@ A note on the "why it lasted" lines: I cite the psychology from `why-we-watch.md
 - **House limit:** nothing a viewer could copy and get hurt by. The copied trick must be safe in life and ruinous only in the story.
 - **Fresh turns:**
   1. **The fake password.** The narrator "opens" the locked gym by saying a silly password, while her friend opens it from inside. The bully copies the password at the principal's office door. Sets: school hall, school front.
-  2. **The soap pie.** The narrator wins an eating contest with a hidden napkin. The cheater steals her "secret pie" to copy her. It's a soap pie. Sets: dining room, school hall.
+  2. (Cut in review: a turn that fed someone soap. It is a prank a viewer could copy and get hurt by.)
   3. **The fake fall.** The narrator fakes a trip to get out of a dare. The bully copies it in front of the judges to fake an injury, and is caught on the narrator's camera. Sets: playground, school front.
 
 ### 18. The story that keeps you alive
@@ -452,7 +454,7 @@ What the lasting stories share, with the text I saw it in today, and what a 2:45
 | **Trouble by about 3.5%** | 11 of 14 measured tales inside 7% | The trouble or the secret by the 25th word, about second 9. |
 | **The rule of three** | Fisherman (5 trips, rising), Rumpelstiltskin (3 spins, 3 guesses), Emperor (3 liars), Bluebeard ("sister Anne" 4 times), tailor (3 fake proofs) | Three people fail the test before the hero. Three escalations. A joke in the third item. |
 | **The public test** | Sword in the stone (done twice), the shoe, the shooting match, the Great Seal | The proof happens where everyone can see. The crowd's reaction is a shot. |
-| **The repeated test** | Arthur puts the sword back and pulls it again | "Try again." Repetition turns luck into proof. |
+| **The repeated test** | Arthur puts the sword back and pulls it again | Repetition turns luck into proof. |
 | **The small clever one** | Tailor, Puss, Jack, Molly, Ulysses, David | The hero is the smallest and wins by wit or a humble skill, never by a power-up. |
 | **The wish with a price** | Fisherman, Midas, Monkey's Paw | A gift that grows teeth. The last wish must be the hero's, and it must win. |
 | **The forbidden door** | Bluebeard | A rule, a broken rule, a mark that can't be washed off. Proof you can hold up. |
@@ -492,7 +494,7 @@ These are drills, not proof. CRAFT LORE unless marked.
 1. **One tale a day, three columns.** Read one Gutenberg tale (Grimm id 2591, Jacobs id 7439, Lang id 128 are good). Write: the engine in one line, the proof moment, and where the trouble starts (count the words).
 2. **Three turns before lunch.** Take one engine from this shelf. Write three turns using the four changes: who holds the secret, what the test is, what the win costs, who the fool is. Check each against the engine's sets.
 3. **The ATU check.** Before pitching a premise, ask which ATU type it is. If it has a number and a Disney film, change it more.
-4. **The Propp check on a draft.** Mark these in the margin: the lack, the branding (the planted object), the false hero, the test, the recognition, the exposure, the punishment. Any missing one is a hole.
+4. **The Propp check on a draft (adventure shape only, now in the drawer).** Mark these in the margin: the lack, the branding (the planted object), the false hero, the test, the recognition, the exposure, the punishment. For a one-rule story, do not add a false hero or a punishment to fill these slots.
 5. **Rewrite the first sentence.** Take a classic opening and rewrite it in our voice, in under 15 words, with the lack in it. "There was once a fisherman who lived with his wife in a pigsty" becomes "My dad and I lived in a shed, and he was happy about it."
 
 ---

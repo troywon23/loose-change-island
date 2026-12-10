@@ -1,5 +1,7 @@
 # Why we watch
 
+> **Read with the fifth verdict (added in review, 10 December 2026, night).** This note was written before the shareholder asked for the one-rule form. Its advice on villains, cheats, rigged props, public showdowns, false heroes and "The [Thing]" titles serves the adventure shape, which is now in the drawer. Its word counts (650 to 800) are dead: clips are 500 to 550 words, 2:30 to 2:45, hard limit 2:59. The playbook (`.claude/skills/story-room/SKILL.md`) wins wherever they differ. Corrections from the skeptic's review are listed in `review.md`.
+
 The psychology of enjoying a story, turned into moves for a 2:45 narrated clip.
 
 For: Marlow, and anyone writing or judging a Loose Change Island story.
@@ -22,7 +24,7 @@ Date: 10 December 2026. Researcher's note, part of Marlow's study plan.
 
 1. **We enjoy a story through how we feel about its people.** Like the hero, dislike the villain, then wait. Enjoyment peaks when the liked one wins and the disliked one loses. This is the best-supported idea here, and it explains the shareholder's verdict on "The Tag": no one to love, no one to hate. (Disposition theory, RESEARCH read today.)
 2. **Harm to an innocent must be repaired, not just avenged.** Observers who cannot help an innocent victim start to think less of her. Observers given the chance prefer to restore the victim over punishing the wrongdoer. So the loved one who gets hurt must be visibly made whole at the end. (Just-world and third-party punishment research, RESEARCH read today.)
-3. **Knowing the outcome does not kill suspense.** A short spoiler did not lower enjoyment in one study; long ones did in another. The pull is "how", not "whether". A secret told in the first ten seconds is safe. (Spoiler studies, RESEARCH read today.)
+3. **Knowing the outcome may not kill suspense, but the evidence is mixed.** One study found a spoiled twist was enjoyed more; others found spoilers lowered enjoyment of short stories or made no difference. A secret told early is a reasonable bet, not a proven safe move. (Spoiler studies, RESEARCH read today, page "Spoiler (media)"; corrected in review.)
 4. **The peak and the last moment are what get remembered.** The showdown and the last line carry the clip's memory. Do not let either sag. (Peak-end rule, RESEARCH read today, with a real challenge noted.)
 5. **High-arousal feelings get shared; sadness does not.** Awe, triumph, righteous anger, laughter. Not quiet sorrow. That matches what the shareholder keeps asking for. (Berger and Milkman 2012, RESEARCH recalled for the details.)
 6. **The first 30 seconds must deliver what the title promised.** YouTube says a strong intro means the content matched what the viewer expected. Bait loses. (FIRST-PARTY.)
@@ -145,7 +147,7 @@ These are small fMRI studies. Brain-scan findings from that era have replication
 **What this means.** "Open loops make people remember" is a myth on current evidence. "People want to finish what they started" is better supported.
 
 **Move.**
-- Use open loops for *wanting to finish*, not for memory. Get the viewer started on a question early, so leaving feels like leaving a task undone.
+- Use an open question because the story will answer it, not to make leaving feel like a task left undone. Leaning on the urge to finish for its own sake is a compulsion tactic and fails the house limits (changed in review).
 - Close every loop we open, in the same clip. House limit: no "part 2" cliffhanger instead of an ending.
 
 **Example.** "There were three rules on the lighthouse door. I broke the first one on my first night."
@@ -247,7 +249,7 @@ From memory, Mayer's "redundancy" research found that showing the *exact* narrat
 
 ### 17. Others I found that matter
 
-- **Spoilers do not ruin short stories, mostly.** Leavitt and Christenfeld (2011): readers who were told a short story's twist in advance enjoyed it *more* than those who were not, for nearly every story. Johnson and Rosenbaum (2015), with long spoilers and a 12-item enjoyment measure, found spoilers *reduced* enjoyment. **RESEARCH (read today)**, page "Spoiler (media)". Move: telling the viewer the secret early is safe. Don't tell them *how* it ends.
+- **Spoilers: the studies disagree.** Leavitt and Christenfeld (2011): readers who were told a short story's twist in advance enjoyed it *more* than those who were not, for nearly every story. Johnson and Rosenbaum (2015), with long spoilers and a 12-item enjoyment measure, found spoilers *reduced* enjoyment. Levine, Betzner and Autry (2016) found spoilers reduced enjoyment of short stories, with even shorter spoilers; another study on the same page found no significant effect. **RESEARCH (read today)**, page "Spoiler (media)" (Levine and the no-effect study added in review). Move: telling the viewer the rule's meaning early is a bet worth testing, not a safe rule. Don't tell them *how* it ends.
 - **Catharsis as "venting".** The idea that watching anger or violence drains it away is not supported. From memory, Bushman (2002) found venting increased anger. **RESEARCH (recalled).** Don't justify cruel scenes as "release".
 - **Mirror neurons as the root of empathy.** The page "Mirror neuron" (read today) says the topic "continues to generate intense debate". Don't use it as a reason for anything.
 
@@ -269,7 +271,7 @@ One page. Our clip: about 650 to 750 words, one narrator, pictures fitted after.
 
 **Job:** the secret, the hero, and the side to be on.
 
-- By about 0:10, the narrator's secret. The whole clip becomes "when will it come out, and how?". **Why:** information gap (#1); spoiler studies say knowing the "what" is safe (#17); want-to-finish urge (#8).
+- By about 0:10, the narrator's secret. The whole clip becomes "when will it come out, and how?". **Why:** information gap (#1); spoiler studies are mixed on whether knowing the "what" costs anything (#17).
 - A nobody we like at once: name, lowly job, one visual habit, one joke. **Why:** disposition theory says liking comes first (#2); Raney says story shape can supply it fast; benign violation (#9).
 - Talk to the viewer once. **Why:** parasocial cues (#4).
 

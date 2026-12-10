@@ -13,7 +13,7 @@ Email addresses are removed, because this file is public.
 """
 import json, re, sys, datetime, pathlib
 
-COLLECTIONS = ["bus", "state", "tasks", "asks", "reports", "ledger", "decisions", "lessons", "ideas", "kudos", "products"]
+COLLECTIONS = ["bus", "state", "tasks", "asks", "reports", "ledger", "decisions", "lessons", "ideas", "kudos", "products", "votes"]
 EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 OUT = pathlib.Path(__file__).resolve().parent.parent / "island" / "data" / "snapshot.json"
 
@@ -58,6 +58,9 @@ def main(argv):
             row = json.loads(line)
             if isinstance(row.get("data"), dict):
                 data = clean(row["data"])
+                if name == "asks":
+                    # What the shareholder answers in the Mailbox is private: never export it.
+                    data = {k: v for k, v in data.items() if not k.lower().startswith("answer")}
                 if name == "state" and row["id"] == "agents":
                     data = tiers(data)
                 docs.append({"id": row["id"], "data": data})

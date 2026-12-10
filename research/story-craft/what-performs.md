@@ -1,5 +1,7 @@
 # What performs, by numbers
 
+> **Read with the fifth verdict (added in review, 10 December 2026, night).** This note was written before the shareholder asked for the one-rule form. Its advice on villains, cheats, rigged props, public showdowns, false heroes and "The [Thing]" titles serves the adventure shape, which is now in the drawer. Its word counts (650 to 800) are dead: clips are 500 to 550 words, 2:30 to 2:45, hard limit 2:59. The playbook (`.claude/skills/story-room/SKILL.md`) wins wherever they differ. Corrections from the skeptic's review are listed in `review.md`.
+
 Study for Marlow, writer. Loose Change Island, 10 December 2026.
 
 This note extends `research/story-shorts-study-2026-12-10.md`. That study could not read YouTube pages and had no view counts beyond one channel. This one reads YouTube search pages and YouTube's own help pages directly. It does not repeat the field table, the business numbers or the "butter blox" title list.
@@ -18,7 +20,7 @@ No label is ever upgraded. A pattern in our sample is MEASURED, but that does no
 1. **Age explains views more than anything in a title.** Across 658 Shorts, older Shorts have far more views (rank correlation 0.75). Any "the top videos do X" claim that ignores age is wrong. MEASURED.
 2. **Once age is allowed for, feeling words help and power words hurt.** Titles with sad, cry, love, heart or broken get about 2 times the views their age predicts compared with titles without them (p = 0.03). Titles about power, heroes, kings, swords or "chosen" get about half (p = 0.004). MEASURED, with a search bias, explained below.
 3. **Our exact lane is crowded with small new uploads.** 26 Shorts in the sample mention a sword (median 27,500 views) and 33 mention a king or kingdom (median 2,000 views, 23 of them under a week old). 74 open with "In this town" or "In this world", and 46 of those are under a week old. MEASURED.
-4. **"In this town" gives no lift once age is allowed for** (x1.08, p = 0.77). The format is a supply glut, as the first study suspected. MEASURED.
+4. **"In this town" gives no reliable lift once age is allowed for** (48 Shorts opening "In this town / world / ...", x1.24, p about 0.47). The broader "world rule" feature (in this town, everyone, nobody, if you) also shows none (75 Shorts, x1.08, p = 0.77). The format looks like a supply glut, as the first study suspected. MEASURED. (Corrected in review: the x1.08 figure was first given for the opener alone.)
 5. **YouTube counts a Short's view the moment it starts to play.** What it pays on and what it shows creators is "engaged views" and "stayed to watch past the initial seconds". So public view counts measure reach, not enjoyment. FIRST-PARTY.
 6. **YouTube says its recommendations use what people watch and don't watch, how long they watch, likes, dislikes, "not interested" and satisfaction surveys.** Bait that the story does not pay off works against us, not only against our conscience. FIRST-PARTY.
 7. **The reference script drops its secret at 6.5% of its length, hurts someone loved at 50%, starts the showdown at 67%, pays off the opening at 87%, and lands its last line at 97%.** Its sentences get shorter as it goes: median 9 words in the first quarter, 6 in the last. MEASURED (one script).
@@ -158,8 +160,8 @@ A shuffle test (2,000 shuffles) asks how often a gap this big appears by chance.
 
 How to read this honestly:
 
-- **Emotion words** are the most trustworthy result: spread across 23 searches, a two-fold gap, p = 0.03. Still only a correlation.
-- **Power, hero, king** titles do badly, but 21 of the 99 came from our own "sword" search and many from "kingdom" and "king" searches, where small new uploads dominate. Two readings fit: (a) titles that announce power do worse, or (b) our lane is full of small makers. Both say the same thing to us: a story that sells itself on "a nobody gets a power or a crown" lands in a crowded, low-view pile.
+- **Emotion words** are the most trustworthy result: spread across 23 searches, a two-fold gap, p = 0.03. Still only a correlation, and with about 20 features tested a p of 0.03 would not survive a correction for many tests (0.05 / 20 = 0.0025). Treat it as a lead, not a finding. (Added in review.)
+- **Power, hero, king** titles do badly. Review note: the keyword match had no word edges, so "king" also caught "parking", "asking" and "taking", and "power" caught "superpower". Matched as whole words the group is 78 Shorts, still x0.47, p about 0.01 (recomputed in review, 5,000 shuffles). Also, 21 of the 99 came from our own "sword" search and many from "kingdom" and "king" searches, where small new uploads dominate. Two readings fit: (a) titles that announce power do worse, or (b) our lane is full of small makers. Both say the same thing to us: a story that sells itself on "a nobody gets a power or a crown" lands in a crowded, low-view pile.
 - **Noob / pro and named games** do very well, but almost all came from one search and ride famous games (Steal a Brainrot, Dead Rails, Grow a Garden) and existing series. We cannot use real games or brands (house limit). What could transfer is the shape: a visible contest between an underdog and a show-off. That transfer is a guess, not a measurement.
 - **Glow up** does badly, from one search only. Weak evidence; we were not going to use it anyway.
 - **"The boy who / The girl who"** looks good (x1.95, top tenth 16% against 6%) but is not significant (p = 0.14). Weak.
@@ -306,12 +308,12 @@ In our sample, 26 Shorts mention a sword (median 27,500 views), 33 mention a kin
 *In practice:* keep the underdog engine the shareholder loves, but change the costume. Find a setting and an object no one in these searches uses. Check it with the originality search in the playbook before pitching.
 
 **5. Do not open with "In this town".**
-74 Shorts in the sample open with "In this town" or "In this world"; 46 are under a week old. After allowing for age, there is no lift (x1.08, p = 0.77). MEASURED. The first study reached the same view from channel numbers.
+74 Shorts in the sample open with "In this town" or "In this world"; 46 are under a week old. After allowing for age, the opener shows no reliable lift (48 Shorts at least a day old, x1.24, p about 0.47). MEASURED. The first study reached the same view from channel numbers.
 *In practice:* keep the habit underneath it (state the world's rule first), but write the rule in our own words and our own setting.
 
 **6. Put the secret inside the story, not in the title.**
 Titles saying "secret", "hidden" or "nobody knew" did no better and maybe worse (x0.49, p = 0.18, 26 Shorts). Weak, MEASURED. The reference's title names an object, and its secret arrives at 6.5% of the story. MEASURED. The pull of a held-back fact is the "information gap" idea: curiosity rises when people know there is a gap and how big it is. RESEARCH (recalled): George Loewenstein, 1994, "The psychology of curiosity", Psychological Bulletin. I did not open it today.
-*In practice:* title names the object ("The [Thing]"). Sentence one names the rule. The secret is told plainly early, so the viewer waits for it to come out, not for it to be explained.
+*In practice (drawer only; see the banner):* title names the object ("The [Thing]"). Note our own table: "The [Thing]" titles were 0 of the top tenth (8 Shorts), so this rests on one script, not on the sample. Sentence one names the rule. The secret is told plainly early, so the viewer waits for it to come out, not for it to be explained.
 
 **7. Make the contest visible: an underdog against a show-off, with a test anyone can judge.**
 "Noob vs pro" titles get about 6 times their expected views. MEASURED, but 22 of 23 come from one search and most ride famous games, which we cannot use. The reference's showdown is a public test with a prop, a dare and a clear fail-then-succeed. MEASURED (one script). Which part does the work is a guess.

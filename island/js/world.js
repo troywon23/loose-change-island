@@ -19,15 +19,30 @@
     bank:  { name: 'Penny', role: 'Banker', place: 'Bank', color: '#2E9A5E', x: 15.5, y: 10, home: [13.3, 11.35], top: 74, sign: [16.95, 11.25, 14, 1], skin: '#F6D7B8', hair: '#B9B4AE', hat: 'visor' },
     shop:  { name: 'Moss', role: 'Shopkeeper', place: 'Market', color: '#9C6B3F', x: 14.6, y: 13.6, home: [13.2, 14.0], top: 58, sign: [15.65, 14.8, 14, 1], skin: '#C98F62', hair: '#2B1D14', hat: 'bandana' },
     idea:  { name: 'Clover', role: 'Ideator', place: 'Greenhouse', color: '#7BA714', x: 18.4, y: 7.6, home: [17.0, 8.6], top: 62, sign: [19.0, 8.2, 14, 1], skin: '#F2C9A0', hair: '#6B3F22', hat: 'sprout' },
-    owner: { name: 'You', role: 'Shareholder', place: 'Dock', color: '#1D3F63', x: 15.1, y: 17.6, home: [15.1, 16.75], top: 40, sign: [14.5, 17.15, 30, 2], skin: '#EBC09A', hair: '#4A3426', hat: 'crown' }
+    owner: { name: 'You', role: 'Shareholder', place: 'Dock', color: '#1D3F63', x: 15.1, y: 17.6, home: [15.1, 16.75], top: 40, sign: [14.5, 17.15, 30, 2], skin: '#EBC09A', hair: '#4A3426', hat: 'crown' },
+    writer: { name: 'Marlow', role: 'Writer', place: 'Writer\u2019s cottage', color: '#2F7FA8', x: 2.2, y: 11.8, home: [3.35, 11.95], top: 44, sign: [1.75, 11.55, 44, 2], skin: '#F6D7B8', hair: '#2B1D14', hat: 'quill' },
+    aud:   { name: 'Tully', role: 'Audience editor', place: 'Reading cottage', color: '#A8466B', x: 7.9, y: 16.6, home: [8.55, 15.45], top: 50, sign: [7.9, 16.6, 60], skin: '#C98F62', hair: '#D9A441', hat: 'beanie' },
+    teach: { name: 'Sage', role: 'Teacher', place: 'Schoolhouse', home_place: 'Sage\u2019s cottage', color: '#5E8C6A', x: 13.55, y: 6.1, home: [13.05, 7.3], work: [12.35, 7.75], top: 46, sign: [14.0, 6.55, 14, 1], skin: '#E0AC7E', hair: '#9A9590', hat: 'bun' },
+    contractor: { name: 'Reel', role: 'Camera crew', place: 'Jetty', color: '#46505C', x: 17.7, y: 14.6, home: [16.45, 14.35], work: [18.55, 14.6], top: 30, sign: [20.3, 15.15, 6, 3], skin: '#8D5B3A', hair: '#15110F', hat: 'cap', offIsland: true }
   };
+  /* Buildings that belong to the town rather than to one resident. Clicking one opens its panel. */
+  var PLACES = {
+    hall:   { name: 'Town hall', color: '#A0522D', x: 6.2, y: 8.4, top: 66, sign: [6.2, 8.4, 74], tab: 'hall' },
+    school: { name: 'Schoolhouse', color: '#C0392B', x: 12.3, y: 6.5, top: 64, sign: [12.3, 6.5, 70], tab: 'town', part: 'school' },
+    store:  { name: 'Town shop', color: '#C98A10', x: 6.9, y: 12.0, top: 44, sign: [6.9, 12.0, 52], tab: 'town', part: 'shop' }
+  };
+  var PIDS = Object.keys(PLACES);
+  var JETTY = { x: 16.6, y: 14.3, w: 2.3, d: 0.6, z: 7 };
+  /* Idle residents sometimes stroll to the front of the town shop or the schoolhouse, then go home. */
+  var STROLL = [[[7.75, 12.95], [8.15, 12.55], [7.35, 13.15]], [[11.55, 7.85], [11.25, 7.3], [12.7, 8.1]]];
   var IDS = Object.keys(STAFF);
+  var NEWCOMER = { writer: 1, aud: 1, teach: 1, contractor: 1 };
 
   var canvas, g, overlay, mapEl, W = 0, H = 0, dpr = 1;
   var cam = { s: 1, ox: 0, oy: 0 }, zoom = 1, focus = [0, 243], fitS = 1;
-  var night = false, reduce = false, tAmb = 0, tNow = 0, lastTs = 0, lastDraw = 0;
+  var night = false, themeDark = false, dark = 0, darkAt = -1e9, reduce = false, tAmb = 0, tNow = 0, lastTs = 0, lastDraw = 0;
   var terrain = null, terrainDirty = true;
-  var selected = null, onSelect = null, showRoutes = true;
+  var selected = null, onSelect = null, onPlace = null, showRoutes = true, chatter = {};
   var grid = [], pathTiles = {}, deco = [];
   var chars = {}, signs = {}, bubbles = {};
   var couriers = [], bursts = [], rings = [], floaters = [], links = {}, routeCounts = {};
@@ -58,8 +73,10 @@
   }
   function tileLevel(i, j) { return (i < 0 || j < 0 || i >= N || j >= N) ? -1 : grid[i][j]; }
   function inPier(x, y) { return x >= PIER.x && x <= PIER.x + PIER.w && y >= PIER.y - 0.2 && y <= PIER.y + PIER.d; }
+  function inJetty(x, y) { return x >= JETTY.x && x <= JETTY.x + JETTY.w + 0.1 && y >= JETTY.y - 0.05 && y <= JETTY.y + JETTY.d + 0.05; }
   function groundZ(x, y) {
     if (inPier(x, y)) return PIER.z;
+    if (inJetty(x, y)) return JETTY.z;
     var L = tileLevel(Math.floor(x), Math.floor(y));
     return L < 0 ? 0 : LVL[L];
   }
@@ -75,9 +92,17 @@
     for (i = 0; i < N; i++) { grid[i] = []; for (j = 0; j < N; j++) grid[i][j] = levelAt(i + 0.5, j + 0.5); }
     IDS.forEach(function (id) {
       var s = STAFF[id];
+      if (NEWCOMER[id]) return;
       if (id !== 'owner') markLine(s.x, s.y, s.home[0], s.home[1]);
       markLine(s.home[0], s.home[1], PLAZA.x, PLAZA.y);
     });
+    // Newer homes get a short garden path only, so the older paths and trees stay where they were.
+    markLine(STAFF.writer.x + 0.6, STAFF.writer.y, STAFF.writer.home[0], STAFF.writer.home[1]);
+    markLine(STAFF.aud.x + 0.3, STAFF.aud.y - 0.5, STAFF.aud.home[0], STAFF.aud.home[1]);
+    markLine(STAFF.teach.x - 0.3, STAFF.teach.y + 0.6, STAFF.teach.home[0], STAFF.teach.home[1]);
+    markLine(PLACES.hall.x + 0.8, PLACES.hall.y + 0.2, PLAZA.x, PLAZA.y);
+    markLine(PLACES.school.x - 0.2, PLACES.school.y + 0.8, PLAZA.x, PLAZA.y);
+    markLine(PLACES.store.x + 0.6, PLACES.store.y + 0.2, PLAZA.x, PLAZA.y);
     markLine(15.1, 16.4, 13.0, 13.6);
     for (i = 0; i < N; i++) for (j = 0; j < N; j++) if (Math.hypot(i + 0.5 - PLAZA.x, j + 0.5 - PLAZA.y) < 1.75) pathTiles[i + ',' + j] = 1;
 
@@ -85,7 +110,7 @@
     for (i = 0; i < N; i++) for (j = 0; j < N; j++) {
       var L = grid[i][j]; if (L < 0 || pathTiles[i + ',' + j]) continue;
       var x = i + 0.25 + r() * 0.5, y = j + 0.25 + r() * 0.5, ok = true;
-      IDS.forEach(function (id) { var s = STAFF[id]; if (Math.hypot(x - s.x, y - s.y) < 1.9 || Math.hypot(x - s.home[0], y - s.home[1]) < 1.0) ok = false; });
+      IDS.forEach(function (id) { var s = STAFF[id]; if (NEWCOMER[id]) return; if (Math.hypot(x - s.x, y - s.y) < 1.9 || Math.hypot(x - s.home[0], y - s.home[1]) < 1.0) ok = false; });
       if (Math.hypot(x - PLAZA.x, y - PLAZA.y) < 2.4 || inPier(x, y)) ok = false;
       var roll = r();
       if (!ok) continue;
@@ -93,6 +118,14 @@
       else if (L === 1) { if (roll < 0.2) deco.push({ t: 'tree', x: x, y: y, s: 0.8 + r() * 0.45, ph: r() * 6 }); else if (roll < 0.3) deco.push({ t: 'bush', x: x, y: y, s: 0.7 + r() * 0.5 }); }
       else if (roll < 0.12) deco.push({ t: 'rock', x: x, y: y, s: 0.8 + r() * 0.5 });
     }
+    // Clear trees and rocks from the newer buildings and their front steps (filtered afterwards, so the rest of the island is unchanged).
+    deco = deco.filter(function (d) {
+      var near = false;
+      Object.keys(NEWCOMER).forEach(function (id) { var s = STAFF[id], w = s.work || s.home; if (Math.hypot(d.x - s.x, d.y - s.y) < 1.25 || Math.hypot(d.x - s.home[0], d.y - s.home[1]) < 0.8 || Math.hypot(d.x - w[0], d.y - w[1]) < 0.7) near = true; });
+      PIDS.forEach(function (id) { var q = PLACES[id]; if (Math.hypot(d.x - q.x, d.y - q.y) < 1.45) near = true; });
+      STROLL.forEach(function (set) { set.forEach(function (q) { if (Math.hypot(d.x - q[0], d.y - q[1]) < 0.6) near = true; }); });
+      return !near && !inJetty(d.x, d.y);
+    });
   }
 
   /* ---------- projection ---------- */
@@ -110,6 +143,7 @@
     cam.oy = 78 + (H - 150) / 2 - focus[1] * cam.s;
     terrainDirty = true;
     mapEl.dataset.tiny = cam.s < 0.62 ? 'true' : 'false';
+    mapEl.dataset.zoomed = zoom > 1.01 ? 'true' : 'false';
     layoutSigns();
   }
 
@@ -241,6 +275,14 @@
     if (reduce) return;
     var n = active ? 5 : 2;
     for (var k = 0; k < n; k++) { var ph = (tAmb * (active ? 0.55 : 0.3) + k / n) % 1, p = P(x, y, z + ph * 46); disc(c, p[0] + Math.sin(ph * 6 + k) * 6 * cam.s, p[1], (3 + ph * 7) * cam.s, 'rgba(255,255,255,' + (0.6 * (1 - ph)).toFixed(3) + ')'); }
+  }
+  function cottage(c, x, y, w, d, z0, h, wall, roof, id) {
+    box(c, x, y, w, d, z0, h, { c: wall });
+    poly(c, faceL(x, y, w, d, z0, 0.12, 0.42, 0, 15), '#5B4630');
+    var lit = isWorking(id) ? '#FFE7A0' : null;
+    win(c, faceL(x, y, w, d, z0, 0.58, 0.92, 8, 17), lit); win(c, faceR(x, y, w, d, z0, 0.28, 0.68, 8, 17), lit);
+    gableX(c, x, y, w, d, z0 + h, 14, roof, shade(wall, -0.06));
+    box(c, x + w * 0.7, y + 0.15, 0.2, 0.2, z0 + h + 4, 12, { c: '#8C5A44' });
   }
   var BUILD = {
     ceo: function (c) {
@@ -413,6 +455,89 @@
       if (mailCount > 0) { line(c, [m[0] + 9 * s, m[1] - 22 * s], [m[0] + 9 * s, m[1] - 38 * s], '#C9382A', 2 * s); poly(c, [[m[0] + 9 * s, m[1] - 38 * s], [m[0] + 18 * s, m[1] - 35 * s], [m[0] + 9 * s, m[1] - 32 * s]], '#F0563B'); }
       else line(c, [m[0] + 9 * s, m[1] - 22 * s], [m[0] + 18 * s, m[1] - 22 * s], '#C9382A', 2 * s);
     },
+    writer: function (c) {
+      var x = 1.7, y = 11.35, w = 1.0, d = 0.9, z0 = groundZ(2.2, 11.8), k;
+      cottage(c, x, y, w, d, z0, 22, '#F4EAD8', STAFF.writer.color, 'writer');
+      var cols = ['#E2533A', '#F3B92B', '#2F7FA8'];
+      for (k = 0; k < 3; k++) box(c, x + w + 0.12, y + d - 0.42, 0.26, 0.2, z0 + k * 2.2, 2.2, { c: cols[k] });
+    },
+    aud: function (c) {
+      var x = 7.4, y = 16.15, w = 1.05, d = 0.95, z0 = LVL[1];
+      cottage(c, x, y, w, d, z0, 21, '#F7E1E8', STAFF.aud.color, 'aud');
+      var q = P(x + w + 0.28, y + 0.35, z0), s = cam.s;
+      c.fillStyle = '#7A5230'; c.fillRect(q[0] - 1 * s, q[1] - 14 * s, 2 * s, 14 * s);
+      disc(c, q[0], q[1] - 15 * s, 4.5 * s, isWorking('aud') || night ? '#FFE27A' : '#F3EBCB');
+      if (isWorking('aud') || night) lights.push([q[0], q[1] - 15 * s, 18 * s, 'rgba(255,221,110,0.6)']);
+    },
+    teach: function (c) {
+      var x = 13.12, y = 5.72, w = 0.88, d = 0.78, z0 = LVL[1], k, s = cam.s;
+      cottage(c, x, y, w, d, z0, 20, '#EEF3E6', STAFF.teach.color, 'teach');
+      for (k = 0; k < 2; k++) { var q = P(x + 0.25 + k * 0.4, y + d + 0.12, z0); c.fillStyle = '#B5652F'; c.fillRect(q[0] - 3 * s, q[1] - 5 * s, 6 * s, 5 * s); disc(c, q[0], q[1] - 7 * s, 4 * s, k === 1 ? '#7BA714' : '#5FAE4A'); }
+    },
+    contractor: function (c) {
+      var J = JETTY, s = cam.s, k, wood = '#B98A56';
+      for (k = 0; k < 3; k++) { box(c, J.x + 0.5 + k * 0.8, J.y - 0.06, 0.12, 0.12, 0, 11, { c: '#7A5230' }); box(c, J.x + 0.5 + k * 0.8, J.y + J.d - 0.06, 0.12, 0.12, 0, 11, { c: '#7A5230' }); }
+      box(c, J.x, J.y, J.w, J.d, 3, 4, { c: wood });
+      c.strokeStyle = 'rgba(90,60,30,0.35)'; c.lineWidth = 1 * s;
+      for (k = 1; k < 6; k++) { var a = P(J.x + k * J.w / 6, J.y, 7), b = P(J.x + k * J.w / 6, J.y + J.d, 7); c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke(); }
+      // the camera boat, moored at the end of the jetty
+      var bob = reduce ? 0 : Math.sin(tAmb * 1.25 + 1.3) * 1.4 * s, bp = P(J.x + J.w + 0.75, J.y + 0.95, 2);
+      c.save(); c.translate(bp[0], bp[1] + bob); c.rotate(reduce ? 0 : Math.sin(tAmb * 1.05 + 0.4) * 0.035);
+      poly(c, [[-22 * s, -5 * s], [22 * s, -5 * s], [15 * s, 7 * s], [-16 * s, 7 * s]], '#F4F1EA'); poly(c, [[-21 * s, -2 * s], [21 * s, -2 * s], [19 * s, 1.5 * s], [-20 * s, 1.5 * s]], STAFF.contractor.color);
+      c.fillStyle = '#E9E4DA'; c.beginPath(); c.roundRect(-14 * s, -15 * s, 13 * s, 10 * s, 2 * s); c.fill(); c.fillStyle = '#9AD8EA'; c.fillRect(-12 * s, -13 * s, 9 * s, 4 * s);
+      line(c, [8 * s, -5 * s], [5 * s, -17 * s], '#2B3442', 1.4 * s); line(c, [8 * s, -5 * s], [11 * s, -17 * s], '#2B3442', 1.4 * s);
+      c.fillStyle = '#2B3442'; c.beginPath(); c.roundRect(3 * s, -23 * s, 10 * s, 7 * s, 1.5 * s); c.fill(); disc(c, 14 * s, -19.5 * s, 2.4 * s, '#56657A');
+      if (isWorking('contractor')) disc(c, 5.5 * s, -21.5 * s, 1.3 * s, '#FF4D3D');
+      c.restore();
+    },
+    hall: function (c) {
+      var q = PLACES.hall, x = 5.5, y = 7.75, w = 1.45, d = 1.35, z0 = LVL[1], h = 28, s = cam.s, wall = '#F3EBDD', k;
+      box(c, x - 0.12, y - 0.12, w + 0.24, d + 0.24, z0, 3, { c: '#D9D2C2' });
+      box(c, x, y, w, d, z0 + 3, h, { c: wall, left: '#DDD3C0' });
+      for (k = 0; k < 4; k++) poly(c, faceL(x, y, w, d, z0 + 3, 0.1 + k * 0.38, 0.26 + k * 0.38, 0, h - 2), '#FFFFFF');
+      poly(c, faceL(x, y, w, d, z0 + 3, 0.6, 0.86, 0, 17), '#5B4630');
+      win(c, faceR(x, y, w, d, z0 + 3, 0.25, 0.6, 10, 21)); win(c, faceR(x, y, w, d, z0 + 3, 0.78, 1.12, 10, 21));
+      gableY(c, x, y, w, d, z0 + 3 + h, 16, q.color, '#FBF8F0');
+      var cx = x + w / 2 - 0.2, cy = y + d / 2 - 0.2;
+      box(c, cx, cy, 0.42, 0.42, z0 + 3 + h + 6, 16, { c: '#F3EBDD' });
+      var cf = P(cx + 0.21, cy + 0.42, z0 + 3 + h + 15); disc(c, cf[0], cf[1], 4.6 * s, '#FFFFFF'); c.strokeStyle = '#3A2F2A'; c.lineWidth = 1 * s; c.beginPath(); c.arc(cf[0], cf[1], 4.6 * s, 0, Math.PI * 2); c.stroke();
+      line(c, cf, [cf[0], cf[1] - 3 * s], '#3A2F2A', 1 * s); line(c, cf, [cf[0] + 2.4 * s, cf[1]], '#3A2F2A', 1 * s);
+      pyramid(c, cx, cy, 0.42, 0.42, z0 + 3 + h + 22, 12, q.color, 0.06);
+      var tp = P(cx + 0.21, cy + 0.21, z0 + 3 + h + 34), fl = reduce ? 0 : Math.sin(tAmb * 3 + 1) * 1.6 * s;
+      line(c, tp, [tp[0], tp[1] - 13 * s], '#3A4656', 1.4 * s);
+      poly(c, [[tp[0], tp[1] - 13 * s], [tp[0] + 11 * s, tp[1] - 10 * s + fl], [tp[0], tp[1] - 7 * s]], '#1F8A50');
+    },
+    school: function (c) {
+      var q = PLACES.school, x = 11.7, y = 5.95, w = 1.3, d = 1.1, z0 = LVL[1], h = 26, s = cam.s, wall = '#C0392B', k;
+      box(c, x, y, w, d, z0, h, { c: wall, left: '#A93226', right: '#C0392B', top: '#D35445' });
+      poly(c, faceL(x, y, w, d, z0, 0.5, 0.8, 0, 17), '#FFFFFF'); poly(c, faceL(x, y, w, d, z0, 0.54, 0.76, 0, 15.5), '#5B4630');
+      for (k = 0; k < 3; k++) { poly(c, faceR(x, y, w, d, z0, 0.12 + k * 0.34, 0.36 + k * 0.34, 9, 21), '#FFFFFF'); win(c, faceR(x, y, w, d, z0, 0.15 + k * 0.34, 0.33 + k * 0.34, 10, 20)); }
+      win(c, faceL(x, y, w, d, z0, 0.12, 0.36, 10, 20)); win(c, faceL(x, y, w, d, z0, 0.96, 1.2, 10, 20));
+      gableX(c, x, y, w, d, z0 + h, 15, '#4A4F57', '#F4EFE6');
+      var bx = x + w / 2 - 0.17, by = y + d / 2 - 0.17;
+      box(c, bx, by, 0.34, 0.34, z0 + h + 8, 13, { c: '#FFFFFF' });
+      var bell = P(bx + 0.17, by + 0.34, z0 + h + 14), sw = reduce ? 0 : Math.sin(tAmb * 2) * 0.25;
+      c.save(); c.translate(bell[0], bell[1] - 3 * s); c.rotate(sw); c.fillStyle = '#C98A10'; c.beginPath(); c.moveTo(-3.4 * s, 4 * s); c.quadraticCurveTo(-3 * s, -3 * s, 0, -3.4 * s); c.quadraticCurveTo(3 * s, -3 * s, 3.4 * s, 4 * s); c.closePath(); c.fill(); c.restore();
+      pyramid(c, bx, by, 0.34, 0.34, z0 + h + 21, 11, '#4A4F57', 0.06);
+      // a bench by the door (bought by the teacher)
+      box(c, x - 0.05, y + d + 0.3, 0.6, 0.18, z0 + 4, 2, { c: '#9A6B3F' });
+      box(c, x + 0.02, y + d + 0.33, 0.06, 0.1, z0, 4, { c: '#6B4526' }); box(c, x + 0.47, y + d + 0.33, 0.06, 0.1, z0, 4, { c: '#6B4526' });
+    },
+    store: function (c) {
+      var q = PLACES.store, x = 6.45, y = 11.6, w = 1.0, d = 0.85, z0 = LVL[1], h = 22, s = cam.s, k;
+      box(c, x, y, w, d, z0, h, { c: '#FFF4DC', left: '#F2E3C2' });
+      win(c, faceL(x, y, w, d, z0, 0.1, 0.52, 7, 17)); poly(c, faceL(x, y, w, d, z0, 0.64, 0.9, 0, 15), '#5B4630');
+      win(c, faceR(x, y, w, d, z0, 0.15, 0.7, 8, 17));
+      for (k = 0; k < 5; k++) {
+        var u0 = x - 0.06 + k * (w + 0.12) / 5, u1 = x - 0.06 + (k + 1) * (w + 0.12) / 5;
+        poly(c, [P(u0, y + d, z0 + 20), P(u1, y + d, z0 + 20), P(u1, y + d + 0.32, z0 + 14), P(u0, y + d + 0.32, z0 + 14)], k % 2 ? '#FFFFFF' : '#1F9E8F');
+      }
+      box(c, x - 0.05, y - 0.05, w + 0.1, d + 0.1, z0 + h, 3, { c: q.color });
+      var sp = P(x + w / 2, y + d / 2, z0 + h + 3); c.fillStyle = '#7A5230'; c.fillRect(sp[0] - 1 * s, sp[1] - 9 * s, 2 * s, 9 * s);
+      c.save(); c.translate(sp[0], sp[1] - 16 * s); c.beginPath(); c.moveTo(0, 7 * s); c.lineTo(-8 * s, -2 * s); c.quadraticCurveTo(0, -11 * s, 8 * s, -2 * s); c.closePath(); c.fillStyle = '#FBD3C1'; c.fill(); c.strokeStyle = '#C2694B'; c.lineWidth = 1.2 * s; c.stroke();
+      for (k = -2; k <= 2; k++) { c.beginPath(); c.moveTo(0, 7 * s); c.lineTo(k * 3.2 * s, -5 * s + Math.abs(k) * 1.2 * s); c.stroke(); }
+      c.restore();
+    },
     plaza: function (c) {
       var z0 = LVL[1], s = cam.s;
       frustum(c, PLAZA.x, PLAZA.y, z0, 7, 0.62, 0.62, '#D8D2C4', '#7FD6EA');
@@ -457,6 +582,10 @@
     else if (h === 'bandana') { c.fillStyle = '#E2533A'; c.beginPath(); c.arc(sx, hy - 1.5 * k, 10.9 * k, Math.PI * 1.06, Math.PI * 1.94); c.closePath(); c.fill(); disc(c, sx - 10.5 * k, hy - 3 * k, 2.4 * k, '#E2533A'); }
     else if (h === 'beret') { c.fillStyle = '#5D7285'; c.beginPath(); c.ellipse(sx - 1.5 * k, hy - 8.4 * k, 11.6 * k, 5 * k, -0.18, 0, Math.PI * 2); c.fill(); c.fillRect(sx - 0.8 * k, hy - 15.2 * k, 1.7 * k, 3 * k); c.strokeStyle = '#2B3442'; c.lineWidth = 1.2 * k; c.beginPath(); c.arc(sx - 3.6 * k + ex, hy + 1 * k, 3 * k, 0, Math.PI * 2); c.stroke(); c.beginPath(); c.arc(sx + 3.6 * k + ex, hy + 1 * k, 3 * k, 0, Math.PI * 2); c.stroke(); }
     else if (h === 'sprout') { line(c, [sx, hy - 9.5 * k], [sx, hy - 15 * k], '#4E8A1E', 1.7 * k); c.fillStyle = '#8CCB3F'; c.beginPath(); c.ellipse(sx - 3.8 * k, hy - 16.4 * k, 4.4 * k, 2.3 * k, -0.5, 0, Math.PI * 2); c.fill(); c.fillStyle = '#6FB52C'; c.beginPath(); c.ellipse(sx + 3.8 * k, hy - 16.4 * k, 4.4 * k, 2.3 * k, 0.5, 0, Math.PI * 2); c.fill(); }
+    else if (h === 'quill') { c.fillStyle = '#FFFFFF'; c.beginPath(); c.ellipse(sx + 10 * k, hy - 8 * k, 2.6 * k, 8 * k, 0.5, 0, Math.PI * 2); c.fill(); line(c, [sx + 6.5 * k, hy - 1 * k], [sx + 13.5 * k, hy - 15 * k], '#2F7FA8', 1.2 * k); }
+    else if (h === 'beanie') { c.fillStyle = '#A8466B'; c.beginPath(); c.arc(sx, hy - 4 * k, 10.6 * k, Math.PI, 0); c.fill(); c.fillStyle = '#7E2F4E'; c.beginPath(); c.roundRect(sx - 11 * k, hy - 6 * k, 22 * k, 4 * k, 2 * k); c.fill(); disc(c, sx, hy - 15.5 * k, 3 * k, '#F7E1E8'); }
+    else if (h === 'bun') { disc(c, sx, hy - 12 * k, 5 * k, cfg.hair); c.strokeStyle = '#2B3442'; c.lineWidth = 1.2 * k; c.beginPath(); c.arc(sx - 3.6 * k + ex, hy + 1 * k, 2.9 * k, 0, Math.PI * 2); c.stroke(); c.beginPath(); c.arc(sx + 3.6 * k + ex, hy + 1 * k, 2.9 * k, 0, Math.PI * 2); c.stroke(); }
+    else if (h === 'cap') { c.fillStyle = '#46505C'; c.beginPath(); c.arc(sx, hy - 4 * k, 10.5 * k, Math.PI, 0); c.fill(); c.beginPath(); c.ellipse(sx - 9 * k * dir, hy - 4.5 * k, 6 * k, 2 * k, 0, 0, Math.PI * 2); c.fill(); disc(c, sx + 3 * k, hy - 10 * k, 1.8 * k, '#FF4D3D'); }
     else if (h === 'crown') { c.fillStyle = '#F3B92B'; c.beginPath(); c.moveTo(sx - 8 * k, hy - 8 * k); c.lineTo(sx - 8 * k, hy - 16 * k); c.lineTo(sx - 4 * k, hy - 12 * k); c.lineTo(sx, hy - 17.5 * k); c.lineTo(sx + 4 * k, hy - 12 * k); c.lineTo(sx + 8 * k, hy - 16 * k); c.lineTo(sx + 8 * k, hy - 8 * k); c.closePath(); c.fill(); disc(c, sx, hy - 10.4 * k, 1.5 * k, '#E2533A'); }
     return hy;
   }
@@ -464,12 +593,13 @@
   function makeChars() {
     IDS.forEach(function (id, n) {
       var s = STAFF[id];
-      chars[id] = { id: id, x: s.home[0], y: s.home[1], z: groundZ(s.home[0], s.home[1]), path: [], done: null, dir: 1, ph: n * 1.7, hop: 0, hopV: 0, talkUntil: 0, react: null, idleAt: 3 + n * 1.3, status: 'idle', busy: 0 };
+      chars[id] = { id: id, x: s.home[0], y: s.home[1], z: groundZ(s.home[0], s.home[1]), path: [], walked: 0, total: 0, done: null, dir: 1, ph: n * 1.7, hop: 0, hopV: 0, talkUntil: 0, react: null, idleAt: 3 + n * 1.3, status: 'idle', known: false, out: false, busy: 0 };
     });
   }
   function free(x, y) {
     if (tileLevel(Math.floor(x), Math.floor(y)) < 1) return false;
     for (var k = 0; k < IDS.length; k++) { var s = STAFF[IDS[k]]; if (Math.abs(x - s.x) < 1.35 && Math.abs(y - s.y) < 1.35) return false; }
+    for (k = 0; k < PIDS.length; k++) { var q = PLACES[PIDS[k]]; if (Math.abs(x - q.x) < 1.0 && Math.abs(y - q.y) < 1.0) return false; }
     return Math.hypot(x - PLAZA.x, y - PLAZA.y) > 1.0;
   }
   function ring(p) { var dx = p[0] - PLAZA.x, dy = p[1] - PLAZA.y, d = Math.hypot(dx, dy) || 1; return [PLAZA.x + dx / d * 1.5, PLAZA.y + dy / d * 1.5]; }
@@ -479,39 +609,67 @@
     if (md < 0.95) { var nx = -(r2[1] - r1[1]), ny = r2[0] - r1[0], nd = Math.hypot(nx, ny) || 1; out.push([PLAZA.x + nx / nd * 1.5, PLAZA.y + ny / nd * 1.5]); }
     out.push(r2); out.push(b); return out;
   }
+  /* Where a resident belongs right now: at work when the records say "working", otherwise at home. */
+  function spotFor(id) { var s = STAFF[id], ch = chars[id]; return ch && ch.status === 'working' && s.work ? s.work : s.home; }
+  function setPath(ch, pts) {
+    var t = 0, x = ch.x, y = ch.y;
+    pts.forEach(function (q) { t += Math.hypot(q[0] - x, q[1] - y); x = q[0]; y = q[1]; });
+    ch.path = pts; ch.walked = 0; ch.total = t;
+  }
+  function rnd(ch) { var rr = Math.sin(tNow * 12.9898 + ch.ph * 78.233) * 43758.5453; return rr - Math.floor(rr); }
   function visitSpot(toId) {
-    var h = STAFF[toId].home, dx = PLAZA.x - h[0], dy = PLAZA.y - h[1], d = Math.hypot(dx, dy) || 1;
     if (toId === 'owner') return [15.1, 15.9];
+    if (toId === 'contractor') return [JETTY.x + 0.7, JETTY.y + 0.3];
+    var h = chars[toId] && chars[toId].out ? [chars[toId].x, chars[toId].y] : spotFor(toId), dx = PLAZA.x - h[0], dy = PLAZA.y - h[1], d = Math.hypot(dx, dy) || 1;
     return [h[0] + dx / d * 0.85 + 0.25, h[1] + dy / d * 0.85 - 0.25];
   }
   function walkTo(id, toId) {
     var ch = chars[id]; if (!ch || !chars[toId] || id === 'owner') return Promise.resolve();
-    var dest = visitSpot(toId);
+    var dest = visitSpot(toId); ch.out = false;
     if (reduce) { ch.x = dest[0]; ch.y = dest[1]; return Promise.resolve(); }
-    return new Promise(function (res) { ch.busy++; ch.path = route([ch.x, ch.y], dest); ch.done = function () { ch.busy--; res(); }; });
+    return new Promise(function (res) { ch.busy++; setPath(ch, route([ch.x, ch.y], dest)); ch.done = function () { ch.busy--; res(); }; });
   }
   function goHome(id) {
     var ch = chars[id]; if (!ch) return;
-    var h = STAFF[id].home;
-    if (reduce) { ch.x = h[0]; ch.y = h[1]; return; }
-    ch.path = route([ch.x, ch.y], h); ch.done = null;
+    var h = spotFor(id); ch.out = false;
+    if (reduce) { ch.x = h[0]; ch.y = h[1]; ch.path = []; return; }
+    setPath(ch, route([ch.x, ch.y], h)); ch.done = null;
+  }
+  function setStatus(id, st) {
+    var ch = chars[id]; if (!ch) return;
+    st = st || 'idle';
+    var changed = ch.status !== st || !ch.known;
+    ch.status = st; ch.known = true;
+    if (signs[id]) signs[id].dataset.status = st;
+    if (!changed || id === 'owner' || ch.busy || tNow < partyUntil) return;
+    // A change of status (or the first real status after loading) sends the resident to where they now belong.
+    var h = spotFor(id);
+    if (Math.hypot(ch.x - h[0], ch.y - h[1]) > 0.5) goHome(id);
+    ch.idleAt = tNow + 4 + rnd(ch) * 5;
   }
   function updateChars(dt) {
     IDS.forEach(function (id) {
       var ch = chars[id];
       if (ch.path.length) {
-        var tgt = ch.path[0], dx = tgt[0] - ch.x, dy = tgt[1] - ch.y, d = Math.hypot(dx, dy), step = 2.7 * dt;
-        if (d <= step) { ch.x = tgt[0]; ch.y = tgt[1]; ch.path.shift(); if (!ch.path.length && ch.done) { var f = ch.done; ch.done = null; f(); } }
-        else { ch.x += dx / d * step; ch.y += dy / d * step; var sdx = dx - dy; if (Math.abs(sdx) > 0.05) ch.dir = sdx > 0 ? 1 : -1; }
+        // Eased walk: slow at the start and the end of a trip, steady in between.
+        var tgt = ch.path[0], dx = tgt[0] - ch.x, dy = tgt[1] - ch.y, d = Math.hypot(dx, dy), left = Math.max(0, ch.total - ch.walked);
+        var step = 2.7 * dt * clamp(Math.min(ch.walked + 0.15, left + 0.05) / 0.75, 0.3, 1);
+        if (d <= step) { ch.x = tgt[0]; ch.y = tgt[1]; ch.walked += d; ch.path.shift(); if (!ch.path.length && ch.done) { var f = ch.done; ch.done = null; f(); } }
+        else { ch.x += dx / d * step; ch.y += dy / d * step; ch.walked += step; var sdx = dx - dy; if (Math.abs(sdx) > 0.05) ch.dir = sdx > 0 ? 1 : -1; }
       } else if (!reduce && !ch.busy && id !== 'owner' && tNow > ch.idleAt && tNow > ch.talkUntil && tNow > partyUntil) {
-        var h = STAFF[id].home, far = Math.hypot(ch.x - h[0], ch.y - h[1]) > 1.6, nx, ny;
-        if (far) { goHome(id); } else {
-          var rr = Math.sin(tNow * 12.9898 + ch.ph * 78.233) * 43758.5453; rr -= Math.floor(rr);
-          var ang = rr * Math.PI * 2, rad = ch.status === 'working' ? 0.25 : 0.75;
+        var h = spotFor(id), far = Math.hypot(ch.x - h[0], ch.y - h[1]) > 1.6, rr = rnd(ch), nx, ny;
+        if (ch.out) { goHome(id); ch.idleAt = tNow + 12 + rr * 10; return; }
+        if (far) { goHome(id); }
+        else if (ch.known && ch.status !== 'working' && rr < 0.4) {
+          // Idle: a stroll to the front of the town shop or the schoolhouse, a pause there, then home again.
+          var set = STROLL[(rr * 10 | 0) % 2], q = set[(ch.ph * 3 | 0) % set.length];
+          setPath(ch, route([ch.x, ch.y], [q[0] + (rr - 0.2) * 0.5, q[1] + (0.2 - rr) * 0.4])); ch.done = null; ch.out = true;
+        } else {
+          var ang = rr * Math.PI * 2, rad = ch.status === 'working' ? 0.25 : 0.6;
           nx = h[0] + Math.cos(ang) * rad; ny = h[1] + Math.sin(ang) * rad;
-          if (free(nx, ny)) ch.path = [[nx, ny]];
+          if (free(nx, ny)) setPath(ch, [[nx, ny]]);
         }
-        ch.idleAt = tNow + 4 + ((ch.ph * 3.3 + tNow) % 7);
+        ch.idleAt = tNow + (ch.out ? 9 : 4) + ((ch.ph * 3.3 + tNow) % 7);
       }
       var gz = groundZ(ch.x, ch.y); ch.z += (gz - ch.z) * Math.min(1, dt * 12);
       if (tNow < partyUntil && !reduce && ch.hop === 0 && !ch.path.length && Math.sin(tNow * 5 + ch.ph * 2.3) > 0.93) ch.hopV = 58;
@@ -565,7 +723,8 @@
     IDS.forEach(function (id, n) {
       if (id === 'owner') return;
       var ch = chars[id], a = n / (IDS.length - 1) * Math.PI * 2, spot = [PLAZA.x + Math.cos(a) * 2.15, PLAZA.y + Math.sin(a) * 2.15];
-      if (reduce) { ch.x = spot[0]; ch.y = spot[1]; } else { ch.path = route([ch.x, ch.y], spot); ch.done = null; }
+      ch.out = false;
+      if (reduce) { ch.x = spot[0]; ch.y = spot[1]; } else { setPath(ch, route([ch.x, ch.y], spot)); ch.done = null; }
       ch.idleAt = tNow + 14.5;
     });
   }
@@ -645,8 +804,9 @@
   }
   function drawNight(c) {
     var s = cam.s, i;
-    c.globalCompositeOperation = 'multiply'; c.fillStyle = '#5767B8'; c.fillRect(0, 0, W, H);
-    c.globalCompositeOperation = 'source-over';
+    c.globalCompositeOperation = 'multiply'; c.globalAlpha = dark; c.fillStyle = '#5767B8'; c.fillRect(0, 0, W, H);
+    c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1;
+    if (!night) return;
     for (i = 0; i < litPolys.length; i++) poly(c, litPolys[i], '#FFD86B');
     c.globalCompositeOperation = 'lighter';
     for (i = 0; i < litPolys.length; i++) { var pts = litPolys[i], cx = (pts[0][0] + pts[2][0]) / 2, cy = (pts[0][1] + pts[2][1]) / 2; lights.push([cx, cy, 20 * s, 'rgba(255,200,90,0.32)']); }
@@ -662,16 +822,18 @@
     if (terrainDirty) drawTerrain();
     g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
     litPolys.length = 0; lights.length = 0;
-    if (night) { var sea = g.createRadialGradient(W / 2, H * 0.45, 0, W / 2, H * 0.45, Math.max(W, H) * 0.75); sea.addColorStop(0, '#2A6FA0'); sea.addColorStop(1, '#123F66'); g.fillStyle = sea; g.fillRect(0, 0, W, H); }
+    if (tNow - darkAt > 60) skyNow();
+    if (themeDark) { var sea = g.createRadialGradient(W / 2, H * 0.45, 0, W / 2, H * 0.45, Math.max(W, H) * 0.75); sea.addColorStop(0, '#2A6FA0'); sea.addColorStop(1, '#123F66'); g.fillStyle = sea; g.fillRect(0, 0, W, H); }
+    else if (dark > 0) { var sea2 = g.createRadialGradient(W / 2, H * 0.45, 0, W / 2, H * 0.45, Math.max(W, H) * 0.75); sea2.addColorStop(0, '#45BEDD'); sea2.addColorStop(1, '#1E8FBC'); g.fillStyle = sea2; g.fillRect(0, 0, W, H); }
     drawWaves(g);
     g.drawImage(terrain, 0, 0, W, H);
     var ents = [], i;
-    Object.keys(BUILD).forEach(function (id) { var s = id === 'plaza' ? PLAZA : STAFF[id]; ents.push({ k: id === 'owner' ? 99 : s.x + s.y + (id === 'ceo' ? -0.6 : 0.35), b: id }); });
+    Object.keys(BUILD).forEach(function (id) { var s = id === 'plaza' ? PLAZA : PLACES[id] || STAFF[id]; ents.push({ k: id === 'owner' ? 99 : id === 'contractor' ? JETTY.x + JETTY.y : s.x + s.y + (id === 'ceo' ? -0.6 : 0.35), b: id }); });
     for (i = 0; i < deco.length; i++) ents.push({ k: deco[i].x + deco[i].y, d: deco[i] });
     IDS.forEach(function (id) { var ch = chars[id]; ents.push({ k: id === 'owner' ? 99.5 : ch.x + ch.y + 0.02, c: ch }); });
     ents.sort(function (a, b) { return a.k - b.k; });
     for (i = 0; i < ents.length; i++) { var e = ents[i]; if (e.b) BUILD[e.b](g); else if (e.d) drawDeco(g, e.d); else drawResident(g, e.c); }
-    if (night) drawNight(g);
+    if (dark > 0) drawNight(g);
     drawRoutes(g); drawFx(g); drawParty(g);
     layoutBubbles();
   }
@@ -696,10 +858,18 @@
       b.addEventListener('click', function () { select(id, true); });
       overlay.appendChild(b); signs[id] = b;
     });
+    PIDS.forEach(function (id) {
+      var q = PLACES[id], b = document.createElement('button'), dot = document.createElement('i'), strong = document.createElement('b');
+      b.type = 'button'; b.className = 'sign place'; b.style.setProperty('--c', q.color); b.dataset.place = id;
+      strong.textContent = q.name; b.appendChild(dot); b.appendChild(strong);
+      b.setAttribute('aria-label', q.name + ': open its panel');
+      b.addEventListener('click', function () { if (onPlace) onPlace(id, q); });
+      overlay.appendChild(b); signs['place:' + id] = b;
+    });
   }
   function layoutSigns() {
-    IDS.forEach(function (id) {
-      var b = signs[id]; if (!b) return; var sg = STAFF[id].sign, p = P(sg[0], sg[1], sg[2]);
+    IDS.concat(PIDS.map(function (id) { return 'place:' + id; })).forEach(function (id) {
+      var b = signs[id]; if (!b) return; var sg = (id.indexOf('place:') === 0 ? PLACES[id.slice(6)] : STAFF[id]).sign, p = P(sg[0], sg[1], sg[2]);
       b.style.transform = 'translate(' + Math.round(p[0]) + 'px,' + Math.round(p[1]) + 'px) translate(' + (sg[3] === 3 ? '8px,-50%' : sg[3] === 2 ? '-100%,-50%' : sg[3] ? '-50%,8px' : '-50%,-100%') + ')';
     });
   }
@@ -708,14 +878,35 @@
     if (bubbles[id]) { clearTimeout(bubbles[id].timer); bubbles[id].el.remove(); }
     var el = document.createElement('div'); el.className = 'bubble'; el.style.setProperty('--c', STAFF[id].color);
     if (toLabel) { var sm = document.createElement('small'); sm.textContent = toLabel; el.appendChild(sm); }
-    var tx = document.createElement('div'); tx.textContent = text.length > 150 ? text.slice(0, 147).trimEnd() + '…' : text; el.appendChild(tx);
+    var tx = document.createElement('div'); var lim = W && W <= 560 && zoom <= 1.01 ? 72 : 150; tx.textContent = text.length > lim ? text.slice(0, lim - 3).trimEnd() + '…' : text; el.appendChild(tx);
     overlay.appendChild(el);
     ch.talkUntil = tNow + ms / 1000;
     var rec = { el: el, timer: setTimeout(function () { el.classList.remove('on'); setTimeout(function () { el.remove(); if (bubbles[id] === rec) delete bubbles[id]; }, 220); }, ms) };
     bubbles[id] = rec; layoutBubbles();
     requestAnimationFrame(function () { el.classList.add('on'); });
   }
+  /* Small standing bubbles: the start of the last radio line of the three most recent speakers. */
+  function setChatter(list) {
+    var keep = {};
+    (list || []).forEach(function (it) {
+      if (!chars[it.id]) return;
+      keep[it.id] = 1;
+      var rec = chatter[it.id];
+      if (!rec) { var el = document.createElement('div'); el.className = 'chat'; el.style.setProperty('--c', STAFF[it.id].color); overlay.appendChild(el); rec = chatter[it.id] = { el: el }; }
+      var t = String(it.text || '').replace(/\s+/g, ' ').trim(), short = t.length > 34 ? t.slice(0, 32).replace(/[\s,.;:]+\S*$/, '').trimEnd() + '…' : t;
+      rec.el.textContent = short; rec.el.title = STAFF[it.id].name + ': ' + t.slice(0, 200);
+    });
+    Object.keys(chatter).forEach(function (id) { if (!keep[id]) { chatter[id].el.remove(); delete chatter[id]; } });
+    layoutBubbles();
+  }
   function layoutBubbles() {
+    for (var cid in chatter) {
+      var ce = chatter[cid].el, busy = !!bubbles[cid];
+      ce.classList.toggle('off', busy); if (busy || !W) continue;
+      var chp = headPos(cid), cw = ce.offsetWidth || 120, ch2 = ce.offsetHeight || 22, cx = clamp(chp[0], cw / 2 + 6, W - cw / 2 - 6), cy = Math.max(ch2 + 6, chp[1] - 16 * charK());
+      ce.style.transform = 'translate(' + Math.round(cx - cw / 2) + 'px,' + Math.round(cy - ch2 - 6) + 'px)';
+      ce.style.setProperty('--tail', clamp(chp[0] - (cx - cw / 2), 10, cw - 10) + 'px');
+    }
     for (var id in bubbles) {
       var el = bubbles[id].el, hp = headPos(id), k = charK(), w = el.offsetWidth || 160, x = clamp(hp[0], w / 2 + 8, W - w / 2 - 8), y = Math.max(el.offsetHeight + 12, hp[1] - 22 * k);
       el.style.transform = 'translate(' + Math.round(x - w / 2) + 'px,' + Math.round(y - el.offsetHeight - 10) + 'px)';
@@ -734,6 +925,11 @@
     IDS.forEach(function (id) { var s = STAFF[id], gz = groundZ(s.x, s.y), base = P(s.x, s.y, gz), top = P(s.x, s.y, gz + s.top); if (Math.abs(mx - base[0]) < 44 * cam.s && my > top[1] && my < base[1] + 22 * cam.s) best = id; });
     return best;
   }
+  function hitPlace(mx, my) {
+    var best = null;
+    PIDS.forEach(function (id) { var q = PLACES[id], gz = groundZ(q.x, q.y), base = P(q.x, q.y, gz), top = P(q.x, q.y, gz + q.top); if (Math.abs(mx - base[0]) < 40 * cam.s && my > top[1] && my < base[1] + 20 * cam.s) best = id; });
+    return best;
+  }
   function wirePointer() {
     var drag = null;
     canvas.addEventListener('pointerdown', function (e) { drag = { x: e.clientX, y: e.clientY, fx: focus[0], fy: focus[1], moved: false }; canvas.setPointerCapture(e.pointerId); });
@@ -742,20 +938,36 @@
       if (drag && zoom > 1.01) {
         var dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (Math.abs(dx) + Math.abs(dy) > 5) drag.moved = true;
         focus = [clamp(drag.fx - dx / cam.s, -420, 420), clamp(drag.fy - dy / cam.s, -60, 580)]; applyCam();
-      } else canvas.style.cursor = hit(e.clientX - r.left, e.clientY - r.top) ? 'pointer' : (zoom > 1.01 ? 'grab' : 'default');
+      } else canvas.style.cursor = hit(e.clientX - r.left, e.clientY - r.top) || hitPlace(e.clientX - r.left, e.clientY - r.top) ? 'pointer' : (zoom > 1.01 ? 'grab' : 'default');
     });
     canvas.addEventListener('pointerup', function (e) {
       var r = canvas.getBoundingClientRect(), was = drag; drag = null;
       if (was && was.moved) return;
-      var id = hit(e.clientX - r.left, e.clientY - r.top);
-      if (id) select(id, true); else { select(null, false); if (onSelect) onSelect(null); }
+      var id = hit(e.clientX - r.left, e.clientY - r.top), pl = id ? null : hitPlace(e.clientX - r.left, e.clientY - r.top);
+      if (id) select(id, true); else if (pl && onPlace) onPlace(pl, PLACES[pl]); else { select(null, false); if (onSelect) onSelect(null); }
     });
     canvas.addEventListener('pointercancel', function () { drag = null; });
   }
   function setZoom(z) { zoom = clamp(z, 1, 3); if (zoom === 1) focus = [0, 243]; canvas.style.touchAction = zoom > 1.01 ? 'none' : 'auto'; applyCam(); }
   function detectTheme() {
     var t = document.documentElement.getAttribute('data-theme');
-    night = t === 'dark' || (t !== 'light' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    themeDark = t === 'dark' || (t !== 'light' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    darkAt = -1e9; skyNow();
+  }
+  /* How dark the island is: 0 in full daylight, 1 at night. Follows the viewer's own clock;
+     the dark theme stays dusky all day. Signs, bubbles and panels are not dimmed, so text stays readable. */
+  function clockDark() {
+    var d = new Date(), h = d.getHours() + d.getMinutes() / 60;
+    if (h >= 8 && h <= 17) return 0;
+    if (h >= 21 || h <= 5) return 1;
+    return h > 17 ? (h - 17) / 4 : 1 - (h - 5) / 3;
+  }
+  function skyNow() {
+    var td = clockDark();
+    dark = themeDark ? 0.8 + 0.2 * td : td * 0.55;
+    night = themeDark || td > 0.72;
+    darkAt = tNow;
+    if (mapEl) mapEl.dataset.sky = themeDark ? 'dark' : td > 0.72 ? 'night' : td > 0 ? 'dusk' : 'day';
   }
   function portrait(id, size) {
     var c = document.createElement('canvas'), px = (size || 34) * 2; c.width = px; c.height = px;
@@ -765,7 +977,7 @@
   }
 
   function init(opts) {
-    canvas = opts.canvas; overlay = opts.overlay; mapEl = opts.map; g = canvas.getContext('2d'); onSelect = opts.onSelect || null;
+    canvas = opts.canvas; overlay = opts.overlay; mapEl = opts.map; g = canvas.getContext('2d'); onSelect = opts.onSelect || null; onPlace = opts.onPlace || null;
     if (!g.roundRect) { CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h) { this.rect(x, y, w, h); }; }
     reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     buildModel(); makeChars(); makeSigns(); detectTheme(); layout(); wirePointer();
@@ -778,10 +990,11 @@
   window.World = {
     STAFF: STAFF, IDS: IDS, init: init, say: say, send: send, coins: coins, broadcast: broadcast, walkTo: walkTo, goHome: goHome, react: react, pulse: pulseLink, party: party,
     select: function (id) { select(id, false); }, portrait: portrait,
-    setStatus: function (id, st) { if (chars[id]) { chars[id].status = st || 'idle'; if (signs[id]) signs[id].dataset.status = st || 'idle'; } },
+    setStatus: setStatus,
     setRoutes: function (counts) { routeCounts = counts || {}; }, showRoutes: function (on) { showRoutes = !!on; },
     setBank: function (p) { bankProgress = p || 0; }, setMail: function (n) { mailCount = n || 0; }, setProducts: function (n) { productCount = n || 0; },
     zoomBy: function (f) { setZoom(zoom * f); }, zoomFit: function () { setZoom(1); },
+    PLACES: PLACES, setChatter: setChatter,
     isReduced: function () { return reduce; }
   };
 })();
