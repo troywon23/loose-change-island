@@ -127,6 +127,15 @@
     feed.textContent = ''; rowById = {};
     var shown = S.msgs.filter(function (m) { if (S.filter === 'all') return true; var f = who(m.from), t = who(m.to); return f === S.filter || t === S.filter || t === 'all'; });
     if (!shown.length) { feed.appendChild(el('li', { class: 'empty', text: S.msgs.length ? 'No messages for this resident yet.' : S.got ? 'No messages yet. When the company talks, each message shows up here and plays out on the island.' : 'Waiting for the island’s records.' })); return; }
+    // Only the most recent messages are shown. Older ones stay in the records and are one click away.
+    var RECENT = 12, total = shown.length, max = S.feedMax || RECENT, hidden = Math.max(0, total - max);
+    if (hidden) shown = shown.slice(-max);
+    if (hidden || max > RECENT) {
+      var bar = el('li', { class: 'older' });
+      if (hidden) { var ob = el('button', { type: 'button', class: 'btn ghost', text: 'Show ' + Math.min(30, hidden) + ' older (' + hidden + ' more on record)' }); ob.addEventListener('click', function () { S.feedMax = max + 30; renderFeed(); }); bar.appendChild(ob); }
+      if (max > RECENT) { var rb = el('button', { type: 'button', class: 'btn ghost', text: 'Show only the latest' }); rb.addEventListener('click', function () { S.feedMax = RECENT; renderFeed(); }); bar.appendChild(rb); }
+      feed.appendChild(bar);
+    }
     shown.forEach(function (m) {
       var dk = dayKey(m.n); if (dk !== lastDay) { lastDay = dk; feed.appendChild(el('li', { class: 'day', text: dayLabel(m.n) })); }
       var f = who(m.from), t = who(m.to), head = el('div', { class: 'msg-head' });
