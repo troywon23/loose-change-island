@@ -52,10 +52,10 @@ Take C of "the test at sixteen". Funny with a point: the one who is different is
 46. People stepped aside for him on the street. [dry] {street: the crowd parts as Biscuit trots past, his 99 badge shining}
 47. A man with a ninety-seven asked him what we should do about money. [dry] {street: a man with a 97 badge bends down, talking seriously to Biscuit}
 48. Biscuit licked his face, and the man nodded and wrote it down. [comic] {street: Biscuit licks the man's face; the man nods and writes in a notebook}
-49. He chewed a bone through his first big meeting, and three men in ties took notes. [comic] {street: Biscuit at a table on the pavement, chewing a bone, three men in ties writing in notebooks}
+49. He fell asleep in his first big meeting, and everyone whispered so he would not wake up. [comic] {street: Biscuit asleep on a chair at a table on the pavement, three men in ties leaning in, fingers to their lips}
 50. Nobody laughed, because a ninety-nine is a ninety-nine. [flat] {street: people nodding, all very serious}
 51. That night, Mom came home, saw the news, and sat at the table for a long time. [quiet] {dining room: Mom sits at the table, staring at a newspaper with Biscuit's face on it}
-52. She did not say a word for a while. [quiet, pause] {dining room: Mom sits very still; the clock on the wall ticks}
+52. The clock on the wall ticked. [quiet, pause] {dining room: Mom sits very still; close on the clock on the wall}
 53. Biscuit put his chin on her knee. [soft] {dining room: Biscuit comes out from under the table and rests his chin on Mom's knee}
 54. Then she looked at my forty-four, and she smiled. [soft, pause] {dining room: Mom looks at the 44 badge on Sam's shirt and smiles}
 55. "You asked questions, didn't you? And you helped someone." [gentle] {dining room: Mom points at Sam}
@@ -89,4 +89,4 @@ Everyone who has taken the test wears a plain white badge on the chest with thei
 
 ## Word count
 
-Narration only: 602 words (counted with a small script). Measured on the shareholder's voice at 3.7 to 3.9 words a second, that is about 2:34 to 2:42, inside 2:30 to 2:45 and well under the 2:59 hard limit. The short version recorded on 10 December (523 words, 2:22) is kept in the-test-take-c-short.md.
+Narration only: 600 words (counted with a small script). Measured on the shareholder's voice at 3.7 to 3.9 words a second, that is about 2:34 to 2:42, inside 2:30 to 2:45 and well under the 2:59 hard limit. The short version recorded on 10 December (523 words, 2:22) is kept in the-test-take-c-short.md.

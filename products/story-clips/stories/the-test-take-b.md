@@ -37,7 +37,7 @@ Take B of "the test at sixteen". Sad-sweet.
 31. My hands were shaking. [tense] {close-up: Nora's hand shaking over the paper}
 32. Then I heard Dad's voice from all those dinners, and the answers came. [rising] {Nora starts writing fast, small smile}
 33. Three days later, they called my name in front of the whole school. [tense] {school hall: whole school seated, Nora's name on a big screen}
-34. The whole hall went quiet. [hushed] {school hall: rows of still blocky students, nobody moving}
+34. Nobody moved. [hushed] {school hall: rows of still blocky students, nobody moving}
 35. I looked for Dad at the back. [hushed] {Nora turns in her seat, finds Dad at the back in his orange vest}
 36. Two hundred. [stunned] {big screen: 200}
 37. A perfect score. [stunned] {Nora stands, mouth open}
@@ -65,8 +65,8 @@ Take B of "the test at sixteen". Sad-sweet.
 59. He shook his head. [gentle] {Dad shakes his head slowly}
 60. "I stayed," he said, "so you could go." [gentle] {Dad and Nora, foreheads almost touching}
 61. I hardly slept. [quiet] {bedroom, night: Nora lies awake, eyes open}
-62. When I came down, my bag was packed by the door, with a sandwich on top. [lump] {home doorway: a packed bag by the door, a wrapped sandwich on top}
-63. Dad had already gone to work. [quiet] {Nora at the window, an empty hook where Dad's work vest hangs}
+62. My bag was packed by the door, with a sandwich on top. [lump] {home doorway: a packed bag by the door, a wrapped sandwich on top}
+63. Dad had left for work before the sun came up. [quiet] {Nora at the window, an empty hook where Dad's work vest hangs}
 64. In the morning, Mr. Hale's black car came for me. [quiet] {driveway: black car waiting, Nora with a bag}
 65. It was Tuesday. [lump] {close-up: a calendar on the fridge, Tuesday}
 66. At the corner, the car stopped, and Dad's truck rolled past. [slow] {street corner: car stops, garbage truck rolls past}
@@ -86,9 +86,9 @@ Take B of "the test at sixteen". Sad-sweet.
 
 ## Places
 
-74. The street (Dad's truck route, the corner, the driveway).
-75. The school (the school hall).
-76. Home (the dining room, a bedroom doorway).
+1. The street (Dad's truck route, the corner, the driveway).
+2. The school (the school hall).
+3. Home (the dining room, Nora's bedroom, the front door).
 
 ## How the score shows on screen
 
@@ -96,4 +96,4 @@ Everyone 16 and over wears a round metal badge on the chest with their number in
 
 ## Word count
 
-Narration only: 610 words (counted with a script). At the shareholder's measured 3.7 to 3.9 words a second that is about 2:36 to 2:45, under the 2:59 hard limit. The recorded 524-word version is kept in the-test-take-b-short.md.
+Narration only: 607 words (counted with a script). At the shareholder's measured 3.7 to 3.9 words a second that is about 2:35 to 2:44, under the 2:59 hard limit. The recorded 524-word version is kept in the-test-take-b-short.md.
