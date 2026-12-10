@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__claude-artifacts__db_query",
+      "Bash(node --check *)",
+      "Bash(npm view *)",
+      "mcp__claude-artifacts__describe_capabilities",
+      "mcp__claude-artifacts__guide",
+      "mcp__claude-code-remote__get_environment"
+    ]
+  }
+}
