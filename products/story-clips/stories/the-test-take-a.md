@@ -7,12 +7,12 @@ Take A of "the test at sixteen". Warm take: the one who is different scores lowe
 1. In my town, one test at sixteen decides your place in the world. [calm, matter-of-fact] {teens line up at the school gym doors, bare shirts, no badges yet}
 2. You answer a hundred questions in the school gym, and when you walk out, they pin your score to your chest. [matter-of-fact] {Ava and Theo sit at desks in the gym, pencils moving; a teacher pins a number badge on a student walking out}
 3. For the rest of your life. [flat] {close on a bright 88 badge on a man's chest as he walks down the street}
-4. Score high, and you run the world. [proud] {a teen with a 97 is handed a briefcase on the street}
-5. Score low, and you pick up what the world throws away. [dry] {a man with a 14 carries a trash bag to the curb}
+4. Score high, and you run the world. [proud] {a teen with a 97 badge is handed a briefcase on the street}
+5. Score low, and you pick up what the world throws away. [dry] {a man with a 24 badge carries a trash bag to the curb}
 6. You see it everywhere. [easy] {the street from above, a number badge on every chest}
-7. At school, the nineties eat by the window, and the low numbers eat by the bins. [light] {school cafeteria: high numbers eat by the window, low numbers by the bins}
-8. On the street, a man with a ninety-six walks through a crowd, and the crowd steps aside. [dry] {a man with a 96 walks down the street, the crowd stepping aside}
-9. A woman with an eleven carries his shopping to his car, and he never looks at her. [quiet] {a woman with an 11 carries his shopping to his car; he points, never looks}
+7. At school, the nineties eat by the window, and the low numbers eat by the bins. [light] {school cafeteria: high badges eat by the window, low badges by the bins}
+8. On the street, a man with a ninety-six walks through a crowd, and the crowd steps aside. [dry] {a man with a 96 badge walks down the street, the crowd stepping aside}
+9. A woman with a twenty carries his shopping to his car, and he never looks at her. [quiet] {a woman with a 20 badge carries his shopping to his car; he points, never looks}
 10. Nobody thinks it's strange. [flat, pause] {the crowd walks on, nobody looks twice}
 11. My name is Ava, and I have a twin brother called Theo. [warm] {Ava, age ten, on the street, pointing at Theo beside her; no badges yet}
 12. Same face. [playful] {Ava and Theo side by side, same face}
@@ -69,15 +69,14 @@ Take A of "the test at sixteen". Warm take: the one who is different scores lowe
 63. So I sat down across from my brother. [warm] {Ava sits at the dining room table across from Theo}
 64. The ninety-nine and the twelve. [warm, slow] {the 99 badge and the 12 badge side by side over the plates}
 65. For the first time in years, I didn't feel like a number. [warm, full] {Ava and Theo eat, laughing}
-66. Remember what the test says about the low scores? [slow, pause] {close on Theo laughing, mouth full}
-67. They pick up what the world throws away. [slow] {Ava looks at her brother}
-68. It was right. [proud] {Ava smiles at her brother}
-69. He picked up... me. [soft, final; pause before "me"] {Theo puts the dented frying pan on his head; Ava laughs}
+66. Score low, the test said, and you pick up what the world throws away. [slow, pause] {close on Theo laughing, mouth full}
+67. It was right. [proud] {Ava smiles at her brother}
+68. He picked up... me. [soft, pause] {Theo puts the dented frying pan on his head; Ava laughs}
 
 ## Named characters
 
 1. **Ava**, the narrator. Theo's twin. Scores 99.
-2. **Theo**, her twin brother. Scores 3, the lowest the town has ever seen. Becomes a garbage collector.
+2. **Theo**, her twin brother. Scores 12, the lowest the town has ever seen. Becomes a garbage collector.
 
 (The crowd, the man with the 96, the woman with the 11, the old lady and the kids are unnamed extras.)
 
@@ -89,8 +88,8 @@ Take A of "the test at sixteen". Warm take: the one who is different scores lowe
 
 ## How the score shows on screen
 
-A glowing whole number (1 to 100) floats just above each head from the day of the test onward, the same way for everyone. Before sixteen, no number. Ava's 99 is bright; Theo's 3 is small but never hidden, and in the last shot the two numbers sit side by side over the dinner table.
+A round badge with a whole number (1 to 100) is pinned to each chest as you walk out of the test, and everyone wears theirs from then on, on a shirt, a suit or a work vest. Before sixteen, no badge. Ava's 99 and Theo's 12 are the same size and style; in the last shot the two badges sit side by side over the dinner table. (Badges, not floating numbers, to keep clear of the existing "number over your head" clips.)
 
 ## Word count
 
-Narration only: **540 words** (counted with a script over the numbered sentences, tags removed). At 3.2 to 3.7 words a second that is about 146 to 169 seconds, so 2:25 to 2:48, under the 2:59 hard limit.
+Narration only: **527 words** (counted with a script over the numbered sentences, tags removed). At 3.2 to 3.7 words a second that is about 142 to 165 seconds, inside 2:30 to 2:45 at a normal pace and well under the 2:59 hard limit.

@@ -1,102 +1,152 @@
 ---
 name: story-room
-description: How Loose Change Island writes, screens and judges stories for its narrated Roblox-style story clips. Load before pitching premises, writing or editing a story script, judging one, or briefing writers. Holds the shareholder's verdicts so far, the shape of the reference script, the order of work (premises first), and the originality checks.
+description: How Loose Change Island writes, screens and judges its narrated Roblox-style story clips in the one-rule form (one strange rule, a simple answer with a sting, one person the rule treats differently, 500 to 550 words, 2:30 to 2:45, never 2:59). Load before pitching premises, writing or editing a story script, judging one, briefing writers, or running Marlow's study routine. Holds the shareholder's five verdicts word for word, the beat plan, the evidence-labelled moves, the classics shelf of one-rule engines, the judging sheet, the originality checks and the drawer of old forms.
 ---
 
 # The story room's playbook
 
-Kept by Sage at the Schoolhouse. Rule of the house: one lesson in, one stale line out. If a line here is contradicted by a newer verdict from the shareholder, the verdict wins and this file is fixed the same day.
+Kept by Marlow, writer. Rule of the house: one lesson in, one stale line out. A newer shareholder verdict beats any line here, and this file is fixed the same day. Study notes behind it: `research/story-craft/` (what-performs.md, why-we-watch.md, classics-shelf.md, log.md).
 
+## What the shareholder has said, word for word (newest first)
 
-## The fifth verdict, 10 December 2026, night: simple and effective (this overrides the adventure shape below it)
-
-The shareholder read our pitches for The Hound, The Hollow Fork and the rest. Their words:
+**Fifth verdict, 10 December 2026, night.** About our pitches for The Hound, The Hollow Fork and the rest:
 
 > "These stories are too complex. Think simple and effective. Like a lot of the prompts are something like: In this city, all people are born with a number over their head. This gets people thinking, like what does the number mean? Why is it there? What does it do? Then it's like the number represents how many people you will cause to die. Or something like that. It should be simple to understand. It should appeal to a younger audience."
 
 > "In this world, how smart you are determines your place in the world. Everyone at the age of 16 takes a cognitive test. The ones that score highly become presidents, CEOs, government officials while the ones who score poorly usually become garbage men, delivery drivers."
 
-What this means for us:
-- **One strange rule, said in the first sentence**, that anyone can picture and that makes the listener ask: what does it mean, why is it there, what does it do?
-- **Then a simple answer with a sting.** One sentence. A ten-year-old can repeat it.
-- **Then one person the rule treats differently**, and what happens to them. No scheming villain, no rigged prop, no five-step plot, no more than three named characters.
-- **Younger audience.** Plain words, short sentences, clean. Aim at young teens; never shape a story for small children.
-- **Length, in the shareholder's words:** "increase length to 2:45. 2 min 30 seconds but 2:59 is the HARD limit." So a clip runs 2:30 to 2:45 and never reaches 3:00. Their voice reads 3.2 to 3.7 words a second: write 500 to 550 words, never more than 560, and measure the real narration before anything is staged. Longer means more moments, not more machinery.
-- What we got wrong: we heard "high stakes" and built machinery. The stakes live inside the rule.
-- From our own numbers tonight (research/story-craft/what-performs.md): opening with "In this town" neither helps nor hurts, and the lane is crowded, so the rule itself must be fresh. Titles that promise a feeling (sad, love, heart) get about twice the views their age predicts; titles about kings, swords and heroes get about half.
-- The two scripts written tonight (The Hound, The Hollow Fork) stay in the drawer.
-
-## Who we write for
-
-One person judges first: the shareholder. They decide in seconds and say so bluntly. After them, strangers aged 13 and up on YouTube Shorts and TikTok. Our own judges and blind readers are **not** the audience: the story our judges ranked first was "mid" to the shareholder.
-
-## The order of work
-
-1. **Premises first.** Pitch short premise cards. The shareholder picks. Nobody writes a full story before the pick.
-2. One writer drafts the picked premise. The shareholder reads the script on the page.
-3. Only then: narration, storyboard, pictures.
-
-Skipping step 1 cost a full night of work on four stories nobody wanted.
-
-## What the shareholder has said, word for word
+> The length rule: "and increase length to 2:45. 2 min 30 seconds but 2:59 is the HARD Limit"
 
 | About | Verdict |
 |---|---|
-| The first sample clip | "The story sucks. We want stories that are interesting. Original stories. Stories with a hook and a satisfying ending." |
-| Six 150-word twist stories | "Nothing really grabbed me. The stories are a little too short to build anything. And some of the twists are difficult to understand at the end." |
-| A story with a sad undo ending | "Started strong but ended weakly. Too cliche of an ending. Doesn't really provoke much thought." |
 | "The Tag" (price tags that charge by how much you want a thing) | "Mid. Who cares about price tags lol. It's the right kind of flow we want but it doesn't have high stakes." |
+| A story with a sad undo ending | "Started strong but ended weakly. Too cliche of an ending. Doesn't really provoke much thought." |
+| Six 150-word twist stories | "Nothing really grabbed me. The stories are a little too short to build anything. And some of the twists are difficult to understand at the end." |
+| The first sample clip | "The story sucks. We want stories that are interesting. Original stories. Stories with a hook and a satisfying ending." |
 
-What we got wrong: after the third verdict we steered towards quiet, sad moral puzzles. The reference is an adventure.
+What we got wrong: we heard "high stakes" and built machinery (villains, rigged props, five-step plots). The stakes live inside the rule.
 
-## The shape that works
+## Who we write for, and the order of work
 
-Measured on the script the shareholder gave us as their example (about 800 words in 2 minutes 45 seconds; about 100 sentences; half of them six words or fewer; ten short quoted lines). The transcript is a private craft reference in `products/story-clips/build/reference/`. Read it before writing. Never copy its plot, lines, names or title, and never publish it.
+The shareholder judges first, in seconds. Then strangers aged 13 and up on YouTube Shorts and TikTok: write so a young teen gets it on one hearing, and never shape a story for small children. Our own judges are not the audience.
 
-1. **A world rule with huge stakes in the first sentence.** "In this kingdom, whoever..." Then the catch that makes it dangerous, as a quick rule of three with a joke in the third.
-2. **"Well, here's the thing."** The narrator's bombshell secret by the tenth second. The whole story is now a wait for the secret to come out.
-3. **A nobody we like:** a name, a lowly job, one vivid memory of how the secret began, and a motto the story will overturn.
-4. **Jokes all the way through.** Concrete and visual: split trousers, a cape three servants carry.
-5. **A villain we want to see lose:** vain, funny, a cheat with a prop or machine the crowd can be shown, then cruel.
-6. **It becomes personal.** Someone the narrator loves is hurt. The narrator protests and is humiliated in public.
-7. **The choice, said plainly.** "I could have stayed hidden. I was good at that. Instead..."
-8. **A public showdown with a reversal the crowd can see.** The cheat is exposed with an object. A short dare ("Try again."). The villain fails. The hero does it, scared, and something planted in the first thirty seconds pays off.
-9. The villain's fate in one line. What changed in the hero in one line.
-10. **A warm, funny last line that calls back to the opening image.**
+1. **Premises first.** Pitch short cards: the rule, the answer, the one it treats differently, the title. The shareholder picks. Nobody writes a full script before the pick.
+2. One writer drafts the pick. The shareholder reads it on the page.
+3. Then narration in the shareholder's voice, measured, then staging (load `engine-staging`).
 
-Voice: first person, chatty, straight to the viewer ("Sounds amazing, right?"), past tense, an object or an action in every sentence, feelings shown and not explained.
+## The form: a one-rule world
 
-What it is not: subtle, sad, an open dilemma, or a twist the viewer has to work out.
+Three parts, in this order:
 
-## The stakes test
+1. **The rule.** Sentence one. One strange fact about an ordinary place that anyone can picture and nobody has explained. It must make the listener ask: what does it mean, why is it there, what does it do?
+2. **The simple answer, with a sting.** One sentence, early. It explains the rule and it costs someone something they would feel: a friend, a home, a future, their name, being believed.
+3. **The one it treats differently.** One person the rule breaks for, skips, or turns against. The story is what happens to them.
 
-Ask "who cares?" as a bored thirteen-year-old. Pass: a life, a home, a family, a best friend, a town, a kingdom, a monster, public humiliation. Fail: an abstract rule, a feeling, or anything about prices, taxes, rent or fees. Money schemes keep creeping back in as the villain's cheat. Make the cheat a thing you can hold up.
+**The last line re-reads the first.** Close on the rule or its picture, now meaning something new because of what the one who is different did. Warm or sharp, never an explanation.
 
-## Two formats on the market
+Hard limits:
+- A ten-year-old can repeat the rule and the answer after one hearing. If you need "but also", it is two rules. Cut one.
+- At most three named characters. No scheming villain, no rigged prop, no five-step plot. The rule is the pressure; people only carry it out.
+- Ordinary modern places we can stage: school, home, park, playground, the stone maze. No castles, kings or swords.
+- **500 to 550 words, never over 560.** Measure the real narration: it must land between 2:30 and 2:45 and never reach 2:59. Longer means more moments, not more machinery.
+- Clean: no gore, no romance, no real brands or people, nothing that makes a dangerous stunt look fun. Peril is fine. Young teens, never small children.
 
-- **The long one (our choice):** about 800 words, 2:30 to 2:50, a full adventure. This is the shareholder's taste.
-- **The sixty-second one:** about 265 words, opens "In this town, ..." with one strange rule, shows what it does to people, and comes full circle. YouTube is flooded with these: a search on 10 December 2026 returned dozens of channels using the same opening words, and tutorials hand out the template and the tools for free. We do not write these unless the CEO says so, and if we do, the premise must be one nobody else has posted.
+## How to fill 2:45 without getting complicated
 
-Both formats share three habits worth keeping: the world rule comes first, the picture changes every three to four seconds at the slowest, and the ending returns to where the story began.
+Target about 525 words. Seconds assume about 3.4 words a second; re-time on the real voice.
+
+| Beat | Words | About | Job |
+|---|---|---|---|
+| 1. The rule | 15 | 0:00 to 0:04 | One sentence. The first picture shows the rule. |
+| 2. What it means | 45 | to 0:18 | Let the question hang for a line or two, then the simple answer with the sting. |
+| 3. The rule at work, three quick pictures | 75 | to 0:40 | Three people living under it. Two set the pattern; the third breaks it or gets the laugh. |
+| 4. Meet the one who is different | 60 | to 0:58 | Name, one tag the picture can show, the way the rule treats them differently. Make us like them by something they do. |
+| 5. What the rule costs them | 110 | to 1:30 | Someone they love, a public moment, the crowd watching. Unfair, not their fault. Short, not lingering. |
+| 6. A choice | 60 | to 1:48 | Said plainly. They could hide or go along. They act for someone else. |
+| 7. The turn | 120 | to 2:23 | The one peak, in public, visible. The rule is seen in a new way. Fear right before the win, effort not luck. |
+| 8. Repair and the last line | 40 | to 2:34 | The hurt person put right in one line. Then the last line that re-reads the first. Stop. |
+
+Checks after drafting: a new fact, picture or joke every 10 to 15 seconds; median sentence about 7 words, shortest in the turn; every question the opening raised is answered in the clip.
+
+## What pulls a viewer in
+
+Ten moves for this form. Labels as in the notes; never upgrade one.
+
+1. **Sentence one is the rule, and it delivers what the title promises.** FIRST-PARTY: a strong intro "could mean" the first 30 seconds matched the title (support.google.com/youtube/answer/9314415); payment counts only viewers who stayed past the first seconds (answer/12220281). [what-performs §5]
+2. **Open a gap with a clear edge, then answer it by about 0:18.** RESEARCH (recalled): Loewenstein 1994, information gap. RESEARCH (read today): Leavitt and Christenfeld 2011, a short story's twist told early did not spoil it. The pull is "what happens to them", not "what is the rule". [why-we-watch #1, #17]
+3. **Sell a person and a feeling, not a power.** MEASURED: feeling-word titles got about 1.95 times their age-expected views (79 Shorts, 23 searches, p=0.03); power, hero, king and sword titles about 0.47 times (99 Shorts, p=0.004). Correlation only. [what-performs §4]
+4. **Make the rule fresh; the opener alone does nothing.** MEASURED: "In this town / world" openers showed no lift after age (x1.08, p=0.77); 46 of 74 were under a week old. [what-performs §4]
+5. **Make us like the one who is different within 15 seconds, by what they do.** RESEARCH (read today): Zillmann and Cantor 1977, disposition theory; weaker for grey characters. Here the side to dislike is the rule's unfairness, not a schemer. [why-we-watch #2]
+6. **The cost is unfair and the win is earned by effort.** RESEARCH (recalled): Vandello, Goldschmied and Richards 2007, underdog appeal drops when the underdog seems not to try. [why-we-watch #5]
+7. **Put right the person the rule hurt, on screen.** RESEARCH (read today): Lerner, just-world studies from 1966; Fehr and Fischbacher 2004; Lotz and colleagues 2011, bystanders prefer to compensate the victim over punishing. [why-we-watch #6]
+8. **One clear peak, and an end that calls back.** RESEARCH (read today): peak-end rule, Kahneman and colleagues 1993, challenged by Kemp, Burt and Furneaux 2008, and about pain, not stories. MEASURED (our coding of 18 classic endings): 2 come full circle to the first image. [why-we-watch #7, classics-shelf Part 1]
+9. **Clear, not clever.** FIRST-PARTY: a rewatch spike can mean "your content isn't clear" (answer/9314415). The shareholder said twists were "difficult to understand". Something to see in every sentence, one new name at a time: RESEARCH (read today), Sweller's cognitive load and Green and Brock 2000 on transportation, neither tested on clips. [what-performs §5, why-we-watch #3, #14]
+10. **Three pictures, the third breaks the pattern; a small joke right after a tense line.** RESEARCH (read today): Booker 2004 and the rule-of-three page (maps of stories, not enjoyment studies); McGraw and Warren, benign violation. A picture change every 3 to 4 seconds is CRAFT LORE. [classics-shelf Part 2, why-we-watch #9]
+
+Rejected, because they cheat the viewer: "wait for the end" bait the story does not pay; a "part 2" in place of an ending; cutting the last line to force a loop; "true story" on fiction; rage bait about real people or groups; fake social proof; anything built to be "addictive". [why-we-watch Part 2]
+
+## The classics shelf, for one-rule worlds
+
+These old stories are one-rule worlds already. Borrow the engine, never the story, its names or its famous retelling. All read today unless marked.
+
+| Old story | The engine in one line |
+|---|---|
+| Midas (Hawthorne's daughter is his 1852 addition, not the myth) | A gift you cannot switch off ruins what you touch first. |
+| Pinocchio (not on the shelf; recalled) | Your body tells the truth your mouth hides. |
+| Cinderella's midnight (Grimm has no midnight; that is Perrault, recalled) | The magic is real but it ends at a set time, and someone must be there when it does. |
+| The Emperor's New Clothes | Everyone claims to see it, because saying no would shame them; the one with nothing to lose says no. |
+| Bluebeard's key (Pandora's box: recalled, not read) | One thing must never be opened, and opening it leaves a mark you cannot wash off. |
+| The Monkey's Paw | Every wish is granted, in the worst way the words allow. |
+| The Fisherman and His Wife | Each wish is bigger than the last, the sky gets darker, and the last takes everything back. |
+| Rumpelstiltskin | Say the hidden name and the power breaks. |
+| The Boy Who Cried Wolf | Use the alarm falsely and no one answers when it is real. |
+| Odyssey IX, "Noman" | What you call yourself changes what others hear. |
+| The Pied Piper | A promise not paid is collected another way. |
+| Stone Soup | The pot is empty until everyone believes it needs one more thing. |
+| The Sword in the Stone | Only the worthy can; the test rewarded a kindness. Done to death and named by the shareholder: study it, never use it. |
+
+How to use it: take an engine, put it in an ordinary place, give it to one person it treats differently. Before pitching, look up its ATU type and its modern retellings (classics-shelf Part 2): if it has a famous film, change more.
 
 ## Originality
 
-- A language model asked for "ideas" gives everyone the same ideas. Thousands of people are asking the same model for this same kind of story. Treat every premise we generate as probably already made until checked.
-- The best source of a fresh premise is a person: the shareholder's own half-idea beats our best full one. Ask for seeds.
-- Before a premise goes to the shareholder as "original", search YouTube for its core rule and its title, and say what you found. From the cloud session this works with `curl` on `https://www.youtube.com/results?search_query=...` and reading the titles out of the page's `ytInitialData`.
-- A familiar legend turned on its head is welcome. A retelling of a film, book, show or game is not. Nothing from the reference channel, and none of its titles.
-- In one batch, do not pitch the same story five times. "The feared monster is secretly my friend" appeared in seven of eighteen premises in round two.
+- Treat every premise from a language model as already made until checked. The shareholder's own half-idea beats our best full one: ask for seeds.
+- Before a premise goes up as "original", search YouTube for its rule and its title (`curl` on `https://www.youtube.com/results?search_query=...`, read titles from `ytInitialData`) and say what you found.
+- No retelling of a film, book, show or game. Nothing from the reference channel. In one batch, no rule twice.
+- The private reference script is for shape only. Never reuse its story, its wording, its people or its title, here or in a draft.
 
-## House limits
+## The judging sheet (two minutes)
 
-Ages 13 and up. Adventure peril is fine; no gore, no cruelty for its own sake, no romance, no real brands or people, nothing that makes a dangerous stunt look fun. Never built to be "addictive", and nothing aimed at manipulating children. Clips are labelled as AI-made where a platform asks.
+Score 0, 1 or 2 on each line. Pass at 8 of 10 with no zero.
 
-## Writing for the camera
+| | 0 | 1 | 2 |
+|---|---|---|---|
+| **Simple** | Needs two readings, or more than three names | One extra moving part | A ten-year-old repeats rule and answer after one hearing |
+| **Pull** | Sentence one is not the rule | The rule is there but raises no question | You need to know what it means, and who it will cost |
+| **Sting** | The answer costs nobody | Costs something abstract | Costs one person we like something they would cry over |
+| **Fresh** | Found on YouTube, or a retold classic or film | Familiar rule, new place | Search done, nothing like it found |
+| **Showable** | Needs castles, climbing or crowds we lack | Needs one workaround | First picture shows the rule in a set we have |
 
-A few characters at a time, clear places, props that carry a few words. A duel of wits in front of a crowd is ideal; armies and complicated action are not. Give the storyboard one iconic object (it is the title: "The [Thing]") and one planted sign that can be seen.
+Automatic fail: over 560 words or over 2:59; a scheming villain or rigged prop; bait the story does not pay; shaped for small children; any line from the reference script.
 
-## Lessons log
+## When not writing, improve
+
+Marlow's standing routine. Each free cycle:
+
+1. **Study one thing.** Either one classic text (Gutenberg plain text), or the top Shorts of one YouTube search, judged against what their age predicts, never by raw views. Every few cycles, one psychology page instead.
+2. **Write half a page in `research/story-craft/log.md`:** date, what you read (with URL or Gutenberg id), the one lesson with its evidence label, and what you changed.
+3. **Change the playbook by at most one line in and one stale line out.** If nothing passes the lesson test, change nothing.
+
+What counts as a lesson: a claim you can label MEASURED, FIRST-PARTY or RESEARCH (read today), that changes what a writer puts on the page, that a judge could check in a draft, and that is not already here. Not a lesson: a pattern from raw view counts, one video, a quote from the reference script, or lore without its label. Our own Studio numbers ("Stayed to watch", retention dips) beat everything here once we publish; a shareholder verdict beats them.
+
+## In the drawer
+
+- **The adventure shape**, parked tonight: a nobody with a big secret, a cheating rival, someone loved who is hurt, a public showdown, a win, a funny last line. Its timings are in `what-performs.md` §6 and `why-we-watch.md` #10. Use only if the shareholder asks for it by name.
+- **Two parked scripts:** The Hound (`products/story-clips/stories/n10-draft-3.md`) and The Hollow Fork (`n01-draft-3.md` in the same folder). Not to be pitched again in the one-rule form.
+- If the adventure comes back, it still runs at 500 to 550 words: the old 800-word length is dead.
+
+## Lessons
 
 - 2026-12-10. Judges of our own are not the audience (lesson l014).
 - 2026-12-10. Show premises before scripts.
-- 2026-12-10. From a video the shareholder sent about making these clips: the makers who fail, fail on the story; ideas straight from a model repeat; come up with your own and check them.
+- 2026-12-10. Makers who fail, fail on the story; ideas straight from a model repeat; come up with your own and check them.
+- 2026-12-10. Simple beats clever: one rule, one sting, one person (fifth verdict).
