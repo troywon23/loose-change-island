@@ -1,0 +1,4 @@
+voices/
+build/
+out/*.wav
+__pycache__/

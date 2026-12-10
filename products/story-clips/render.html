@@ -1,0 +1,25 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>clip renderer</title>
+<style>
+html,body{margin:0;background:#1E8FBC;overflow:hidden}
+#view{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden}
+#map{position:absolute;left:0;top:0;width:1620px;height:2880px;transform-origin:0 0;
+  background:radial-gradient(120% 90% at 50% 45%,#45BEDD 0%,#1E8FBC 100%)}
+#scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+#overlay{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#fx{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.sign{position:absolute;left:0;top:0;border:0;padding:6px 20px 6px 14px;border-radius:999px;background:#fff;color:#15324A;
+ box-shadow:0 4px 0 var(--c),0 8px 18px rgba(10,30,50,.3);display:none;align-items:center;gap:12px;font:800 30px Inter,sans-serif;white-space:nowrap}
+.sign.show{display:inline-flex}
+.sign i{width:18px;height:18px;border-radius:50%;background:var(--c)}
+.sign span{color:#56707F;font-weight:700}
+</style></head><body>
+<div id="view"><div id="map"><canvas id="scene"></canvas><div id="overlay"></div></div><canvas id="fx" width="1080" height="1920"></canvas></div>
+<script>
+/* deterministic clock: world.js asks for animation frames; we hand them out one step at a time */
+var rafCb = null;
+window.requestAnimationFrame = function (cb) { rafCb = cb; return 1; };
+</script>
+<script src="../../island/js/world.js"></script>
+<script src="fx.js"></script>
+</body></html>
