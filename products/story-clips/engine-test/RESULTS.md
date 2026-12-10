@@ -405,3 +405,74 @@ The engine already draws these; nothing needs building. A beat takes a `"signs"`
 - `hide` was read in the engine's code, not seen in the test.
 
 The test plan is `out\taster-plan-signtest.json` on the PC. The clip folder holds the shipped plan again, but its `frames` folder now holds the test's preview frames, not the final's; the final video itself is untouched.
+
+## 17. Good Boy on the render station (in progress)
+
+The first real story on the engine: 65 beats, 121 shots, 159.3 s, 3,824 frames, with the shareholder's own narration. The long test in `company/ENGINE-LONG-TEST.md` was not run, on the shareholder's word (a test-only clip nobody would publish); these are the long-clip numbers instead.
+
+**State when this was written:** the plan is at version 6 on the PC and in `clips/good-boy/plan.json` in this folder (text only). A whole preview of it is rendering. The final render is on hold by the CEO until the shareholder's own list of problems is in and matched to frames.
+
+**Set-up.** The clip folder on the PC is `bounce\clips\good-boy`. The narration arrived through the private records, was checked by size and SHA-256, and stays on the PC. The island's `timings.json` matches the PC's word for word. The voice step is not to be run again.
+
+**Timings so far**
+
+| Run | Seconds | Note |
+|---|---|---|
+| Whole preview, version 1 (the island's draft) | 645 | 540x960, 4 jobs; engine check 0 problems |
+| Whole preview, version 4 | 625 | engine check 0 problems |
+| Stills of 15 beats, 4 at a time | 79 | one segment per beat with `bounce\run.py` and `SEG`, as section 5.2 of the brief allows |
+| Stills of 7 beats | 39 | |
+
+So a changed beat can be seen in well under a minute, and a whole preview costs about ten and a half minutes.
+
+**How the pictures were checked.** After each whole preview, seven independent checkers each took a slice of the clip and opened the first, middle and last frame of every shot (406 and 416 frames), against a shot list built from the plan and the timings.
+
+| | Clean beats | Minor | Serious |
+|---|---|---|---|
+| Version 1 | 7 | 40 | 18 |
+| Version 4 | 25 | 35 | 5 |
+
+The automatic frame checker found one empty run and four weak ones in version 1, and no empty run in version 4.
+
+**What the engine does that the plan must allow for** (each seen in a picture):
+
+1. A shot's `az` is measured from the subject's own front, not from the room (`world_az` makes it absolute). Whoever faces a wall or another cast member gets a camera outside the room (a blank frame) or a shot the engine turns by 45 degrees or more. This caused the blank bedroom shot and every sideways dog.
+2. When another cast member stands between the camera and the subject, the engine turns the shot. A close on the dog can pass where a medium fails, because the closer camera sits in front of the person in the way.
+3. A face set at word 0 still shows the default face for one frame. Written as `w0-0.5` it is on from frame 1. The default faces of mom, lily, gary and lunchlady have no eyes.
+4. Times before the beat are clamped to the first frame. So `w0-0.5` means "exactly at the start", nothing earlier.
+5. Every `sit` plays about 8 frames of standing and hopping into the seat at the start of the beat. The plan cannot remove it.
+6. A pose given to a seated person in the first 0.4 s, while that hop is still playing, drops them to the floor in a crater. Give it later.
+7. The engine drops the dog from a shot when he stands a little too near the camera: 2.7 studs in front of the bed he vanished from Sam's shot, at 2.8 he stayed.
+8. A sign over a seated person hangs behind them unless they are placed exactly on the seat. The school-front set has a seat called `bench` but draws no bench there.
+9. A sign that shows on the same word as a cut appears one frame before the cut. Show it a word later, or hide it on the cut.
+10. A sign is at least 2 studs wide. Over the dog, whose medium frame is about 3 studs wide, size 1.0 fills the frame; size 0.6 reads well.
+11. A follow shot on a walker can start with the camera inside a counter or a wall. Walk people toward the open side.
+12. Plain box props work (`"props": [{"pos": [x, y, z_bottom], "size": [w, d, h], "color": "#...", "name": "..."}]`). The engine's check notes them as placeholders.
+13. A held thing lies at the feet for the first frame or two. Starting the hold earlier does not change it.
+
+**What changed from the island's draft, by beat**
+
+- All beats: a start face at `w0-0.5` for everyone on screen (100 person-beats).
+- 1: hands on hips instead of the `think` pose, which covered Mia's mouth.
+- 3, 5, 61: signs raised above the top hat (z 7.6) and Milo's hair (z 7.0).
+- 6: the 97 man sits instead of the mayor, whose hat hid any sign; he is placed on the seat; a box bench under him; Lily stands further along, clear of a tree and a dark panel.
+- 7: a box post where he bumps, a longer walk, no passer-by; Mia reaches forward instead of covering her face.
+- 8, 22, 34, 50, 51, 53: closes on people loosened to 0.68 (or medium) so hands, eyes and captions fit.
+- 14, 29, 54: pointing done with the `point` pose so the face stays toward us; in 54 it comes after she is seated.
+- 17: LISTEN at size 0.75; a cocked head instead of a hand that hid the face.
+- 20: restaged. Sam on the bed with the dog at his feet; the dog walks to the open side and faces us for "sits by the door".
+- 21, 23, 37, 44, 49: dog shots made mediums, facing the lens.
+- 26, 27, 28: the dog stands in front of the lady facing us; "16 TODAY" (approved by the CEO) hides at the cut; no passers-by.
+- 29: the dog stands by the table end facing us; the 42 pops over him.
+- 34, 35: minus signs shrunk to fit.
+- 38: the man points facing us; the dog starts turned away and turns to the lens on "eyes went front".
+- 40: man and dog both face us; the dog dips at the sheet.
+- 41: he walks toward us instead of along the counter.
+- 45: the dog walks at us between two people who step back out of frame; the 99 pops when he stops.
+- 46: man and dog side by side, both facing us.
+- 50: Mom is seated for the whole beat (the walk-in never read).
+- 59: no passer-by. 60: the dog waits by the door, first wide, then medium. 63: the 99 at size 0.6, the dog square to the lens.
+
+**Left as they are:** the gaps listed in the island's `NEEDS.md` (no car, van, clock, desks, old grey dog, or dog poses), the sit hop (5), the sign pop at the start of each beat, and held things rising from the floor (13).
+
+**For whoever picks this up.** Plans are `out\goodboy-plan-v1.json` to `-v6.json` on the PC; each version was made from the one before by a short script with the reason on each line. Checkers' reports are `out\goodboy-v1-inspection.json` and `out\goodboy-v4-inspection.json`. To see a beat: put the plan in the clip folder, set `SEG` to the beat number, and run `bounce\run.py bounce\clips\good-boy\story.py --fps 24 --res 540x960 --samples 8 --sheet-only --out bounce\out\<a new folder>`; frames are numbered from 1 inside the beat.
