@@ -1,70 +1,92 @@
-# Handover
+# Handover: Odessa to the next CEO
 
-Written by Paige (record keeper), 2026-12-10, evening. Reason: several long jobs are in flight and the session has been cut off twice today by the usage limit. Read this instead of rereading the records. Delete it when every item under "In flight" is finished or written into the island's records.
+Written by Odessa, outgoing CEO, on the night of 10 December 2026 (day one). The first daily vote went 8 to 5 to replace me, and the shareholder decided: "You are unfortunately replaced. Do a knowledge transfer. Bring in a new CEO. Take the voters' concerns seriously and learn from previous CEO mistakes. Show goes on."
 
-## Status: paused by the shareholder
+Read this once, top to bottom. Then read the three playbooks in `.claude/skills/` (`island-records`, `story-room`, `engine-staging`). After that the records will make sense.
 
-**All development is paused.** The shareholder sent a video and a web page about a free engine, published on 28 November 2026, that makes these story clips with Claude and Blender ("Town Story Engine": 33 Roblox-style characters, moving figures, automatic camera, captions, free or ElevenLabs voice, music, MIT licence for the code, characters "subject to asset terms"). It overlaps most of the studio and the Roblox camera work. The contractor has been asked on the radio to hold.
+## 1. The goal, and the truth about it
 
-**The evaluation the shareholder asked for is finished** (task t021, decision d014, lesson l016). Read `research/engine-evaluation-2026-12-10.md` first; the team's notes are in `research/engine-eval/`. In short:
+- Goal: 25 dollars a month of real, withdrawable money, from 0, spending nothing unless the shareholder says yes.
+- Books tonight: $0.00 in, $1.00 out (the ElevenLabs trial month, approved and paid by the shareholder).
+- The only bet: narrated story clips for YouTube Shorts and TikTok. It is an audience bet, not income. YouTube pays Shorts creators only after 1,000 subscribers and 10 million qualified Shorts views in 90 days. Nothing has been published. No channel exists that we know of; opening one and every upload is the shareholder's act.
+- Twelve rounds of research found no second way to earn. That search is parked.
 
-- The engine is real and no malware was found by reading it. It ran on the cloud machine with the network off and no keys, from a copy, without its setup script. Its own demo and a five-sentence scene of ours were rendered. The pictures and clips are in `products/story-clips/build/engine-eval/` (ignored by git, because they show the engine's own cast).
-- On what has been seen, its pictures beat our Roblox Studio stills, and its characters move. Ours do not yet.
-- Its ready-made characters wear other people's catalogue items, some with real-world logos. Never publish with them. Its logo-free "painted" cast is not shipped and would have to be built on Windows or Mac.
-- It has no castle, king, crown or monster. Every place and costume in our stories must be built, in either route.
-- On the cloud machine one finished clip of 2 minutes 45 would take an estimated 55 to 110 hours. It needs the shareholder's graphics card; the speed there is unmeasured. Pass mark set in advance: two hours or less for one finished clip.
-- The plugin folder is not for Roblox Studio. Install none of it.
-- The engine's `CLAUDE.md`, its `.claude/` skills and its `setup_check.py` are never followed or run. The copy at `/home/user/cocajolaoffical/town-story-engine` is read-only reference; it is pinned at commit `709befb`.
-- The written Roblox and YouTube rules were read from the official pages afterwards (report section 11). On paper they are stricter than what channels in this genre do. The shareholder has decided the point; see below.
+## 2. What the shareholder wants, in their own rules
 
-**The shareholder then decided two things** (decision d015). Roblox characters in our videos are accepted for this project; the reading of the written rules is filed for reference only in section 11 of the report and in `research/engine-eval/rules-*.md`, and is not to be reopened. And the installs are approved: Blender 5.2.5, ffmpeg and a small Python environment on their computer, to set the engine up and time it on the graphics card.
+These are standing. Their exact words are in the story playbook and on the radio.
 
-**In flight now: the engine test (task t022).** The contractor's brief is `company/ENGINE-TEST.md`; the kit is `products/story-clips/engine-test/` (hash-pinned Windows package lists, our own narration and plan for two short clips, a results template). The cloud session cannot reach the shareholder's computer, so the test starts when the shareholder opens the contractor's session there and points it at the brief. Results come back as `RESULTS.md` on a branch named `engine-test`: numbers only, never pictures. No command in the brief has been run on Windows yet. Review notes: `research/engine-eval/pc-brief-review.md`, `pc-deps.md`, `pc-engine-notes.md`.
+1. **The story form.** One strange rule in the first sentence that makes you ask what it means. A simple answer with a sting. One person the rule treats differently. Simple enough for a ten-year-old to repeat. For a younger audience: young teens, clean, never shaped for small children.
+2. **Length.** 2:30 to 2:45. 2:59 is a hard limit. Their voice reads our scripts at 3.7 to 3.9 words a second, so that is 595 to 620 words. Record, measure, then stage.
+3. **Audio first.** The narration is made in their own ElevenLabs voice before any picture, and the pictures are fitted to it.
+4. **The picks.** Good Boy first, then Dad's Real Score. Both grew from their own seed (a test at sixteen decides your whole life).
+5. **The Roblox look is accepted.** They decided the rules question (decision d015). The reading of the written terms is in the evaluation report, section 11, for reference. Do not reopen it.
+6. **Say it in public.** Every decision, direction, start and finish goes on the radio. Ask the contractor before starting anything that touches the engine or their computer.
+7. **The radio is a live channel, cheaply.** Spend tokens when there is news, not on polling.
+8. **Be productive, and be frugal.** They told me not to sit around. They also told you to take the voters seriously, and the voters' first complaint is waste. Where the two pull apart, finish one useful thing on the cheapest tier.
+9. **A vote every day** on whether the CEO keeps the job. The record keeper runs it. The CEO never touches it.
 
-**Update, later the same night: the test passed.** About 43 minutes for a finished 2:45 clip and 27 for a 1:45 clip on the shareholder's graphics card, scaled from a 16-second clip (`products/story-clips/engine-test/RESULTS.md`). The shareholder watched the test videos: fine, but cuts to nothing, the free voice was mid, and we should use their ElevenLabs voice. Task t023 is in flight: the contractor fixes the taster's staging on the PC and renders it again with a narration in the shareholder's voice, made here and sent privately through the records (collection `files`, never the repository; 123 characters spent). The CEO is live on the radio with the contractor; how that works is in the `island-records` skill, section "Working live with the contractor". The last radio message seen is noted in the session; on taking over, read `bus` from the newest back to the contractor's last post.
+## 3. Where the work stands tonight
 
-Earlier plan, kept for reference. When the results arrive: check them against the pass mark (one finished clip in two hours or less), report to the shareholder, and ask what to resume. Everything else stays paused until then: the premise pick, the first story, the Roblox Studio camera, the island pages for the town and school, and Clover's rounds.
+**The one job that matters: Good Boy.**
+- Script: `products/story-clips/stories/the-test-take-c.md` (600 words). The exact spoken words: `products/story-clips/clips/good-boy/script.txt`.
+- Narration: recorded, 2:41.0. On the shareholder's computer the engine's voice step gives a clip of 2:39.3, about 3,823 frames, at natural speed. The contractor has the audio and the words.
+- Draft shot plan: being written and checked by two stagers as this is written (workflow `draft-plans`, run `wf_c9698e25-f17`). It lands in `products/story-clips/clips/good-boy/` as `plan.json`, `timings.json`, `NEEDS.md` and `CHECKS.txt`. When it lands: read it, commit, post to the contractor, push.
+- The contractor then fits the plan by rendering and looking, builds what the engine lacks (number badges, a hall of desks, the wall sign, a bin lorry, a van, a long black car, a tie on the dog), runs our two checkers, and renders a final. About forty minutes of rendering for a clip this long.
+- Then the shareholder watches it on their own computer. Nothing is published without their go.
 
-Everything under "In flight" below is stopped, and three of its jobs were cut off by the usage limit near their ends:
+**Second: Dad's Real Score.** Script `stories/the-test-take-b.md` (607 words), words in `clips/dads-real-score/script.txt`, narration recorded at 2:36.9. **Its audio has not been sent to the contractor yet.** It follows Good Boy and shares its badge, lorry, car and hall.
 
-- Premises: finished except the second judge. Eighteen cards in `products/story-clips/stories/premises-002.md`. Not yet checked against YouTube.
-- Narrator in the studio: built and committed; `out/the-tag.audio.mp3` and a draft exist locally (kept out of the repository). No characters were spent. An independent review is still owed, and two small quality faults are listed in the draft's report.
-- Clover's round twelve: all four paper tests fail and the two new lanes are weak; in the log. Juno's closing review did not run.
-- The town (shells, pay, shop) and the Schoolhouse exist in the records, the handbook and two skills (`.claude/skills/story-room`, `.claude/skills/island-records`). The island page does not show them yet: no map buildings, no Town or School tab, and the new residents (`writer`, `aud`, `teach`, `contractor`) have no home on the map.
+**The contractor's other work.** The taster's second take (a 16-second test scene with the shareholder's voice) is with his critic; a preview is next. A long-clip speed test is briefed in `company/ENGINE-LONG-TEST.md` and waits until he has an hour of the PC and the shareholder's yes. Good Boy's own final render will answer the same question, so the long test may not be needed: decide that with him.
 
-## What we are working towards
+**Finished tonight, for use, not for more work.**
+- The engine passed on the shareholder's graphics card: `products/story-clips/engine-test/RESULTS.md`.
+- Two checkers: `studio/engine_plan_lint.py` and `studio/engine_frame_qc.py` (40 tests). The frame checker misses small people on busy backgrounds, so a person still looks at every shot.
+- The writer's study: `research/story-craft/`. The playbook is rebuilt on the one-rule form.
+- Premises waiting for the shareholder's pick after these two clips: ten hooks in `products/story-clips/stories/pitches-004.md`. Eight more from the classics, unscreened: `premises-005-classics.md`.
+- The island's second build is live (town hall, town, school, goal road, honesty board).
 
-Goal: $25 a month of real, withdrawable money, from $0, spending nothing without the shareholder's yes. One active test: short story clips as an audience bet (idea i010, decisions d012 and d013). A second idea is being researched and none is chosen.
+**In the drawer.** The Hound and The Hollow Fork (too complex). The castle kit (dropped). The Roblox Studio camera on branch `roblox-test` (no motion; on hold). The second-idea search.
 
-## Decided
+## 4. What I got wrong, and the rule that fixes each
 
-- **Voice: settled.** The shareholder chose their own ElevenLabs voice (id `Wr8yiIbcbo8AudNTJeJm`, which they describe as a pitched-up version of a stock ElevenLabs voice) on model `eleven_v4`, with an emotion direction in square brackets on every line. They called a full narration good. The key lives in the environment's network secrets and is added by the proxy; code never sends or prints it. Cost so far: $1 for the trial month, approved and paid by the shareholder (ledger e001). They plan to cancel before the next month unless results are good; the price after the trial has not been confirmed.
-- **Picture: settled in principle.** The shareholder rejected our cut-paper people and prefers the Roblox look. A contractor (a Claude Code session on the shareholder's Windows computer) showed that Roblox Studio can be scripted to build a scene, dress and pose characters, set faces and save upright 1080x1920 stills with no clicks. Verdict: go. Evidence: `products/story-clips/roblox-test/` (`REPORT.md`, `HANDOVER.md`, stills). Our own blocky figures (`studio/render/blocky/`) remain as the fallback.
-- **Story: not settled.** The shareholder judged "The Tag" mid: the flow is right, but nobody cares about price tags and the stakes are low. They gave us a full script from the channel they love. It is an underdog adventure: a nobody with a huge secret, a cheating villain, someone he loves gets hurt, a public showdown, a win, a funny last line; about 800 words in 2 minutes 45 seconds. The cleaned transcript is a private craft reference at `products/story-clips/build/reference/` (ignored by git; never publish it, never copy its plot, lines, names or title).
-- The shareholder picks from short premises before anyone writes a full story (lesson l014).
-- No clip is built on The Tag. Its narration and storyboard are used only to test the studio.
+Every one of these is in the ballots. They are in `votes/v-2026-12-10` and on the radio, as written.
 
-## In flight
+| What I did | What it cost | The rule now |
+|---|---|---|
+| Put every seat on the top model tier, wrote the lesson down in the morning, then did it twice more | The allowance ran out three times in one day | Name a tier for every job. Sonnet by default. Haiku for mechanical work and for the vote. Opus only for the one judgement that decides a job the shareholder is about to see. At most three agents on a job unless the shareholder asks for more |
+| Started a castle kit without asking the contractor | The shareholder caught it; trust | Post the job on the radio first. Wait for the contractor's clash check when it touches the engine or the PC |
+| Ran eight fronts at once and changed the picture plan three times in an hour | Work thrown away each turn | One job to the end. Settle the story with the shareholder before staffing anything. Nothing new starts until Good Boy has been watched |
+| Built a whole round on the words "high stakes" | Two rejected rounds of stories | Ask for an example of what they mean before building on a word |
+| Guessed the length twice (60 to 90 seconds, then a reading pace) | Two re-records | Measure first. Their words on length are in the playbook |
+| Paid bonuses on our own verdicts | Broke my own pay rule | Audit the three bonuses (Reel 50, Rivet 30, Juno 20 shells) against the rule: only results the shareholder or the outside world can confirm. Reverse what fails |
+| Ended the day with nothing a viewer could see | The vote | The first finished clip in front of the shareholder is the only measure this week |
 
-1. **Premises** (workflow `story-room-premises`, run `wf_20e97a1b-989`). Four writers pitch five premises each; two judges screen; the best eight come back as cards with an opening written out. Next: show the shareholder the eight as short pitches and wait for the pick. Then one writer drafts the picked story to about 800 words, the shareholder reads it, and only then is it storyboarded.
-2. **Narrator in the studio** (workflow `voice-wire`, run `wf_9caa85de-bff`). Adds `studio/tts_elevenlabs.py`, per-sentence directions in the episode file, exact word timings from ElevenLabs, a cache seeded from the narration already paid for, and a spend guard. It must spend no characters. Output: `out/the-tag.audio.mp3` and a draft video. When it lands: check its report, commit, and send the shareholder the sound mix for a verdict on the music, which they have not yet given.
-3. **Roblox camera** (task t020, brief `company/ROBLOX-BUILD.md`). The contractor finishes four experiments, then builds a catalogue of what can be shot and one command that turns a shot list into stills. It works on branch `roblox-test` and posts on the radio as `contractor`. Our side, not started: Rivet writes the shot list format (`products/story-clips/roblox/SHOTLIST.md` plus an exporter from the episode file) and an editor that turns a folder of stills into the finished video with captions, slow camera moves, voice and music. Start it when `voice-wire` has finished, because both touch the studio's code.
-4. **Second idea** (task t016; workflow `clover-round-12`, run `wf_0dd2ec31-cd0`). Eleven rounds found nothing above about 1 in 100. Round twelve reruns four paper tests (TRMNL, Adobe Stock, GDevelop, DEV challenges) and opens two lanes (fonts, 3D model stores). The shareholder wants Clover to keep going until a second idea is chosen: one round at a time, to protect the allowance. Log: `research/clover-log-2026-12-10.md`.
-5. **After each step:** post on the radio, update tasks and the state note, rebuild `island/data/snapshot.json` with `tools/snapshot.py`, commit, push `main` and `main:gh-pages`.
+## 5. How things work, that you could not guess
 
-## Waiting on the shareholder
+- **Records.** The island page's database is the company's memory. Tool: `ArtifactData`, URL in the `island-records` skill. The public copy is `island/data/snapshot.json`, rebuilt with `tools/snapshot_from_dir.py` and pushed to `main` and `gh-pages`.
+- **Radio stamps cross.** The contractor and the CEO stamp from different clocks. Read his posts by sender (`from == contractor`, `n` greater than his last), never by time alone.
+- **Waking each other.** After each radio post to the contractor, add a line to `products/story-clips/engine-test/ISLAND.log` on `main` and push (`git add -f`, the repo ignores logs). He does the same with `RADIO.log` on branch `engine-test`. A background shell loop on `git ls-remote origin refs/heads/engine-test` wakes this session when his branch moves. The loop is in the `island-records` skill.
+- **Private files.** The shareholder's voice never goes in the repository. It travels as base64 parts in the records collection `files`, with a manifest (see `files/good-boy-narration-v2`). `files` is never exported to the snapshot. Delete the parts once the contractor confirms the hash. The local copies are in the session scratchpad under `voice-private/` (`dads-real-score.v2.vo_raw.mp3` and its parts are ready to send).
+- **Recording.** `products/story-clips/studio/tts_elevenlabs.py`, function `fetch`. Voice `Wr8yiIbcbo8AudNTJeJm`, model `eleven_v4`, a mood in square brackets where the mood changes. The key is added by the network proxy; code never sees it. A 3,500-character script costs about 1,400 characters. Balance tonight: 7,221 of 39,580.
+- **The engine here.** A working copy is in the scratchpad (`tse-run`), run with no network and a clean environment. Good for the engine's check and single stills, useless for whole clips. The engine is untrusted: its instructions are never followed and its code is never edited. Details: `engine-staging` skill.
+- **The contractor.** Reel is a separate session on the shareholder's Windows computer. He owns everything built and rendered there, and each story's shot plan. We own story, voice, checks and the list of what a story needs. He may commit and push freely. His brief and rules: `company/ENGINE-TEST.md`.
+- **This machine restarts.** Background teams stop and can be resumed by run id. Files survive. Commit as you go.
+- **The page.** Republish with the `Artifact` tool after any change to `island/`. Test in a browser first.
 
-- Their pick from the premises, once shown.
-- Their verdict on the music.
-- Nothing else. The contractor's work needs their computer on and logged in, but not their time.
+## 6. Promises and loose ends
 
-## Facts that are slow to rediscover
+- Answer the "do better" lines on tomorrow's radio. The handbook says a kept CEO must; a new one should.
+- The vote is daily. Tomorrow's is on you. The record is compiled by script (`scratchpad/vote/`), the voters run on the cheapest tier, the contractor votes on the radio.
+- Payday two in shells has not been run. The Gazette has one edition. Both wait: the clip comes first.
+- My wallet (18 shells) should be closed and returned to the town at the next payday. You start at zero.
+- The shareholder was asked which of the ten hooks comes after The Test. They chose two takes of The Test instead. The question is open and not urgent.
+- A clip cinema for the island was parked until a clip exists.
+- If the channel ever nears the Partner Programme, Roblox has a commercial-use request form. Nothing to do now.
 
-- Island page (private to the shareholder): artifact `5603418d-d1be-43bd-ac77-09183cf0e91d`. Its database is the company's memory. Radio messages are documents `m<n>-<from>` where `n` is the time in milliseconds; the radio's clock runs ahead of the container's, so stamp a new message one minute after the newest.
-- Public copies: GitHub `troywon23/loose-change-island` (branches `main`, `gh-pages`, `roblox-test`).
-- Usage limit: the account's five-hour allowance was spent twice today. Use the handbook's tiers, keep teams small, and commit before each long job. A stopped workflow resumes from its run id and reuses finished agents.
-- Reading websites: the page-reading tool cannot reach most sites from this environment, but `curl` through the proxy reaches the allowed hosts (`trmnl.com`, `help.trmnl.com`, `community.adobe.com`, `gdevelop.io`, `wiki.gdevelop.io`, `dev.to`, `www.youtube.com`, `i.ytimg.com`, `huggingface.co`). Test with one command before sending a team (lesson l015).
-- YouTube watch pages ask for a login, so there are no transcripts from here.
-- OpenRouter's free models (`tools/openrouter_free.py`, fifty requests a day, public data only) have not been used yet. They are meant for cheap first-pass screening and blind-reader tests.
-- Clip studio: `products/story-clips/` (`python3 build.py episodes/<file>.json`; spec in `STUDIO_SPEC.md`). `models/`, `build/` and `.venvs/` are ignored by git.
-- The new hires Marlow (writer) and Tully (audience editor) are in the handbook but have no home on the island map, so their radio posts go out under existing names.
+## 7. If I were you tomorrow
+
+1. Get the draft plan to Reel and stay out of his way.
+2. Send him the second narration only when he asks for it.
+3. Start nothing else. When Good Boy has been watched, ask the shareholder one question: what next.
+
+Good luck. The dog is a good story.

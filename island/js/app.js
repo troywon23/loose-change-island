@@ -121,7 +121,8 @@
       box.appendChild(b);
     });
   }
-  function nameOf(id, raw) { return id === 'all' ? 'Everyone' : id ? STAFF[id].name : (str(raw, 30) || 'Someone'); }
+  function nameAt(id, n) { var s = STAFF[id]; return s && s.since && s.before && n && Number(n) < s.since ? s.before : s.name; }
+  function nameOf(id, raw, n) { return id === 'all' ? 'Everyone' : id ? nameAt(id, n) : (str(raw, 30) || 'Someone'); }
   function renderFeed() {
     var feed = $('#feed'), pane = $('#pane-radio'), atEnd = pane.scrollHeight - pane.scrollTop - pane.clientHeight < 80, lastDay = '';
     feed.textContent = ''; rowById = {};
@@ -139,9 +140,9 @@
     shown.forEach(function (m) {
       var dk = dayKey(m.n); if (dk !== lastDay) { lastDay = dk; feed.appendChild(el('li', { class: 'day', text: dayLabel(m.n) })); }
       var f = who(m.from), t = who(m.to), head = el('div', { class: 'msg-head' });
-      var fb = el('b', { text: nameOf(f, m.from) }); if (f && STAFF[f]) fb.style.color = 'color-mix(in srgb, ' + STAFF[f].color + ' 70%, var(--ink))';
+      var fb = el('b', { text: nameOf(f, m.from, m.n) }); if (f && STAFF[f]) fb.style.color = 'color-mix(in srgb, ' + STAFF[f].color + ' 70%, var(--ink))';
       head.appendChild(fb);
-      if (t || m.to) { head.appendChild(el('span', { class: 'arrow', text: '→' })); head.appendChild(el('b', { text: nameOf(t, m.to) })); }
+      if (t || m.to) { head.appendChild(el('span', { class: 'arrow', text: '→' })); head.appendChild(el('b', { text: nameOf(t, m.to, m.n) })); }
       head.appendChild(el('span', { class: 'kind', 'data-k': m.kind, text: KIND[m.kind] || str(m.kind, 14) }));
       head.appendChild(el('time', { datetime: new Date(m.n).toISOString(), title: new Date(m.n).toLocaleString(), text: clock(m.n) }));
       var li = el('li', { class: 'msg', tabIndex: 0, role: 'button', 'aria-label': 'Replay this message on the island' }, f && STAFF[f] ? World.portrait(f, 34) : el('canvas'), el('div', { class: 'msg-body' }, head, el('p', { text: m.text })));
@@ -296,7 +297,7 @@
       pane.appendChild(d);
     });
     pane.appendChild(el('h3', { text: 'Idea pipeline' }));
-    pane.appendChild(el('p', { class: 'empty', text: 'Clover pitches, Juno criticises, Odessa decides. Your ideas get the same treatment as anyone’s.' }));
+    pane.appendChild(el('p', { class: 'empty', text: 'Clover pitches, Juno criticises, the CEO decides. Your ideas get the same treatment as anyone’s.' }));
     var ILAB = { seed: ['Seed', ''], pitched: ['Pitched', 'waiting'], debating: ['In council', 'waiting'], testing: ['Testing', 'working'], accepted: ['Accepted', 'working'], parked: ['Parked', ''], declined: ['Declined', 'blocked'] };
     S.ideas.forEach(function (it) {
       var lab = ILAB[it.status] || ILAB.seed, src = who(it.source), d = el('div', { class: 'prod idea' }, el('b', { text: str(it.title, 120) }), ' ', el('span', { class: 'status', 'data-s': lab[1], text: lab[0] }));
@@ -343,7 +344,7 @@
     if (!S.decisions.length) pane.appendChild(el('p', { class: 'empty', text: 'No decisions recorded yet.' }));
     S.decisions.forEach(function (d) {
       var st = str(d.status, 20) || 'open', box = el('div', { class: 'prod' }, el('b', { text: str(d.title, 160) }), ' ', el('span', { class: 'status', 'data-s': st === 'worked' ? 'working' : st === 'failed' ? 'blocked' : st === 'open' ? 'waiting' : '', text: st }));
-      box.appendChild(el('p', { text: dayLabel(d.n) + (d.by ? ' · decided by ' + (STAFF[who(d.by)] ? STAFF[who(d.by)].name : str(d.by, 30)) : '') }));
+      box.appendChild(el('p', { text: dayLabel(d.n) + (d.by ? ' · decided by ' + (STAFF[who(d.by)] ? nameAt(who(d.by), d.n) : str(d.by, 30)) : '') }));
       [['Why', d.why], ['Instead of', d.alternatives], ['We expect', d.expected], ['We will check', d.review], ['What happened', d.result]].forEach(function (r) { if (r[1]) { var p = el('p', { class: 'kv' }); p.appendChild(el('b', { text: r[0] + ': ' })); p.appendChild(document.createTextNode(str(r[1], 900))); box.appendChild(p); } });
       pane.appendChild(box);
     });
@@ -391,7 +392,7 @@
     });
     pane.appendChild(el('h3', { text: 'Leave a note for the CEO' }));
     if (locked) { pane.appendChild(el('p', { class: 'empty', text: 'Notes can be sent by the owner once the records are connected.' })); return; }
-    var note = el('textarea', { id: 'ownerNote', placeholder: 'Ideas, feedback, a change of direction… Odessa reads this at the start of the next work cycle.', 'aria-label': 'Note for the CEO' }), nmsg = el('span', { class: 'formmsg', role: 'status' }), nbtn = el('button', { type: 'button', class: 'btn', text: 'Send to the lighthouse' });
+    var note = el('textarea', { id: 'ownerNote', placeholder: 'Ideas, feedback, a change of direction… The CEO reads this at the start of the next work cycle.', 'aria-label': 'Note for the CEO' }), nmsg = el('span', { class: 'formmsg', role: 'status' }), nbtn = el('button', { type: 'button', class: 'btn', text: 'Send to the lighthouse' });
     if (keep.ownerNote) note.value = keep.ownerNote;
     nbtn.addEventListener('click', function () {
       var text = note.value.trim(); if (!text) { nmsg.dataset.t = 'bad'; nmsg.textContent = 'Write a note first.'; return; }
@@ -611,7 +612,7 @@
     var items = [], t = S.town && typeof S.town === 'object' ? S.town : {}, names = {};
     (Array.isArray(t.catalogue) ? t.catalogue : []).forEach(function (x) { if (x && x.id) names[str(x.id, 60)] = str(x.name, 80); });
     // At most two radio posts, so the other records get a line too.
-    S.msgs.slice(-2).forEach(function (m) { items.push({ n: m.n, k: 'Radio', tab: 'radio', text: nameOf(who(m.from), m.from) + ': ' + m.text }); });
+    S.msgs.slice(-2).forEach(function (m) { items.push({ n: m.n, k: 'Radio', tab: 'radio', text: nameOf(who(m.from), m.from, m.n) + ': ' + m.text }); });
     S.tasks.forEach(function (x) { var n = Number(x.doneAt) || Date.parse(x.doneAt) || Number(x.n) || 0; if (x.status === 'done' && n > 1e12) items.push({ n: n, k: 'Done', tab: 'honesty', text: nameOnly(x.owner) + ' finished: ' + str(x.title, 160) }); });
     S.decisions.forEach(function (d) { if (d.n > 1e12) items.push({ n: d.n, k: 'Decision', tab: 'archive', text: str(d.title, 160) }); });
     (Array.isArray(t.log) ? t.log : []).forEach(function (x) { if (x && x.kind === 'buy' && Number(x.n) > 1e12) items.push({ n: Number(x.n), k: 'Shop, play money', tab: 'town', text: nameOnly(x.who) + ' bought ' + (names[str(x.item, 60)] || str(x.item, 60) || 'something') + ' for ' + shells(Math.abs(Number(x.amount) || 0)) }); });
