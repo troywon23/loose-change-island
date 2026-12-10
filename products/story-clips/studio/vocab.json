@@ -1,0 +1,115 @@
+{
+  "_about": "The studio's shared vocabulary and palette. One source for Python (studio/episode.py) and for the renderer (render.js injects this file as window.STUDIO_VOCAB). Owner: architect. 'core' lists are the names every episode may rely on: the owning track MUST implement all of them. Packs and episode assets files may add names to the open kinds (set, prop, hair, accessory, costume, effect); the validator finds those by scanning the .js files. See STUDIO_SPEC.md sections 5 and 7.",
+  "version": 1,
+
+  "ai_tag": ["intro", "always", "off"],
+  "age": {"child": {"height": 74, "head": 34}, "teen": {"height": 88, "head": 38}, "adult": {"height": 100, "head": 42}, "elder": {"height": 94, "head": 40}},
+  "time": ["day", "dusk", "night"],
+  "tint": ["none", "warm", "cold", "sad", "danger", "dream", "flashback"],
+
+  "framing": {
+    "ecu":    {"head": 0.56, "head_min": 0.50, "head_max": 0.62, "eyes_y": 0.30, "note": "extreme close-up: eyes and mouth; the top of the hair may leave the frame"},
+    "cu":     {"head": 0.40, "head_min": 0.33, "head_max": 0.50, "eyes_y": 0.33, "note": "close-up: head and shoulders"},
+    "medium": {"head": 0.21, "head_min": 0.17, "head_max": 0.26, "eyes_y": 0.27, "note": "one to three figures, whole body or cut at the knees"},
+    "wide":   {"head": 0.10, "head_min": 0.07, "head_max": 0.13, "eyes_y": 0.40, "note": "establishing shot: the place and where everyone stands"},
+    "ots":    {"head": 0.30, "head_min": 0.26, "head_max": 0.36, "eyes_y": 0.32, "note": "over the shoulder: the 'over' character is a dark back-of-head shape in a bottom corner"},
+    "insert": {"head": 0.0,  "head_min": 0.0,  "head_max": 0.0,  "eyes_y": 0.38, "note": "prop insert: the prop fills up to 78% of the usable width, its text is the picture"}
+  },
+  "framing_alias": {"extreme_close_up": "ecu", "close_up": "cu", "closeup": "cu", "close": "cu", "med": "medium", "mid": "medium", "over_shoulder": "ots", "prop": "insert", "prop_insert": "insert"},
+  "move": ["drift", "static", "push", "pull", "pan_left", "pan_right", "shake", "snap"],
+  "move_alias": {"push_in": "push", "pull_out": "pull", "pan": "pan_right", "zoom": "snap", "still": "static"},
+  "transition": ["cut", "fade", "dip_black", "flash", "whip_left", "whip_right"],
+  "cap": ["auto", "low", "off"],
+
+  "expr": ["neutral", "happy", "grin", "laugh", "smug", "love", "proud", "determined", "thinking", "suspicious", "worried", "scared", "shock", "sad", "teary", "cry", "angry", "rage", "shout", "embarrassed", "disgust", "tired", "relieved", "blank", "wink", "asleep"],
+  "expr_alias": {"smile": "happy", "surprised": "shock", "shocked": "shock", "afraid": "scared", "fear": "scared", "mad": "angry", "furious": "rage", "crying": "cry", "nervous": "worried", "confused": "thinking", "sleepy": "tired", "deadpan": "blank", "yell": "shout", "upset": "sad"},
+  "expr_mod": ["tears", "sweat", "blush", "sparkle", "gloom", "vein", "pale"],
+
+  "pose": ["stand", "hold", "arms_up", "arms_crossed", "hands_hips", "point", "wave", "shrug", "facepalm", "hands_face", "think", "fists", "reach", "hug", "sit", "kneel", "lie", "cower", "run"],
+  "action": ["walk_in", "walk_out", "run_in", "run_out", "pop_in", "jump", "bounce", "shake", "freeze", "nod", "shake_head", "turn_away", "turn_to", "lean_in", "slump", "fall", "spin"],
+  "position": {"far_left": -75, "left": -28, "center": 0, "right": 28, "far_right": 75},
+  "position_alias": {"centre": "center", "middle": "center"},
+  "face": ["left", "right", "front", "back"],
+  "face_token": {"faces_left": "left", "faces_right": "right", "front": "front", "back_view": "back"},
+  "depth": ["near", "mid", "far"],
+  "flags": ["talk"],
+
+  "prop_slot": ["floor", "wall", "table", "sky", "held"],
+  "overlay": {
+    "label":   {"max_chars": 18, "note": "a small card floating over a head or a prop: needs 'on'"},
+    "words":   {"max_chars": 28, "styles": ["title", "stamp", "shout", "whisper"], "note": "big on-screen words"},
+    "counter": {"note": "counts from a to b during the overlay's time; optional prefix, suffix, decimals"},
+    "meter":   {"note": "a bar that moves from a to b (each 0..1) with an optional label"}
+  },
+
+  "set": {"core": ["void", "bedroom", "kitchen", "living_room", "front_door", "classroom", "school_hall", "cafeteria", "office", "street", "park", "shop"]},
+  "prop": {"core": {
+    "note":      {"text": 40,  "states": [],                 "slot": "held"},
+    "paper":     {"text": 90,  "states": [],                 "slot": "held"},
+    "letter":    {"text": 60,  "states": ["closed", "open"], "slot": "held"},
+    "sign":      {"text": 28,  "states": [],                 "slot": "floor"},
+    "poster":    {"text": 36,  "states": [],                 "slot": "wall"},
+    "banner":    {"text": 30,  "states": [],                 "slot": "wall"},
+    "phone":     {"text": 48,  "states": ["on", "off", "buzz"], "slot": "held"},
+    "laptop":    {"text": 60,  "states": ["open", "closed"], "slot": "table"},
+    "book":      {"text": 20,  "states": ["closed", "open"], "slot": "held"},
+    "box":       {"text": 16,  "states": ["closed", "open"], "slot": "floor"},
+    "gift":      {"text": 0,   "states": ["closed", "open"], "slot": "floor"},
+    "backpack":  {"text": 0,   "states": [],                 "slot": "floor"},
+    "key":       {"text": 0,   "states": [],                 "slot": "held"},
+    "coin":      {"text": 4,   "states": [],                 "slot": "held"},
+    "cash":      {"text": 8,   "states": [],                 "slot": "held"},
+    "clock":     {"text": 5,   "states": [],                 "slot": "wall"},
+    "calendar":  {"text": 14,  "states": [],                 "slot": "wall"},
+    "door":      {"text": 14,  "states": ["closed", "open"], "slot": "floor"},
+    "table":     {"text": 0,   "states": [],                 "slot": "floor"},
+    "chair":     {"text": 0,   "states": [],                 "slot": "floor"},
+    "cup":       {"text": 8,   "states": [],                 "slot": "table"},
+    "plate":     {"text": 0,   "states": ["empty", "full"],  "slot": "table"},
+    "ball":      {"text": 0,   "states": [],                 "slot": "floor"},
+    "trophy":    {"text": 12,  "states": [],                 "slot": "held"},
+    "lamp":      {"text": 0,   "states": ["on", "off"],      "slot": "table"},
+    "vending_machine": {"text": 14, "states": ["on", "off", "broken"], "slot": "floor"}
+  }},
+  "hair": {"core": ["short", "crop", "side_part", "spiky", "curly", "afro", "bob", "long", "ponytail", "pigtails", "bun", "bald"]},
+  "accessory": {"core": ["glasses", "cap", "beanie", "bow", "headband", "scarf", "tie", "headphones", "backpack", "crown", "mustache", "beard"]},
+  "costume": {"core": ["tee", "hoodie", "shirt", "dress", "suit", "apron", "uniform", "pajamas", "coat", "overalls"]},
+  "effect": {"core": ["flash", "glow", "rain", "confetti", "darken", "spotlight", "speed_lines", "snow", "sparkles", "vignette"]},
+
+  "mood": ["playful", "mystery", "tense", "sad", "warm", "triumph", "sneaky", "calm", "none"],
+  "cue": ["lift", "drop_out", "resume", "sting", "build", "end"],
+  "cue_alias": {"drop": "drop_out", "dropout": "drop_out", "out": "drop_out", "back": "resume", "hit": "sting", "riser": "build", "finish": "end"},
+  "sfx": {"core": ["whoosh", "swish", "pop", "ding", "sparkle", "hit", "thud", "knock", "click", "tick", "buzz", "bell", "cash", "riser"]},
+
+  "palette": {
+    "ink": "#16243F",
+    "navy": "#24365C",
+    "cream": "#FFF8EA",
+    "white": "#FFFFFF",
+    "teal": "#2F9C95", "teal_light": "#8FD0C8", "teal_dark": "#1F6F6B",
+    "sand": "#EAD7A9", "sand_light": "#F6EBCD", "sand_dark": "#CDB57E",
+    "coral": "#EE6C5B", "coral_light": "#F7A99C", "coral_dark": "#C24B3D",
+    "gold": "#F5B83D", "gold_light": "#FAD98A", "gold_dark": "#C98F1F",
+    "sky": "#BFE3E6", "leaf": "#7DB87A", "leaf_dark": "#4F8F5B",
+    "wood": "#B98A5E", "wood_dark": "#8A6140", "brick": "#C9806B",
+    "plum": "#7A5C8E", "rose": "#E9A0B4",
+    "grey": "#9AA5B1", "grey_light": "#D5DBE1", "grey_dark": "#5E6B7A"
+  },
+  "skin": {"pale": "#F9DCC4", "light": "#F1C7A3", "tan": "#DDA77B", "olive": "#C68E5E", "brown": "#9A6841", "deep": "#6B4429"},
+  "hair_color": {"black": "#2A2A35", "brown": "#5A3A28", "chestnut": "#7B4B2A", "auburn": "#9C4A2F", "ginger": "#D9742B", "blonde": "#E9C46A", "grey": "#A9AEB6", "white": "#EDEDED", "blue": "#3E7CB1", "pink": "#E58FB0"},
+  "caption": {"fill": "#FFFFFF", "key": "#FFC83D", "outline": "#16243F", "font": "Inter Display", "weight": 900, "size": 104, "min_size": 72, "outline_px": 16, "max_width": 820, "center_x": 508, "center_y": 0.64, "low_y": 0.72},
+  "safe": {"top": 0.10, "bottom": 0.20, "right": 0.12, "axis_x": 0.47, "face_box": [0.05, 0.10, 0.88, 0.58], "caption_band": [0.59, 0.70]},
+  "ai_tag_box": {"x": 48, "y": 204, "h": 46, "text": "Made with AI", "font_px": 24, "intro_frames": 90, "fade_frames": 10},
+  "grade": {
+    "day":   {"multiply": null, "amount": 0},
+    "dusk":  {"multiply": "#FFC9A0", "amount": 0.35},
+    "night": {"multiply": "#5A6FB0", "amount": 0.55},
+    "back_wash": 0.18, "mid_wash": 0.10, "front_wash": 0.0
+  },
+
+  "limits": {
+    "words_min": 420, "words_max": 500, "shots_min": 60, "shots_max": 90,
+    "shot_min_s": 0.40, "shot_long_s": 3.2, "shot_max_s": 4.5,
+    "clip_max_s": 179.0, "cut_lead_s": 0.067, "lead_s": 0.2, "tail_s": 1.2
+  }
+}

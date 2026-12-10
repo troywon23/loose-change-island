@@ -1,96 +1,102 @@
 #!/usr/bin/env python3
-"""Rebuild a story clip:  python3 build.py episodes/episode-001.json
-Steps: fetch voice if missing -> synthesise phrase by phrase -> timings -> render frames
-(Chromium via render.js) -> encode 1080x1920 30fps H.264/AAC mp4 in out/."""
-import json, os, re, subprocess, sys, urllib.request, wave, array
+"""One command to build an episode. Owner: integration. The contract is STUDIO_SPEC.md section 6.6.
+
+    python3 build.py episodes/<id>.json                 everything -> out/<id>.mp4, then the quality checks
+    python3 build.py --validate   episodes/<id>.json    check the episode file only (no audio, no rendering)
+    python3 build.py --storyboard episodes/<id>.json    one still per shot on numbered contact sheets, no audio needed
+    python3 build.py --draft      episodes/<id>.json    half resolution, fast -> out/<id>.draft.mp4
+    options: --force (ignore what is already built)  --workers N  --no-qa
+
+SKELETON written by the studio architect on 2026-12-10. What works today: --validate, and the planning step of
+the others. The remaining steps are the exact command lines of the spec; each one stops with the name of its owner
+until that module is built. Integration owns this file from here and may rewrite it, as long as the four commands
+above keep their meaning. The old one-file pipeline is in legacy/build.py.
+"""
+import json, os, subprocess, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-HF = "https://huggingface.co/rhasspy/piper-voices/resolve/main/"
-# voice name -> path in the rhasspy/piper-voices repo
-VOICE_DIR = {"en_GB-cori-high": "en/en_GB/cori/high"}
-FPS, TAIL, LEAD = 30, 1.0, 0.2
+sys.path.insert(0, HERE)
+from studio import episode as E          # noqa: E402
+from studio import FPS, OUT, build_dir   # noqa: E402
+
+BUDGET_S = {"full": 25 * 60, "draft": 8 * 60, "storyboard": 2 * 60}     # STUDIO_SPEC.md section 8
 
 
-def fetch_voice(name):
-    vdir = os.path.join(HERE, "voices"); os.makedirs(vdir, exist_ok=True)
-    for f in (name + ".onnx", name + ".onnx.json", "MODEL_CARD"):
-        dest = os.path.join(vdir, f)
-        if not os.path.exists(dest):
-            print("downloading", f)
-            urllib.request.urlretrieve(HF + VOICE_DIR[name] + "/" + f, dest)
-    return os.path.join(vdir, name + ".onnx")
+class Stop(Exception):
+    pass
 
 
-def synth(model, text, path):
-    subprocess.run([sys.executable, "-m", "piper", "-m", model, "-f", path, "--length-scale", "0.94"],
-                   input=text.encode(), check=True, stderr=subprocess.DEVNULL)
+def run(step, owner, cmd, must_write=()):
+    """Run one module exactly as the spec writes its command line; stop with the owner's name if it is not there yet."""
+    t = time.time()
+    print("== %s: %s" % (step, " ".join(os.path.relpath(c, HERE) if c.startswith(HERE + os.sep) else os.path.basename(c) if os.path.isabs(c) else c for c in cmd)), flush=True)
+    r = subprocess.run(cmd, cwd=HERE)
+    if r.returncode != 0: raise Stop("step '%s' failed (exit %d). Owner: %s." % (step, r.returncode, owner))
+    missing = [os.path.relpath(f, HERE) for f in must_write if not os.path.exists(f)]
+    if missing: raise Stop("step '%s' ran but did not write %s. It is probably not built yet. Owner: %s." % (step, ", ".join(missing), owner))
+    return round(time.time() - t, 1)
 
 
-def read_wav(path):
-    with wave.open(path) as w:
-        return w.getframerate(), w.readframes(w.getnframes())
+def main(argv):
+    flags = [a for a in argv if a.startswith("--")]; args = [a for a in argv if not a.startswith("--")]
+    opts = {"--validate", "--storyboard", "--draft", "--force", "--no-qa", "--workers"}
+    workers = "4"
+    if "--workers" in argv: workers = argv[argv.index("--workers") + 1]; args = [a for a in args if a != workers]
+    if len(args) != 1 or any(f not in opts for f in flags):
+        print(__doc__); return 2
+    path = args[0]; mode = "storyboard" if "--storyboard" in flags else "draft" if "--draft" in flags else "full"
+    if "--validate" in flags: return E.main(["validate", path])
 
-
-def chunks(words):
-    """Caption groups of 2-4 words: break at punctuation, then split long runs evenly."""
-    segs, cur = [], []
-    for w in words:
-        cur.append(w)
-        if re.search(r"[.:?!,]$", w): segs.append(cur); cur = []
-    if cur: segs.append(cur)
-    out = []
-    for seg in segs:   # merge 1-word segments into a neighbour
-        if out and (len(seg) == 1 or len(out[-1]) == 1) and len(out[-1]) + len(seg) <= 4: out[-1] += seg
-        else: out.append(seg)
-    res = []
-    for seg in out:
-        k = -(-len(seg) // 4); base, extra, i = len(seg) // k, len(seg) % k, 0
-        for j in range(k):
-            n = base + (1 if j < extra else 0); res.append(seg[i:i + n]); i += n
-    return res
-
-
-def main(ep_path):
-    ep = json.load(open(ep_path))
-    work = os.path.join(HERE, "build", ep["id"]); os.makedirs(work, exist_ok=True)
-    os.makedirs(os.path.join(HERE, "out"), exist_ok=True)
-    model = fetch_voice(ep["voice"])
-    rate, pcm, t, phrases = None, bytearray(), LEAD, []
-    def silence(sec): return b"\0\0" * int(rate * sec)
-    for i, p in enumerate(ep["phrases"]):
-        wav = os.path.join(work, "p%02d.wav" % i)
-        synth(model, p["text"], wav)
-        r, data = read_wav(wav)
-        if rate is None:
-            rate = r; pcm += silence(LEAD)
-        dur = len(data) / 2 / rate
-        # caption chunks: time shared out by character weight within the phrase's exact audio span
-        words = p.get("caption", p["text"]).split()
-        groups = chunks(words)
-        wts = [sum(len(w) + 2 for w in g) for g in groups]
-        tot, acc, caps = float(sum(wts)), 0.0, []
-        for g, wt in zip(groups, wts):
-            caps.append({"text": " ".join(g), "start": t + dur * acc / tot, "end": t + dur * (acc + wt) / tot})
-            acc += wt
-        phrases.append({**p, "start": t, "end": t + dur, "caps": caps})
-        pcm += data
-        gap = ep.get("gap", 0.28) * (1.6 if re.search(r"[.?!]$", p["text"]) else 1)
-        pcm += silence(gap); t += dur + gap
-    total = t + TAIL
-    pcm += silence(TAIL)
-    wavout = os.path.join(work, "narration.wav")
-    with wave.open(wavout, "wb") as w:
-        w.setnchannels(1); w.setsampwidth(2); w.setframerate(rate); w.writeframes(bytes(pcm))
-    words = sum(len(p["text"].split()) for p in phrases)
-    print("spoken words: %d, narration+tail: %.2fs" % (words, total))
-    tl = {"series": ep["series"], "episode": ep["episode"], "total": total, "fps": FPS, "phrases": phrases}
-    json.dump(tl, open(os.path.join(work, "timeline.json"), "w"), indent=1)
-    with open(os.path.join(HERE, "out", ep["id"] + ".script.txt"), "w") as f:
-        f.write("\n".join(p["text"] for p in ep["phrases"]) + "\n")
-    out = os.path.join(HERE, "out", ep["id"] + ".mp4")
-    subprocess.run(["node", os.path.join(HERE, "render.js"), os.path.join(work, "timeline.json"), wavout, out], check=True)
-    print("wrote", out)
+    t_start = time.time(); times = {}
+    try:
+        ep = E.load(path)
+    except E.EpisodeError:
+        return E.main(["validate", path])                       # prints every error with its shot and field
+    eid = ep["id"]; B = build_dir(eid); os.makedirs(OUT, exist_ok=True)
+    py, node = sys.executable, "node"
+    render_js = os.path.join(HERE, "studio", "render", "render.js")
+    force = ["--force"] if "--force" in flags else []
+    try:
+        if mode == "storyboard":
+            real = os.path.exists(os.path.join(B, "words.json"))
+            try: pl, plan_path = E.make_plan(path, dry=not real)
+            except E.EpisodeError as e:
+                if not real: raise
+                print("the voice timing in build/%s/ is out of date (%s): using estimated timing" % (eid, str(e).split("\n")[0])); pl, plan_path = E.make_plan(path, dry=True)
+            sb = os.path.join(B, "storyboard"); stills = os.path.join(sb, "stills")
+            if not os.path.exists(render_js): raise Stop("the renderer is not built yet (studio/render/render.js). Owner: render track. The plan is ready: %s" % os.path.relpath(plan_path, HERE))
+            times["stills"] = run("stills", "render track", [node, render_js, "--plan", plan_path, "--stills", stills])
+            times["sheets"] = run("sheets", "integration", [py, "-m", "studio.qa", "sheets", "--plan", plan_path, "--stills", stills, "--out", sb], [os.path.join(sb, "sheet-01.png")])
+            print("storyboard: %s/sheet-NN.png (%d shots, timing: %s). LOOK at every sheet." % (os.path.relpath(sb, HERE), len(pl["shots"]), pl["timing"]))
+        else:
+            plan_path = os.path.join(B, "plan.json"); final = os.path.join(OUT, eid + (".draft.mp4" if mode == "draft" else ".mp4"))
+            video = os.path.join(B, "video.draft.mp4" if mode == "draft" else "video.mp4")
+            times["voice"] = run("voice", "voice track", [py, "-m", "studio.voice", path] + force, [os.path.join(B, f) for f in ("narration.wav", "sentences.json", "words.json")])
+            t = time.time(); pl, plan_path = E.make_plan(path); times["plan"] = round(time.time() - t, 1)
+            for w in pl["warnings"]: print(w)
+            times["music"] = run("music", "music track", [py, "-m", "studio.music", plan_path] + force, [os.path.join(B, "music.wav")])
+            times["sfx"] = run("sfx", "music track", [py, "-m", "studio.sfx", plan_path] + force, [os.path.join(B, "sfx.wav")])
+            times["mix"] = run("mix", "music track", [py, "-m", "studio.mix", plan_path] + force, [os.path.join(B, "mix.wav"), os.path.join(B, "mix.json")])
+            if not os.path.exists(render_js): raise Stop("the renderer is not built yet (studio/render/render.js). Owner: render track.")
+            times["render"] = run("render", "render track", [node, render_js, "--plan", plan_path, "--out", video, "--workers", workers] + (["--scale", "0.5", "--step", "2"] if mode == "draft" else []) + force, [video])
+            times["mux"] = run("mux", "integration", ["ffmpeg", "-y", "-v", "error", "-i", video, "-i", os.path.join(B, "mix.wav"), "-map", "0:v:0", "-map", "1:a:0",
+                                                      "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2", "-t", "%.6f" % (pl["frames"] / FPS), "-movflags", "+faststart", final], [final])
+            if "--no-qa" not in flags:
+                times["qa"] = run("qa", "integration", [py, "-m", "studio.qa", "check", final, "--plan", plan_path] + (["--draft"] if mode == "draft" else []))
+            print("wrote %s" % os.path.relpath(final, HERE))
+    except Stop as e:
+        print("STOPPED: %s" % e); return 3
+    except E.EpisodeError as e:
+        for p in e.problems: print(p)
+        return 1
+    finally:
+        total = round(time.time() - t_start, 1)
+        if times:
+            with open(os.path.join(B, "build_report.json"), "w") as f:
+                json.dump({"episode": eid, "mode": mode, "seconds": times, "total_seconds": total, "budget_seconds": BUDGET_S[mode], "within_budget": total <= BUDGET_S[mode]}, f, indent=1)
+            print("time: %s = %.0f s (budget %d s)" % (", ".join("%s %.0f" % kv for kv in times.items()), total, BUDGET_S[mode]))
+    return 0
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "episodes", "episode-001.json"))
+    sys.exit(main(sys.argv[1:]))

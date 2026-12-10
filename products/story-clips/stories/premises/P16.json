@@ -1,0 +1,23 @@
+{
+ "title": "The Power Bank",
+ "hook": "I found a power bank that could recharge anything, even people.",
+ "one_picture": "Hospital room. Sam, thirteen, scared but determined, holds a small grey power bank labelled \"CHARGES ANYTHING\" with one green bar lit out of four. Its cable is clipped to the finger of a very old man asleep in the bed. Over the old man's head floats a phone-style battery icon reading \"4%\".",
+ "narrator": "Sam, thirteen. Lives with Mom and Biscuit, a fifteen-year-old dog who can no longer climb the stairs. Grandpa has been in a hospital bed for seven months. Sam wants the things he loves to stop running down.",
+ "stakes": "Years of life. Every charge gives ten perfect days and takes everything that was left. The last bar decides how Grandpa's life ends, and whether Mom ever knows there was a choice.",
+ "escalation": [
+  "Bar one: Sam's cracked phone, stuck at one percent. He plugs it in. One hundred percent, and it stays at one hundred for days. Planted clue: the power bank has no socket to refill itself, and Sam never asks where the power comes from.",
+  "Bar two: Mom's van, nineteen years old, dead in the drive on the morning of a job worth eighteen hundred dollars. Cable on the bumper. It starts like new and she comes home with the money.",
+  "Bar three: Biscuit. The vet has said he has about a year left, a slow one. Cable on the collar. Biscuit takes the stairs three at a time, runs on the beach, steals a whole sandwich.",
+  "Day eleven: the phone goes black and never switches on again. Day thirteen: the van's engine stops for good; the mechanic says it is as if it used up everything it had. Sam counts on the calendar: Biscuit has two days.",
+  "Sam skips school for both days. On day ten Biscuit lies down on Sam's bed and does not get up. Shot: the empty dog bed with the collar on it. \"The vet gave him one slow year. I gave him ten fast days.\" One bar left."
+ ],
+ "complication": "The power bank adds nothing. It spends whatever life a thing has left all at once: ten perfect days, then nothing, and the count cannot be stopped once it starts. Sam learns this while the dog he charged is already on day eight.",
+ "no_return": "On one of Grandpa's clear days Sam confesses everything. Grandpa is eighty-four; the doctors say six months, mostly asleep. Grandpa: \"Ten days like the dog had? Plug me in.\" Sam: \"Mom wants the six months.\" Grandpa: \"They are not her six months.\" Sam clips the cable to Grandpa's finger. The last bar goes dark. He tells nobody.",
+ "turn": "What looked like a gift is a trade, length for brightness, and the person who wants the last bar most is the one it will end. For the first time Sam uses it knowing exactly what it costs, and he is the one who decides. Fair because of the early clues: no refill socket, a phone that never drops below one hundred, and the same ten days three times over.",
+ "ending": "Final shots. Day one: Grandpa walks out of the hospital in his slippers, clipboard reading \"DISCHARGED\". Day four: the two of them fishing. Day seven: Grandpa beats Sam at arm wrestling. Day nine: Grandpa dances with Mom in the kitchen; she is laughing and crying. Day ten: he says goodnight. Next shot: his armchair, empty, his cap on the seat. Mom at the kitchen table, sad: \"He was getting better. What went wrong?\" Sam's hand in his pocket closes around the dead power bank, four dark bars. Last lines of narration: \"Six slow months, or ten days like that. He picked. I held the cable. I still have not told my mom there was a choice.\"",
+ "question_left": "Whose choice was it: Grandpa's, Mom's, or a thirteen-year-old's? Ten bright days or six dim months, which would you take, and which would you give? Does Mom have a right to know, and would telling her help her or only hurt her?",
+ "closest_known": "Achilles' choice (a short bright life or a long quiet one); the film Awakenings (patients wake for a short time, then fade); the Grimm tale Godfather Death (a life as a candle that burns down). One quick web search for a charger, old dog and grandfather story found no match; that is one search, not proof.",
+ "difference": "None of those has a child holding the switch. Ours is about consent and secrecy inside one family: a dog that could not be asked, an old man who asks, a mother who is never asked. No villain, no trick, no undo; the rule is learned mid-story and the last use is made with open eyes. Sensitivity flag: it touches end-of-life choice. Keep Grandpa's request calm, the ten days joyful, and all medical detail off screen.",
+ "lens": "object",
+ "id": "P16"
+}

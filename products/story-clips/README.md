@@ -1,37 +1,28 @@
 # Story clips
 
-Makes a 1080x1920, 30 fps, H.264 + AAC short story video from an episode file.
+Original narrated story videos for YouTube Shorts and TikTok: upright 1080x1920, 30 fps, H.264 + AAC, a little
+under three minutes, in our own "paper people" look.
 
-    pip install piper-tts      # once
-    python3 build.py episodes/episode-001.json     # writes out/episode-001.mp4 (about 6 minutes)
+**Everything about how this folder works is in [`STUDIO_SPEC.md`](STUDIO_SPEC.md).** It is the contract between
+the people who build the studio: the folder layout, who owns which file, the episode file format, each module's
+command line and file formats, the renderer's plug-in rules and the quality checks.
 
-Needs `ffmpeg` and Node with `playwright` (preinstalled Chromium).
-The voice model is downloaded on first run into `voices/` (git-ignored) from huggingface.co.
+    python3 build.py --validate   episodes/_example.json    check an episode file (works today)
+    python3 build.py --storyboard episodes/<id>.json        one still per shot on contact sheets, no audio needed
+    python3 build.py --draft      episodes/<id>.json        half resolution, fast
+    python3 build.py              episodes/<id>.json        the finished clip: out/<id>.mp4
 
-## How it works
-1. `build.py` speaks each phrase separately with Piper, so every phrase's length is exact, and
-   joins them with short gaps. Captions (2 to 4 words) are timed inside each phrase's audio span,
-   sharing the time by letter count, so phrase starts and ends are exact and the word chunks
-   within a phrase are an estimate.
-2. `render.js` loads `render.html`, which runs the island's own `island/js/world.js` (read only),
-   steps it one frame at a time, pans and zooms over it, draws the graphics, captions and the
-   always-on "Made with AI" and series labels (`fx.js`), and pipes frames to ffmpeg.
+    python3 -m studio.episode words episodes/<id>.json      the words of every sentence, numbered (for anchors)
+    python3 -m studio.episode vocab episodes/<id>.json      every set, prop, expression, pose, sound ... you may use
 
-## Episode file (`episodes/*.json`)
-A list of `phrases`. Each has `text` (spoken, numbers spelled out), optional `caption`
-(what is shown, e.g. digits), `cam` (`at`: a staff id like `"ceo"` or a tile `[x, y]`, and
-`zoom`: `[start, end]`, 0.68 = whole island), optional `signs` (name tags to show), `fx`
-(`ledger`, `count`, `niche`, `test`, `test_blocked`, `cost`, `question`) and `act`
-(`walk`, `home`, `react`, `send` between staff ids). New graphics scenes go in `fx.js`.
-The plain script is also written to `out/<id>.script.txt`.
-Keep spoken words around 110 to 140 so the clip lands between 40 and 55 seconds.
+| Folder | What is in it |
+|---|---|
+| `episodes/` | one `<id>.json` per episode (start from `_example.json`), plus an optional `<id>.assets.js` |
+| `stories/` | the story team's work. Not part of the studio code |
+| `studio/` | the studio: voice, music, sound effects, mix, renderer, quality checks |
+| `out/` | finished `.mp4` files, voice auditions, quality reports |
+| `build/`, `models/`, `.venvs/` | scratch and downloads, never tracked |
+| `legacy/` | the first pipeline (island villagers seen from far away). Retired, kept for reference |
 
-## Voice and licence
-`en_GB-cori-high` (Piper, rhasspy/piper-voices). Its MODEL_CARD says the dataset is LibriVox
-recordings, licence: public domain, so no attribution is required. We still say so here:
-voice by the Piper project, trained on LibriVox public-domain recordings. Piper itself is MIT.
-(`en_US-ryan-high` was rejected: CC BY-NC-SA. `en_US-lessac-high` was rejected: licence not stated in the card.)
-
-## Fonts and art
-Inter (installed on the machine). All visuals are drawn in code; the island art is this
-company's own `island/` page.
+Nothing here is uploaded or posted by the code. Every model and tool in use is listed with its licence in
+section 10 of the spec.

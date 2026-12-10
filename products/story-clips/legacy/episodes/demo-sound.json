@@ -1,0 +1,211 @@
+{
+ "id": "demo-sound",
+ "series": "Technical demo",
+ "episode": 0,
+ "voice": "af_heart",
+ "speed": 0.92,
+ "twist_pause": 0.8,
+ "music": {
+  "mood": "mystery",
+  "tempo": 78,
+  "key": "D",
+  "seed": 5
+ },
+ "phrases": [
+  {
+   "text": "Midnight on the quiet pier, and the water was still. Rivet found a tiny brass key.",
+   "sfx": [
+    "whoosh",
+    [
+     "ding",
+     1.9
+    ]
+   ],
+   "scene": {
+    "place": "pier",
+    "time": "night",
+    "ground": "planks",
+    "speaker": "eng",
+    "cast": {
+     "eng": {
+      "at": [
+       -1.7,
+       0.3
+      ],
+      "face": "right"
+     },
+     "qa": {
+      "at": [
+       1.7,
+       0.2
+      ],
+      "face": "left"
+     }
+    },
+    "props": [
+     {
+      "id": "lantern",
+      "kind": "lantern",
+      "carry": "qa"
+     },
+     {
+      "id": "key",
+      "kind": "key",
+      "at": [
+       -0.3,
+       0.55
+      ],
+      "state": "glint"
+     },
+     {
+      "id": "boat",
+      "kind": "boat",
+      "at": [
+       2.5,
+       -0.9
+      ],
+      "scale": 0.55
+     }
+    ],
+    "bubbles": [
+     [
+      "eng",
+      "!",
+      "speech",
+      2.3
+     ]
+    ],
+    "beat": [
+     [
+      "jump",
+      "eng",
+      2.3
+     ]
+    ]
+   }
+  },
+  {
+   "text": "Juno raised her lantern. \"Does it fit anything?\"",
+   "scene": {
+    "speaker": "qa",
+    "move": "push",
+    "props": [
+     {
+      "id": "key",
+      "carry": "eng",
+      "state": "closed"
+     },
+     {
+      "id": "chest",
+      "kind": "chest",
+      "at": [
+       0.1,
+       0.85
+      ]
+     }
+    ],
+    "bubbles": [
+     [
+      "qa",
+      "?",
+      "speech",
+      1.4
+     ]
+    ],
+    "walk": {
+     "eng": [
+      -1.1,
+      0.35
+     ]
+    }
+   }
+  },
+  {
+   "text": "Rivet turned it, and the chest swung open!",
+   "twist": true,
+   "sfx": [
+    [
+     "sparkle",
+     1.6
+    ]
+   ],
+   "scene": {
+    "speaker": "eng",
+    "move": "push",
+    "walk": {
+     "eng": {
+      "to": [
+       -0.9,
+       0.25
+      ],
+      "delay": 0.1
+     }
+    },
+    "props": [
+     {
+      "id": "chest",
+      "flip": 1.7
+     }
+    ],
+    "beat": [
+     [
+      "jump",
+      "eng",
+      1.7
+     ],
+     [
+      "jump",
+      "qa",
+      1.8
+     ],
+     [
+      "shake",
+      "cam",
+      1.7
+     ]
+    ],
+    "bubbles": [
+     [
+      "qa",
+      "!",
+      "speech",
+      1.8
+     ]
+    ]
+   }
+  },
+  {
+   "text": "Inside lay a folded letter. It said, in neat handwriting: well done.",
+   "sfx": [
+    [
+     "ding",
+     1.5
+    ]
+   ],
+   "scene": {
+    "speaker": "qa",
+    "move": "pull",
+    "props": [
+     {
+      "id": "key",
+      "hide": true
+     },
+     {
+      "id": "letter",
+      "kind": "letter",
+      "carry": "eng",
+      "state": "open"
+     }
+    ],
+    "bubbles": [
+     {
+      "who": "qa",
+      "text": "Well done!",
+      "kind": "speech",
+      "t": 1.7
+     }
+    ]
+   }
+  }
+ ]
+}

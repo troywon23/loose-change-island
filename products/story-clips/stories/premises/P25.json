@@ -1,0 +1,22 @@
+{
+ "title": "The Free Pizza",
+ "hook": "Overnight, every pain in our house was split between us.",
+ "one_picture": "A living room on movie night. Pizza boxes are stacked by a door sign that reads \"FREE PIZZA. EVERYONE WELCOME\". Three kids on the sofa each rub their forehead, and a tiny \"1/44\" floats over each head. In the middle, a little girl in pyjamas is dancing and laughing. A boy by the door watches the kids, thinking.",
+ "narrator": "Ben, thirteen. His sister Posy is eight. He wants Posy to stop hurting.",
+ "stakes": "His sister's suffering, his family's health and jobs, and the trust of every kid who walks through his front door.",
+ "escalation": [
+  "I stub my toe on the stairs and feel only a quarter of it. In the kitchen Mom, Dad and Posy all say \"ow\" and grab the same foot. It only works under our roof. On the porch, a pain is all yours.",
+  "Dad brings his bad back inside. Split four ways, he can tie his own shoes for the first time in three years. Mom makes one house rule: you ask before you bring a pain inside.",
+  "Grandma visits: five people, one fifth each. Four cousins sleep over: nine people. I shut my finger in a drawer and barely feel it. More people, less pain.",
+  "Posy gets sick, the kind with a long name, and it hurts all day. In the hospital she carries all of it alone, so we bring her home and each take a quarter. Dad misses work. Mom stops sleeping. I fail two tests. Posy still hurts."
+ ],
+ "complication": "Word gets out and nobody will come inside. Grandma talks to Posy through the window from the porch. The mailman leaves parcels at the gate. My best friend Marcus says he has a game on Saturday. I ask eleven people and eleven say no. I cannot even blame them. A quarter of Posy's pain is a lot.",
+ "no_return": "I do the sum. With forty guests it is one forty-fourth each, about a small headache. And I have learned that nobody says yes when you ask. So I do not ask. I spend my two hundred dollars of bike money on pizza and tape flyers up at the school across town, where nobody knows about our house: \"MOVIE NIGHT. FREE PIZZA. FRIDAY, SIX O'CLOCK. EVERYONE WELCOME.\"",
+ "turn": "It works. Forty kids come. By half past six Posy is out of bed and dancing, and the guests rub their foreheads and blame the loud movie. Then Mom walks in. She sees the kids. She sees Posy. She looks at me for a long time. We expect the person who made the rule to stop it. She picks up the phone and orders ten more pizzas. The fair clue is her \"ask first\" rule from the first third.",
+ "ending": "Every Friday is now movie night at our house. Final shots: the front door with a painted sign, \"FREE PIZZA EVERY FRIDAY\"; a clipboard reading \"GUESTS: 60\"; Dad carrying in a bigger television; three kids leaving with a slice in one hand and the other hand on their forehead; Posy with her school bag on, waving and happy. Last lines of narration: \"Sixty kids come now. Each one goes home with a small headache. Posy goes to school on Monday. Nobody has ever asked why the pizza is free.\"",
+ "question_left": "Is it all right to give sixty people a small headache without asking, to spare one little girl a great pain? Would asking first make it right, and what if everyone then said no? Was Mom right to break her own rule?",
+ "closest_known": "Ursula Le Guin's \"The Ones Who Walk Away from Omelas\" (one child suffers so a whole city can be happy), the philosophy puzzle that weighs many tiny harms against one great harm, and Jo Walton's short story \"A Burden Shared\", in which a parent knowingly takes on a daughter's chronic pain.",
+ "difference": "It is Omelas turned inside out: instead of one person paying for everyone, sixty people who were never asked each pay a little so that one child pays nothing, and the story is told by the boy who built the arrangement. In \"A Burden Shared\" the pain is carried knowingly by a willing carer; here it lands on guests who think it is the loud movie, in exchange for pizza. The roof rule, the grandmother at the porch window and the mother quietly breaking her own \"ask first\" rule are our own, and the story ends with the party still running.",
+ "lens": "rule",
+ "id": "P25"
+}

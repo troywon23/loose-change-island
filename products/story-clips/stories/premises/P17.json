@@ -1,0 +1,23 @@
+{
+ "title": "The Label Maker",
+ "hook": "Whatever my label maker printed, everybody believed.",
+ "one_picture": "School hallway. Leo, thirteen, smug, with a white sticker on his forehead reading \"GENIUS\". A teacher and two classmates stare at him, amazed. In his hand is an old label maker whose little screen reads \"LETTERS LEFT: 9\".",
+ "narrator": "Leo, thirteen, average at everything. He found the label maker in a box marked \"DAD'S TOOLS\". Dad's chair at the kitchen table has been empty for a year and Mom has not laughed since. Leo wants to stop being nobody, and he wants the house to stop being so quiet.",
+ "stakes": "Grades, a bike, a team, a reputation, a fortune: anything people can be made to believe. The price is that the one who prints can never believe. The last three letters decide what his mother believes for the rest of her life.",
+ "escalation": [
+  "Screen starts at 31 letters; spaces are free. \"A PLUS\" (five letters) on a maths test marked forty-one percent. The teacher hands it back with a gold star and Mom puts it on the fridge. 26 left.",
+  "\"PAID\" (four) on the price tag of a three-hundred-dollar bike. The shopkeeper holds the door open for him. 22 left.",
+  "\"CAPTAIN\" (seven) on his shirt. The football team follows him onto the pitch. 15 left.",
+  "\"GENIUS\" (six) on his forehead. The school moves him up to a university maths class at thirteen. 9 left.",
+  "\"WINNER\" (six) on a two-dollar lottery ticket. The lottery office pays him fifty thousand dollars. 3 left."
+ ],
+ "complication": "The labels change what people believe, never what is true, and they never work on the one who printed them. The team loses nine-nil and carries its captain off the pitch anyway. The professor hands Leo the chalk; he writes nothing; the room applauds. He is the only person alive who knows he is a fraud, so none of the praise lands. Fifty thousand real dollars go into the bank, and Mom still eats in silence beside the empty chair.",
+ "no_return": "Three letters left. He spends a week on three-letter words: WIN, TOP, ACE. Then he looks at the chair. He prints D, A, D and presses the label onto the back of Dad's empty chair. Screen: \"LETTERS LEFT: 0\".",
+ "turn": "Every label so far was about Leo. The last one is not, and belief, the thing that made the labels worthless to him, is the one thing Mom needs. Mom walks in, stops, and smiles at the chair: \"There you are. You are late.\" Fair because of three clues in the first third: the box says DAD'S TOOLS, \"Dad's chair had been empty for a year\", and \"Everybody believed the labels. Everybody but me.\"",
+ "ending": "Final shots. Three plates on the table. Mom pouring a second coffee and laughing at something the chair did not say. Aunt Rosa visiting and kissing the air above the chair. Leo watching: to him it is a chair with a sticker on it. Night: Leo alone in the kitchen, eating the food off the third plate so it is empty by morning. Last lines of narration: \"Mom laughs every night now. She sets three plates. I eat the third when she is not looking. I am the only one at our table who knows it is a chair. I cannot tell her I miss him. She would only ask why.\"",
+ "question_left": "Is a happy lie kinder than a sad truth? Did Leo give his mother her life back, or take away her right to grieve, and his own chance to grieve with her? Would you print it? Would you want someone to print it for you?",
+ "closest_known": "The Emperor's New Clothes (everyone goes along with a false claim); Harvey and Lars and the Real Girl (a household plays along with someone who is not there); WandaVision (a grieving wife living with an illusion of her husband). One quick web search for a believe-the-label label maker story found no match.",
+ "difference": "In those, the grieving person makes the illusion herself, or the crowd is fooling itself. Here a child decides for his mother with full knowledge, and the rule locks him out of the comfort he gives her. The letter counter turns the last use into a concrete forced puzzle (exactly three letters), and two thirds of the story is a loud status-faking comedy before it turns.",
+ "lens": "object",
+ "id": "P17"
+}

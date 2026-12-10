@@ -1,0 +1,22 @@
+{
+ "title": "The Last Name",
+ "hook": "People started vanishing if nobody said their name for a day.",
+ "one_picture": "A kitchen table at night. A boy reads aloud from a long paper list headed \"NAMES TO SAY TODAY: 212\". Every name is ticked except the last one, \"WALTER VOSS\", which is circled. The wall clock reads 11:58. A poster on the wall says \"SAY THEIR NAME BEFORE MIDNIGHT\".",
+ "narrator": "Eli, thirteen, a loud clear reader. Since January his family has slept on Grandma's sofa bed, because the landlord, Mr. Voss, put them out of their house for being nine days late. He wants to earn enough to get them a home of their own.",
+ "stakes": "Being remembered at all: two hundred and twelve lives hang on one boy's voice. For Eli, a home for his family, and the life of the one man he has every reason not to save.",
+ "escalation": [
+  "Week one: eleven people in town vanish at midnight, all people who lived alone. The man upstairs is first; only his slippers are left by his chair. By Friday every family does a roll call at breakfast, and lonely people wear tags that read \"PLEASE SAY MY NAME\".",
+  "Mrs. Okafor, ninety, no family, pays me one dollar a day to say \"Grace Okafor\" at her door. Your own name does not count. Someone else has to say it.",
+  "Word spreads among the lonely. Sixty names by month two. Two hundred and eleven by month three. I read the list aloud at the kitchen table every night. It takes forty minutes and earns over two hundred dollars a day. We rent our own flat.",
+  "I can never skip a night: no sleepovers, no trips. One night I have a fever and almost no voice, and I whisper every name at twenty to midnight. That is when I understand that nobody checks. Nobody could. If I missed a name there would be no proof, only slippers."
+ ],
+ "complication": "Customer two hundred and twelve knocks on our door: Walter Voss himself. He is old now and has outlived everyone who knew him. He pays ten dollars a day, ten times my price, \"because nobody else in this town will say it.\" His money becomes our rent. For sixty nights I say his name last and fast, through my teeth. He waits at his window every night until he sees me nod, and Mom leaves the kitchen when I reach the bottom of the list.",
+ "no_return": "One Tuesday in January, a year after the sofa bed, I read two hundred and eleven names. The clock says 11:58. I look at the last line. I do not tear the list. I do not cross anything out. I put the paper down and listen to the clock.",
+ "turn": "Nothing happens. No sound, no knock, no questions, ever. In the morning there are slippers and a pair of glasses on Mr. Voss's porch chair, and neighbours say \"Poor man, nobody said his name,\" the way they talk about weather. In our mailbox is an envelope in his handwriting: next month, paid in advance, three hundred dollars. We expect guilt, discovery or punishment and get silence. The fair clue is the fever night: nobody checks, and nobody could.",
+ "ending": "Final shots: the empty porch chair with slippers and glasses; the unopened envelope marked \"ELI. FEBRUARY. $300\" lying in a drawer; then me at the kitchen table that night reading the list, which is now one line shorter, with a neutral face under the clock. Last lines of narration: \"I still read the list every night. Two hundred and eleven names. I have never missed another one. Everyone in town skipped his name every single night. I only did it once.\"",
+ "question_left": "Is not saying a name the same as killing someone? Is the paid boy more guilty than a whole town that never said it at all? Did taking the ten dollars a day make it his duty, and did the eviction make it fair?",
+ "closest_known": "Pixar's \"Coco\", where the dead fade when no living person remembers them; the old saying that you die a second time when your name is spoken for the last time; Shirley Jackson's \"The Lottery\" for a town that treats a death as routine. A quick web search for \"people vanish if nobody says their name\" with a paid name-sayer found no matching story.",
+ "difference": "We make the saying literal for living people on a daily clock, which turns remembering into a chore, then a market, then a job done by a thirteen-year-old. The climax is not a curse or a ritual but an omission with no proof and no punishment, and the narrator's defence (everyone else skipped the name every night) is the argument we hand to the viewer. Nothing is revealed to be a trick and nobody is taught a lesson.",
+ "lens": "rule",
+ "id": "P23"
+}

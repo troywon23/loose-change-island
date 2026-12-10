@@ -1,0 +1,23 @@
+{
+ "title": "The Price Tag",
+ "hook": "Overnight, everything cost exactly as much as you wanted it.",
+ "one_picture": "A shoe shop. Two boys look at the same pair of sneakers on a shelf. One price tag floats above the shoes with two arrows. The arrow pointing at the boy with huge shining eyes reads \"$2,400\". The arrow pointing at the yawning boy reads \"$3\".",
+ "narrator": "Nico, thirteen, the kid who wants everything and can afford nothing. His mom is sick, and her pills cost his dad more every month because the family wants them so badly. He wants to stop being the poor kid and to get Mom's medicine paid for.",
+ "stakes": "A shoebox fortune, his own ability to want or love anything, and his mother's life.",
+ "escalation": [
+  "Day one: the sneakers I wanted all year jump from sixty dollars to two thousand four hundred. A bored man beside me buys the same pair for three dollars. People learn to shop on a full stomach, because hungry people pay forty dollars for bread. Mom's pills cost Dad four hundred dollars and cost the mailman six, so the mailman buys them for us.",
+  "The trade: my friend Dev does not care about sneakers and I do not care about his video game. He buys my shoes for three dollars. I buy his game for forty cents.",
+  "The business: I become a buyer for hire. A neighbour's dream car costs me twelve dollars and she tips me five hundred. Ten customers a week.",
+  "The training: the tag cannot be fooled. I pretend not to want a birthday bike and it still reads six hundred dollars. So I practise for real. I stare at chocolate cake until it is just brown. I give away my comics. I stop making birthday wishes. I buy a family their house for nine dollars. The shoebox under my bed holds twenty thousand dollars.",
+  "The side effect: food tastes like nothing, Dev stops coming over, and I notice that I do not mind."
+ ],
+ "complication": "The shops fight back. A sign goes up on every counter: \"NO BUYING FOR OTHERS. MEDICINE: PATIENT'S HOUSEHOLD ONLY.\" My business dies in a day, and Mom's new medicine can now only be bought by the three people who want it most. For Dad the tag says two million dollars. For me, even after all my practice, it says three hundred thousand. I have twenty thousand, and the doctor says she needs it by Friday.",
+ "no_return": "I use the one skill I have, on her. Four nights in a row I sit by Mom's bed and practise not wanting her. I think of every time she shouted at me. I tell myself she is just a woman in a bed. I stop saying goodnight. I know exactly what I am doing and I keep going. Monday the tag says three hundred thousand. Wednesday it says forty thousand.",
+ "turn": "We expect him to scrape the price down to what is in the shoebox. On Friday the tag does not say twenty thousand. It says four dollars. The training worked far better than he needed, the fortune was never necessary, and the number is true. The fair clue is planted in the first third: the tag cannot be fooled (the birthday bike that still read six hundred dollars when he pretended).",
+ "ending": "I put four dollar coins on the counter. Mom takes the medicine and gets better. Final shots: Mom hugging me, crying happy tears, telling Dad I saved her because I love her so much; my face neutral over her shoulder; the receipt in my hand reading \"$4.00\"; then the pharmacy window with the same medicine on the shelf and the tag still reading \"$4.00\". Last lines of narration: \"Mom tells everyone I saved her because I love her so much. I walk past the pharmacy every Monday. The tag still says four dollars.\"",
+ "question_left": "Would you train yourself to stop loving someone in order to save their life? Did he really stop loving her if he did all of it for her, or is the tag right? Is a son who feels four dollars' worth and saved her better than a son who felt two million and could not?",
+ "closest_known": "O. Henry's \"The Gift of the Magi\" (a sacrifice for love with an ironic price) and fairy tales where a heart is frozen or bargained away, such as \"The Snow Queen\". A quick web search for stories where the price follows the buyer's desire found no match; the nearest hit, Robert Sheckley's \"Cost of Living\", is about debt, not desire.",
+ "difference": "There is no devil, magic shop or bargain. It is a pricing rule that applies to everyone, and the town's very human answers to it (shop full, buy for each other, \"household only\" signs) drive the plot. Nobody takes his feelings; he trains them out of himself as a job skill and then aims that skill at his mother on purpose. Unlike Magi, the sacrifice is not wasted. It works perfectly, and that is the problem the viewer is left with.",
+ "lens": "rule",
+ "id": "P21"
+}

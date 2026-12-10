@@ -1,0 +1,23 @@
+{
+ "title": "The Punch Card",
+ "hook": "The punch card was good for nine favours, anything I asked.",
+ "one_picture": "Park bench. A very old man with a white beard holds a silver hole punch; over his head floats the label \"REAL AGE: 15\". Next to him Dev, thirteen, in expensive new clothes, holds a card that reads \"NINE FAVOURS. ANYTHING.\" with eight holes punched and one circle left.",
+ "narrator": "Dev, thirteen. Shares one bedroom with his little sister in a flat where Mom's unpaid bills are taped to the fridge. He wants what every other kid seems to have. A boy of about fifteen on a park bench hands him the card.",
+ "stakes": "A fortune, a house and his sister's health, against sixty-four years of another kid's life; then Dev's own years, if he ever fills the card.",
+ "escalation": [
+  "Favour one: a nine-hundred-dollar phone. One punch and it is in Dev's pocket. The boy on the bench rubs his knee. On the back of the card, in plain print: \"WHEN THE CARD IS FULL, THE BENCH IS YOURS.\" Dev laughs. Who wants a bench?",
+  "Favour two: six A grades on his report card. The boy on the bench now looks about twenty-three (a number over his head shows how old he looks). Dev decides it must be the older brother.",
+  "Favour three: six inches taller by Monday, and a place on the basketball team. The man on the bench has grey in his hair. Number: 39.",
+  "Favour four: forty thousand dollars. Mom's bills come off the fridge. Number: 47.",
+  "After Dev learns the truth, he keeps going. Five: a four-bedroom house. Six: Mom's own shop, no more night shifts. Seven: his sister's asthma gone. Eight: two million dollars. Number: 79. The man needs both hands to lift the punch."
+ ],
+ "complication": "After favour four Dev asks, \"Where is the boy who gave me this?\" \"I am the boy. I am fifteen.\" Each favour costs the giver eight years. He gets them all back the moment Dev's card is full. Then Dev takes the bench and the punch for the next kid, and gets his own years back only when that kid's card is full. The boy filled his own card; that is how he got the bench. He adds: \"Most stop at eight.\" Dev feels sick, then does the sum: the ninth punch gives it all back, so it does not matter how much he takes first.",
+ "no_return": "Dev walks to the bench to punch number nine and give the boy his sixty-four years back. He holds out the card. The old hands lift the punch. Dev thinks about who will get his card: a kid like him. He thinks about favours five to eight. He pulls the card back and puts it in his pocket.",
+ "turn": "All story Dev has told himself, and us, that the ninth punch will put everything right. At the bench he sees that punching it means trusting a stranger to be better than he has just been. Fair because the rule was printed on the card from favour one, the giver was a boy at the start and visibly older at every visit, and he said out loud that most stop at eight while Dev's own favours five to eight showed why.",
+ "ending": "Final shots. Rain. The seventy-nine-year-old fifteen-year-old sits on the bench with the punch in his lap. Dev passes in Mom's new car on the way to school and waves. The old boy waves back. Dev's big new bedroom: an open sock drawer, the card with eight holes and one empty circle. Last lines of narration: \"He is still on that bench. I pass him every morning. He waves. I wave back. The card is in my sock drawer, with one circle left. Everyone I tell says they would punch it. Most stop at eight.\"",
+ "question_left": "Would you punch the ninth and bet your life on a stranger's decency? Is Dev worse than everyone else, or only the one who admits it? Favour seven cured his sister: does that change the sum? Who is to blame, the kid or whoever printed the card?",
+ "closest_known": "Genie stories where the last wish frees the genie or the wisher takes the genie's place (Aladdin's final wish; switch endings in older TV anthologies), and the Grimm ferryman who can only get free by handing someone else the oar (The Devil with the Three Golden Hairs). The reference channel has a short called \"The Genie\" whose plot we have not seen. One quick web search turned up only a loosely similar amateur story about avoiding a final wish.",
+ "difference": "No wish goes wrong and nothing is hidden: the rule is printed on the card. The price is paid in plain sight by another kid, and that kid is the rare one who did finish his own card. The decisive act is the favour that is not asked. The trap is a chain of trust, not a curse: you only get out if the next person is better than you were. Honest flag: of my five, this sits nearest the banned wishes family; if that feels too close, drop it; softening it would only weaken the ending.",
+ "lens": "object",
+ "id": "P20"
+}

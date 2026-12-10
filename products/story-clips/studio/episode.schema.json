@@ -1,0 +1,310 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "studio/episode.schema.json",
+  "title": "Loose Change Island episode file (episodes/<id>.json)",
+  "description": "The hand-written form of an episode, as described in STUDIO_SPEC.md section 5. Short forms (a character as a line of words, a camera as a line of words, a prop as its text) are accepted wherever the spec says so. The file may contain // comments and trailing commas: studio/episode.py removes them before this schema is applied. Names that packs can add (sets, props, hair styles, accessories, costumes, effects) are checked by studio/episode.py, not here. A node marked x-vocab must list exactly the names of that key in studio/vocab.json (python3 -m studio.episode selfcheck verifies it).",
+  "type": "object",
+  "required": ["meta", "narration", "cast", "shots"],
+  "additionalProperties": false,
+  "patternProperties": {"^_": {}},
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": ["id", "title"],
+      "additionalProperties": false,
+      "patternProperties": {"^_": {}},
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z0-9_][a-z0-9_-]*$", "description": "Equals the file name without .json. Becomes out/<id>.mp4."},
+        "title": {"type": "string", "minLength": 1},
+        "ai_tag": {"enum": ["intro", "always", "off"], "x-vocab": "ai_tag", "default": "intro", "description": "The 'Made with AI' corner tag: first three seconds, whole clip, or never."},
+        "series": {"type": "string"},
+        "note": {"type": "string"}
+      }
+    },
+    "voice": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {"^_": {}},
+      "properties": {
+        "engine": {"type": "string", "pattern": "^[A-Za-z0-9_.-]+$", "default": "house", "description": "Name of a studio/tts_<engine>.py module, or 'house' for the studio's chosen narrator."},
+        "voice": {"type": "string", "pattern": "^[A-Za-z0-9_.-]+$", "default": "house"},
+        "speed": {"type": "number", "minimum": 0.7, "maximum": 1.4, "default": 1.0},
+        "say": {"$ref": "#/$defs/say"},
+        "lead": {"type": "number", "minimum": 0, "maximum": 1, "default": 0.2, "description": "Silence before the first word, seconds."},
+        "tail": {"type": "number", "minimum": 0.3, "maximum": 3, "default": 1.2, "description": "Time after the last word, seconds."},
+        "gap": {"type": ["number", "null"], "minimum": 0, "maximum": 2, "default": null, "description": "Fixed pause between sentences. Leave out for natural pauses."}
+      }
+    },
+    "narration": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/sentence"}
+    },
+    "cast": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {"$ref": "#/$defs/name"},
+      "additionalProperties": {"$ref": "#/$defs/character"}
+    },
+    "shots": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/shot"}
+    },
+    "music": {
+      "oneOf": [
+        {"type": "null"},
+        {"type": "string", "description": "One mood for the whole clip."},
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "patternProperties": {"^_": {}},
+          "properties": {
+            "mood": {"$ref": "#/$defs/mood"},
+            "tempo": {"type": "number", "minimum": 50, "maximum": 180},
+            "key": {"type": "string", "pattern": "^[A-G](#|b)?m?$"},
+            "seed": {"type": "integer", "minimum": 0},
+            "level": {"type": "number", "minimum": -12, "maximum": 6, "default": 0},
+            "sections": {
+              "type": "array",
+              "items": {"oneOf": [
+                {"type": "array", "prefixItems": [{"$ref": "#/$defs/anchor"}, {"$ref": "#/$defs/mood"}], "minItems": 2, "maxItems": 2},
+                {"type": "object", "required": ["at", "mood"], "additionalProperties": false, "patternProperties": {"^_": {}},
+                 "properties": {"at": {"$ref": "#/$defs/anchor"}, "mood": {"$ref": "#/$defs/mood"}, "note": {"type": "string"}}}
+              ]}
+            },
+            "cues": {
+              "type": "array",
+              "items": {"oneOf": [
+                {"type": "array", "prefixItems": [{"$ref": "#/$defs/anchor"}, {"$ref": "#/$defs/cue"}], "minItems": 2, "maxItems": 2},
+                {"type": "object", "required": ["at", "cue"], "additionalProperties": false, "patternProperties": {"^_": {}},
+                 "properties": {"at": {"$ref": "#/$defs/anchor"}, "cue": {"$ref": "#/$defs/cue"}, "note": {"type": "string"}}}
+              ]}
+            }
+          }
+        }
+      ]
+    },
+    "sfx": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/sfx_cue"}
+    }
+  },
+
+  "$defs": {
+    "name": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+    "anchor": {
+      "description": "Where on the narration something happens: a sentence id (S4), a word in it by number or by text (S4:3, S4:-1, S4:door, S4:door#2, S4:end), optionally plus or minus seconds (S4:door+0.3), or a time in seconds (12.5 or \"@12.5\"). In a shot, \"+1.5\" means 1.5 s after the previous shot starts.",
+      "oneOf": [
+        {"type": "number", "minimum": 0},
+        {"type": "string", "pattern": "^(start|end|@\\d+(\\.\\d+)?|\\+\\d+(\\.\\d+)?|S\\d+[a-z]?(:\\S+)?([+-]\\d+(\\.\\d+)?)?)$"}
+      ]
+    },
+    "color": {"type": "string", "pattern": "^(#[0-9a-fA-F]{6}|[A-Za-z][A-Za-z_ -]*)$", "description": "A palette name from studio/vocab.json, or a hex colour."},
+    "say": {
+      "type": "object",
+      "description": "Word as written -> how to say it. The left side is one word exactly as it appears in the narration.",
+      "propertyNames": {"pattern": "^\\S+$"},
+      "additionalProperties": {"type": "string", "minLength": 1}
+    },
+    "mood": {"type": "string", "enum": ["playful", "mystery", "tense", "sad", "warm", "triumph", "sneaky", "calm", "none"], "x-vocab": "mood"},
+    "cue": {"type": "string", "enum": ["lift", "drop_out", "resume", "sting", "build", "end", "drop", "dropout", "out", "back", "hit", "riser", "finish"], "x-vocab": "cue", "x-vocab-alias": "cue_alias"},
+    "sentence": {
+      "oneOf": [
+        {"type": "string", "minLength": 1, "description": "Short form: just the text. Its id is S + its position in the list."},
+        {
+          "type": "object",
+          "required": ["text"],
+          "additionalProperties": false,
+          "patternProperties": {"^_": {}},
+          "properties": {
+            "id": {"type": "string", "pattern": "^S\\d+[a-z]?$"},
+            "text": {"type": "string", "minLength": 1, "description": "As it should be SHOWN in captions. Mark stressed words with stars: I *never* got it back."},
+            "pause_after": {"type": ["number", "null"], "minimum": 0, "maximum": 3},
+            "emphasis": {"type": "array", "items": {"oneOf": [{"type": "integer", "minimum": 1}, {"type": "string"}]}},
+            "say": {"$ref": "#/$defs/say"},
+            "speed": {"type": "number", "minimum": 0.7, "maximum": 1.4}
+          }
+        }
+      ]
+    },
+    "character": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {"^_": {}},
+      "properties": {
+        "name": {"type": "string"},
+        "age": {"enum": ["child", "teen", "adult", "elder"], "x-vocab": "age", "default": "adult"},
+        "skin": {"$ref": "#/$defs/color"},
+        "hair": {"oneOf": [
+          {"type": "string", "description": "\"style colour\", for example \"bob auburn\"."},
+          {"type": "array", "items": {"type": "string"}, "minItems": 1, "maxItems": 2},
+          {"type": "object", "additionalProperties": false, "properties": {"style": {"type": "string"}, "color": {"$ref": "#/$defs/color"}}}
+        ]},
+        "outfit": {"oneOf": [
+          {"type": "string", "description": "\"top bottom\" or \"top bottom shoes\" colours."},
+          {"type": "array", "items": {"$ref": "#/$defs/color"}, "minItems": 1, "maxItems": 3},
+          {"type": "object", "additionalProperties": false, "properties": {"top": {"$ref": "#/$defs/color"}, "bottom": {"$ref": "#/$defs/color"}, "shoes": {"$ref": "#/$defs/color"}}}
+        ]},
+        "accessory": {"oneOf": [{"type": "null"}, {"type": "string"}, {"type": "array", "items": {"type": "string"}, "maxItems": 2}]},
+        "costume": {"type": "string"},
+        "height": {"type": "number", "minimum": 0.8, "maximum": 1.2, "default": 1.0},
+        "note": {"type": "string"}
+      }
+    },
+    "cam": {
+      "oneOf": [
+        {"type": "string", "description": "Words: a framing, then optionally a move, 'on <name>', 'over <name>', 'tilt:<degrees>'. Example: \"cu push on mom\"."},
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "frame": {"type": "string", "enum": ["ecu", "cu", "medium", "wide", "ots", "insert", "extreme_close_up", "close_up", "closeup", "close", "med", "mid", "over_shoulder", "prop", "prop_insert"], "x-vocab": "framing", "x-vocab-alias": "framing_alias"},
+            "move": {"type": "string", "enum": ["drift", "static", "push", "pull", "pan_left", "pan_right", "shake", "snap", "push_in", "pull_out", "pan", "zoom", "still"], "x-vocab": "move", "x-vocab-alias": "move_alias", "default": "drift"},
+            "on": {"type": "string", "description": "A character or prop of this shot, or 'all'."},
+            "over": {"type": "string", "description": "For 'ots' only: the character whose shoulder we look over."},
+            "tilt": {"type": "number", "minimum": -12, "maximum": 12, "default": 0}
+          }
+        }
+      ]
+    },
+    "char_spec": {
+      "oneOf": [
+        {"type": "null", "description": "With 'like': take this character out of the copied shot."},
+        {"type": "string", "description": "Words in any order: an expression (with +extras), a pose, a place, faces_left/faces_right/front/back_view, an action, talk, holds:<prop>, looks:<name>. Example: \"shock+sweat arms_up left\"."},
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "expr": {"type": "string", "description": "An expression, optionally with +extras: \"sad+tears\"."},
+            "pose": {"type": "string", "enum": ["stand", "hold", "arms_up", "arms_crossed", "hands_hips", "point", "wave", "shrug", "facepalm", "hands_face", "think", "fists", "reach", "hug", "sit", "kneel", "lie", "cower", "run"], "x-vocab": "pose"},
+            "pos": {"oneOf": [{"type": "number", "minimum": -200, "maximum": 200}, {"type": "string"}]},
+            "face": {"type": "string", "enum": ["left", "right", "front", "back", "faces_left", "faces_right", "back_view"]},
+            "depth": {"type": "string", "enum": ["near", "mid", "far"], "x-vocab": "depth"},
+            "action": {"oneOf": [
+              {"type": "string"},
+              {"type": "object", "required": ["do"], "additionalProperties": false, "properties": {"do": {"type": "string"}, "at": {"$ref": "#/$defs/anchor"}}},
+              {"type": "array", "items": {"oneOf": [{"type": "string"}, {"type": "object", "required": ["do"], "additionalProperties": false, "properties": {"do": {"type": "string"}, "at": {"$ref": "#/$defs/anchor"}}}]}}
+            ]},
+            "holds": {"type": "string"},
+            "talk": {"type": "boolean", "default": false},
+            "look": {"type": "string"},
+            "scale": {"type": "number", "minimum": 0.3, "maximum": 2.0, "default": 1.0},
+            "note": {"type": "string"}
+          }
+        }
+      ]
+    },
+    "prop_spec": {
+      "oneOf": [
+        {"type": "null", "description": "With 'like': take this prop out of the copied shot."},
+        {"type": "string", "description": "Short form: the exact text on the prop. The prop's type is its name."},
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+            "text": {"type": "string", "maxLength": 90},
+            "pos": {"oneOf": [{"type": "string"}, {"type": "number", "minimum": -200, "maximum": 200}, {"type": "array", "prefixItems": [{"type": "number", "minimum": -200, "maximum": 200}, {"type": "number", "minimum": 0, "maximum": 250}], "minItems": 2, "maxItems": 2}]},
+            "state": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+            "slot": {"type": "string", "enum": ["floor", "wall", "table", "sky", "held"], "x-vocab": "prop_slot"},
+            "scale": {"type": "number", "minimum": 0.2, "maximum": 4.0, "default": 1.0},
+            "note": {"type": "string"}
+          }
+        }
+      ]
+    },
+    "overlay": {
+      "type": "object",
+      "description": "Exactly one of: label (a card over a head), words (big on-screen words), counter ([from, to]), meter ([from, to], each 0..1).",
+      "additionalProperties": false,
+      "properties": {
+        "type": {"enum": ["label", "words", "counter", "meter"]},
+        "label": {"type": "string", "maxLength": 18},
+        "words": {"type": "string", "maxLength": 28},
+        "counter": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2},
+        "meter": {"type": "array", "items": {"type": "number", "minimum": 0, "maximum": 1}, "minItems": 2, "maxItems": 2},
+        "text": {"type": "string"},
+        "from": {"type": "number"},
+        "to": {"type": "number"},
+        "on": {"type": "string"},
+        "at": {"$ref": "#/$defs/anchor"},
+        "until": {"$ref": "#/$defs/anchor"},
+        "style": {"type": "string", "enum": ["title", "stamp", "shout", "whisper"]},
+        "pos": {"type": "string", "enum": ["top", "center"]},
+        "color": {"$ref": "#/$defs/color"},
+        "prefix": {"type": "string"},
+        "suffix": {"type": "string"},
+        "decimals": {"type": "integer", "minimum": 0, "maximum": 2},
+        "title": {"type": "string", "maxLength": 14, "description": "For a counter or a meter: a short name shown beside it."},
+        "note": {"type": "string"}
+      },
+      "anyOf": [{"required": ["label"]}, {"required": ["words"]}, {"required": ["counter"]}, {"required": ["meter"]}, {"required": ["type"]}]
+    },
+    "fx_one": {
+      "oneOf": [
+        {"type": "string", "description": "\"rain\" or \"glow on <name>\"."},
+        {
+          "type": "object",
+          "required": ["type"],
+          "additionalProperties": false,
+          "properties": {
+            "type": {"type": "string"},
+            "on": {"type": "string"},
+            "color": {"$ref": "#/$defs/color"},
+            "strength": {"type": "number", "minimum": 0, "maximum": 1, "default": 1},
+            "at": {"$ref": "#/$defs/anchor"},
+            "until": {"$ref": "#/$defs/anchor"},
+            "note": {"type": "string"}
+          }
+        }
+      ]
+    },
+    "sfx_cue": {
+      "oneOf": [
+        {"type": "string", "description": "\"<anchor> <sound>\" or \"<anchor> <sound> <gain dB>\": \"S3:door knock -3\". Inside a shot the anchor is left out."},
+        {
+          "type": "object",
+          "required": ["sound"],
+          "additionalProperties": false,
+          "properties": {
+            "at": {"$ref": "#/$defs/anchor"},
+            "sound": {"type": "string"},
+            "gain": {"type": "number", "minimum": -24, "maximum": 12, "default": 0},
+            "pan": {"type": "number", "minimum": -1, "maximum": 1, "default": 0},
+            "note": {"type": "string"}
+          }
+        }
+      ]
+    },
+    "shot": {
+      "type": "object",
+      "required": ["at"],
+      "additionalProperties": false,
+      "patternProperties": {"^_": {}},
+      "properties": {
+        "at": {"$ref": "#/$defs/anchor"},
+        "id": {"$ref": "#/$defs/name"},
+        "like": {"type": "string", "description": "\"prev\" or the id of an earlier shot: start from that shot's camera, characters and props."},
+        "set": {"oneOf": [{"type": "string"}, {"type": "object", "required": ["name"], "properties": {"name": {"type": "string"}}}], "description": "Carries over to the following shots."},
+        "time": {"enum": ["day", "dusk", "night"], "x-vocab": "time", "description": "Carries over to the following shots."},
+        "tint": {"enum": ["none", "warm", "cold", "sad", "danger", "dream", "flashback"], "x-vocab": "tint", "description": "Carries over to the following shots."},
+        "cam": {"$ref": "#/$defs/cam"},
+        "chars": {
+          "oneOf": [
+            {"type": "string", "description": "One character, neutral face."},
+            {"type": "array", "items": {"type": "string"}},
+            {"type": "object", "propertyNames": {"$ref": "#/$defs/name"}, "additionalProperties": {"$ref": "#/$defs/char_spec"}}
+          ]
+        },
+        "props": {"type": "object", "propertyNames": {"$ref": "#/$defs/name"}, "additionalProperties": {"$ref": "#/$defs/prop_spec"}},
+        "overlays": {"oneOf": [{"$ref": "#/$defs/overlay"}, {"type": "array", "items": {"$ref": "#/$defs/overlay"}}]},
+        "fx": {"oneOf": [{"$ref": "#/$defs/fx_one"}, {"type": "array", "items": {"$ref": "#/$defs/fx_one"}}]},
+        "transition": {"enum": ["cut", "fade", "dip_black", "flash", "whip_left", "whip_right"], "x-vocab": "transition", "default": "cut"},
+        "sfx": {"oneOf": [{"$ref": "#/$defs/sfx_cue"}, {"type": "array", "items": {"$ref": "#/$defs/sfx_cue"}}]},
+        "cap": {"enum": ["auto", "low", "off"], "x-vocab": "cap", "default": "auto"},
+        "note": {"type": "string"}
+      }
+    }
+  }
+}

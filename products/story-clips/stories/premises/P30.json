@@ -1,0 +1,23 @@
+{
+ "title": "The Goat",
+ "hook": "My family bought a goat to blame things on.",
+ "one_picture": "A living room. A goat stands calmly beside a smashed vase, wearing a cardboard sign round its neck: \"MY FAULT\". Mom, Dad, big sister and the narrator all point at the goat, grinning with relief.",
+ "narrator": "Eli, twelve. My family fought about everything: who left the milk out, who scratched the car, who started it. I said sorry about ten times a day and meant it maybe twice. I wanted one quiet dinner.",
+ "stakes": "A family that never fights again, against the truth, and against his sister Ava, the one person who told him everything.",
+ "escalation": [
+  "A farm stand sign: \"GOAT. $40. TAKES THE BLAME.\" Dad buys it as a joke. That night a vase breaks. Dad says, \"The goat did it.\" Everyone laughs. It is their first dinner without a fight in a year.",
+  "Mom scrapes the car on the gatepost: six hundred dollars of damage. \"Goat.\" Dad shrugs and passes the potatoes.",
+  "Eli's report card has three D's. He hangs it round the goat's neck. Nobody says a word. Dad forgets the wedding anniversary: goat.",
+  "The neighbours want in. They rent the goat at twenty dollars an hour. It is booked nine hours a day. The family earns twelve hundred dollars a month and the whole street goes quiet.",
+  "The mayor goes on the news. Two million dollars is missing from the bridge fund. He points at the goat. Headline: \"GOAT ADMITS EVERYTHING\". The town cheers, nobody resigns, and the goat gets a field, a salary and a hat."
+ ],
+ "complication": "Nothing gets fixed any more, because nothing is anyone's fault. The vase stays in pieces. The D's turn into F's. The bridge stays closed. And nobody has said sorry in months, because there is nothing left to be sorry for. Then Eli does something that really is his fault: he reads his sister Ava's diary out loud to his friends, and by Monday the whole school knows what is in it.",
+ "no_return": "Ava stands in his doorway holding the diary. She is not shouting. She says: \"I don't want the goat. I want you to say you did it.\" The goat is in the hallway behind her, chewing. One sentence would cost him one bad evening.",
+ "turn": "He says: \"The goat did it.\" And it works. Ava looks at him for a long second and says, \"Okay.\" No fight. We have been waiting for the goat to fail or for Eli to confess. Instead the goat works perfectly, and that is the loss. The early clue is his own line, \"I said sorry about ten times a day\": the goat did not only take the blame, it took the sorry.",
+ "ending": "Final shots: a card reading \"THREE YEARS LATER\". The dinner table: everyone smiling politely, passing dishes, nobody arguing. Ava, older, hands Eli the salt without looking up. Her bedroom door, closed. On the mantel, a birthday card sent from college, addressed \"TO THE GOAT\". The yard at night: the goat asleep in the grass, its \"MY FAULT\" sign worn soft, Eli standing over it in pyjamas with a torch. Last lines: \"Nobody in my house has been wrong in three years. Ava has not told me a secret in three years either. Every night I go out and check on the goat. It sleeps fine.\"",
+ "question_left": "Is a home with no fights and no apologies better than a home with both? He got exactly the quiet he asked for: did he lose a sister, or only an argument? Could he still say it now, three years late? And who was the goat really for?",
+ "closest_known": "The scapegoat ritual in Leviticus that the word comes from, Ursula K. Le Guin's \"The Ones Who Walk Away from Omelas\", and Daniel Pennac's Malaussene novels about a professional scapegoat.",
+ "difference": "In all of those the scapegoat suffers and the question is about the victim. Our goat does not suffer at all: it eats, sleeps, draws a salary and wears a hat. The cost lands on the people who use it, who lose the ability to say sorry. Nobody walks away, nothing turns out to be a trick, and the narrator defends the bargain to the last line while going out every night to check on the goat.",
+ "lens": "comedy",
+ "id": "P30"
+}

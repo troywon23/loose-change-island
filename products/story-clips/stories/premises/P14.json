@@ -1,0 +1,23 @@
+{
+ "title": "The Snooze",
+ "hook": "I could hit snooze on anything, not just alarms.",
+ "one_picture": "A dark bedroom, the clock showing 5:00. A boy with heavy bags under his eyes taps a phone. The screen reads \"SNOOZED: 1,460\" above one big button, \"SNOOZE\". Through the window, a huge black storm cloud is parked right over the house.",
+ "narrator": "Jonah, thirteen. I had not studied, I hated the dentist, and I lived with Mom and Grandpa, who made pancakes every morning and had a cough that would not go away. I wanted every bad thing to wait.",
+ "stakes": "To win: any bad thing, a test, a storm, bad news, even a death, pushed to tomorrow. To lose: every morning of my life, because each snoozed thing must be snoozed again one by one every day, it grows while it waits, and if I miss one morning all of it lands at once.",
+ "escalation": [
+  "Monday's math test. I tap the paper twice, like a phone alarm. The teacher says, \"Let's do this tomorrow.\" At six next morning my phone shows one button: \"MATH TEST. SNOOZE?\" One tap a day. Easy.",
+  "The dentist and one cavity. A lamp I broke that Mom has not found. The rain on sports day: the cloud stops at the edge of the field and waits there. By October it is nine taps every morning.",
+  "By Christmas, sixty taps: every test since September, a flu, my report card. Ten minutes before six, every day.",
+  "A Friday evening call from Mom's boss with bad news about her job. Tap, tap. Now my mornings are holding up her job too.",
+  "Grandpa in a hospital bed, and a doctor telling Mom he may not last the night."
+ ],
+ "complication": "One Saturday my phone dies in the night. At 6:01 everything lands at once, and none of it is the size I left it. The test now counts for half my grade. One cavity has become three. The drizzle is a storm that floods our basement. Snoozed things do not wait quietly. They grow. I buy three chargers and two back-up alarms, and I never sleep in again.",
+ "no_return": "The hospital room. The doctor says, \"He may not last the night.\" I know all the rules by now: it will wait, it will grow, and I will have to tap it every single morning for as long as I want him. I tap the air over his bed twice. Grandpa opens his eyes and asks for pancakes.",
+ "turn": "I thought I had a power. I have a job. Four years later I am seventeen. I get up at five. The list is one thousand four hundred and sixty things long and takes forty minutes. I cannot get sick, travel, or forget once, and the oldest things on the list have had four years to grow. The fair clue is the rain cloud that stopped and waited at the edge of the field in the first third: it is still waiting, and now it is a black storm the size of our street, parked over our roof every dawn.",
+ "ending": "Final shots: the phone at 5:00, \"SNOOZED: 1,460\". My thumb tapping. The last button on the list, the oldest big one: \"GRANDPA.\" Tap. The storm over the roof stays where it is. The kitchen: Grandpa, happy, flipping pancakes. He looks at me and says, \"You look tired, kid.\" Last line: \"I told him I had a lot on tomorrow.\"",
+ "question_left": "Is he giving Grandpa four extra years, or just refusing to pay a bill that gets bigger every day? What has a death grown into after four years of waiting? Knowing it all lands on his family the one morning he oversleeps, should he let it land now while it is smaller? Would you start: any bad thing delayed one day, forever, as long as you never miss a morning?",
+ "closest_known": "Scheherazade buying one more day every night; folk tales where Death is tricked into waiting (Death stuck up the pear tree, Godfather Death); Final Destination, where cheated death comes back to collect; and Click, which the brief bans, where unpleasant parts of life are skipped.",
+ "difference": "Nothing here is skipped, tricked or cheated. Every bad thing is still owed, must be bought off again individually every morning, and grows while it waits, so the price is visible and countable on screen (one tap, nine, sixty, one thousand four hundred and sixty). The hero is not outwitting Death once; he has turned himself into the wall holding everything back, and the story ends with the debt still outstanding and still growing. No punishment and no lesson, just a boy who cannot ever oversleep and a last line that says so sideways.",
+ "lens": "power",
+ "id": "P14"
+}

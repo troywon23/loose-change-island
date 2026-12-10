@@ -1,0 +1,23 @@
+{
+ "title": "The Town Jinx",
+ "hook": "My town paid me to have everyone's bad luck.",
+ "one_picture": "Mayor's office. A fifteen-year-old with a shocked face holds a contract that reads: OFFICIAL TOWN JINX. PAY: $2,000,000 A YEAR. ALL BAD LUCK IN DUNMORE HAPPENS TO YOU. A small grey rain cloud hangs over his head only, with a floating counter: BAD LUCK TODAY: 19.",
+ "narrator": "I am fifteen. Mom and I live in a damp apartment with a red door and owe nine months of rent. I want us out for good. The mayor says bad luck cannot be destroyed, only sent somewhere, and the town needs somewhere.",
+ "stakes": "Two million dollars a year and a way out of the damp apartment, against my body, my days, and in the end what kind of person I am willing to be. Four thousand townspeople get a life where nothing ever goes wrong.",
+ "escalation": [
+  "Day one, counter at nineteen: nineteen stubbed toes, spilled drinks and one bird, all mine. Across town every slice of toast lands butter side up. It is almost funny.",
+  "Week two: eleven flat tires, every traffic light red, six snapped pencils in one exam. The first pay arrives and I clear nine months of rent, eight thousand one hundred dollars, in one afternoon.",
+  "Month three, counter at one hundred and forty a day: it stops being funny. I catch forty colds in a row and wake up with a broken wrist that belonged to a roofer called Dale. Dale waves at me from his ladder, whistling.",
+  "Month six, counter at three thousand a day: I live in a hospital room with both arms in casts and one million dollars in the bank.",
+  "Month nine: the mayor brings next month's forecast on a typed card: NINE THOUSAND A DAY. He says it only ever goes up. It went up on him too."
+ ],
+ "complication": "The town gets careless. Because nothing can go wrong for them any more, nobody checks a brake, locks a door or looks both ways, and roofers work in the rain. The safer they feel, the more bad luck they make, and all of it lands on me. The job grows because I am doing it well.",
+ "no_return": "Three ways out. Quit: the pay stops and every stubbed toe goes back to its owner. Stay: nine thousand a day. Or clause two, which the mayor read out on day one and I ignored: THE JINX MAY PASS THE JOB TO ANY WILLING PERSON. I choose clause two. I go to our old apartment with the red door, where a boy called Tobin now lives with nine months of rent owing, and I offer him fifty thousand dollars a year. He says yes before I finish the sentence.",
+ "turn": "I do not escape the deal. I become the one offering it, and I keep the difference. Early clues that make it fair: clause two is read aloud at the signing in the first third, and the mayor limps on a walking stick and never says why. When I tell him what I have done he nods and says, That is how I got out too.",
+ "ending": "Final shots: Tobin at the red door with both arms in casts, the rain cloud and the counter (3,112) now over his head, grinning and holding a check for $50,000. Me in a bright new kitchen with Mom, clear sky, holding a check for $2,000,000. Tobin waves at me with a cast. What happened, plainly: I hired a poorer kid to take the town's bad luck for a small slice of my pay, and I kept the rest. Last line of narration: The town pays me two million dollars a year. I pay Tobin fifty thousand. Every Friday he says thank you.",
+ "question_left": "Is he a villain, or just the next link in the chain? Tobin said yes, and fifty thousand is more than anyone ever offered him, so who exactly is wronged? Is it any different from what the town did to the narrator, or what the mayor did before him? And everyone watching lives in the town, not in the hospital room.",
+ "closest_known": "Ursula Le Guin's The Ones Who Walk Away from Omelas (a city's happiness rests on one suffering child); the folk sin-eater; the whipping boy.",
+ "difference": "Omelas is told from the citizens' side about a child who never agreed, and its answer is to walk away. Ours is the scapegoat's own story, a paid job he chose. The middle surprise is new (safety makes the town careless, so the load keeps growing), and the ending is neither rescue nor rebellion: he subcontracts the suffering at a profit and becomes the employer. Nobody is forced at any point, which is what makes it uncomfortable. No karma, no trick, no undo.",
+ "lens": "bargain",
+ "id": "P06"
+}

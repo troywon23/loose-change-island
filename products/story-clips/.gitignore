@@ -1,4 +1,19 @@
+# Downloaded, never tracked (models are fetched on demand from huggingface.co)
+models/
 voices/
+.venvs/
+
+# Scratch: everything a build writes before the finished file
 build/
-out/*.wav
 __pycache__/
+*.pyc
+node_modules/
+
+# Audio scratch. Finished clips are .mp4 and auditions are .mp3, both in out/, and those ARE tracked.
+*.wav
+*.flac
+*.mid
+*.raw
+*.pcm
+*.npz
+*.part

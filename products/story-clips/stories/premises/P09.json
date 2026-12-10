@@ -1,0 +1,23 @@
+{
+ "title": "The Free Trial",
+ "hook": "An app gave me a perfect life, free for thirty days.",
+ "one_picture": "Bedroom. A phone screen fills the frame: PERFECT LIFE. FREE FOR 30 DAYS. AFTER THAT: $4,000,000 A MONTH, OR INVITE ONE NEW MEMBER. A big green START button. Behind the phone, the narrator, fourteen, amazed; beside him his best friend Jonah, smiling a little too hard.",
+ "narrator": "I am fourteen. Dad moved out in March, I am picked last for everything, and nothing good has happened to me all year. I want one good month. I set an alarm to cancel on day twenty-nine.",
+ "stakes": "A life where everything goes right, and above all Dad back home, against four million dollars a month I will never have, or another person handed the same cliff.",
+ "escalation": [
+  "Day one: I find twenty dollars on the sidewalk, the bus waits for me, and I get the last doughnut.",
+  "Day six: one hundred percent on a math test I did not study for.",
+  "Day twelve: picked first for the team. Three goals.",
+  "Day twenty: Dad is at the front door with two suitcases. He has moved back in.",
+  "Day twenty-five: Mom and Dad are laughing in the kitchen. I delete the alarm."
+ ],
+ "complication": "Day twenty-nine. I open the cancel screen. It says: CANCELLING RETURNS ALL 14 GIFTS. GIFT 1: $20. GIFT 9: DAD. At the bottom, in small letters: INVITED BY: JONAH. JONAH'S MONTHS PAID: 7. I scroll his list of seven names. Mine is the seventh.",
+ "no_return": "Day thirty, two minutes to midnight. Two buttons: CANCEL and INVITE. I cannot pay four million dollars. I cannot do to someone I know what Jonah did to me, and I cannot send Dad back down the path with his suitcases. So I type a phone number I make up, a stranger I will never have to look at, and I press INVITE.",
+ "turn": "I was never the lucky customer. I was Jonah's payment for month seven. Early clue that makes it fair: on day one Jonah pressed START for me and said thank you twice, and I thought that was strange, because I was the one getting the gift. The full price was also on the very first screen. Then I do the same thing as Jonah, only to someone I cannot see.",
+ "ending": "Final shots: my screen: MONTH 2: PAID. Dad at the stove making pancakes, happy. A stranger's phone on a bedside table lighting up: YOU HAVE BEEN INVITED. FREE FOR 30 DAYS. Then a counter on my screen: MEMBERS INVITED: 11. What happened, plainly: to keep my dad home I sent the app to a stranger, and I have done it every month since, the way my best friend did it to me. Last line of narration: Eleven strangers have had thirty perfect days because of me. That part is true.",
+ "question_left": "Is thirty perfect days a gift or a trap? Which is worse: Jonah, who did it to a friend he has to face every day, or the narrator, who picks strangers so he never has to watch? What would you press at two minutes to midnight? And is a dad who came home because of an app really home?",
+ "closest_known": "Chain letters and pyramid schemes; pass-it-on curse stories such as The Ring and It Follows; at a distance, the Black Mirror episode Common People (a subscription a couple cannot afford to stop).",
+ "difference": "Nothing here is a curse or a medical lifeline, and nothing is hidden: the whole price is on the first screen. What gets passed on is a real gift with a cliff at the end of it. The price is paid in people, not in money or suffering; the turn is discovering you were the currency in your best friend's deal; and the story does not end with the chain broken or the narrator punished. He keeps it running, kindly, every month, with a reason that is true.",
+ "lens": "bargain",
+ "id": "P09"
+}

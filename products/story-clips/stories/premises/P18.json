@@ -1,0 +1,23 @@
+{
+ "title": "The Coupon Book",
+ "hook": "Each coupon made my mom take my pain instead.",
+ "one_picture": "Kitchen. Ben, twelve, shocked, holds up a hand-drawn coupon that reads \"GOOD FOR ONE: MOM TAKES IT FOR YOU\". Beside him Mom, smiling, has a plaster cast on her arm; Ben's own arm is fine. Over the little booklet in his other hand floats \"1 LEFT\".",
+ "narrator": "Ben, turning thirteen. It is just him and Mom, and money is tight. He wanted a console for his birthday; he got six coupons in Mom's handwriting. He wants life to be easy: no chores, no trouble, nothing that hurts.",
+ "stakes": "Every hurt Ben skips lands on the one person he has. The last coupon is worth two years of his life, or two years of hers.",
+ "escalation": [
+  "Coupon one: the bins. Mom takes them out. He thinks it is a chore voucher and is disappointed.",
+  "Coupon two: a one-hour detention. He hands it over as a joke. Next day the teacher reads out Mom's name, and Mom sits the hour at a tiny school desk, smiling.",
+  "Coupon three: two fillings at the dentist. Ben feels nothing. Mom holds an ice pack to her jaw all evening. Now he knows it is real. \"Best present I ever got.\"",
+  "Coupon four: flu and a fever of one hundred and three the night before the school trip. He slides the coupon under her door. He wakes up fine. Mom is in bed for six days.",
+  "Coupon five: he falls off his bike and breaks his wrist in two places. He passes her the coupon in the waiting room. His X-ray shows nothing. Mom wears the cast for eight weeks."
+ ],
+ "complication": "Mom cleans houses, and with one arm she cannot work. Eight weeks, twenty-four hundred dollars gone, the fridge nearly empty, and she never complains. Ben finds a jar on the top shelf with every used coupon saved inside. When she gets a migraine he writes his own coupon, \"GOOD FOR ONE: BEN TAKES IT FOR MOM\". Nothing happens. His is only paper. It goes one way. He hides the last coupon in his sock and swears never to use it.",
+ "no_return": "Three months later, a hospital room. The doctor says a long word, then \"two years of treatment\". That night Mom sits on Ben's bed. \"You have one left.\" \"I lost it.\" \"It is in your sock.\" Ben closes his fist around it. \"This is the one I made them for,\" she says, and opens his fingers one at a time. Narration: \"I did not hand it to her. I did not hold on very tight.\"",
+ "turn": "Five times Ben chose and Mom paid. The sixth time Ben refuses and Mom chooses: the last coupon was never really his to spend. Fair because of the early clues: small writing on every coupon, \"No expiry. No refunds. Love, Mom\"; her answer each time, \"That is what they are for\"; and the jar, which shows she always knew exactly how many were left.",
+ "ending": "Final shots. Morning: Ben wakes in the visitor's chair in his own clothes. The hospital wristband is on Mom's wrist. Mom is in the bed, giving a thumbs up. The clipboard at the foot of the bed now has her name on it. Then: the empty coupon cover on the fridge; Ben dragging the bins out by himself; Ben doing homework at her bedside. Last lines of narration: \"That was eight months ago. Mom says it is the best present she ever gave. I take the bins out myself now. I still do not know if she took that coupon, or if I let go.\"",
+ "question_left": "Did she take it, or did he let her? Can a child refuse a parent's sacrifice, and should he? Was the booklet love, or did it teach him that his pain was hers to carry? Parents and kids will answer differently, which is the argument.",
+ "closest_known": "The Giving Tree (a parent figure gives until nothing is left); the whipping boy and sin-eater ideas (someone else takes your punishment); The Green Mile (a man draws another person's illness into himself). One quick web search for a pain-transfer coupon story found no match.",
+ "difference": "In The Giving Tree the taker never notices and never chooses. Ben notices halfway, tries to stop, tries to pay it back and cannot, and the final act is done by the giver against his half-hearted grip. The story is about complicity in one last coupon, not about selfishness; nothing is undone and nobody states a lesson. The handmade birthday coupon book as the device is ours.",
+ "lens": "object",
+ "id": "P18"
+}

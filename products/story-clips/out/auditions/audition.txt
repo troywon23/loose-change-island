@@ -1,0 +1,7 @@
+The lantern flickered twice, then went out. "Who's there?" whispered Mara, gripping the old brass key. Nothing answered but the wind. Then, from the cellar, came a knock: slow, patient, three times. "Open the door," said a small voice. Mara laughed, shaky and bright. "Oh! You're only a cat! Come in, you silly thing, before the whole island hears us!"
+
+af_heart      22.6 s  162 wpm  WER  0.0%  pitch spread 9.5 st  misheard: none
+am_michael    24.8 s  148 wpm  WER  0.0%  pitch spread 8.9 st  misheard: none
+bf_emma       22.3 s  165 wpm  WER  1.7%  pitch spread 5.8 st  misheard: oh->no
+af_bella      22.9 s  160 wpm  WER  0.0%  pitch spread 7.4 st  misheard: none
+bm_george     26.5 s  138 wpm  WER  1.7%  pitch spread 12.0 st  misheard: oh->own

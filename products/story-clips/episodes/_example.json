@@ -1,0 +1,119 @@
+// The worked example for STUDIO_SPEC.md section 5. A whole small story, 76 words and 15 shots, short on purpose:
+// every part of the format appears at least once. A real episode has 420 to 500 words and 60 to 90 shots.
+//
+//   python3 build.py --validate episodes/_example.json        check it
+//   python3 -m studio.episode words episodes/_example.json    print the words of each sentence, numbered
+//   python3 build.py --storyboard episodes/_example.json      one still per shot (no audio needed)
+//
+// Comments like these and trailing commas are allowed in episode files.
+{
+  "meta": { "id": "_example", "title": "The Jar", "ai_tag": "intro" },
+
+  // Leave "voice" out to get the house narrator. "say" maps a word AS WRITTEN to how it is spoken.
+  "voice": { "engine": "kokoro", "voice": "af_heart", "speed": 1.0, "say": { "$20": "twenty dollars" } },
+
+  // One entry is one breath for the voice. Stars mark the stressed word (gold capitals in the captions).
+  "narration": [
+    { "id": "S1",  "text": "On my ninth birthday, Grandpa gave me an empty jar." },
+    { "id": "S2",  "text": "The label said: fill me, and get *one* wish." },
+    { "id": "S3",  "text": "I filled it with coins." },
+    { "id": "S4",  "text": "Nothing happened." },
+    { "id": "S5",  "text": "I filled it with candy, with marbles, with $20 of my own money." },
+    { "id": "S6",  "text": "Still *nothing*.", "pause_after": 0.5 },
+    { "id": "S7",  "text": "So I marched to Grandpa's house to complain." },
+    { "id": "S8",  "text": "He was eating alone, at a table set for two." },
+    { "id": "S9",  "text": "I stayed for dinner." },
+    { "id": "S10", "text": "Then for a hundred more.", "pause_after": 0.8 },
+    { "id": "S11", "text": "The wish was never mine.", "pause_after": 0.6 },
+    { "id": "S12", "text": "It was his.", "emphasis": ["his"], "speed": 0.92 },
+  ],
+
+  // Told apart by outline first: age, hair shape, one accessory. Then by colour.
+  "cast": {
+    "me":      { "name": "Nell", "age": "child", "skin": "tan", "hair": "pigtails ginger", "outfit": "coral navy", "accessory": "bow", "costume": "hoodie" },
+    "grandpa": { "name": "Grandpa", "age": "elder", "skin": "light", "hair": { "style": "bald", "color": "white" },
+                 "outfit": { "top": "teal", "bottom": "sand_dark", "shoes": "wood_dark" }, "accessory": ["glasses", "mustache"], "costume": "shirt" },
+  },
+
+  "shots": [
+    // 1. The smallest useful shot is an anchor, a set and one character with an expression. This one has a little more.
+    { "at": "S1", "set": "living_room", "cam": "medium",
+      "chars": { "me": "happy arms_up", "grandpa": "grin holds:jar" },
+      "overlays": [ { "label": "AGE 9", "on": "me" } ],
+      "fx": "confetti", "sfx": "pop" },
+
+    // 2. Starts on a word (by its text). The set and the time of day carry over from the shot before.
+    { "at": "S1:Grandpa", "cam": "cu push on grandpa", "chars": { "grandpa": "wink holds:jar" } },
+
+    // 3. A prop insert: the prop's exact text is the picture. "jar" is drawn in _example.assets.js.
+    { "at": "S2", "cam": "insert snap", "props": { "jar": { "text": "FILL ME\n= 1 WISH", "state": "empty" } },
+      "fx": "glow on jar", "sfx": "sparkle" },
+
+    // 4. A shot with an id, so later shots can copy it. A counter that runs while the shot lasts.
+    { "at": "S3", "id": "floor", "set": "bedroom", "cam": "medium static on me",
+      "chars": { "me": "determined kneel left holds:coin" },
+      "props": { "jar": { "pos": "right", "state": "full" } },
+      "overlays": [ { "counter": [0, 250], "suffix": " coins", "on": "jar" } ] },
+
+    // 5. Extreme close-up, nothing moves: the joke is the face.
+    { "at": "S4", "cam": "ecu static", "chars": { "me": "blank" }, "sfx": "thud" },
+
+    // 6. "like" copies the camera, characters and props of an earlier shot; what is written here replaces parts of it.
+    { "at": "S5", "like": "floor", "cam": "medium pan_right", "chars": { "me": "worried+sweat" },
+      "overlays": [ { "meter": [0.2, 1.0], "title": "JAR" } ] },
+
+    // 7. Cut on the word "$20" to a prop that shows it. A prop written as plain text: its name is its type.
+    { "at": "S5:$20", "cam": "insert", "props": { "cash": "$20" }, "transition": "flash" },
+
+    // 8. Big on-screen words, two effects, camera shake.
+    { "at": "S6", "cam": "cu shake", "chars": { "me": "rage+vein fists" },
+      "overlays": [ { "words": "NOTHING.", "style": "shout" } ],
+      "fx": [ "flash", { "type": "darken", "strength": 0.4 } ] },
+
+    // 9. New place, new time of day, a wide shot with an action, a transition.
+    { "at": "S7", "set": "street", "time": "dusk", "cam": "wide pan_right",
+      "chars": { "me": "angry run faces_right run_in" }, "transition": "whip_right", "sfx": "whoosh" },
+
+    // 10. Over the shoulder: we look at Grandpa past the back of Nell's head.
+    { "at": "S8", "set": "kitchen", "tint": "sad", "cam": "ots on grandpa over me",
+      "chars": { "grandpa": "sad sit right", "me": "shock left" },
+      "props": { "table": {}, "plate": { "state": "full" } } },
+
+    // 11. The long form of a character and of a camera, with an action that waits for a word.
+    { "at": "S8:table", "cam": { "frame": "cu", "move": "push", "on": "grandpa", "tilt": -3 },
+      "chars": { "grandpa": { "expr": "teary", "pose": "sit", "look": "down", "action": { "do": "slump", "at": "S8:two" } } } },
+
+    // 12. The turn of the story: the tint warms, the music lifts (see "music" below), somebody talks.
+    { "at": "S9", "tint": "warm", "cam": "medium",
+      "chars": { "me": "happy sit left", "grandpa": "laugh sit right talk" },
+      "props": { "table": {} }, "fx": { "type": "glow", "color": "gold", "strength": 0.5 } },
+
+    // 13. Same two people, later that night, seen from further back with new faces. ("like" alone would repeat
+    //     the picture of shot 12, and the checker warns about two shots in a row that look the same.)
+    { "at": "S10", "like": "prev", "time": "night", "cam": "wide pull",
+      "chars": { "me": "laugh", "grandpa": "happy" },
+      "overlays": [ { "counter": [1, 100], "prefix": "dinner " } ] },
+
+    // 14. Quiet close-up before the last line.
+    { "at": "S11", "set": "bedroom", "tint": "none", "cam": "cu drift on me",
+      "chars": { "me": "thinking holds:jar" }, "props": { "jar": { "state": "empty" } } },
+
+    // 15. The last line lands on a face.
+    { "at": "S12", "set": "kitchen", "tint": "warm", "cam": "ecu push", "chars": { "grandpa": "happy+tears" }, "fx": "vignette" },
+  ],
+
+  // Moods by section, then the moments that matter. Leave "cues" out and the music still drops out before the last
+  // sentence and ends just after the last word.
+  "music": {
+    "tempo": 96,
+    "sections": [ ["S1", "playful"], ["S7", "tense"], ["S9", "warm"] ],
+    "cues": [ ["S6", "sting"], ["S9", "lift"], ["S10:end", "drop_out"], ["S12:end+0.1", "end"] ],
+  },
+
+  // Sounds tied to a word. A shot can also carry its own "sfx" (see shots 1, 3, 5 and 9): those play when the shot starts.
+  "sfx": [
+    "S3:coins cash",
+    { "at": "S6:nothing", "sound": "hit", "gain": -3 },
+    "S12:end ding -6",
+  ],
+}

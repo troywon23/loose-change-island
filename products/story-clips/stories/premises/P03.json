@@ -1,0 +1,23 @@
+{
+ "title": "The Health Bar",
+ "hook": "I could see everyone's health bar, and mine never ran out.",
+ "one_picture": "A bedroom at night. A boy lies in bed with a full green bar reading \"100\" over his head. His tired, smiling mom leans in to kiss his forehead. Over her head is a short red bar reading \"40\".",
+ "narrator": "Eli, thirteen, lives with his mom, who works two jobs and gets home at midnight. He is the kid who cannot walk past anything that is hurt. He wants to fix everyone.",
+ "stakes": "Years of life, counted in points out of one hundred. Eli can pour his own points into anyone by holding them and wishing. The real stake is whose life he has been spending, and whether he will spend it again with his eyes open.",
+ "escalation": [
+  "A limping stray dog with a bar at forty. Eli pets it and wishes. Five points leave his bar and the limp is gone. The next morning he is back at one hundred. He decides his bar refills when he sleeps.",
+  "His best friend Leo has a broken wrist. One ten-point handshake, and the cast comes off four weeks early.",
+  "Grandma is at thirty and cannot leave her chair. One long hug, fifteen points. She is back in her garden by Sunday.",
+  "The baby next door has a fever and a bar at thirty-five. Eli holds her for one minute: twenty points. He goes home at eighty, proud, and too excited to sleep.",
+  "A year later: Leo's little sister Mina, six, in a hospital bed with a bar at three. She needs thirty points to walk out."
+ ],
+ "complication": "That night Eli lies awake watching his own bar. It stays at eighty. Sleep does nothing. At midnight Mom comes home, tucks him in and kisses his forehead. His bar climbs to one hundred. Hers drops from sixty to forty. Every point he ever gave away was hers. He tries to give thirty back while she naps; that night she kisses him and it all flows over again. He pulls the blanket over his head; she kisses the blanket and it still goes through. The only way to protect her is to never be below one hundred, so for a whole year he walks past everything hurt with his hands in his pockets, and she stays at forty.",
+ "no_return": "The hospital doorway. Mina is at three. Mom is at forty. Thirty points for Mina tonight means thirty off Mom by morning. He could ask Mom first, and he knows exactly what she would say. He does not ask. He takes Mina's hand.",
+ "turn": "The generous hero was never paying. Early clues, in the first third: \"mine never ran out\", he wakes at exactly one hundred every morning no matter what he gave, and Mom's bar is lower every time he looks, which he blames on her two jobs. The second flip is at the end: once he knows, he does not stop and he does not confess. He spends her on purpose, once, for a child who is not theirs, and keeps the choice to himself so that the weight of it is his and not hers.",
+ "ending": "Final shots: Mina's bar climbs from three to thirty-three and she opens her eyes. Night: Eli in bed at seventy with his door open; Mom leans in and kisses his forehead; his bar fills to one hundred, hers falls to ten. Morning: Mom making pancakes, one hand on the counter, smiling. A park: Mina in a paper crown with a \"7\" on it; Mom in a chair, clapping, the red \"10\" over her head. Last lines of narration: \"I never asked my mom. She would have said yes, and then it would be hers to carry. This way it is mine. Mina turned seven in March. My mom sat in a chair at the party and clapped. Her bar said ten.\"",
+ "question_left": "Was it his to give? Is taking it without asking a theft or a mercy? Should he have told her, let Mina go, or kept his hands in his pockets forever? If your mother would say yes to anything, does that make it more or less wrong to take it without asking?",
+ "closest_known": "Healer-who-pays stories such as The Green Mile. Life passed by touch in the film In Time. The Giving Tree, for the parent who gives until almost nothing is left. Game-style \"I can see health bars\" prompts. A quick web search found no story with this turn.",
+ "difference": "There is no economy and no trade: only Eli sees the bars and nobody else knows a thing. The cost of his kindness lands on someone who never agreed and never finds out. And the ending is neither \"he stops and treasures his mother\" nor \"her sacrifice is honoured\": he knowingly spends most of what she has left on a stranger's child and chooses to carry the guilt alone. The mid-story reveal is one clean picture, two bars moving at a bedside.",
+ "lens": "visible",
+ "id": "P03"
+}

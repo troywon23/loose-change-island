@@ -1,0 +1,23 @@
+{
+ "title": "The Price Tag",
+ "hook": "The price tag over my teacher's head said forty dollars.",
+ "one_picture": "A classroom. A teacher sits at his desk with a neutral face. A paper price tag hangs in the air over his head on a string: \"$40\". A fourteen-year-old stands in front of the desk holding two twenty-dollar notes, staring up at the tag.",
+ "narrator": "Dani, fourteen, lives with Mom in flat 3B. On the fridge is a notice: \"PAY $3,400 BY THE 30TH OR MOVE OUT\". Dani wants to keep their home. One morning everyone in town has a price tag over their head that only Dani can see: the exact amount that turns that person's no into a yes.",
+ "stakes": "The family home, three thousand four hundred dollars, eleven neighbours' homes, and what \"can't be bought\" really means, for Dani and for Mom.",
+ "escalation": [
+  "Pete the hall monitor: five dollars. For five dollars Pete did not see Dani come in late. In the same stretch Dani notices the one person in town with no number, the landlord Mr. Crane. His tag says NOT FOR SALE. Dani decides he is the only honest man in town.",
+  "The school office assistant: thirty dollars, and a detention slip disappears. Other kids start paying Dani one hundred dollars to fix theirs. Dani pays the tag and keeps seventy.",
+  "Mr. Hale the teacher: forty dollars for Friday's quiz answers. Dani sells ten copies at twenty dollars each. By the twentieth of the month Dani has three hundred and ten dollars against three thousand four hundred.",
+  "Mom's tag. Dani looks up at dinner and reads three thousand four hundred dollars, the same number as the notice on the fridge. Dani could buy a yes from Mom.",
+  "Mr. Crane's office. A list of eleven neighbours he wants out of the top floor. Their tags run from eighty-five dollars to one thousand nine hundred. Mrs. Abara is six hundred and twelve. The total is nine thousand eight hundred and seventy."
+ ],
+ "complication": "Dani drops the forty dollars on Mr. Hale's desk and sees a red bill lying there: \"FINAL NOTICE: $40\". Dani checks the others. The office assistant's thirty is a prescription on her desk. Pete's five is the lunch money somebody takes off him every Monday. Nobody's price is greed. Every price is the exact size of the thing that person is scared of. So NOT FOR SALE does not mean good. It means not scared of anything.",
+ "no_return": "Mr. Crane has heard that Dani fixes things. A lawyer told him it would cost fifty thousand dollars to clear the top floor. He slides the notice from Dani's fridge across his desk and says, \"Get me eleven signatures and this is paid.\" In the window glass Dani sees a tag over Dani's own head for the first time: $3,400. Dani picks up the list.",
+ "turn": "The kid who bought everyone else is bought, at exactly the right price, by the one man who has none, and ends up as the one knocking on doors with envelopes. Dani never offers a dollar more than the tag, and all eleven sign. The early clue is Mr. Crane's NOT FOR SALE tag, which Dani first reads as honesty and the bill on Mr. Hale's desk later explains.",
+ "ending": "Final shots: Mrs. Abara's door, an envelope holding exactly $612, the tag over her head reading $612, her signature going onto the paper. The fridge: the notice stamped PAID. Mom hugging Dani while the tag over her head flips to NOT FOR SALE. Dani at the mirror: NOT FOR SALE. A hallway of eleven doors, each with a small sign: MOVED OUT. Last lines of narration: \"The notice on our fridge says paid. Mom's tag says not for sale now. So does mine. She tells people we were never the kind you could buy. There are eleven empty flats on our floor. I let her say it.\"",
+ "question_left": "Is \"can't be bought\" a virtue, or just what we call people who are not scared of anything? Did Dani cheat eleven neighbours, or hand each one the exact amount that fixed their worst problem? Was it wrong to take a deal that saved a home? What is your number?",
+ "closest_known": "The saying \"everyone has their price\". Mark Twain's \"The Man That Corrupted Hadleyburg\", where a town proud of being incorruptible is bought. The film Indecent Proposal.",
+ "difference": "Those stories prove the proverb and then punish someone for it. Ours makes the price a visible tag and then says something the proverb does not: a price is not greed, it is the size of a fear, and \"not for sale\" is what comfort looks like from outside. Nobody is punished. Dani wins, the home is saved, Mom is proud, and the only one who knows what that pride cost is the narrator. This is the most intricate of the five; every beat is still one prop shot, a tag next to a bill with the same number.",
+ "lens": "visible",
+ "id": "P05"
+}

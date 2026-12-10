@@ -1,0 +1,22 @@
+{
+ "title": "The Typo",
+ "hook": "One typo made me forty-one years old.",
+ "one_picture": "An office. A small boy in a tie far too big for him sits behind a huge desk, feet not touching the floor, face terrified. Nameplate: \"MAX, REGIONAL MANAGER\". The ID badge on his chest reads: \"AGE: 41\".",
+ "narrator": "Max, eleven. I lived with my mom and my little brother. Mom worked two jobs and did sums at the kitchen table every night, under a fridge covered in red envelopes. I wanted a bike. Mostly I wanted the red envelopes gone.",
+ "stakes": "His whole childhood (recess, his best friend, being eleven) against eighty thousand dollars a year and his mother's rent.",
+ "escalation": [
+  "A school form comes back reading \"AGE: 41\". The computer believes it. By Tuesday he has been moved out of sixth grade and into the teachers' lounge, with a mug that says \"MR. MAX\", free doughnuts, and a parking space for his bicycle.",
+  "The mail believes it too. A credit card with a five-thousand-dollar limit. A jury summons. He serves, and the other eleven jurors make him foreman.",
+  "A letter: \"Regional Manager, Boxwell Paper. Eighty thousand dollars a year.\" He does not know what a region is. In meetings he nods and says, \"Let's circle back.\" They give him a bigger office.",
+  "His first pay slip: three thousand and seventy-seven dollars. And his first tax letter: he owes twelve thousand. He is eleven, in debt, and has to book his own dentist appointment."
+ ],
+ "complication": "Everyone can see he is a child. Nobody says so, because the paper says forty-one, and because, as his boss whispers in the lift, \"Nobody here knows what a region is either.\" The adults are all bluffing. And being forty-one costs what it costs: he misses recess, his best friend Tobi's birthday (budget meeting) and the school play. Tobi stops calling. But one night Max secretly pays a red envelope, fourteen hundred dollars of rent, and his mother cries with relief and thinks the bank has made a mistake.",
+ "no_return": "A correction letter arrives: \"We believe your age is an error. Tick one box. CORRECT TO 11. Or: NO ERROR, I AM 41. Reply by Friday.\" He stands at the fridge holding it. Three red envelopes are still there. Through the window, kids are playing in the street.",
+ "turn": "He ticks \"NO ERROR, I AM 41\". He chooses the mistake. The clues are the red envelopes in the opening lines, and Mom's answer in the first third when he asks why she never sleeps: \"Somebody has to be the grown-up.\" The story sets up a kid who will be caught or will beg to go back. Instead he looks at adulthood, sees exactly how bad it is, and keeps it.",
+ "ending": "Final shots: Max in his tie on the seven fifteen bus, passing his own school playground. Tobi, on the swings, does not look up. The fridge: red envelopes replaced one by one with slips stamped \"PAID\". Mom asleep on the couch at nine o'clock, smiling, for the first time in the story. Max in her old chair at the kitchen table, doing the sums, with a glass of milk. A card from the office, \"HAPPY 42ND, MAX!\", beside a cake with twelve candles. Last lines: \"I am the only regional manager with a bedtime. My mom thinks the bank made a mistake. Somebody in our house had to be forty-one.\"",
+ "question_left": "Was that the bravest thing a kid could do, or a small tragedy that nobody stopped? Should he tell his mom? Should she have noticed? Would you trade being eleven for the rent?",
+ "closest_known": "The film \"Big\" (a boy becomes an adult and lands an office job), with the clerical-error engine of \"Brazil\" and the bluffing of \"Catch Me If You Can\".",
+ "difference": "In \"Big\", magic changes the boy's body and the ending sends him gladly back to childhood. Ours has no magic at all: he stays visibly eleven, and the joke is that paperwork outranks eyes and the grown-ups are bluffing too. The ending runs the other way. Offered his childhood back in writing, he refuses it, for a reason his mother will never know.",
+ "lens": "comedy",
+ "id": "P29"
+}

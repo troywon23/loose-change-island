@@ -1,0 +1,23 @@
+{
+ "title": "The Flick",
+ "hook": "I could flick any problem out of my life.",
+ "one_picture": "A classroom. A boy flicks his finger at a slip of paper reading \"DETENTION: 1 HOUR\" and the slip shoots off his desk like a paper pellet. Two desks behind him, another boy stares at a slip that has just landed in his hand: \"DETENTION: 2 HOURS\".",
+ "narrator": "Max, thirteen. Mom works two jobs, my sister Bea is six, and our rent is always late. I wanted a life where nothing went wrong. Behind me in class sat Oscar Lund, the unluckiest kid in school.",
+ "stakes": "To win: every problem I have, gone with one finger, up to and including losing our home. To lose: nothing of mine. The cost lands on one boy I see every day, and it lands bigger every single time.",
+ "escalation": [
+  "A pimple on photo day. Flick, gone. By lunch Oscar has two. He looks straight at me and says nothing.",
+  "A one-hour detention slip. Flick. Oscar gets two hours for something nobody can remember him doing.",
+  "My cracked phone screen, a ninety-dollar repair. Flick, good as new. Oscar's phone dies in his pocket: three hundred dollars.",
+  "A 41 percent on the science final. Flick, and it is a B. Oscar's name goes up on a list by the office: SUMMER SCHOOL, SIX WEEKS.",
+  "A sprained ankle the week before the class trip, two weeks on crutches. Flick. Oscar comes to school with his leg in a cast for eight weeks."
+ ],
+ "complication": "I test it. I give myself a paper cut, flick it, and turn round fast. Two cuts open on Oscar's hand. Nothing ever vanished. It moved, and it arrived bigger. Then the real surprise: Oscar is not surprised. He says, \"I know. I can do it too.\" I ask why he never sent anything back. He says, \"It gets bigger every trip. Somebody has to be where it stops.\"",
+ "no_return": "A red notice on our front door: \"EVICTION. 14 DAYS.\" Bea's crayon drawing is taped right beside it. I know exactly whose door it will land on and that it will land harder. I stand there for an hour with my finger raised. Then I flick it.",
+ "turn": "The notice appears on Oscar's door reading \"EVICTION. 7 DAYS.\" He could send it back to us with one finger, bigger again. He does not. The unluckiest kid in school was never unlucky: he was choosing, every time, to be the place where it stops. The fair clues are his silent look at the first pimple and the fact that he never once complained.",
+ "ending": "Friday. A moving van outside Oscar's house. Oscar, on crutches, carries one small box. He sees me across the street and nods. I nod back. Our front door is clean and Bea is drawing on the step. Narration: \"I told myself it was fair, because he could send it back any time he liked. He never has.\" Last line: \"I still check our door every morning.\"",
+ "question_left": "Is Max a villain, or a brother who protected a six-year-old the only way he could? Is Oscar the strongest person in the story or a fool for not sending it back? Does it make it any fairer that Oscar could retaliate and chose not to? If trouble only ever moves and grows, who should be the place where it stops, and would you?",
+ "closest_known": "Richard Matheson's Button, Button and the film The Box (you benefit, someone else pays), which the brief bans as a retelling; also the scapegoat and sin-eater traditions, Le Guin's The Ones Who Walk Away from Omelas, and pass-the-curse stories such as Thinner.",
+ "difference": "There is no stranger, no offer, no money, no hidden clause and no punishment. The harm goes to a classmate the narrator can see, it grows with every transfer, and the narrator makes his last choice knowing everything. The centre of the story is something those stories do not have: the victim has the same power and freely refuses to pass the harm back. So the question is not \"would you press the button\" but \"would you be the one who absorbs it\", and the narrator is left unpunished and watching his own door.",
+ "lens": "power",
+ "id": "P13"
+}

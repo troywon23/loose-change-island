@@ -1,0 +1,62 @@
+{
+ "voice_rms_db": -21.873665201772198,
+ "music_vs_voice_speaking_db": -19.85434711688545,
+ "music_vs_voice_in_pauses_db": -14.075805570306649,
+ "premix_peak_db": -3.2203834983538355,
+ "loudnorm_pass1": {
+  "input_i": "-18.98",
+  "input_tp": "-3.20",
+  "input_lra": "6.70",
+  "input_thresh": "-30.35",
+  "output_i": "-14.28",
+  "output_tp": "-2.00",
+  "output_lra": "2.70",
+  "output_thresh": "-25.29",
+  "normalization_type": "dynamic",
+  "target_offset": "0.28"
+ },
+ "final": {
+  "lufs": -14.1,
+  "lra": 3.2,
+  "true_peak_db": -2.0
+ },
+ "music": {
+  "mood": "mystery",
+  "key": "D",
+  "seed": 5,
+  "bars": [
+   3,
+   3
+  ],
+  "twist": 9.85,
+  "final_chord_at": 17.157333333333334,
+  "bpm": [
+   73.1,
+   98.5
+  ],
+  "length": 19.357333333333333,
+  "notes": 196
+ },
+ "sfx": [
+  [
+   0.52,
+   "whoosh"
+  ],
+  [
+   2.6,
+   "ding"
+  ],
+  [
+   9.85,
+   "hit"
+  ],
+  [
+   11.59,
+   "sparkle"
+  ],
+  [
+   14.18,
+   "ding"
+  ]
+ ]
+}
