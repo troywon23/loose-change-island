@@ -78,7 +78,7 @@ Take A of "the test at sixteen". Warm take: the one who is different scores lowe
 1. **Ava**, the narrator. Theo's twin. Scores 99.
 2. **Theo**, her twin brother. Scores 12, the lowest the town has ever seen. Becomes a garbage collector.
 
-(The crowd, the man with the 96, the woman with the 11, the old lady and the kids are unnamed extras.)
+(The crowd, the man with the 96, the woman with the 20, the man with the 24, the old lady and the kids are unnamed extras.)
 
 ## Places
 
