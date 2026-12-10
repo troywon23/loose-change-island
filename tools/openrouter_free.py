@@ -18,6 +18,12 @@ Usage:
   python3 tools/openrouter_free.py status
   python3 tools/openrouter_free.py models
   python3 tools/openrouter_free.py ask MODEL PROMPT_FILE [--system FILE] [--max-tokens N] [--json] [--temperature T]
+                                    [--reasoning none|low|medium|high] [--timeout SECONDS]
+
+Many free models think before they answer, and the thinking counts against
+--max-tokens. For labelling and other simple jobs use --reasoning none (or low)
+and keep batches small (about 40 items), or the reply can come back empty.
+Free models are also slow: give each call a --timeout and move on if it is hit.
 
 "ask" prints the model's reply on standard output and a one-line receipt on
 standard error (model that answered, tokens, cost, free requests left today).
@@ -125,25 +131,39 @@ def cmd_ask(a):
     body = {"model": a.model, "messages": messages, "max_tokens": a.max_tokens, "temperature": a.temperature}
     if a.json:
         body["response_format"] = {"type": "json_object"}
+    if a.reasoning == "none":
+        body["reasoning"] = {"enabled": False}
+    elif a.reasoning:
+        body["reasoning"] = {"effort": a.reasoning}
     d, code = {}, 0
     for attempt in range(2):  # failed tries may count against the daily allowance: retry once only
-        code, d = http("POST", "/chat/completions", body)
+        try:
+            code, d = http("POST", "/chat/completions", body, timeout=a.timeout)
+        except (TimeoutError, OSError) as e:
+            sys.exit("gave up after %ss with no reply (%s)" % (a.timeout, type(e).__name__))
         if code == 200 and d.get("choices"):
             break
+        if code == 400 and a.reasoning == "none" and attempt == 0:
+            body["reasoning"] = {"effort": "low"}  # this model cannot switch thinking off
+            continue
         if code not in (429, 502, 503) or attempt == 1:
             sys.exit("OpenRouter error (HTTP %s): %s" % (code, json.dumps(d.get("error") or d)[:600]))
         time.sleep(20)
     usage = d.get("usage") or {}
     cost = usage.get("cost") or 0
     after = key_state()
-    sys.stderr.write("[receipt] answered by %s | %s in, %s out tokens | cost $%s | %s\n" % (
-        d.get("model"), usage.get("prompt_tokens"), usage.get("completion_tokens"), cost, left_today(after)))
+    thinking = (usage.get("completion_tokens_details") or {}).get("reasoning_tokens")
+    sys.stderr.write("[receipt] answered by %s | %s in, %s out tokens (%s of them thinking) | cost $%s | %s\n" % (
+        d.get("model"), usage.get("prompt_tokens"), usage.get("completion_tokens"), thinking, cost, left_today(after)))
     if cost != 0 or (after.get("usage") or 0) != 0:
         raise Refused("a call reported a cost (call $%s, key spend $%s). Stop and tell the CEO." % (cost, after.get("usage")))
     choice = d["choices"][0]
     if choice.get("finish_reason") == "length":
         sys.stderr.write("[warning] the reply was cut off at the token limit\n")
-    sys.stdout.write((choice.get("message") or {}).get("content") or "")
+    content = (choice.get("message") or {}).get("content") or ""
+    if not content.strip():
+        sys.stderr.write("[warning] empty reply: the model used its tokens on thinking. Use --reasoning none and a smaller batch\n")
+    sys.stdout.write(content)
 
 
 def main():
@@ -158,6 +178,8 @@ def main():
     ask.add_argument("--max-tokens", type=int, default=4000)
     ask.add_argument("--temperature", type=float, default=0.2)
     ask.add_argument("--json", action="store_true")
+    ask.add_argument("--reasoning", choices=["none", "low", "medium", "high"])
+    ask.add_argument("--timeout", type=int, default=180)
     ask.set_defaults(fn=cmd_ask)
     a = p.parse_args()
     a.fn(a)

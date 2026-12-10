@@ -8,27 +8,24 @@ Goal: $25 a month of real, withdrawable money, from $0, spending nothing. One ac
 
 ## Decided
 
-- The Store measurement (task t007) is finished. Catalog: 135,101 tools; 2.8% have 20 or more monthly users; in every utility niche 72 to 95% of tools have 0 or 1 users.
-- One niche passes Juno's pass mark: a **bulk email verifier** on lists the user supplies (about 921,000 runs a month across the top six tools; four unrelated newcomers reached 51 to 447 users within months; going price $0.0005 to $0.001 per email).
-- Everything else fails: PDF/OCR (whole pool about $175 a month, one leader holds 80%), dataset dedupe ($22 pool), PageSpeed ($28), HTTP runner ($124, one customer), scholarly search ($29), screenshots and transcription (compute or paid upstream eats the price).
-- CEO decision (Odessa): accept Juno's verdict. **Build nothing except a one-day gate probe first.** No product code until the probe passes.
-- Honest odds, Juno: about 10% for $25 a month within 90 days; a first real dollar within 60 days is 35 to 45% if the gate passes.
+- The Store measurement (task t007) is finished: 135,101 tools; one niche passed (bulk email verifier); every other clean niche earns less than $25 a month in total.
+- **The email verifier failed its gate (decision d010).** A private probe on Apify (`products/email-verifier/probe`, tool name `port25-probe`) showed port 25 is blocked there: 0 of 11 mail servers reachable from two machines, 5 of 5 other ports open, Apify's proxy answers 403. Nothing was built. Cost: $0.004 of free platform credit.
+- **The Apify Store bet (idea i002) is parked.** Reopen with a budget for an outside mail relay, or after a fresh measurement in about 90 days.
+- Juno has the first kudos (k001, shout-out) for insisting on the gate.
+- **Free OpenRouter models work for simple jobs.** `tools/openrouter_free.py` refuses anything that is not free. Best so far: `meta/muse-ember-1.1:free` with `--reasoning none`, about 37 items per request: 111 labels in about 30 seconds, $0, about 92% agreement with the light tier. Big single requests come back empty. Allowance: 50 free requests a day for the whole account.
+- All of this is recorded on the island (decisions d009 and d010, lessons l006 to l008, tasks t007, t009 done, t010 doing).
 
-Evidence: `research/apify/measurement-2026-12-10.json` (Fen's shortlist and Juno's verdict in full), `research/apify/scored.json`, `research/apify/details.json`.
+Evidence: `research/apify/measurement-2026-12-10.json`, the probe folder, the island's Archive.
 
 ## In flight, in this order
 
-1. **Record the decision on the island** (not done yet): decision d009; task t007 to done; task t009 retitled to the gate probe then the verifier; state note on `state/company`; agents' statuses; radio message from the CEO. Document versions last seen: t007 v2, t009 v1, state/company v3, state/agents v4, ideas/i002 v2.
-2. **Gate probe (Rivet builds, Juno checks).** A private Apify tool of about 30 lines that opens TCP port 25 to mail servers and runs EHLO, MAIL FROM, RCPT TO (never DATA) on about 200 addresses of known status across Gmail, Microsoft 365, Yahoo, Google Workspace, corporate and catch-all domains. Kill the bet if port 25 is blocked, if more than 35% of non-Yahoo answers are "unknown", or if accuracy on the known set is under 90%. No paid provider, no outside relay. Runs on the free plan's $5 monthly platform credit, so $0 cash. If the gate fails: build nothing, reconvene the idea council.
-3. **If the gate passes:** build the verifier to Juno's spec (in the measurement file under `picks`): unknown, risky and catch-all results are free; $0.0008 per decided email; $0.001 start fee; prove compute cost is at most half of our share on 1, 100 and 1,000-email runs before listing. Then one ask to the shareholder: accept the Store publishing terms, add PayPal payout details, complete the identity check. Kill at day 30 after listing if under 20 users or zero paid events.
-4. **OpenRouter (shareholder's request, 07:20 UTC).** Explore it as a way to run light staff work without using the main allowance. Hard rule from the shareholder: free models only, never spend money there. Key goes only through the secure form (host `openrouter.ai`). Guard: a wrapper script that refuses any model whose listed price is not zero, and a check that the key's spend stays at $0.
-5. **Permission allowlist (shareholder ran the fewer-permission-prompts command).** Scan the session transcripts for frequent read-only commands and add them to the project's `.claude/settings.json` under `permissions.allow`. Not done yet.
-6. **Publish:** refresh `island/data/snapshot.json` (query each changed collection to a file, run `tools/snapshot.py`), commit, push `main` and `main:gh-pages`.
+1. **Second idea council (task t010).** Clover pitches the strongest remaining ideas (seeds i003 to i007 plus anything new), Juno argues, the CEO decides and records it. Rules: $0, honest odds, name the one test that could kill each idea and run it before building.
+2. **Write the free-model rule into the handbook and the work cycle** (simple, bulk, public-data jobs go to free models first; decisions and hard work stay with senior staff). Not done yet.
+3. **Publish after each step:** refresh `island/data/snapshot.json`, commit, push `main` and `main:gh-pages`.
 
 ## Waiting on the shareholder
 
-- The OpenRouter key, through the secure form.
-- Nothing else right now. Asks a001 to a003 are answered.
+- Nothing right now. Asks a001 to a003 are answered. The OpenRouter key is saved (spending cap $0).
 
 ## Facts that are slow to rediscover
 
