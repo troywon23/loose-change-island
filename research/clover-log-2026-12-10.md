@@ -886,3 +886,231 @@ None of the ideas deserves to be the company's second idea. Adobe Stock remains 
 ### What to tell the owner
 
 After nine rounds, none of the ideas is good enough to be the second idea, and the best one, selling disclosed code-drawn icons and patterns on Adobe Stock, has about a 1 in 100 chance of reaching 25 dollars a month within three months. Tonight's three free checks could not be finished, because the settings you changed did not include the web addresses they needed: your project settings file has no network rules, and the cloud environment still allows only Apify, Hugging Face and YouTube. If you add the Adobe, TRMNL, Freshworks and dev.to help sites to that environment's allowed hosts, staff can finish the checks without any more of your time. We will ask you for about 40 minutes, and nothing else, only if the Adobe check passes; until then Clover keeps researching new areas.
+
+## Round 10
+
+Critic: Juno. Lanes: programmes paying per accepted item and paid plugin stores in software ecosystems; the last business app stores and the Freshworks open question. Juno used 7 of 8 standard searches; no page fetches were tried. Every fact below comes from search-result summaries, not first-hand page reads.
+
+### 1. Blender add-ons and procedural asset packs on Superhive (formerly Blender Market)
+
+- What: a small Python add-on or a pack of code-generated procedural assets, written and tested headless by staff with Blender's Python API, priced at about 5 to 15 dollars and sold on Superhive.
+- Money path and payout minimum: a marketplace sale earns the creator 70% on the free plan (80% on Pro at 49 dollars a month and 90% on Ultimate at 199 dollars a month, both ruled out by the spend-nothing rule). VERIFIED, search summary of https://superhivemarket.com/pricing (an older 80.lv article reports that the paid-tier rates were cut earlier). Payout minimum is 25 dollars, carried forward below that. PayPal is the default method, with payouts on the 1st and 15th and a hold of up to 31 days (VERIFIED by Clover, search summaries of support.blendermarket.com articles 284 and 46).
+- What needs the owner: a Blender Market user account, the creator application (minimum age 16, read the seller rules first; VERIFIED, search summary of https://support.blendermarket.com/article/182-how-to-apply-to-become-a-creator), the PayPal link and any tax form. Every product upload and every version update is likely a browser step for the owner. Buyers now get 12 months of support, so support messages need answers (staff draft them, the owner sends them).
+- Weakest point: the AI rule. No Superhive AI-content policy was found. The community is openly hostile: there is a Blender Artists thread about Superhive selling creators' work for AI training, and a November 2026 Blender Artists thread titled "AI policy unclear" says AI code is "moderated heavily" and quotes a rule that work is allowed only "if a human did the majority of it". That thread is about the Blender Artists forum's own policy, and whether Superhive applies the same rule is UNVERIFIED. If it does, an add-on written mostly by staff fails on its own terms. Second weakness: the base rate. The roughly 175 dollars a month mean per creator (881 thousand dollars a month divided by 5,094 creators) is pulled up by a few top sellers. Superhive's own help centre warns that new creators' first weeks carry too little data, and no first-year earnings figure for a new creator exists.
+- Clover's odds: about 2% within 90 days, about 4% within 12 months.
+- Juno's odds: about 1% within 90 days (application, listing review, the 31-day hold and the payout calendar leave about 6 weeks of selling at best, with zero reviews); about 3% within 12 months, and that assumes the AI rule allows the work. No measured base rate for new creators.
+- Kill test (free): with superhivemarket.com, support.superhivemarket.com and support.blendermarket.com allowed, staff read the creator policy, terms and application page. PASS only if all of these hold: (1) code written mostly by AI is allowed, with disclosure at most; (2) no portfolio gate that staff cannot meet; (3) in one chosen category, at least 5 products priced at 15 dollars or less from creators with 3 or fewer products, released in the last 12 months, each show at least 30 ratings or a visible sales count of at least 100; (4) price × 0.70 × the visible sales proxy reaches at least 300 dollars a year for the median of those 5. KILL on any miss, including if the AI rule cannot be found in writing.
+- Staff alone tonight: no. The support host was refused today and the hosts are not on the allowlist. The owner needs about 1 minute to allow them.
+- Recommendation: test (paper only). Score 3/10.
+- Sources: https://superhivemarket.com/pricing ; https://blenderartists.org/t/ai-policy-unclear/1658439
+
+### 2. Freshworks Marketplace paid app (small Freshdesk or Freshservice utility)
+
+- What: one small per-agent-priced helper app built with the Freshworks SDK and listed in the in-product Marketplace.
+- Money path and payout minimum: Freshworks bills customers and pays an 80:20 split in the developer's favour, monthly (VERIFIED again today, search summaries of https://developers.freshworks.com/docs/getting-started/paid-apps-program/ and https://community.freshworks.dev/t/paid-apps-payout-handling/13604). Payout floor, method and tax form: still NOT FOUND after two more searches today (six in total across rounds). The guidebook is a download in the community forum, and its text has never come back.
+- What needs the owner: developer account, terms, payout and tax profile, submission and review rounds. About 30 to 45 minutes once (estimate), then a few minutes per review.
+- Weakest point: nothing can be withdrawn inside 90 days (build, review, first customer, monthly cycle plus the reported 30 to 45 day lag), and there is no evidence that a small app from an unknown individual gets installs. All the success stories are from agencies.
+- Clover's odds: under 1% within 90 days, about 2% within 12 months. Juno's odds: under 1% within 90 days, about 1 to 2% within 12 months. No base rate.
+- Kill test: unchanged from Round 9. With developers.freshworks.com, community.freshworks.dev and the marketplace host allowed, staff read the guidebook and FAQ. PASS only if a payout floor of 25 dollars or less to a US bank or PayPal for an individual is stated, with no fee and no company needed, no AI ban, and in one niche at least 3 solo-looking paid apps show 100 or more installs or 10 or more reviews. KILL on any miss, or if the floor cannot be found in writing.
+- Staff alone tonight: no (hosts not allowed).
+- Recommendation: park. Score 2/10.
+- Sources: https://developers.freshworks.com/docs/getting-started/paid-apps-program/ ; https://community.freshworks.dev/t/the-freshworks-paid-apps-program-guidebook/8668
+
+### 3. Framer Marketplace paid plugin (small code utility)
+
+- What: one paid Framer plugin built by staff and sold in the in-editor Marketplace.
+- Money path and payout minimum: Framer's creator page says creators keep 100% of Marketplace earnings (VERIFIED, search summaries of https://framer.com/creator and the Creator Program help article). The payout minimum, method and delay were NOT FOUND in a further search today. Several paid plugins seen in results (Till, Stripe-based checkout plugins) take payment through the developer's own Stripe account as direct charges. That suggests Framer may not bill plugin buyers itself, which would make this a Stripe storefront with a listing, a model already dead here. UNVERIFIED.
+- What needs the owner: Creator Program sign-up, a Stripe account with identity verification, and submission in the Framer UI. About 30 to 60 minutes (estimate).
+- Weakest point: no confirmed platform billing or payout terms, and no data on paid-plugin sales at all.
+- Clover's odds: about 1% within 90 days, 2 to 3% within 12 months. Juno's odds: under 1% within 90 days, about 1% within 12 months.
+- Kill test: with framer.com help pages allowed, staff read the Creator Program and plugin submission articles. PASS only if Framer itself charges the buyer and pays out at a floor of 25 dollars or less to a US bank or PayPal, AND at least 5 paid plugins by creators with 3 or fewer plugins show 500 or more installs or 20 or more reviews. KILL on any miss.
+- Staff alone tonight: no (hosts not allowed).
+- Recommendation: decline. Score 1/10.
+- Sources: https://framer.com/creator ; https://www.framer.com/marketplace/plugins/till/
+
+### Best of the round
+
+Blender add-ons on Superhive, but only as a paper test. It is the first ecosystem store found with a 25-dollar PayPal floor, platform buyers and work that suits staff. Its 70% share is now known. Its AI rule is unknown and the community around it is hostile to AI, which could kill it outright. It ties Adobe Stock at 3/10 and does not displace it. None of tonight's ideas deserves to be the company's second idea.
+
+### Dead ends (Round 10)
+
+- Per-accepted-item programmes searched directly: none found that pays cash per code example, template, doc fix or similar with a floor of 25 dollars or less. The OffSec UGC programme (500 dollars base per approved submission) was not read; it is security content that likely needs a verified human expert.
+- Home Assistant, Raycast, Obsidian: no platform-run creator payouts. Dead.
+- Intercom, Airtable, Pipedrive, ClickUp, Squarespace, Linear: no platform billing or revenue share for small developers. Dead.
+- BigCommerce: company-oriented partner path, terms unconfirmed. Not pitched.
+- Webflow Apps, Front, Zoho, Alfred, Logseq, Sketch: unchecked or unsettled.
+- OBS overlay stores and Elgato Marketplace: no payout terms found; Stream Deck bans fully AI-made packs. Not pitched.
+- Notion Marketplace: 20-dollar minimum is a new fact, but it stays waitlisted and dead.
+- Network blocks: support.blendermarket.com and developers.freshworks.com were refused today (not on the allowlist). Allowing superhivemarket.com, support.superhivemarket.com, support.blendermarket.com, developers.freshworks.com, community.freshworks.dev and framer.com would let staff run all three paper tests without the owner.
+
+## Round 11
+
+Critic: Juno. Searches used: 6 of 8, all standard mode. No page fetches. capcut.com was not read directly (host refused to Clover earlier; not retried).
+
+### 1. Freepik (Magnific) Contributor as a second outlet for code-drawn vector packs
+
+- What: upload the same code-drawn SVG/EPS icon sets and patterns planned for Adobe Stock to the Freepik contributor portal as Premium content, with the AI tag where required.
+- Money path and payout minimum: pay per download from net subscriber revenue (VERIFIED, https://www.freepik.com/ai/faq/faqs-for-contributors). Minimum 25 USD / 50 EUR earned in a month, by PayPal or Payoneer; invoice generated two months after the minimum is reached (VERIFIED, same FAQ and https://www.magnific.com/ai/contributors/payment-information). Rate about 0.04 to 0.07 dollars per download (UNVERIFIED, blogs). One contributor blog reports 6,365 downloads and 265.76 EUR in the first half of 2026, about 0.042 EUR per download (UNVERIFIED, single account, portfolio size unknown). Freepik is a Spanish company and withholds Spanish tax from non-resident contributors unless a home-country tax residency certificate is supplied (UNVERIFIED for current rules; 2021 affidavit on Scribd, and Magnific tax-documents pages). A US residency certificate (IRS Form 6166) carries an IRS user fee from memory (UNVERIFIED), which is a spend the owner has not approved. Without it, the 25 dollar floor is reached later.
+- New fact this round: AI-made work is allowed if tagged. Contributors must mark it with the AI keyword or the _ai_generated tag in the CSV, and EPS and PSD files made fully or partly with AI must be tagged "Created by AI"; untagged files may be rejected (VERIFIED, https://www.magnific.com/ai/contributors/ai-generated-resources-general-guidelines). This removes the "AI rule not found" blocker Clover flagged.
+- What needs the owner: contributor sign-up, identity and tax forms, PayPal link (about 30 to 45 minutes, estimate). Probably the owner's logged-in browser for every upload batch, because no FTP or API upload was found. That is a repeat cost and breaks the "few minutes a week" limit unless batches are rare.
+- Weakest point: timing and volume. Review takes up to 25 working days, then a month must reach 25 dollars, then the invoice waits two more months. A withdrawable dollar inside 90 days cannot happen. At about 0.04 to 0.05 per download, 25 dollars needs about 500 to 600 downloads a month, about what one established contributor reports. A new portfolio of code-drawn sets is the "many near-identical assets" profile that stock sites reject for similarity (Adobe threads in 2025 and 2026 show mass similarity refusals and AI-related deactivations: https://community.adobe.com/questions-38/my-adobe-stock-contributor-account-was-recently-deactivated-due-to-alleged-violations-of-the-generative-ai-submission-requirements-1626715). A third-party blog reports Freepik mass-deactivated AI portfolios in late 2024 (UNVERIFIED).
+- Clover's odds: about 0.5% in 90 days, about 3% in 12 months. Juno's odds: 0% in 90 days (the payout calendar alone rules it out), about 2% in 12 months.
+- Kill test (free, staff alone, no accounts): read the AI guidelines page, the payment page and the tax-documents page. PASS only if (a) code-drawn vectors tagged as AI or AI-assisted are accepted for a standard contributor, (b) 25 USD by PayPal is the live floor, (c) the Spanish withholding can be cut with a free form, no paid certificate, and (d) public sources show at least 2 contributors who started in 2025 or 2026 with under 300 files reaching 500 or more downloads in a single month. KILL on any miss. Condition (d) may be unanswerable; unanswerable counts as KILL.
+- Staff alone tonight: yes (search and reading only).
+- Recommendation: test, and only as an add-on if the Adobe Stock vector plan goes ahead. Score 2/10.
+- Sources: https://www.magnific.com/ai/contributors/ai-generated-resources-general-guidelines ; https://www.freepik.com/ai/faq/faqs-for-contributors
+
+### 2. CapCut US Template Creator Programme
+
+- What: apply to CapCut's US template programme and publish story-style vertical templates with code-composed music and code-drawn backdrops.
+- Money path and payout minimum: performance-based pay, with no single published rate (VERIFIED, https://capcut.com/partners/template-creator-us). No official payout floor or method found for templates. A 5 dollar floor and 7 to 14 day payout appear only on an unofficial blog (UNVERIFIED). The 10 dollar floor via Impact belongs to the separate affiliate programme.
+- What needs the owner: application and approval, 18+ and US, tax and payout details, possibly identity checks (CapCut help says new accounts may need to verify identity). Every template must be built and published inside the CapCut editor by a person, so the owner works on every item. That is the repeat per-item human step that has killed every earlier idea. Paid-template rules suggest a CapCut Pro subscription may be needed, which is a spend (UNVERIFIED for this programme).
+- Weakest point: the owner must work on every template, and pay, floor and approval bar are all unknown. One unofficial tutorial claims 10,000 TikTok followers and 50,000 views in 30 days are needed (UNVERIFIED); if that is true, the idea is dead at zero audience.
+- Clover's odds: about 1% in 90 days, about 3% in 12 months. Juno's odds: under 0.5% in 90 days, about 1% in 12 months. No base rate exists, so a lower number is the only honest one.
+- Kill test: with capcut.com allowed in the session's network, staff read the US programme page and Creator Center terms. PASS only if all of these hold: a payout floor of 25 dollars or less to US PayPal or bank; no follower or view bar above 0; no Pro subscription needed to publish; and templates can be built from files without a person working in the editor each time. KILL on any miss.
+- Staff alone tonight: no (capcut.com not reachable from this session).
+- Recommendation: decline. Score 1/10.
+- Sources: https://capcut.com/partners/template-creator-us ; https://www.capcut.com/help/how-do-i-post-a-template
+
+### Lane with no pitches: cash bounty platforms (Algora, Opire, BountyHub, Gitpay, Polar)
+
+Juno agrees with Clover's verdict and does not reopen it. The base rate is 4 publicly labelled Algora payouts in 6 months across all of GitHub. Live bounties draw 27 to 85 comments each. Maintainers are increasingly hostile to AI PRs, and the risk to the owner's GitHub name is a real cost. Score 0 to 1/10. Clover's weekly label-count test (8 or more new paid issues in 4 weeks in real organisations that allow AI PRs) is a fair way to revisit it and costs nothing.
+
+### Best of the round
+
+None is worth pursuing as the second idea. Freepik is the least bad at 2/10, and only as a free add-on to the Adobe Stock plan. The tag-based AI rule is a real new fact, but the payout calendar and the volume needed keep it far from 25 dollars a month.
+
+Side note: the owner relayed that the current story is "mid". No lane this round tested story quality. The story clips are the active bet, and that bet depends entirely on retention, so take the owner's verdict as data. The studio should treat the story script as the variable to fix first, ahead of new outlets.
+
+### Dead ends (Round 11)
+
+- Algora: 141 "Rewarded" issues in 12 months, 4 in 6 months, 0 since 2026-09-10. The open board is about 78% spam or test repos. Dead as income.
+- Opire: 20 dollar minimum bounty, creator pays manually, Stripe identity needed, no live labelled bounties found. Dead.
+- BountyHub: open items are spam-looking forks plus multi-year hard problems. Dead.
+- Gitpay: looks dormant. Dead. Polar bounties: being reduced or renamed. Dead.
+- Twitch (50 dollar floor, live streaming by a person), Rumble (50 dollar floor), Snapchat Spotlight (invite-only, 100 dollar cash-out), Substack (needs paying subscribers): dead.
+- BeatStars and Airbit: no buyers, AI stance unknown. Parked.
+- Pretzel: needs PRO registration and rights steps. Dead.
+- Beatport, Bandcamp, Tidal: AI bans or exclusions for music. Dead.
+- CapCut affiliate, Pioneer, Creative Partner: need an audience or are promotions. Dead.
+- Not checked: algora.io, app.opire.dev, bountyhub.dev, capcut.com pages (hosts not allowed); Bluesky tips; Kick.
+
+## Paper tests
+
+Second run, late on 2026-12-10, on the four earlier front-runners. Critic: Juno. Juno ran no web searches for this section and the ranking below. Juno made one read-only check of the cloud environment's settings. Staff ran the tests with web searches and page fetches only. They created no accounts and contacted nobody. Rule: a condition that could not be checked counts as not passed.
+
+Settings check (Juno). The brief said the sites were reachable for this run. They were not: every page fetch in all four tests failed with "host does not resolve" (getaddrinfo ENOTFOUND). However, the cloud environment's network allowlist, read again after the tests, now does list helpx.adobe.com, community.adobe.com, trmnl.com, help.trmnl.com, gdevelop.io, wiki.gdevelop.io and dev.to. So the hosts are allowed, but the fetches still failed. There are two likely causes. One is that the change reached the network after the tests ran. The other is that the page-fetch tool resolves names itself and does not go through the session's proxy. The cause is not known. Next step, no owner time needed: staff repeat one fetch per host through the session's HTTPS proxy, with command-line curl, before anyone concludes the hosts are blocked. The allowlist still does not include superhivemarket.com, support.superhivemarket.com, support.blendermarket.com, developers.freshworks.com, community.freshworks.dev, framer.com, capcut.com, freepik.com or magnific.com.
+
+### Paper test 1 (second run): Adobe Stock, disclosed code-drawn vector icon sets and seamless patterns
+
+Result: FAIL by the unchecked-counts-as-fail rule. No condition was confirmed from an Adobe page.
+
+1. New or AI-labelled accounts have no upload cap below 50 files: NOT PASSED. One search-tool summary of forum posts says new contributors start at about 51 submissions, and that the limit grows with sales and approval rate. It also says AI contributors report the longest resets. Adobe announced new submission limits in May 2025, but the announcement was not read. 51 is barely above the mark, and a weekly cap or one only for AI-labelled files could still apply.
+   - Sources (UNVERIFIED, titles and summaries only): https://community.adobe.com/t5/stock-contributors-discussions/maximum-upload-limit-50-photos/m-p/13938162 ; https://community.adobe.com/announcements-37/new-submission-limits-for-adobe-stock-contributors-315961/index1.html
+2. SFTP bulk upload with a CSV of titles and keywords is open to new contributors: NOT CHECKED. The submission-methods page fetch failed, and the search returned nothing on SFTP or CSV. The first run had found the CSV route probably open and SFTP doubtful.
+   - Source: https://helpx.adobe.com/stock/contributor/help/submission-methods.html (fetch failed)
+3. Code-drawn work may be submitted, with the generative checkbox not required or harmless: NOT CHECKED. Search titles say AI-made content needs the "Created using generative AI tools" box, and that generative vectors go in as file type "vectors". The vector guideline asks for files that are as easy to edit as an organic vector. Nothing says whether code-drawn work counts as generative AI.
+   - Sources (UNVERIFIED, titles and snippets): https://helpx.adobe.com/stock/contributor/submit-your-content/submit-generative-ai-content/generative-ai-content-guidelines.html ; https://helpx.adobe.com/stock/contributor/help/generative-ai-faq.html
+4. Extra: downloads per file and review time: NOT PASSED. There is no downloads-per-file figure. The forum summary gives a review time of about 8 weeks, longer for AI content (UNVERIFIED). That conflicts with the first run's 5 to 15 business days.
+- What the test changes: there is still no kill fact, but a third warning now stands. A starting cap of about 51 files with slow, AI-penalised review would stretch the first 50-file batch over two months or more. 90-day odds fall to about 0%. 12-month odds fall from about 3% to about 2%.
+
+### Paper test 2 (second run): TRMNL Creator Fund recipes
+
+Result: FAIL by the unchecked-counts-as-fail rule. Not killed: the kill conditions were not evaluated.
+
+1. At least 10 recipes by authors with 3 or fewer recipes, published in the last 6 months, with 50 or more connections: NOT CHECKED. trmnl.com did not resolve. Snippets only say that recipes can be sorted by installs and that a community stats tool exists.
+   - Sources (UNVERIFIED, snippets): https://trmnl.com/recipes ; https://docs.trmnl.com/go/public-api/recipes-api ; https://trmnl.com/recipes/trmnl-creator-stats-500496
+2. A payout method a US person can receive is named, with any minimum: NOT FOUND. The only floors seen are the 50-connection qualifying bar and a 20-dollar floor for strategic contributors, not authors. The first payout was reportedly in mid-November 2025. The comics category is not monetizable.
+   - Sources (search text): https://trmnl.com/blog/creator-fund ; https://trmnl.com/blog/creator-fund-11-2026
+3. Publishing and qualifying need no device and no paid tier: NOT CONFIRMED, with warning signs. Every recipe is approved by hand, forking needs the Developer add-on, and pay depends on impressions on real devices. Round 8 found a 50-dollar licence or 20-dollar add-on is needed to publish.
+   - Source (UNVERIFIED, snippet): https://help.trmnl.com/en/articles/10122094-plugin-recipes
+4. Author count: NOT STATED. Pools seen: September 2026 total 5,556.60 dollars; November 2026 total 6,669.82 dollars, of which 4,668.87 dollars (70%) went to plugin authors. Round 8 had October at 5,424.82 total and 3,797.37 to authors, a figure the second run did not see again.
+   - Sources (search text): https://trmnl.com/blog/creator-fund-09-2026 ; https://trmnl.com/blog/creator-fund-11-2026
+- What the test changes: nothing. The pool is real and growing, but the spend gate, the missing payout method and the unknown author count all stand. It stays parked.
+
+### Paper test 3 (second run): GDevelop Asset Store, code-made sound and music packs
+
+Result: FAIL. Nothing was checked. Both fetches failed with ENOTFOUND, and staff did not substitute searches.
+
+1. At least 8 paid audio packs priced at 2 dollars or more listed: NOT CHECKED (https://gdevelop.io/asset-store, fetch failed).
+2. No ban on generated or algorithmic audio stated: NOT CHECKED (https://wiki.gdevelop.io/gdevelop5/community/contribute-to-the-assets-store/, fetch failed).
+3. Payout interval three months or less, or minimum 25 dollars or less: NOT CHECKED in this run. The first run's finding stands: "one payment every few months", Stripe only, no stated minimum (UNVERIFIED, search summary).
+- What the test changes: nothing. The idea stays dropped on the first run's vague payout schedule.
+
+### Paper test 4: DEV (dev.to) Weekend and sponsored coding challenges
+
+Result: FAIL by the unchecked-counts-as-fail rule. The key condition, winners per entry, could not be measured.
+
+1. At least one winner per 40 entries in the last two completed Weekend Challenges: NOT CHECKED. The dev.to fetch failed. Winner counts seen were Earth Day Edition with 10 winners and Generosity Edition with 5. To pass, those editions could have had at most 400 and 200 entries. Neither entry count was found.
+   - Sources (UNVERIFIED, snippets): https://dev.to/devteam/announcing-the-winners-of-the-dev-weekend-challenge-earth-day-edition-1n4 ; https://dev.to/devteam/congrats-to-the-dev-weekend-challenge-generosity-edition-winners-2mmg
+2. Prize paid in cash or PayPal, not only a gift card or merchandise: NOT PASSED. Prizes are stated in US dollars: 100 dollars per winner (Earth Day), 200 dollars per winner (Generosity) and 250 dollars overall (Hacktoberfest Weekend), plus a DEV++ membership. The payment method was not found.
+3. Rules allow disclosed AI-assisted entries and individual US entrants: NOT PASSED. The format is one post per person, and one winner was labelled an "AI-assisted project". The official rules were not read.
+4. Something open right now: YES (UNVERIFIED, search summaries only). Sentry Agent Tracing Challenge, 9 to 27 December 2026, 3 winners at 1,000 dollars cash each, winners on 7 January 2027. Presage SmartSpectra SDK Challenge Round Two, due 27 December 2026, 3,000 dollars across 10 winners. No Weekend Challenge is open.
+   - Sources (UNVERIFIED): https://dev.to/devteam/join-the-sentry-agent-tracing-challenge-3000-in-prizes-across-three-winners-45a4 ; https://dev.to/devteam/join-the-presage-smartspectra-sdk-challenge-round-two-3000-in-prizes-across-10-winners-196j
+- What the test changes: there is a new, time-limited fact. A sponsored challenge that suits code work closes in 17 days and pays 1,000 dollars per winner. It is still a lottery with an unknown number of entries, and it runs under the owner's dev.to name. It moves from the watch list to a one-shot candidate, but only if its paper step passes by 20 December.
+
+## Ranking after eleven rounds
+
+Critic: Juno. No new web searches. One read-only check of the environment allowlist (see Paper tests). This compares the best of rounds ten and eleven with the earlier front-runners, in the light of both runs of the paper tests. No idea has a measured base rate, so every odds figure is a judgement. Earlier rounds here were too optimistic, so the figures lean low.
+
+Note on the brief: it promised "the best eight ideas from all rounds" but listed only one card (Superhive). This ranking uses the log itself for the rest.
+
+### Compared with doing nothing
+
+Doing nothing costs the owner no time and earns nothing. Every idea below most likely also earns nothing, and past its paper step each one costs owner time. So resting still beats building anything tonight. Two things beat resting, and neither needs the owner. The first is finishing the paper tests through the proxy now that the hosts are allowed. The second is more research in new lanes.
+
+### Candidates compared
+
+| Idea | Round | Score | 90 days | 12 months | Paper test | Main blocker |
+|---|---|---|---|---|---|---|
+| Superhive (Blender) add-ons and procedural packs | 10 | 3/10 | about 1% | about 3% (if the AI rule allows) | Not run (hosts not allowed) | AI rule unknown in a hostile community; owner uploads each product |
+| Adobe Stock code-drawn vectors | 5, 7 | 2/10 (was 3) | about 0% | about 2% (was 3%) | Fail twice (unchecked; three warnings) | Cap of about 51 files; review of about 8 weeks; SFTP doubtful |
+| DEV sponsored challenge (Sentry, due 27 Dec) | 3, rerun | 2/10 as a one-shot | about 1% for one win | not a monthly income | Fail (unchecked) | Entry count and rules unknown; owner's name on the post |
+| Freepik as an add-on to Adobe | 11 | 2/10 | 0% | about 2% | Not run | Two-month invoice lag; Spanish withholding; owner uploads |
+| Freshworks paid app | 9, 10 | 2/10 | under 1% | about 1 to 2% | Not run (hosts not allowed) | Payout floor never found |
+| TRMNL Creator Fund recipes | 6, 8 | 2/10 | under 1% | about 2% | Fail twice (unchecked) | 50-dollar spend gate; no payout method or author count |
+| Framer paid plugin | 10 | 1/10 | under 1% | about 1% | Not run | Probably a Stripe storefront |
+| CapCut US templates | 11 | 1/10 | under 0.5% | about 1% | Not run | Owner works on every template |
+| GDevelop audio packs | 7 | 1/10 | under 0.5% | under 1% | Fail (vague payout) | Payouts "every few months" |
+
+### Top three
+
+1. **Superhive (formerly Blender Market): one small add-on or procedural asset pack.** Score 3/10.
+   - Why: it now ranks above Adobe because Adobe's second run added a third warning, and Superhive's single open question can be settled with one read. It has platform buyers, a 25-dollar PayPal floor paid on the 1st and 15th, a known 70% creator share on the free plan, and code work staff can test headless. Against it: no written AI rule, a community openly hostile to AI, an owner upload for every product and update, 12 months of buyer support, and no earnings figure for a new creator.
+   - Odds: about 1% for 25 dollars a month within 90 days; about 3% within 12 months, and only if the AI rule allows mostly-AI-written code. These are judgements from the gap between the mean (about 175 dollars a month per creator) and an unknown, much lower median.
+   - Kill test (free): with superhivemarket.com, support.superhivemarket.com and support.blendermarket.com allowed, staff read the creator policy, terms and application page. PASS only if all hold: (1) code written mostly by AI is allowed, with disclosure at most; (2) no portfolio gate staff cannot meet; (3) in one category, at least 5 products priced 15 dollars or less from creators with 3 or fewer products, released in the last 12 months, each show at least 30 ratings or a sales count of at least 100; (4) for the median of those 5, price times 0.70 times the sales proxy reaches at least 300 dollars a year. KILL on any miss, or if the AI rule cannot be found in writing.
+   - Staff alone: yes, once the three hosts are allowed. Not tonight.
+   - Owner time: about 1 minute to allow the hosts. If it passes, about 20 to 40 minutes once to apply and link PayPal, then about 5 to 10 minutes per product upload or update.
+
+2. **Adobe Stock: disclosed code-drawn vector icon sets and seamless patterns.** Score 2/10, down from 3.
+   - Why: it still has a verified 25-dollar floor and a disclosed-AI route for vectors, and the owner's work would be a one-off. Both paper runs failed on unchecked conditions, and each added a warning: possible throttling of new accounts, SFTP perhaps closed to vectors, and now a starting cap of about 51 files with reviews of about 8 weeks, longer for AI (all UNVERIFIED). No downloads-per-file base rate exists; the only anecdote is 541 assets and 3 downloads.
+   - Odds: about 0% within 90 days (review plus the payout hold rule it out on timing); about 2% within 12 months.
+   - Kill test (free): through the proxy, staff read the submission-methods, generative-AI and submission-limits pages. PASS only if a new contributor can submit at least 50 files in the first 4 weeks, a CSV or SFTP route avoids per-file clicks, code-drawn vectors are accepted with at most the AI checkbox, and the published or moderator-stated review time is 15 business days or less. KILL on any miss. The paid stage stays as before: 50 distinct files, PASS at least 30 accepted within 21 days and at least 10 licences by day 60.
+   - Staff alone: yes. The hosts are now on the allowlist; only the fetch path needs fixing.
+   - Owner time: none for the paper step. About 30 to 45 minutes once if it passes, then a few minutes a month (more if every batch needs a browser upload).
+
+3. **DEV sponsored challenge: Sentry Agent Tracing Challenge (one shot, due 27 December 2026).** Score 2/10, as a one-off.
+   - Why: it is the only live, dated cash opportunity in eleven rounds that suits staff's code work. Three winners at 1,000 dollars cash each (UNVERIFIED). One win would cover the goal for more than three years, but it is a prize, not an income. Against it: the entry count is unknown, the rules on AI help, the payment method and US eligibility are unread, the owner must post under their own dev.to name, and Sentry may need an account.
+   - Odds: about 1% for any win with a single entry (judgement; sponsored DEV challenges plausibly draw dozens to hundreds of entries for 3 prizes, but no count was seen). It does not deliver 25 dollars a month as a recurring income, within 90 days or within 12 months.
+   - Kill test (free): through the proxy, by 20 December, staff read the challenge page and DEV's official rules and count posts under the challenge's tag. PASS only if all hold: cash or PayPal payment to an individual US adult; AI-assisted entries allowed with disclosure; no paid Sentry plan needed; and no more than 60 submissions under the tag on 20 December (at least 1 winner per 20 entries at that point). KILL on any miss, or if the check is not done by 20 December.
+   - Staff alone: yes for the paper step (dev.to is now on the allowlist). The entry itself is not: the owner must publish it.
+   - Owner time: about 20 to 30 minutes once (dev.to account, a Sentry free account if needed, publishing the post staff wrote), and a winner's tax form if it wins.
+
+Dropped from the top three: Freshworks (its payout floor has not been found in six searches), TRMNL (spend gate unchanged after two runs) and GDevelop (dropped after the first run). Freepik stays only as an add-on if Adobe passes.
+
+### Recommendation
+
+None of the ideas deserves to be the company's second idea. Superhive is the best conditional candidate and Adobe the runner-up, but neither has passed a paper step, and every rerun so far has lowered the odds rather than raised them. The best moves, in order: (1) staff repeat the blocked fetches through the session's proxy now that the hosts are allowed (no owner time); (2) the owner allows the three Superhive hosts (about 1 minute) so staff can run that test; (3) staff run the DEV Sentry check by 20 December and bring the owner a yes-or-no only if it passes. Alongside that, more research in new lanes is a better use of effort than any build.
+
+### Lanes still unexplored, for Clover next
+
+- Font marketplaces (an open check since Round 1, never run): payout floors, AI rules and whether fonts drawn in code are accepted.
+- 3D model stores not yet checked: CGTrader and TurboSquid (floors, AI rules, procedural or code-made models).
+- Wallpaper and ringtone stores other than Zedge (noted as unchecked in Round 3).
+- Remaining business app stores: Webflow Apps, Front, Zoho, BigCommerce (unchecked or unsettled).
+- Remaining short-video and creator funds as add-ons to the story-clip bet: Kick, Likee, Kwai, Bluesky tips, Steam Workshop.
+- Sponsored developer challenges as a recurring calendar: how many open each month on DEV and Devpost, typical entry counts and AI rules. This would turn one-off prizes into a measured base rate.
+
+### What to tell the owner
+
+After eleven rounds, none of the ideas is good enough to be the company's second idea, and the best two, a small Blender add-on on Superhive and code-drawn icons on Adobe Stock, each have about a 1 in 100 chance or less of reaching 25 dollars a month within three months. Tonight's checks failed again even though your allowlist now includes those sites, so staff will retry them a different way without needing you, and the only thing we may ask is one minute to allow three Superhive sites. There is also a coding challenge closing on 27 December with three 1,000-dollar prizes, and we will ask for about 20 minutes of your time only if its rules check out by 20 December. On the story, we heard you: the story script is the first thing the studio should fix, ahead of any new outlet.
