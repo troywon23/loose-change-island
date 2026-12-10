@@ -25,7 +25,7 @@
   }
   function clock(n) { return new Date(n).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }); }
 
-  var ALIAS = { engineer: 'eng', engineering: 'eng', dev: 'eng', builder: 'eng', marketer: 'mkt', marketing: 'mkt', research: 'scout', researcher: 'scout', inspector: 'qa', quality: 'qa', reporter: 'news', gazette: 'news', reporting: 'news', shareholder: 'owner', you: 'owner', user: 'owner', human: 'owner', market: 'shop', support: 'shop', shopkeeper: 'shop', sales: 'shop', cfo: 'bank', banker: 'bank', finance: 'bank', chief: 'ceo', record: 'rec', records: 'rec', recordkeeper: 'rec', archivist: 'rec', archive: 'rec', keeper: 'rec', ideator: 'idea', ideas: 'idea', ideation: 'idea', greenhouse: 'idea', clover: 'idea', critic: 'qa', juno: 'qa', odessa: 'ceo', paige: 'rec', fen: 'scout', wren: 'news', rivet: 'eng', piper: 'mkt', penny: 'bank', moss: 'shop', marlow: 'writer', writers: 'writer', tully: 'aud', audience: 'aud', editor: 'aud', sage: 'teach', teacher: 'teach', school: 'teach', reel: 'contractor', camera: 'contractor', crew: 'contractor' };
+  var ALIAS = { engineer: 'eng', engineering: 'eng', dev: 'eng', builder: 'eng', marketer: 'mkt', marketing: 'mkt', research: 'scout', researcher: 'scout', inspector: 'qa', quality: 'qa', reporter: 'news', gazette: 'news', reporting: 'news', shareholder: 'owner', you: 'owner', user: 'owner', human: 'owner', market: 'shop', support: 'shop', shopkeeper: 'shop', sales: 'shop', cfo: 'bank', banker: 'bank', finance: 'bank', chief: 'ceo', record: 'rec', records: 'rec', recordkeeper: 'rec', archivist: 'rec', archive: 'rec', keeper: 'rec', ideator: 'idea', ideas: 'idea', ideation: 'idea', greenhouse: 'idea', clover: 'idea', critic: 'qa', juno: 'qa', odessa: 'advisor', adviser: 'advisor', paige: 'rec', fen: 'scout', wren: 'news', rivet: 'eng', piper: 'mkt', penny: 'bank', moss: 'shop', marlow: 'writer', writers: 'writer', tully: 'ceo', audience: 'aud', editor: 'aud', sage: 'teach', teacher: 'teach', school: 'teach', reel: 'contractor', camera: 'contractor', crew: 'contractor' };
   function who(v) { v = String(v || '').toLowerCase().trim(); if (STAFF[v]) return v; if (ALIAS[v]) return ALIAS[v]; return (v === 'all' || v === 'everyone' || v === 'team') ? 'all' : null; }
   var KIND = { directive: 'Directive', report: 'Report', question: 'Question', answer: 'Answer', handoff: 'Handoff', decision: 'Decision', money: 'Money', note: 'Note', news: 'News', hire: 'Hire', objection: 'Objection', party: 'Party' };
   var PHASES = [['research', 'Research'], ['decide', 'Decide'], ['build', 'Build'], ['launch', 'Launch'], ['earn', 'Earn']];
@@ -85,7 +85,7 @@
     if (!id || !STAFF[id]) { card.hidden = true; card.textContent = ''; return; }
     var s = STAFF[id], a = agentInfo(id), st = str(a.status, 20) || 'idle', since = Date.now() - 864e5, sent = 0, got = 0, peers = {}, last = null;
     S.msgs.forEach(function (m) {
-      var f = who(m.from), t = who(m.to); if (f !== id && t !== id && t !== 'all') return;
+      var f = seatNow(who(m.from), m.n), t = seatNow(who(m.to), m.n); if (f !== id && t !== id && t !== 'all') return;
       if (f === id || t === id) last = m;
       if (m.n < since) return;
       if (f === id) { sent++; if (t && t !== 'all') peers[t] = (peers[t] || 0) + 1; } else if (t === id) { got++; peers[f] = (peers[f] || 0) + 1; }
@@ -122,12 +122,16 @@
       box.appendChild(b);
     });
   }
-  function nameAt(id, n) { var s = STAFF[id]; return s && s.since && s.before && n && Number(n) < s.since ? s.before : s.name; }
+  // A radio stamp as a number. Records hold it as a number, a string of digits or an ISO date; anything else (a list index, nothing) counts as no stamp.
+  function stampOf(n) { var x = Number(n); if (!(x > 1e11)) x = typeof n === 'string' ? Date.parse(n) : 0; return x > 1e11 ? x : 0; }
+  function nameAt(id, n) { var s = STAFF[id], t = stampOf(n); return !s ? '' : s.since && s.before && t && t < s.since ? s.before : s.name; }
+  // The seat where the sender of an old message sits today, so that a face, a colour and a filter follow the person, not the chair.
+  function seatNow(id, n) { var s = STAFF[id], t = stampOf(n); return s && s.since && s.movedTo && STAFF[s.movedTo] && t && t < s.since ? s.movedTo : id; }
   function nameOf(id, raw, n) { return id === 'all' ? 'Everyone' : id ? nameAt(id, n) : (str(raw, 30) || 'Someone'); }
   function renderFeed() {
     var feed = $('#feed'), pane = $('#pane-radio'), atEnd = pane.scrollHeight - pane.scrollTop - pane.clientHeight < 80, lastDay = '';
     feed.textContent = ''; rowById = {};
-    var shown = S.msgs.filter(function (m) { if (S.filter === 'all') return true; var f = who(m.from), t = who(m.to); return f === S.filter || t === S.filter || t === 'all'; });
+    var shown = S.msgs.filter(function (m) { if (S.filter === 'all') return true; var f = seatNow(who(m.from), m.n), t = seatNow(who(m.to), m.n); return f === S.filter || t === S.filter || t === 'all'; });
     if (!shown.length) { feed.appendChild(el('li', { class: 'empty', text: S.msgs.length ? 'No messages for this resident yet.' : S.got ? 'No messages yet. When the company talks, each message shows up here and plays out on the island.' : 'Waiting for the island’s records.' })); return; }
     // Only the most recent messages are shown. Older ones stay in the records and are one click away.
     var RECENT = 12, total = shown.length, max = S.feedMax || RECENT, hidden = Math.max(0, total - max);
@@ -141,12 +145,12 @@
     shown.forEach(function (m) {
       var dk = dayKey(m.n); if (dk !== lastDay) { lastDay = dk; feed.appendChild(el('li', { class: 'day', text: dayLabel(m.n) })); }
       var f = who(m.from), t = who(m.to), head = el('div', { class: 'msg-head' });
-      var fb = el('b', { text: nameOf(f, m.from, m.n) }); if (f && STAFF[f]) fb.style.color = 'color-mix(in srgb, ' + STAFF[f].color + ' 70%, var(--ink))';
+      var fs = seatNow(f, m.n), fb = el('b', { text: nameOf(f, m.from, m.n) }); if (f && STAFF[f]) fb.style.color = 'color-mix(in srgb, ' + STAFF[fs].color + ' 70%, var(--ink))';
       head.appendChild(fb);
       if (t || m.to) { head.appendChild(el('span', { class: 'arrow', text: '→' })); head.appendChild(el('b', { text: nameOf(t, m.to, m.n) })); }
       head.appendChild(el('span', { class: 'kind', 'data-k': m.kind, text: KIND[m.kind] || str(m.kind, 14) }));
       head.appendChild(el('time', { datetime: new Date(m.n).toISOString(), title: new Date(m.n).toLocaleString(), text: clock(m.n) }));
-      var li = el('li', { class: 'msg', tabIndex: 0, role: 'button', 'aria-label': 'Replay this message on the island' }, f && STAFF[f] ? World.portrait(f, 34) : el('canvas'), el('div', { class: 'msg-body' }, head, el('p', { text: m.text })));
+      var li = el('li', { class: 'msg', tabIndex: 0, role: 'button', 'aria-label': 'Replay this message on the island' }, f && STAFF[f] ? World.portrait(fs, 34) : el('canvas'), el('div', { class: 'msg-body' }, head, el('p', { text: m.text })));
       function go() { li.classList.toggle('open'); queue.length = 0; enqueue(m, 'replay'); }
       li.addEventListener('click', go);
       li.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
@@ -157,12 +161,12 @@
   /* The three most recent radio speakers show the start of their last line on the map. */
   function chatter() {
     var seen = {}, out = [];
-    for (var i = S.msgs.length - 1; i >= 0 && out.length < 3; i--) { var m = S.msgs[i], f = who(m.from); if (!f || f === 'all' || seen[f] || !m.text) continue; seen[f] = 1; out.push({ id: f, text: m.text }); }
+    for (var i = S.msgs.length - 1; i >= 0 && out.length < 3; i--) { var m = S.msgs[i], f = seatNow(who(m.from), m.n); if (!f || f === 'all' || seen[f] || !m.text) continue; seen[f] = 1; out.push({ id: f, text: m.text }); }
     World.setChatter(out);
   }
   function routes() {
     var since = Date.now() - 864e5, out = {};
-    S.msgs.forEach(function (m) { if (m.n < since) return; var f = who(m.from), t = who(m.to); if (!f || !t || t === 'all' || f === t) return; var k = f < t ? f + '|' + t : t + '|' + f; out[k] = (out[k] || 0) + 1; });
+    S.msgs.forEach(function (m) { if (m.n < since) return; var f = seatNow(who(m.from), m.n), t = seatNow(who(m.to), m.n); if (!f || !t || t === 'all' || f === t) return; var k = f < t ? f + '|' + t : t + '|' + f; out[k] = (out[k] || 0) + 1; });
     World.setRoutes(out);
   }
 
@@ -192,7 +196,7 @@
     playing = false; idlePill();
   }
   async function play(m) {
-    var from = who(m.from), to = who(m.to), sp = S.speed * (queue.length > 10 ? 2 : 1);
+    var from = seatNow(who(m.from), m.n), to = seatNow(who(m.to), m.n), sp = S.speed * (queue.length > 10 ? 2 : 1);
     if (!from || from === 'all') { await wait(250); return; }
     var read = clamp(1700 + m.text.length * 24, 2300, 5200), label = to === 'all' ? 'To everyone' : to && to !== from ? 'To ' + nameAt(to, m.n) : '';
     if (m.kind === 'party') { World.say(from, m.text, 'To everyone', 5200); World.party(); await wait(3200); return; }
@@ -304,7 +308,7 @@
       var lab = ILAB[it.status] || ILAB.seed, src = who(it.source), d = el('div', { class: 'prod idea' }, el('b', { text: str(it.title, 120) }), ' ', el('span', { class: 'status', 'data-s': lab[1], text: lab[0] }));
       d.appendChild(el('p', { text: 'From ' + (src === 'owner' ? 'the shareholder' : src && STAFF[src] ? STAFF[src].name : str(it.source, 30) || 'Clover') + (it.odds ? ' · odds of $25 a month in 90 days: ' + str(it.odds, 40) : '') + (it.cost ? ' · cost: ' + str(it.cost, 60) : '') }));
       [['Pitch', it.pitch, 'idea'], ['Critic', it.critic, 'qa'], ['CEO', it.verdict, 'ceo']].forEach(function (r) {
-        if (!r[1]) return; var row = el('div', { class: 'task' }, el('i'), el('div', null, el('b', { text: r[0] + ' (' + nameAt(r[2], it.decidedAt || it.n) + ')' }), el('span', { text: str(r[1], 900) }))); row.style.setProperty('--c', STAFF[r[2]].color); d.appendChild(row);
+        if (!r[1]) return; var row = el('div', { class: 'task' }, el('i'), el('div', null, el('b', { text: r[0] + ' (' + nameAt(r[2], it.decidedAt || it.n) + ')' }), el('span', { text: str(r[1], 900) }))); row.style.setProperty('--c', STAFF[seatNow(r[2], it.decidedAt || it.n)].color); d.appendChild(row);
       });
       if (it.revisit) d.appendChild(el('p', { text: 'Revisit when: ' + str(it.revisit, 300) }));
       pane.appendChild(d);
@@ -315,7 +319,7 @@
       pane.appendChild(el('h3', { text: g[1] + ' (' + items.length + ')' }));
       items.forEach(function (t) {
         var o = who(t.owner), row = el('div', { class: 'task', 'data-s': g[0] }, el('i'), el('div', null, el('b', { text: str(t.title, 200) }), el('span', { text: (o && STAFF[o] ? (t.status === 'done' ? nameAt(o, t.n) : STAFF[o].name) : str(t.owner, 30) || 'Unassigned') + (t.note ? ' · ' + str(t.note, 300) : '') })));
-        if (o && STAFF[o]) row.style.setProperty('--c', STAFF[o].color);
+        if (o && STAFF[o]) row.style.setProperty('--c', STAFF[t.status === 'done' ? seatNow(o, t.n) : o].color);
         pane.appendChild(row);
       });
     });
@@ -334,9 +338,9 @@
     pane.appendChild(el('p', { class: 'note', text: 'Kudos are for results the outside world can confirm: a real user, a sale, a saving. Never for being busy. The CEO awards them on one ladder for everyone: shout-out, gift, day off, promotion, and a party for company milestones.' }));
     if (!S.kudos.length) pane.appendChild(el('p', { class: 'empty', text: 'No kudos yet. The first one is waiting to be earned.' }));
     S.kudos.forEach(function (k) {
-      var t = who(k.to), nm = t === 'all' ? 'Everyone' : t && STAFF[t] ? STAFF[t].name : str(k.to, 30);
+      var t = who(k.to), nm = t === 'all' ? 'Everyone' : t && STAFF[t] ? nameAt(t, k.n) : str(k.to, 30);
       var row = el('div', { class: 'task' }, el('i'), el('div', null, el('b', { text: (KT[k.tier] || 'Kudos') + ' for ' + nm + ': ' + str(k.title, 140) }), el('span', { text: 'Result: ' + str(k.result, 320) + (k.evidence ? ' · Evidence: ' + str(k.evidence, 200) : '') + (k.gift ? ' · Gift: ' + str(k.gift, 60) : '') + ' · ' + dayLabel(k.n) })));
-      if (t && STAFF[t]) row.style.setProperty('--c', STAFF[t].color);
+      if (t && STAFF[t]) row.style.setProperty('--c', STAFF[seatNow(t, k.n)].color);
       pane.appendChild(row);
     });
     function bullets(title, items) { items = list(items); if (!items.length) return; pane.appendChild(el('h3', { text: title })); var ul = el('ul', { class: 'bul' }); items.forEach(function (t) { ul.appendChild(el('li', { text: t })); }); pane.appendChild(ul); }
@@ -445,7 +449,7 @@
   function ballotsEl(bal, n) {
     var ul = el('ul', { class: 'ballots' });
     bal.forEach(function (b) {
-      var id = who(b.who), li = tint(el('li', { class: 'ballot' }), id), head = el('div', { class: 'ballot-head' }, el('b', { text: nameOnly(b.who, n) + (id && STAFF[id] && id !== 'owner' ? ', ' + STAFF[id].role : '') }), el('span', { class: 'vote', 'data-v': b.vote === 'keep' ? 'keep' : b.vote === 'replace' ? 'replace' : '', text: b.vote === 'keep' ? 'Keep' : b.vote === 'replace' ? 'Replace' : str(b.vote, 20) || 'No vote' }));
+      var id = who(b.who), li = tint(el('li', { class: 'ballot' }), seatNow(id, n)), head = el('div', { class: 'ballot-head' }, el('b', { text: nameOnly(b.who, n) + (id && STAFF[id] && id !== 'owner' ? ', ' + STAFF[id].role : '') }), el('span', { class: 'vote', 'data-v': b.vote === 'keep' ? 'keep' : b.vote === 'replace' ? 'replace' : '', text: b.vote === 'keep' ? 'Keep' : b.vote === 'replace' ? 'Replace' : str(b.vote, 20) || 'No vote' }));
       li.appendChild(head);
       if (b.reason) li.appendChild(asWritten('Why: ', b.reason));
       if (b.do_better) li.appendChild(asWritten('Do better: ', b.do_better));
@@ -473,7 +477,7 @@
     if (v.outcome) box.appendChild(el('p', { class: 'prose', text: v.outcome }));
     var ul = el('ul', { class: 'ballots' });
     v.ballots.forEach(function (b) {
-      var id = who(b.who), li = tint(el('li', { class: 'ballot' }), id);
+      var id = who(b.who), li = tint(el('li', { class: 'ballot' }), seatNow(id, v.n));
       li.appendChild(el('div', { class: 'ballot-head' }, el('b', { text: nameOnly(b.who, v.n) + (id && STAFF[id] && id !== 'owner' && id !== 'ceo' ? ', ' + STAFF[id].role : '') }), el('span', { class: 'vote', text: b.prefer === 'inside' ? 'One of our own' : b.prefer === 'outside' ? 'Outside hire' : 'No vote' })));
       if (b.nominee) li.appendChild(asWritten('Would seat: ', nameOnly(b.nominee, v.n)));
       if (b.reason) li.appendChild(asWritten('Why: ', b.reason));
@@ -571,7 +575,7 @@
     if (!log.length) pane.appendChild(el('p', { class: 'empty', text: 'No shells have moved yet.' }));
     var lg = el('ul', { class: 'rows' });
     log.slice(0, 12).forEach(function (x) {
-      var id = who(x.who), amt = Number(x.amount) || 0, head = x.kind === 'buy' ? nameOnly(x.who) + ' bought ' + (names[str(x.item, 60)] || str(x.item, 60) || 'something') : nameOnly(x.who) + ': ' + (VERB[x.kind] || str(x.kind, 20) || 'movement');
+      var id = seatNow(who(x.who), x.n), amt = Number(x.amount) || 0, head = x.kind === 'buy' ? nameOnly(x.who, x.n) + ' bought ' + (names[str(x.item, 60)] || str(x.item, 60) || 'something') : nameOnly(x.who, x.n) + ': ' + (VERB[x.kind] || str(x.kind, 20) || 'movement');
       lg.appendChild(tint(el('li', { class: 'task' }, el('i'), el('div', null, el('b', { text: head + ', ' + (amt > 0 ? '+' : '') + shells(amt) }), el('span', { text: (x.text ? '“' + str(x.text, 240) + '” · ' : '') + (x.n ? dayLabel(Number(x.n)) + ' ' + clock(Number(x.n)) : '') }))), id));
     });
     pane.appendChild(lg);
@@ -590,7 +594,7 @@
     sec.appendChild(el('h4', { class: 'sub', text: 'Course shelf (' + cs.length + ')' }));
     cs.forEach(function (x) {
       var st = str(x.status, 30) || 'open', d = el('div', { class: 'prod' }, el('b', { text: str(x.title, 140) }), ' ', el('span', { class: 'status', 'data-s': st === 'open' ? 'working' : st === 'being written' ? 'waiting' : '', text: st }));
-      var forW = Array.isArray(x.for) ? x.for.map(nameOnly).join(', ') : '';
+      var forW = Array.isArray(x.for) ? x.for.map(function (r) { return nameOnly(r); }).join(', ') : '';
       d.appendChild(el('p', { text: [forW ? 'For ' + forW : '', (Number(x.lessons) || 0) + (Number(x.lessons) === 1 ? ' lesson' : ' lessons') + ' so far'].filter(Boolean).join(' · ') }));
       if (x.lastLesson) d.appendChild(el('p', { class: 'kv', text: 'Latest lesson: ' + str(x.lastLesson, 400) }));
       sec.appendChild(d);
@@ -600,8 +604,8 @@
     if (!ss.length) sec.appendChild(el('p', { class: 'empty', text: 'No one has studied here yet.' }));
     var ul = el('ul', { class: 'rows' });
     ss.forEach(function (x) {
-      var id = who(x.who);
-      ul.appendChild(tint(el('li', { class: 'task' }, el('i'), el('div', null, el('b', { text: nameOnly(x.who) + ': ' + str(x.topic, 160) }), el('span', { text: str(x.learned, 600) + (x.source ? ' · From: ' + str(x.source, 200) : '') + (x.n ? ' · ' + dayLabel(Number(x.n)) : '') }))), id));
+      var id = seatNow(who(x.who), x.n);
+      ul.appendChild(tint(el('li', { class: 'task' }, el('i'), el('div', null, el('b', { text: nameOnly(x.who, x.n) + ': ' + str(x.topic, 160) }), el('span', { text: str(x.learned, 600) + (x.source ? ' · From: ' + str(x.source, 200) : '') + (x.n ? ' · ' + dayLabel(Number(x.n)) : '') }))), id));
     });
     sec.appendChild(ul);
     pane.appendChild(sec);
@@ -634,7 +638,7 @@
     var withP = 0, rows = done.map(function (t) { var ps = proofsIn(t.note); if (ps.length) withP++; return { t: t, ps: ps }; });
     pane.appendChild(el('p', { class: 'meta-line', text: done.length + ' tasks done · ' + withP + ' name a file or a link · ' + (done.length - withP) + ' have no proof yet' }));
     rows.forEach(function (r) {
-      var t = r.t, o = who(t.owner), box = tint(el('div', { class: 'task honest' }, el('i')), o), body = el('div');
+      var t = r.t, o = who(t.owner), box = tint(el('div', { class: 'task honest' }, el('i')), seatNow(o, t.n)), body = el('div');
       body.appendChild(el('b', { text: str(t.title, 200) }));
       body.appendChild(el('span', { text: (o && STAFF[o] ? (t.status === 'done' ? nameAt(o, t.n) : STAFF[o].name) : str(t.owner, 30) || 'Unassigned') + (t.note ? ' · ' + str(t.note, 400) : '') }));
       var pr = el('div', { class: 'proofs' });
@@ -651,9 +655,9 @@
     (Array.isArray(t.catalogue) ? t.catalogue : []).forEach(function (x) { if (x && x.id) names[str(x.id, 60)] = str(x.name, 80); });
     // At most two radio posts, so the other records get a line too.
     S.msgs.slice(-2).forEach(function (m) { items.push({ n: m.n, k: 'Radio', tab: 'radio', text: nameOf(who(m.from), m.from, m.n) + ': ' + m.text }); });
-    S.tasks.forEach(function (x) { var n = Number(x.doneAt) || Date.parse(x.doneAt) || Number(x.n) || 0; if (x.status === 'done' && n > 1e12) items.push({ n: n, k: 'Done', tab: 'honesty', text: nameOnly(x.owner) + ' finished: ' + str(x.title, 160) }); });
+    S.tasks.forEach(function (x) { var n = Number(x.doneAt) || Date.parse(x.doneAt) || Number(x.n) || 0; if (x.status === 'done' && n > 1e12) items.push({ n: n, k: 'Done', tab: 'honesty', text: nameOnly(x.owner, n) + ' finished: ' + str(x.title, 160) }); });
     S.decisions.forEach(function (d) { if (d.n > 1e12) items.push({ n: d.n, k: 'Decision', tab: 'archive', text: str(d.title, 160) }); });
-    (Array.isArray(t.log) ? t.log : []).forEach(function (x) { if (x && x.kind === 'buy' && Number(x.n) > 1e12) items.push({ n: Number(x.n), k: 'Shop, play money', tab: 'town', text: nameOnly(x.who) + ' bought ' + (names[str(x.item, 60)] || str(x.item, 60) || 'something') + ' for ' + shells(Math.abs(Number(x.amount) || 0)) }); });
+    (Array.isArray(t.log) ? t.log : []).forEach(function (x) { if (x && x.kind === 'buy' && Number(x.n) > 1e12) items.push({ n: Number(x.n), k: 'Shop, play money', tab: 'town', text: nameOnly(x.who, x.n) + ' bought ' + (names[str(x.item, 60)] || str(x.item, 60) || 'something') + ' for ' + shells(Math.abs(Number(x.amount) || 0)) }); });
     items.sort(function (a, b) { return b.n - a.n; });
     box.textContent = '';
     if (!items.length) { box.appendChild(el('li', { class: 'tick-empty', text: S.got ? 'Nothing has happened yet.' : 'Waiting for the island’s records.' })); return; }
@@ -721,7 +725,7 @@
     document.querySelectorAll('#tabs button').forEach(function (b) { b.addEventListener('click', function () { setTab(b.dataset.tab); }); });
     $('#needsBtn').addEventListener('click', function () { setTab('mail'); $('#pane-mail').scrollIntoView({ block: 'nearest' }); });
     $('#replayBtn').addEventListener('click', function () {
-      var shown = S.msgs.filter(function (m) { if (S.filter === 'all') return true; var f = who(m.from), t = who(m.to); return f === S.filter || t === S.filter || t === 'all'; }).slice(-12);
+      var shown = S.msgs.filter(function (m) { if (S.filter === 'all') return true; var f = seatNow(who(m.from), m.n), t = seatNow(who(m.to), m.n); return f === S.filter || t === S.filter || t === 'all'; }).slice(-12);
       queue.length = 0; shown.forEach(function (m) { enqueue(m, 'replay'); });
     });
     $('#speedBtn').addEventListener('click', function () { S.speed = S.speed === 1 ? 2 : S.speed === 2 ? 4 : 1; $('#speedBtn').textContent = S.speed + 'x speed'; });

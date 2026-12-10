@@ -9,8 +9,8 @@
   var CAPE = { x: 18.4, y: 7.6, r: 1.5 };
 
   var STAFF = {
-    /* since/before: the seat changed hands at that radio stamp; older messages keep the earlier name. */
-    ceo:   { name: 'Tully', role: 'CEO', place: 'Lighthouse', color: '#A8466B', x: 4.5, y: 4.5, home: [6.5, 6.3], top: 160, sign: [4.5, 4.5, 204], skin: '#C98F62', hair: '#D9A441', hat: 'captain', since: 1796936340000, before: 'Odessa' },
+    /* since/before: the seat changed hands at that radio stamp; older messages keep the earlier name. movedTo: the seat where that earlier holder sits now. */
+    ceo:   { name: 'Tully', role: 'CEO', place: 'Lighthouse', color: '#A8466B', x: 4.5, y: 4.5, home: [6.5, 6.3], top: 160, sign: [4.5, 4.5, 204], skin: '#C98F62', hair: '#D9A441', hat: 'captain', since: 1796936340000, before: 'Odessa', movedTo: 'advisor' },
     rec:   { name: 'Paige', role: 'Record keeper', place: 'Archive', color: '#5D7285', x: 7.2, y: 3.4, home: [7.7, 5.3], top: 62, sign: [7.2, 3.4, 76], skin: '#E0AC7E', hair: '#C2552D', hat: 'beret' },
     scout: { name: 'Fen', role: 'Research', place: 'Observatory', color: '#1F9E8F', x: 4, y: 10, home: [5.9, 10.5], top: 78, sign: [4, 10, 86], skin: '#C98F62', hair: '#1F1A17', hat: 'explorer' },
     news:  { name: 'Wren', role: 'Reporter', place: 'Gazette office', color: '#8A5BD6', x: 10, y: 4, home: [10.5, 5.9], top: 66, sign: [10, 4, 78], skin: '#F6D7B8', hair: '#7A3E1D', hat: 'fedora' },
@@ -22,9 +22,11 @@
     idea:  { name: 'Clover', role: 'Ideator', place: 'Greenhouse', color: '#7BA714', x: 18.4, y: 7.6, home: [17.0, 8.6], top: 62, sign: [19.0, 8.2, 14, 1], skin: '#F2C9A0', hair: '#6B3F22', hat: 'sprout' },
     owner: { name: 'You', role: 'Shareholder', place: 'Dock', color: '#1D3F63', x: 15.1, y: 17.6, home: [15.1, 16.75], top: 40, sign: [14.5, 17.15, 30, 2], skin: '#EBC09A', hair: '#4A3426', hat: 'crown' },
     writer: { name: 'Marlow', role: 'Writer', place: 'Writer\u2019s cottage', color: '#2F7FA8', x: 2.2, y: 11.8, home: [3.35, 11.95], top: 44, sign: [1.75, 11.55, 44, 2], skin: '#F6D7B8', hair: '#2B1D14', hat: 'quill' },
-    aud:   { name: 'Open seat', role: 'Audience editor', place: 'Reading cottage', color: '#8E97A3', x: 7.9, y: 16.6, home: [8.55, 15.45], top: 50, sign: [7.9, 16.6, 60], skin: '#C98F62', hair: '#D9A441', hat: 'beanie', since: 1796936340000, before: 'Tully', vacant: true },
+    aud:   { name: 'Open seat', role: 'Audience editor', place: 'Reading cottage', color: '#8E97A3', x: 7.9, y: 16.6, home: [8.55, 15.45], top: 50, sign: [7.9, 16.6, 60], skin: '#C98F62', hair: '#D9A441', hat: 'beanie', since: 1796936340000, before: 'Tully', movedTo: 'ceo', vacant: true },
     teach: { name: 'Sage', role: 'Teacher', place: 'Schoolhouse', home_place: 'Sage\u2019s cottage', color: '#5E8C6A', x: 13.55, y: 6.1, home: [13.05, 7.3], work: [12.35, 7.75], top: 46, sign: [14.0, 6.55, 14, 1], skin: '#E0AC7E', hair: '#9A9590', hat: 'bun' },
-    contractor: { name: 'Reel', role: 'Camera crew', place: 'Jetty', color: '#46505C', x: 17.7, y: 14.6, home: [16.45, 14.35], work: [18.55, 14.6], top: 30, sign: [20.3, 15.15, 6, 3], skin: '#8D5B3A', hair: '#15110F', hat: 'cap', offIsland: true }
+    contractor: { name: 'Reel', role: 'Camera crew', place: 'Jetty', color: '#46505C', x: 17.7, y: 14.6, home: [16.45, 14.35], work: [18.55, 14.6], top: 30, sign: [20.3, 15.15, 6, 3], skin: '#8D5B3A', hair: '#15110F', hat: 'cap', offIsland: true },
+    /* The former CEO, kept on as a second opinion. No powers: the CEO decides. */
+    advisor: { name: 'Odessa', role: 'Advisor', place: 'Keeper\u2019s cottage', color: '#E2533A', x: 3.0, y: 5.52, home: [3.85, 6.05], top: 40, sign: [2.55, 5.1, 78, 2], skin: '#F2C9A0', hair: '#3B2A20', hat: 'none' }
   };
   /* Buildings that belong to the town rather than to one resident. Clicking one opens its panel. */
   var PLACES = {
@@ -37,7 +39,7 @@
   /* Idle residents sometimes stroll to the front of the town shop or the schoolhouse, then go home. */
   var STROLL = [[[7.75, 12.95], [8.15, 12.55], [7.35, 13.15]], [[11.55, 7.85], [11.25, 7.3], [12.7, 8.1]]];
   var IDS = Object.keys(STAFF);
-  var NEWCOMER = { writer: 1, aud: 1, teach: 1, contractor: 1 };
+  var NEWCOMER = { writer: 1, aud: 1, teach: 1, contractor: 1, advisor: 1 };
 
   var canvas, g, overlay, mapEl, W = 0, H = 0, dpr = 1;
   var cam = { s: 1, ox: 0, oy: 0 }, zoom = 1, focus = [0, 243], fitS = 1;
@@ -127,6 +129,8 @@
       STROLL.forEach(function (set) { set.forEach(function (q) { if (Math.hypot(d.x - q[0], d.y - q[1]) < 0.6) near = true; }); });
       return !near && !inJetty(d.x, d.y);
     });
+    // Marked after the trees are placed, so that the rest of the island keeps every tree where it was.
+    markLine(3.4, 5.9, STAFF.advisor.home[0], STAFF.advisor.home[1]);
   }
 
   /* ---------- projection ---------- */
@@ -474,6 +478,12 @@
       var x = 13.12, y = 5.72, w = 0.88, d = 0.78, z0 = LVL[1], k, s = cam.s;
       cottage(c, x, y, w, d, z0, 20, '#EEF3E6', STAFF.teach.color, 'teach');
       for (k = 0; k < 2; k++) { var q = P(x + 0.25 + k * 0.4, y + d + 0.12, z0); c.fillStyle = '#B5652F'; c.fillRect(q[0] - 3 * s, q[1] - 5 * s, 6 * s, 5 * s); disc(c, q[0], q[1] - 7 * s, 4 * s, k === 1 ? '#7BA714' : '#5FAE4A'); }
+    },
+    advisor: function (c) {
+      /* On the shoulder of the lighthouse hill, a step below the light. */
+      var x = 2.55, y = 5.1, w = 0.9, d = 0.85, z0 = LVL[2];
+      cottage(c, x, y, w, d, z0, 20, '#F1E7D6', STAFF.advisor.color, 'advisor');
+      box(c, x + w + 0.1, y + 0.25, 0.16, 0.5, z0, 4, { c: '#9C6B3F' });
     },
     contractor: function (c) {
       var J = JETTY, s = cam.s, k, wood = '#B98A56';

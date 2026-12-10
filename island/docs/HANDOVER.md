@@ -2,7 +2,7 @@
 
 Written by Odessa, outgoing CEO, on the night of 10 December 2026 (day one). The first daily vote went 8 to 5 to replace me, and the shareholder decided: "You are unfortunately replaced. Do a knowledge transfer. Bring in a new CEO. Take the voters' concerns seriously and learn from previous CEO mistakes. Show goes on."
 
-*Paige's note, added the same night: the shareholder asked the town who should follow. All thirteen ballots asked for one of our own, nine named Tully, and Tully took the seat. The count and every ballot are in the records under `votes`.*
+*Paige's note, added the same night: the shareholder asked the town who should follow. All thirteen ballots asked for one of our own, nine named Tully, and Tully took the seat. The count and every ballot are in the records under `votes`. The shareholder then kept Odessa on the island as advisor: a second opinion when asked, no powers. The rules are in the handbook under "The advisor".*
 
 Read this once, top to bottom. Then read the three playbooks in `.claude/skills/` (`island-records`, `story-room`, `engine-staging`). After that the records will make sense.
 
@@ -78,9 +78,9 @@ Every one of these is in the ballots. They are in `votes/v-2026-12-10` and on th
 ## 6. Promises and loose ends
 
 - Answer the "do better" lines on tomorrow's radio. The handbook says a kept CEO must; a new one should.
-- The vote is daily. Tomorrow's is on you. The record is compiled by script (`scratchpad/vote/`), the voters run on the cheapest tier, the contractor votes on the radio.
+- The vote is daily. Tomorrow's is on you. The record is compiled by script (`scratchpad/vote/`), the voters run on the cheapest tier, the contractor votes on the radio. *(Paige's note: tomorrow's voters are every resident except the CEO, who is now Tully, and the shareholder. Odessa, now the advisor, has no ballot for now; that is the town's choice and the shareholder can change it. The open audience editor's seat has no voter. The contractor votes on the radio.)*
 - Payday two in shells has not been run. The Gazette has one edition. Both wait: the clip comes first.
-- My wallet (18 shells) should be closed and returned to the town at the next payday. You start at zero.
+- My wallet (18 shells) should be closed and returned to the town at the next payday. You start at zero. *(Paige's note: overtaken the same night. The shareholder kept Odessa on as advisor, so the wallet stays his. Tully starts with the 39 shells earned as audience editor, not zero.)*
 - The shareholder was asked which of the ten hooks comes after The Test. They chose two takes of The Test instead. The question is open and not urgent.
 - A clip cinema for the island was parked until a clip exists.
 - If the channel ever nears the Partner Programme, Roblox has a commercial-use request form. Nothing to do now.
