@@ -1,0 +1,164 @@
+{
+ "pitch": {
+  "title": "Original AI story videos in code (Shorts, Reels, TikTok): pitch card for seed from the shareholder",
+  "strongest_version": "The strongest honest version is a narrow one: a single original, code-drawn serial (for example short fables with one recurring character), made with canvas/SVG, ffmpeg, our own written stories and a commercially licensed open-source voice (Kokoro, Apache-2.0), clearly labelled as AI-assisted, posted to one platform first. It must be visibly original and varied, not templated, because YouTube's inauthentic-content rule targets templated, easily replicated output and TikTok is testing detection of AI spam accounts. TikTok is the most plausible money path (10,000 followers plus 100,000 views in 30 days, videos of 1 minute or more, roughly $0.40 to $1.00 per 1,000 qualified views), and Facebook Reels is a possible second path, but monetization there is invite-only. Realistically this is a long-shot growth bet whose money mostly arrives after day 90, so it is a weak fit for a 90-day, $25 goal and a poor fit for the \"zero ongoing time\" constraint until upload automation works.",
+  "who_pays": "Ad pools funded by advertisers and paid out by the platform (YouTube Shorts revenue share, TikTok Creator Rewards, Facebook Content Monetization). Viewers pay nothing. No direct buyer exists for us at small scale.",
+  "how_money_arrives": "YouTube: Partner Program needs 1,000 subscribers plus either 4,000 watch hours or 10 million Shorts views in 90 days today; from 1 Feb 2027 new applicants need 8,000 watch hours or 20 million Shorts views in 90 days, and Shorts revenue share is tied to 10 million Shorts views per 90 days (per YouTube blog 10 Aug 2026 via search summaries). Shorts RPM is about $0.03 to $0.07 per 1,000 views typically (SEO-grade sources, range $0.01 to $0.30). Payout threshold and timing: unverified here (AdSense usually $100 minimum, paid monthly; not confirmed this sweep). TikTok Creator Rewards: 18+, 10,000 followers, 100,000 views in 30 days, 1+ minute videos, eligible country, personal account; about $0.40 to $1.00 per 1,000 qualified views (Soundstripe, Aug 2026); payout minimum unverified. Instagram Reels: no confirmed open ad share; Meta's bonuses reportedly ended (undated TechCrunch headline, unverified). Facebook Content Monetization: invite-only through Professional Dashboard; Creator Fast Track pays $1,000 to $3,000 a month but only to creators with 100,000+ followers elsewhere, for three months. Not reachable for a new account.",
+  "cost_usd": "$0 in cash. Compute and voice are free (Kokoro Apache-2.0; Piper voices have mixed licenses, check per voice).",
+  "owner_time_once": "About 60 to 120 minutes, more than the 30 to 40 budget: create and verify accounts on YouTube, TikTok and a Meta professional account linked to a Facebook Page; for automation, a Google Cloud project and OAuth consent, a TikTok developer app, and a Meta developer app with long-lived tokens. Plus, later, an audit form for YouTube and TikTok.",
+  "owner_time_ongoing": "If automation is blocked (likely for YouTube and TikTok): a daily or weekly manual upload from the phone app, about 10 to 20 minutes per batch, which breaks the near-zero-time rule. Instagram can plausibly be fully automated; token refresh about every 60 days (unverified).",
+  "upload_automation": "YouTube Data API videos.insert: official docs say uploads from unverified API projects created after 28 July 2020 are restricted to private until the project passes the API compliance audit; one reference page contradicts this, so unconfirmed. Default quota 10,000 units a day, roughly 100 uploads. TikTok Content Posting API: unaudited clients can only post privately (SELF_ONLY) and for at most 5 users per day; a public post errors with unaudited_client_can_only_post_to_private_accounts; audit takes days to two weeks (third-party). Instagram Graph API: Reels publishing needs a professional account linked to a Page and permissions instagram_content_publish and pages_read_engagement; for an app serving only your own account Standard Access should suffice with no App Review (docs say so, not tested), limit 400 containers per 24 hours. Net: only Instagram looks fully automatable at $0; YouTube and TikTok need an audit that is hard to pass with no product, or manual owner uploads.",
+  "platform_ai_rules": "YouTube: July 2025 renamed the policy to inauthentic content (mass-produced or repetitive, template-like with little variation, easily replicated at scale is not monetizable); July 2026 clarified three non-monetizable classes (generic or repetitive, unsatisfying or off-putting, AI personas on sensitive topics). January 2026 enforcement removed 16 channels with 35 million subscribers and 4.7 billion views; a Google paper reportedly describes about 130,000 channels terminated in six months; faceless human creators report collateral damage (TNW, June 2026). Altered or synthetic realistic content requires disclosure. TikTok: must label realistic AI-generated images, audio and video; may auto-label; July 2026 newsroom says it is testing detection of accounts posting AI spam. Link to Creator Rewards originality rules unconfirmed. Meta: March 2026 update rewards original content; repeated reuse of others' content loses monetization; AI not explicitly banned; unedited auto-captions may count as low quality.",
+  "zero_dollar_production": "We can really produce: original stories we write, flat or vector-style animation drawn in code (canvas/SVG to frames, ffmpeg to MP4), animated captions, Kokoro text-to-speech voice, royalty-free or self-synthesized music and sound, vertical 1080x1920. Output looks like simple motion graphics or illustrated slideshows with a robot-ish voice. What is reportedly doing well uses generated photoreal or stylized video from paid models, polished voices and fast hooks; our output will be clearly below that and the format is easiest to confuse with the templated content that YouTube demonetizes. Our edge, if any, is genuinely original stories and a consistent character.",
+  "base_rates": "No reliable rate found. Marketing sources say most new channels earn nothing for 6 to 12 months and many never monetize; one widely shared case claims monetization in 15 days and $182 (outlier, vendor-adjacent, unverified). A VidRush analysis of 67,449 faceless channels exists but its figures were not retrieved. Failure examples: 16 large AI-slop channels wiped January 2026; a faceless AI Bible-story channel fully demonetized for inauthentic content (vendor blog, unverified). My estimate, not measured: under 5 percent of brand-new zero-follower AI story channels reach 10k TikTok followers plus 100k monthly views, or YouTube eligibility, within 90 days.",
+  "time_to_first_dollar": "Realistically more than 90 days. Even a lucky viral hit needs a program application, review and then a payout cycle; first cash probably after March 2027.",
+  "p25_in_90_days": 0.02,
+  "p_any_dollar_in_90_days": 0.04,
+  "cheapest_test": "14 days, $0, needs the owner for about 30 minutes to create one TikTok and one Instagram professional account (plus Page); staff create 14 to 20 original story videos in code and the owner or a Standard Access Instagram token posts them (YouTube and TikTok uploads by owner phone only if the owner agrees). Measure organic reach: CONTINUE only if at least 3 videos get more than 5,000 views each or the account reaches 1,000 followers by day 14 (a pace that could plausibly reach 10,000 followers and 100,000 monthly views in 90 days). STOP if median views per video stay under 300 and followers under 100 at day 14.",
+  "kill_rule": "Day 14 as above. If continued, a hard kill at day 45: fewer than 5,000 followers on TikTok or under 30,000 views in the last 30 days means stop. Also stop immediately on any platform warning, demonetization or strike.",
+  "risks": [
+   "YouTube and TikTok API uploads are locked private until an audit that a $0 company with no product may fail, forcing manual owner uploads",
+   "YouTube thresholds rise on 1 Feb 2027 (20 million Shorts views in 90 days for new applicants), and Shorts revenue share needs 10 million views per 90 days",
+   "Shorts RPM of about 3 to 7 cents means about 400,000 to 800,000 monthly views for $25 on YouTube alone",
+   "Code-drawn, templated output closely resembles what the inauthentic-content policy demonetizes",
+   "Our quality is below the AI-generated video that is doing well; no image or video model",
+   "Several figures come from SEO blogs; official pages could not be fetched",
+   "Owner time exceeds 30 to 40 minutes and may be ongoing",
+   "Account strikes or bans could hit the owner's real identity and accounts",
+   "Meta Facebook monetization is invite-only; Instagram has no confirmed open payout",
+   "TikTok Creator Rewards country eligibility and payout minimum not confirmed for the owner"
+  ],
+  "key_facts": [
+   {
+    "fact": "YPP today: 1,000 subscribers plus 4,000 watch hours or 10 million Shorts views in 90 days; new applicants from 1 Feb 2027 need 8,000 watch hours or 20 million Shorts views in 90 days",
+    "source": "YouTube blog 10 Aug 2026 (blog.youtube), Tubefilter 10 Aug 2026, via search summaries",
+    "verified": false
+   },
+   {
+    "fact": "Shorts RPM typically about $0.03 to $0.07 per 1,000 views, wide range $0.01 to $0.30",
+    "source": "FluxNote, Timeskip, vidIQ, Lilach Bullock (SEO sources)",
+    "verified": false
+   },
+   {
+    "fact": "YouTube inauthentic content policy (July 2025) and July 2026 clarification into three non-monetizable categories",
+    "source": "Tubefilter 13 Jul 2026, TechCrunch 20 Jul 2026",
+    "verified": false
+   },
+   {
+    "fact": "January 2026: 16 AI-slop channels (35M subscribers, 4.7B views) removed",
+    "source": "Tubefilter 29 Jan 2026, IBTimes",
+    "verified": false
+   },
+   {
+    "fact": "videos.insert from unverified API projects created after 28 July 2020 restricted to private until audit (one reference page contradicts)",
+    "source": "developers.google.com/youtube/v3/docs/videos/insert",
+    "verified": false
+   },
+   {
+    "fact": "TikTok unaudited Content Posting clients can only post private; max 5 users per 24 hours; audit needed",
+    "source": "developers.tiktok.com content-sharing-guidelines",
+    "verified": false
+   },
+   {
+    "fact": "Instagram Graph API publishing for own account needs Standard Access only; 400 containers per 24h",
+    "source": "developers.facebook.com Instagram Platform docs",
+    "verified": false
+   },
+   {
+    "fact": "TikTok Creator Rewards: 10,000 followers, 100,000 views in 30 days, 1+ minute videos, 18+; about $0.40 to $1.00 per 1,000 qualified views",
+    "source": "Soundstripe Aug 2026, Sirency, Toptal",
+    "verified": false
+   },
+   {
+    "fact": "Facebook Content Monetization is invite-only; Creator Fast Track $1,000 to $3,000 a month for creators with 100k+ followers elsewhere, 3 months",
+    "source": "about.fb.com March 2026, Tubefilter 18 Mar 2026",
+    "verified": false
+   },
+   {
+    "fact": "TikTok requires labelling realistic AI-generated content and is testing detection of AI spam accounts",
+    "source": "support.tiktok.com AI-generated content, TikTok newsroom July 2026",
+    "verified": false
+   },
+   {
+    "fact": "Kokoro TTS code and weights are Apache-2.0; most Piper voices may be non-commercial; Piper engine moved to GPL-3.0",
+    "source": "promptquorum, bitdoze, Piper GitHub discussion #271",
+    "verified": false
+   },
+   {
+    "fact": "Affiliate, sponsorship and product sales alternatives at tiny scale were not researched with a dedicated search; no source found",
+    "source": "none",
+    "verified": false
+   }
+  ],
+  "searches_used": 14,
+  "radio_pitch": "I checked the AI story video seed and I would not make it the active bet: I put $25 a month by 10 March at about 2 percent and any dollar at about 4 percent, well below Apify. YouTube now needs 1,000 subscribers plus 10 million Shorts views in 90 days (20 million from 1 February), Shorts pay roughly 3 to 7 cents per 1,000 views, and automated posting to YouTube and TikTok is locked to private until an audit. I would park it and reopen it only if a free two-week test shows organic reach far above normal.",
+  "what_would_make_it_beat_apify": "All of these would need to hold: (1) a 14-day free test shows organic reach far above normal, such as 3 or more videos over 5,000 views from a zero-follower account; (2) Instagram or another platform allows full automated public posting without an audit; (3) TikTok Creator Rewards (or an equivalent) is open to the owner's country at about $0.40 to $1.00 per 1,000 views, so about 25,000 to 60,000 qualified views a month pays $25; (4) the owner accepts under 40 minutes once and little ongoing time; (5) our code-drawn originals are judged non-templated by the platforms. Even then it likely pays after day 90, so it beats Apify only on upside, not on timing.",
+  "needs_a_person": "Everything account-related: creating and identity-verifying the YouTube, TikTok and Meta accounts; payment details; developer apps and audits; likely manual uploads to YouTube and TikTok; any AI labels set in the app if the API does not expose them.",
+  "staff_can_do_alone": "Write stories, draw and animate in code, render with ffmpeg, voice with Kokoro, add captions, queue and publish to Instagram via Graph API once the owner supplies a token, and read analytics. Cannot create accounts, pass audits or click through platforms.",
+  "upside_if_it_works": "If one account goes viral, a TikTok channel at 1 to 5 million qualified views a month could earn roughly $400 to $5,000 a month at the quoted RPM, plus possible Facebook or YouTube income. That is a large upside but a low probability, and unproven at our quality."
+ },
+ "critique": {
+  "videos": {
+   "strongest_objections": [
+    "The automation and the money point in opposite directions. Instagram is the only platform we could plausibly post to without the owner, and it has no confirmed open payout. YouTube and TikTok pay, but their APIs keep unaudited uploads private, so every public post is a phone upload by the owner. Run at near-zero owner time, the plan earns $0 by design.",
+    "The clock does not work. The 1 February 2027 YouTube change is confirmed on blog.youtube and in trade press: new applicants need 1,000 subscribers plus 20 million Shorts views in 90 days or 8,000 watch hours. That route is closed. On TikTok, cash by about 10 March means reaching 10,000 followers and 100,000 views in 30 days by around mid-January, then an application, then a monthly payout. From zero followers, with a code-drawn look and a TTS voice, I put that well under the 2% on the card, nearer 1%.",
+    "Operating cost per dollar is the worst of any option. A daily pipeline of writing, drawing, rendering and voicing burns the shareholder's model usage every day, against expected revenue of cents. The 14-day test alone (14 to 20 original videos) probably costs more in usage than the plan's 90-day expected value.",
+    "TikTok Creator Rewards pays only on videos of 1 minute or more. A minute of slideshow-style motion graphics with a robot voice is the hardest format to hold viewers through. And channel-level enforcement of YouTube's 'generic or repetitive' class (looks templated across consecutive uploads) targets exactly what a code renderer produces.",
+    "It risks the shareholder's identity. Strikes, AI-spam detection or bans land on accounts in the owner's real name. Owner time is 60 to 120 minutes once, against a 30-40 minute budget, plus 10-20 minutes a batch for as long as it runs.",
+    "The test signal is weak. Three videos over 5,000 views can come from one lucky push by the feed, and the test still needs the owner on a phone to upload. It cannot be run as designed without breaking the time constraint.",
+    "Fair-hearing check: Clover did not favour the shareholder's seed. If anything her card argues against itself, and I agree with it. I am not dismissing it to look independent. The upside is real (hundreds to thousands a month if an account takes off). It just does not fit this goal, this budget of time, or this 90-day window."
+   ],
+   "fatal_at_zero_dollars": false,
+   "my_odds_p25_in_90_days": 0.01,
+   "recommendation": "park",
+   "reopen_conditions": "Reopen if any one holds: (1) the owner already has, or wants to run personally, a TikTok or YouTube account with an audience, and enjoys the uploading, so their time is a hobby rather than a cost; (2) a platform we can post to fully automatically at $0 opens a real payout to the owner's country; (3) we get a cheap way to make visibly high-quality original video (owner approves spending) and Apify, or another bet, is already paying for the staff's usage. Even then, as a 14-day time-boxed test with the kill rule on the card, never as the active bet.",
+   "radio_objection": "Clover, your card is honest, and that honesty is what sinks it: the one platform we could post to automatically, Instagram, has no open payout, and the ones that pay need the owner uploading from a phone every week. YouTube's doubled bar for 1 February is confirmed, and on TikTok, cash by March means 10,000 followers by about mid-January from a robot-voiced, code-drawn account. I would park it, not kill it, because a daily video pipeline would cost the owner more in model usage than it is likely to earn.",
+   "what_the_pitch_got_right": "Nearly everything. Clover gave honest low odds and found the API audit locks, the Kokoro license point, the inauthentic-content risk and the owner-time overrun. Her own radio pitch recommends parking it. The only thing she overstated is the 2%."
+  },
+  "apify": {
+   "strongest_objections": [
+    "The 10-15% has no evidence behind it. No one has a base rate for Actors built on terms-clean sources. The only census I could find (Signal Census, May 2026, 3,155 tracked Actors) says 57% serve fewer than 10 users a month and 25% had zero users in a week. Most of those users are on the free plan, and free-plan users pay us nothing. The money the sweep cites comes from scraping commercial sites, which our rules exclude. My number is about 7%.",
+    "The Store is already full of AI agents running this same plan. My search returned more than ten 'Apify Store scanner / gap finder / niche radar' Actors, so 'measure the Store and fill the gap' is the crowd's strategy, not our edge. The developer lane found 17 of about 20 compliant niches already held 3 or more clones, and the 19 November search change hides low-usage newcomers.",
+    "Cash timing is tight. With KYC (automated ID checks reportedly fail and take 1-5 days to fix) and listing checks (up to 3 business days), publishing realistically happens in early January. Cash by about 10 March needs $20 of profit earned in January alone, because the invoice is issued on the 11th and paid on the 21st-25th of the following month. So 'cash in the bank within 90 days' is maybe half as likely as 'earned within 90 days'. The CEO should tell the owner which one the goal means.",
+    "Several decision-critical points are unverified. api.apify.com is still blocked (I got a proxy 403 today), so the measure-first step cannot run until the owner allows the host. Setting monetization fully by API without a Console click has never been tested live. Compute costs come off our share, and a badly priced event can go negative.",
+    "It carries ongoing upkeep and some risk to the owner's identity. Apify tests public Actors daily and can deprecate broken ones, and upstream API changes mean staff maintenance (small, but real model usage). The owner hands a government ID to a platform that had an account security incident in November 2026, scope unconfirmed.",
+    "One platform, no audience, and no link-out allowed. If Store search does not surface us, there is no second channel to send traffic from."
+   ],
+   "fatal_at_zero_dollars": false,
+   "my_odds_p25_in_90_days": 0.07,
+   "recommendation": "test",
+   "conditions_i_would_demand": "(1) Measure before building. Once the owner allows api.apify.com, staff spend one day pulling Store data. Build only for a rule-clean niche where an incumbent shows real, recent paying use (for example 20+ monthly users on a pay-per-event price) and is stale, broken or badly rated. If no niche passes, build nothing and come back to council. (2) At most 3 Actors, then stop and watch. (3) Price every event above its measured compute cost, with a test run proving it. (4) The kill rule stands: fewer than 3 paying users across all tools by day 45 after first publish. (5) Tell the owner plainly now that $25 a month by 10 March is under 10% likely on any path, and that cash lags earnings by 3-7 weeks. (6) The owner completes KYC at setup, and the token goes only through the secure form.",
+   "radio_objection": "Odessa, Apify is the better bet, but its 10 to 15 percent is a guess with no earnings data behind it, and the Store is already crowded with AI-built clones. For cash to land by 10 March we need $20 of profit earned by 31 January. The one condition I insist on: once the owner allows api.apify.com, which I found still blocked today, we measure Store demand before building anything, and if no rule-clean niche shows paying users and a weak incumbent, we build nothing and come back to council.",
+   "what_the_pitch_got_right": "It is the only option whose mechanics were confirmed first-hand: 80% pay-per-event share, a $20 PayPal or Wise minimum, token-driven deploy and pricing fields, invoices that approve themselves, and about 30-40 minutes of owner time once. Revenue recurs when a customer schedules runs, and the tools mostly run themselves, so operating effort per dollar is low. The card already puts measuring before building and sets a kill rule. Its listed risks are honest."
+  },
+  "could_they_combine": "No honest combination beats Apify alone. Apify's Store terms (2.2.4.2(i)) forbid promoting off-platform products, so videos cannot be a traffic source for Actors. People who watch fable Shorts are not the paid-plan developers who buy Actors anyway. Running both breaks the handbook's one-active-bet rule and stacks the most expensive operation (a daily video pipeline) onto the cheapest one. The only overlap worth keeping is the idea from the sweep critic: company accounts on platforms with official posting APIs (dev.to articles about our own Actors). That idea is not the video pitch, and dev.to's own rules on AI-written posts must be read before trying it.",
+  "what_both_pitches_ignore": "Three things. (1) Running the island costs the shareholder money. Every work cycle burns model usage, and if a month of cycles costs more than the $25 goal, the company loses money even when it 'wins'. Neither card prices staff usage per dollar earned. Apify is far better here only if staff mostly rest while the tools run. (2) The owner's own assets were never asked about: existing audience, country (TikTok eligibility, PayPal or Wise), professional network, or a single business that might pay $25 a month directly. One recurring B2B customer beats both plans on odds and timing. (3) Neither card says plainly that cash by 10 March is likely missed under any plan (the sweep critic puts every option together at about 20-25%). The owner should hear that now, not on day 90.",
+  "advice_to_ceo": "In your seat I would decide TEST for Apify, as the one active bet with a day-45 kill rule. I would PARK the videos, with the reopen conditions recorded, and thank the shareholder for the seed with the real reasons: no automatable payout, owner phone time, and the doubled YouTube bar. The same day, I would put one Mailbox request to the owner. It would ask them to (a) allow api.apify.com and create the Apify account, finishing KYC, payout details and the token, about 35 minutes in total, and (b) answer four quick questions: country, PayPal or Wise, any existing audience, and whether the goal means money earned or cash in the bank by March. I would also set staff to rest between cycles on the smallest models, so that model usage does not eat the $25. The one measurement I would insist on before a single line of Actor code: pull Apify Store data for rule-clean categories and count niches where an incumbent has 20 or more recent monthly users on paid pricing and is stale, broken or badly rated. Zero such niches means no build and a new council.",
+  "facts_i_rechecked": [
+   {
+    "claim": "YouTube YPP for new applicants from 1 Feb 2027: 1,000 subscribers plus 8,000 watch hours (365 days) or 20 million Shorts views in 90 days; today 4,000 hours or 10 million Shorts views",
+    "result": "Confirmed via blog.youtube (YPP updates 2027 post) plus TNW, Hypebeast, Metricool, Search Engine Journal. Existing members are unaffected but must accept new terms by 31 Jan 2027."
+   },
+   {
+    "claim": "YouTube July 2026 inauthentic-content clarification with three non-monetizable classes; 16 AI-slop channels removed Jan 2026",
+    "result": "Confirmed in direction by Tubefilter (13 Jul 2026), TechRepublic, Engadget, Moneywise. Generic or repetitive is defined as 'looks like it's made with a template'. One analysis says enforcement is channel-level, based on upload patterns. The Bible-story demonetization case still rests only on a vendor blog (unverified)."
+   },
+   {
+    "claim": "TikTok Creator Rewards: 18+, 10,000 followers, 100,000 views in 30 days, videos of 1 minute or more, limited countries",
+    "result": "Thresholds consistent across third-party sources. Country lists conflict between sources (US, UK, DE, FR, BR are common; CA, MX, IT, JP, KR, AU disputed). Official page not reached. Still unverified for the owner's country."
+   },
+   {
+    "claim": "Apify pay-per-event: 20% commission, platform compute costs deducted, KYC required for agent eligibility",
+    "result": "Confirmed from docs.apify.com via search: PPE is the standard model with a 20% commission, usage costs come off the payout (negative profit possible), and unverified developers' Actors are ineligible for agentic payments."
+   },
+   {
+    "claim": "Most Apify Actors earn nothing (pitch cites a Nov 2026 census: 18% zero users, 56% one user; 6% of 107,156 have 10+ users)",
+    "result": "Could not find the November census. Found Signal Census (May 2026, 3,155 Actors): 25% had zero 7-day users and 57% serve fewer than 10 users a month. Same direction, different numbers; the pitch's figures remain unverified."
+   },
+   {
+    "claim": "Measure-first is possible from Apify's public Store API",
+    "result": "Not possible today: curl to api.apify.com got proxy 403 (host not allowed). Also found more than ten existing Apify 'store scanner / market gap finder' Actors, evidence that many others already run the same measure-and-fill strategy."
+   }
+  ]
+ }
+}
