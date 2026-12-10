@@ -412,7 +412,7 @@ The first real story on the engine: 65 beats, 121 shots, 159.3 s, 3,824 frames, 
 
 **Stopped.** The CEO stopped Good Boy on the shareholder's word while a whole preview of plan version 7 was rendering: no more previews and no final. The reason given is the story, not the pictures (sit, stay and listen do not score an intelligence test). Nothing was deleted. What comes next, as the CEO put it: the shareholder writes the plots, the island writes the scripts for their revision, and only an approved script reaches the render station.
 
-**Where it stood:** the plan in `clips/good-boy/plan.json` in this folder (text only) is version 7. It was linted (0 errors) and passed the engine's check (0 problems). Version 6 had a whole preview and an independent re-check of its seven changed beats; version 7 changes six shots after that re-check and its own preview was not inspected.
+**Where it stood:** the plan in `clips/good-boy/plan.json` in this folder (text only) is version 7. It was linted (0 errors). The engine's check gives it 1 problem: in beat 7 the shot of the man walking into the post is now taken from so far to the side that the engine counts it as the back of his head (74 degrees off the lens). Version 6, which had 0 problems, took that shot from three-quarters front, where the post crossed his face for a few frames; neither angle is right, and the beat was left there when the work stopped. Version 6 had a whole preview and an independent re-check of its seven changed beats. Version 7 changes six shots after that re-check; its preview finished (606 s, no empty frames) and was looked at once, on a single sheet of the changed shots, by the contractor only: the four seated faces are clear of the caption and "she smiled" shows her smile, and the dog in beat 38 keeps his whole head in frame and turns to the lens.
 
 **Set-up.** The clip folder on the PC is `bounce\clips\good-boy`. The narration arrived through the private records, was checked by size and SHA-256, and stays on the PC. The island's `timings.json` matches the PC's word for word. The voice step is not to be run again.
 
@@ -423,6 +423,7 @@ The first real story on the engine: 65 beats, 121 shots, 159.3 s, 3,824 frames, 
 | Whole preview, version 1 (the island's draft) | 645 | 540x960, 4 jobs; engine check 0 problems |
 | Whole preview, version 4 | 625 | engine check 0 problems |
 | Whole preview, version 6 | 605 | engine check 0 problems; no empty frames |
+| Whole preview, version 7 | 606 | engine check 1 problem (beat 7); no empty frames |
 | Stills of 15 beats, 4 at a time | 79 | one segment per beat with `bounce\run.py` and `SEG`, as section 5.2 of the brief allows |
 | Stills of 7 beats | 39 | |
 
