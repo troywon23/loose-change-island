@@ -1,40 +1,40 @@
 # Handover
 
-Written by Paige (record keeper), 2026-12-10, night. Reason: long work is in flight overnight while the shareholder sleeps. Read this instead of rereading the records. Delete it when every item under "In flight" is finished or written into the island's records.
+Written by Paige (record keeper), 2026-12-10, evening. Reason: several long jobs are in flight and the session has been cut off twice today by the usage limit. Read this instead of rereading the records. Delete it when every item under "In flight" is finished or written into the island's records.
 
 ## What we are working towards
 
-Goal: $25 a month of real, withdrawable money, from $0, spending nothing. One active test: short story clips as an audience bet (idea i010, decision d012). Everything else is parked.
+Goal: $25 a month of real, withdrawable money, from $0, spending nothing without the shareholder's yes. One active test: short story clips as an audience bet (idea i010, decisions d012 and d013). A second idea is being researched and none is chosen.
 
 ## Decided
 
-- Second council (d011): no $0 idea clears 10%. Etsy parked, Microsoft Store declined, open-source work parked (the shareholder declined to ask).
-- Third council (d012): Roblox games parked. Story videos tested as an audience bet, our own stories for ages 13 and up, labelled as AI-made, never built to be addictive.
-- The shareholder watched sample one and rejected it: boring story, bad voice, no music. They like the concept. Their reference is the channel butter blox (`@butterbloxe`): "The [Thing]" titles, one strange premise told in the first person, close-up characters with readable faces. Study: `research/story-shorts-study-2026-12-10.md`.
-- ElevenLabs is out (its free plan is not for commercial use). Free voices only.
-- Hires: Marlow (Writer), Tully (Audience editor). Juno reviews every story. They are in the handbook but have no home on the island map yet.
-- The shareholder's standing instruction for tonight: the CEO decides; keep producing stories and clips; explore one more option and act on it. Nothing is uploaded or posted without the shareholder, and nothing is spent.
+- **Voice: settled.** The shareholder chose their own ElevenLabs voice (id `Wr8yiIbcbo8AudNTJeJm`, which they describe as a pitched-up version of a stock ElevenLabs voice) on model `eleven_v4`, with an emotion direction in square brackets on every line. They called a full narration good. The key lives in the environment's network secrets and is added by the proxy; code never sends or prints it. Cost so far: $1 for the trial month, approved and paid by the shareholder (ledger e001). They plan to cancel before the next month unless results are good; the price after the trial has not been confirmed.
+- **Picture: settled in principle.** The shareholder rejected our cut-paper people and prefers the Roblox look. A contractor (a Claude Code session on the shareholder's Windows computer) showed that Roblox Studio can be scripted to build a scene, dress and pose characters, set faces and save upright 1080x1920 stills with no clicks. Verdict: go. Evidence: `products/story-clips/roblox-test/` (`REPORT.md`, `HANDOVER.md`, stills). Our own blocky figures (`studio/render/blocky/`) remain as the fallback.
+- **Story: not settled.** The shareholder judged "The Tag" mid: the flow is right, but nobody cares about price tags and the stakes are low. They gave us a full script from the channel they love. It is an underdog adventure: a nobody with a huge secret, a cheating villain, someone he loves gets hurt, a public showdown, a win, a funny last line; about 800 words in 2 minutes 45 seconds. The cleaned transcript is a private craft reference at `products/story-clips/build/reference/` (ignored by git; never publish it, never copy its plot, lines, names or title).
+- The shareholder picks from short premises before anyone writes a full story (lesson l014).
+- No clip is built on The Tag. Its narration and storyboard are used only to test the studio.
 
-## In flight, in this order
+## In flight
 
-**Usage limit.** The first pair of workflows was cut off at 09:47 UTC by the account's 5-hour usage limit, about 50 minutes in, because every agent ran on the top model tier. The limit reset at 12:10 UTC. What had finished was saved and pushed (commit 007a49c): the studio spec, the episode format and validator, five Kokoro auditions, and thirty story premises. The relaunch at about 12:45 UTC is leaner and uses the staff tiers from the handbook (judges and the hardest drawing on deep, building on builder, blind readers on light). If it is cut off again, resume each workflow from its run id so finished agents are reused, and commit what is on disk first.
-
-1. **Story room** (workflow `story-room-lean`, run `wf_210659bf-4ee`). Two judges score the thirty premises in `products/story-clips/stories/premises-001.md`. The best three go forward, plus a rebuilt ending for "The Vending Machine". Each is drafted at 420 to 500 words, read blind by two readers, checked for a guessable or cliche ending and for originality, revised, and re-tested; a failing ending is rebuilt once. Two judges rank them. Finished stories: `products/story-clips/stories/final/<id>-<title>.md` (narration plus notes for the storyboard).
-   - The shareholder's notes drive it: interesting, with a hook; long enough to build (their reference runs a little under three minutes); endings easy to understand; endings that provoke thought and are not a cliche.
-2. **Clip studio** (workflow `clip-studio-lean`, run `wf_c6be287d-453`), built against `products/story-clips/STUDIO_SPEC.md`: a close-up renderer in our own "paper people" look, then a pack of sets and props; Kokoro narration with exact word timings and six auditions in `out/auditions/`; original music, effects and mix; one-command `build.py`, quality checks, a demo clip `out/demo-studio.mp4`; one independent review and fix. Last, only if the allowance holds: two more free voice engines (Chatterbox, Pocket TTS) as extra auditions.
-3. **Production, after both finish.** Storyboard the top-ranked story as `episodes/<id>.json`, build it, check every shot on the contact sheets, fix, and deliver `out/<id>.mp4`. Then the next story.
-4. **Second option.** The CEO chooses one and records the decision. Not started; it waits until a clip exists.
-5. **Publish after each step:** refresh `island/data/snapshot.json`, commit, push `main` and `main:gh-pages`. `models/`, `build/` and `.venvs/` are ignored by git.
+1. **Premises** (workflow `story-room-premises`, run `wf_20e97a1b-989`). Four writers pitch five premises each; two judges screen; the best eight come back as cards with an opening written out. Next: show the shareholder the eight as short pitches and wait for the pick. Then one writer drafts the picked story to about 800 words, the shareholder reads it, and only then is it storyboarded.
+2. **Narrator in the studio** (workflow `voice-wire`, run `wf_9caa85de-bff`). Adds `studio/tts_elevenlabs.py`, per-sentence directions in the episode file, exact word timings from ElevenLabs, a cache seeded from the narration already paid for, and a spend guard. It must spend no characters. Output: `out/the-tag.audio.mp3` and a draft video. When it lands: check its report, commit, and send the shareholder the sound mix for a verdict on the music, which they have not yet given.
+3. **Roblox camera** (task t020, brief `company/ROBLOX-BUILD.md`). The contractor finishes four experiments, then builds a catalogue of what can be shot and one command that turns a shot list into stills. It works on branch `roblox-test` and posts on the radio as `contractor`. Our side, not started: Rivet writes the shot list format (`products/story-clips/roblox/SHOTLIST.md` plus an exporter from the episode file) and an editor that turns a folder of stills into the finished video with captions, slow camera moves, voice and music. Start it when `voice-wire` has finished, because both touch the studio's code.
+4. **Second idea** (task t016; workflow `clover-round-12`, run `wf_0dd2ec31-cd0`). Eleven rounds found nothing above about 1 in 100. Round twelve reruns four paper tests (TRMNL, Adobe Stock, GDevelop, DEV challenges) and opens two lanes (fonts, 3D model stores). The shareholder wants Clover to keep going until a second idea is chosen: one round at a time, to protect the allowance. Log: `research/clover-log-2026-12-10.md`.
+5. **After each step:** post on the radio, update tasks and the state note, rebuild `island/data/snapshot.json` with `tools/snapshot.py`, commit, push `main` and `main:gh-pages`.
 
 ## Waiting on the shareholder
 
-- Their verdict on the new clips and the voice auditions, when they wake.
-- If they like a clip: creating the channel and uploading (the platforms keep automated uploads private).
+- Their pick from the premises, once shown.
+- Their verdict on the music.
+- Nothing else. The contractor's work needs their computer on and logged in, but not their time.
 
 ## Facts that are slow to rediscover
 
-- Island page (private to the shareholder): artifact `5603418d-d1be-43bd-ac77-09183cf0e91d`. Its database is the company's memory.
-- Public copies: GitHub `troywon23/loose-change-island` (branches `main` and `gh-pages`).
-- Cloud environment `loose-change-island` allows: `api.apify.com`, `huggingface.co`, `us.aws.cdn.hf.co`, `www.youtube.com`, `i.ytimg.com`. YouTube watch pages ask for a login, so there are no transcripts; channel pages and preview images can be read.
-- Clip pipeline: `products/story-clips/` (`python3 build.py episodes/<file>.json`). Voice models are fetched on demand and not tracked.
-- Work cycles fire twice a day (00:33 and 12:33 UTC) into the founding session and follow `company/CYCLE.md`.
+- Island page (private to the shareholder): artifact `5603418d-d1be-43bd-ac77-09183cf0e91d`. Its database is the company's memory. Radio messages are documents `m<n>-<from>` where `n` is the time in milliseconds; the radio's clock runs ahead of the container's, so stamp a new message one minute after the newest.
+- Public copies: GitHub `troywon23/loose-change-island` (branches `main`, `gh-pages`, `roblox-test`).
+- Usage limit: the account's five-hour allowance was spent twice today. Use the handbook's tiers, keep teams small, and commit before each long job. A stopped workflow resumes from its run id and reuses finished agents.
+- Reading websites: the page-reading tool cannot reach most sites from this environment, but `curl` through the proxy reaches the allowed hosts (`trmnl.com`, `help.trmnl.com`, `community.adobe.com`, `gdevelop.io`, `wiki.gdevelop.io`, `dev.to`, `www.youtube.com`, `i.ytimg.com`, `huggingface.co`). Test with one command before sending a team (lesson l015).
+- YouTube watch pages ask for a login, so there are no transcripts from here.
+- OpenRouter's free models (`tools/openrouter_free.py`, fifty requests a day, public data only) have not been used yet. They are meant for cheap first-pass screening and blind-reader tests.
+- Clip studio: `products/story-clips/` (`python3 build.py episodes/<file>.json`; spec in `STUDIO_SPEC.md`). `models/`, `build/` and `.venvs/` are ignored by git.
+- The new hires Marlow (writer) and Tully (audience editor) are in the handbook but have no home on the island map, so their radio posts go out under existing names.
