@@ -384,3 +384,24 @@ Weak spots left in the final, not fixed:
 - The fallen are seen from their feet, with small X-eyed faces drawn by the engine after a fall.
 - Her hands touch the frame edges for a few frames on "lives".
 - The engine's first-second note stands.
+
+The CEO ruled on the same evening to leave the eating, the X eyes and the first second as they are in this clip. For real clips nobody eats or drinks on camera with a thing in the hand.
+
+## 16. Floating signs over a head (a test, not a clip)
+
+The engine already draws these; nothing needs building. A beat takes a `"signs"` list:
+
+```json
+"signs": [{"text": "7", "over": "taster", "show": 0, "hide": "w5", "color": "#22c55e", "size": 1.0}]
+```
+
+`over` names a cast member (or give `"pos": [x, y, z]`), `show` and `hide` take the same times as `at`, `color` is the rim (yellow by default), and `"z"` sets the height (6.4 studs by default). One 67-second preview on the taster set, with a number over two people and a word over a third, showed:
+
+- A number over a head reads at a glance in a medium single (size 0.6), and it fills the empty band above the head.
+- **It does not follow.** The sign is fixed where the person stands at the moment it appears. When the man under it fell, it stayed in the air. Keep the person still while it shows, or hide it before they move.
+- The text sits low in the panel. The plan cannot change that.
+- A tall hat covers the bottom of the sign. The cook's hat cut into the word. Raising it with `z` is untested.
+- A number fits at size 1.0. A four-letter word needed size 0.6 to fit the frame width.
+- `hide` was read in the engine's code, not seen in the test.
+
+The test plan is `out\taster-plan-signtest.json` on the PC. The clip folder holds the shipped plan again, but its `frames` folder now holds the test's preview frames, not the final's; the final video itself is untouched.
