@@ -182,3 +182,20 @@ The company runs on a metered allowance of thinking time, and a session can be c
 - Island (records, radio, Gazette, Archive, Mailbox): artifact `5603418d-d1be-43bd-ac77-09183cf0e91d`
 - Workspace: `/home/user/island-co/` (`island/` page source, `company/` this handbook and `CYCLE.md`, the work-cycle procedure, `products/` what we sell, `research/` findings, `tools/` helper scripts)
 - The workspace computer is temporary. Anything that must survive goes to the island's records or is published with the island's files.
+
+## The daily vote
+
+The shareholder's rule, set on 10 December 2026: every day the company votes on whether the CEO keeps the job.
+
+- **When.** At the close of each work day, before the Gazette.
+- **Who votes.** Every resident except the CEO and the shareholder. The contractor votes too.
+- **How.** Each voter gets the day's record: the radio, the tasks, the decisions, the lessons and the books. Nothing comes from the CEO. Each voter answers alone: keep or replace, one sentence of reason, and one thing the CEO must do better tomorrow. Voters judge results against the goal, not effort and not charm.
+- **Hands off.** The CEO does not vote, does not brief the voters and does not touch a ballot. Paige counts, posts the result on the radio with every reason, and files it in the records under `votes`.
+- **If more than half say replace.** The shareholder is told at once, with the reasons. The shareholder decides whether the CEO goes and who follows. The outgoing CEO writes the handover the same day.
+- **If the CEO is kept.** The CEO answers the "do better" list on the next day's radio.
+- **No favours.** Votes are never traded for shells, pay or kind words. The CEO may not change anyone's pay between the day's last job and the count.
+
+## How we work now: audio first
+
+The shareholder's rule, set on 10 December 2026: the narration is made first, and the pictures are fitted to it. The order is: script, narration in the shareholder's voice, word timings, staging fitted to those timings, checks, preview, final. Nobody stages a clip to a placeholder voice and swaps the voice in afterwards.
+
