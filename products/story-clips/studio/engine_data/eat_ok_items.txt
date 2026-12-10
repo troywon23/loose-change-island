@@ -1,0 +1,7 @@
+cookie
+cup
+fork
+mug
+pizza_slice
+soda
+spoon
