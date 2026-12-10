@@ -1,0 +1,4522 @@
+{
+ "cast": {
+  "sam": "kai",
+  "mom": "mom",
+  "biscuit": "theo",
+  "grandpa": "gary",
+  "lady": "lunchlady",
+  "grey": "dad",
+  "boss": "principal",
+  "binman": "dad_rain",
+  "bigwig": "mayor",
+  "driver": "pizza_guy",
+  "girl": "nora",
+  "ben": "ben",
+  "mia": "mia",
+  "lily": "lily",
+  "milo": "milo",
+  "suit": "teacher"
+ },
+ "beats": [
+  {
+   "text": "In my town, everyone takes one test on their sixteenth birthday.",
+   "set": "school_front",
+   "place": {
+    "sam": [
+     0,
+     0,
+     0
+    ],
+    "ben": [
+     -4,
+     0.5,
+     15
+    ],
+    "mia": [
+     4,
+     0.5,
+     -15
+    ]
+   },
+   "do": [
+    {
+     "who": "sam",
+     "do": "hold",
+     "item": "homework",
+     "at": 0
+    },
+    {
+     "who": "ben",
+     "do": "hold",
+     "item": "homework",
+     "at": 0
+    },
+    {
+     "who": "mia",
+     "do": "hold",
+     "item": "homework",
+     "at": 0
+    },
+    {
+     "who": "sam",
+     "do": "face",
+     "face": "worried",
+     "at": "w5"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "ben",
+     "size": "medium",
+     "height": "chest",
+     "az": 15,
+     "move": "push"
+    },
+    {
+     "at": "w5",
+     "on": "sam",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "push"
+    }
+   ],
+   "not_shown": {
+    "birthday": "no birthday cards; they hold a sheet of paper"
+   },
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "It measures how smart you are.",
+   "set": "school_front",
+   "place": {
+    "mia": [
+     0,
+     0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mia",
+     "do": "pose",
+     "pose": "think",
+     "face": "sus",
+     "at": 0
+    },
+    {
+     "who": "mia",
+     "do": "face",
+     "face": "grin",
+     "at": "w3"
+    }
+   ],
+   "signs": [
+    {
+     "text": "88",
+     "over": "mia",
+     "show": "w3",
+     "color": "#ffffff"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "mia",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "hold"
+    }
+   ],
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "And your score goes on a badge you wear forever.",
+   "set": "school_front",
+   "place": {
+    "ben": [
+     0,
+     0,
+     0
+    ],
+    "mia": [
+     6,
+     1,
+     -10
+    ]
+   },
+   "do": [
+    {
+     "who": "ben",
+     "do": "pose",
+     "pose": "hips",
+     "face": "smug",
+     "at": "w6"
+    },
+    {
+     "who": "mia",
+     "do": "pose",
+     "pose": "hips",
+     "face": "grin",
+     "at": 0
+    }
+   ],
+   "signs": [
+    {
+     "text": "52",
+     "over": "ben",
+     "show": "w2",
+     "color": "#ffffff"
+    },
+    {
+     "text": "88",
+     "over": "mia",
+     "show": 0,
+     "color": "#ffffff"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "ben",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "hold"
+    },
+    {
+     "at": "w6",
+     "on": "mia",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "hold"
+    }
+   ],
+   "not_shown": {
+    "badge": "no badge on the chest; the number floats over the head"
+   },
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "High numbers run the country.",
+   "set": "school_front",
+   "place": {
+    "bigwig": [
+     0,
+     0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "bigwig",
+     "do": "pose",
+     "pose": "hips",
+     "face": "smug",
+     "at": "w1"
+    }
+   ],
+   "signs": [
+    {
+     "text": "96",
+     "over": "bigwig",
+     "show": 0,
+     "color": "#ffffff"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "bigwig",
+     "size": "medium",
+     "height": "chest",
+     "az": -15,
+     "move": "hold"
+    }
+   ],
+   "not_shown": {
+    "country": "no long black car; a mayor in a top hat stands in",
+    "run": "run means lead here; nobody runs"
+   },
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "Low numbers carry it.",
+   "set": "school_front",
+   "place": {
+    "driver": [
+     0,
+     0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "driver",
+     "do": "hold",
+     "item": "pizza_box",
+     "at": 0
+    },
+    {
+     "who": "driver",
+     "do": "face",
+     "face": "sad",
+     "at": 0
+    }
+   ],
+   "signs": [
+    {
+     "text": "38",
+     "over": "driver",
+     "show": 0,
+     "color": "#ffffff"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "driver",
+     "size": "medium",
+     "height": "chest",
+     "az": 10,
+     "move": "hold"
+    }
+   ],
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "You see it everywhere.",
+   "set": "school_front",
+   "place": {
+    "milo": [
+     0,
+     0,
+     0
+    ],
+    "mia": [
+     5,
+     -4,
+     -15
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "pose",
+     "pose": "arms_crossed",
+     "face": "sad",
+     "at": 0
+    },
+    {
+     "who": "mia",
+     "do": "pose",
+     "pose": "hips",
+     "face": "grin",
+     "at": 0
+    }
+   ],
+   "signs": [
+    {
+     "text": "31",
+     "over": "milo",
+     "show": 0,
+     "color": "#ffffff"
+    },
+    {
+     "text": "88",
+     "over": "mia",
+     "show": 0,
+     "color": "#ffffff"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "medium",
+     "height": "chest",
+     "az": -15,
+     "move": "hold"
+    }
+   ],
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "At the bus stop, the nineties sit down and the forties stand.",
+   "set": "school_front",
+   "bus": "w2",
+   "place": {
+    "bigwig": [
+     30,
+     2.0,
+     0
+    ],
+    "lily": [
+     33.5,
+     2.6,
+     -20
+    ]
+   },
+   "do": [
+    {
+     "who": "bigwig",
+     "do": "sit",
+     "on": "bench",
+     "face": "smug",
+     "at": 0
+    },
+    {
+     "who": "lily",
+     "do": "pose",
+     "pose": "arms_crossed",
+     "face": "sad",
+     "at": "w8"
+    }
+   ],
+   "signs": [
+    {
+     "text": "96",
+     "over": "bigwig",
+     "show": 0,
+     "color": "#ffffff",
+     "z": 6.6
+    },
+    {
+     "text": "43",
+     "over": "lily",
+     "show": 0,
+     "color": "#ffffff"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "bigwig",
+     "size": "medium",
+     "height": "chest",
+     "az": 10,
+     "move": "hold"
+    },
+    {
+     "at": "w8",
+     "on": "lily",
+     "size": "medium",
+     "height": "chest",
+     "az": -10,
+     "move": "hold"
+    }
+   ],
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "Last week, a man with a ninety-seven walked straight into a lamp post, and three people said sorry to him.",
+   "set": "school_front",
+   "life": [
+    0,
+    1
+   ],
+   "place": {
+    "boss": [
+     -11.5,
+     3.65,
+     -90
+    ],
+    "ben": [
+     -2,
+     -0.5,
+     90
+    ],
+    "mia": [
+     -0.5,
+     -3.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "boss",
+     "do": "face",
+     "face": "smug",
+     "at": 0
+    },
+    {
+     "who": "boss",
+     "do": "walk",
+     "to": [
+      -9.3,
+      3.9
+     ],
+     "at": "w7"
+    },
+    {
+     "who": "boss",
+     "do": "backwards",
+     "dist": 1.0,
+     "dur": 0.3,
+     "at": "w12"
+    },
+    {
+     "who": "boss",
+     "do": "face",
+     "face": "shock",
+     "at": "w12"
+    },
+    {
+     "who": "boss",
+     "do": "pose",
+     "pose": "hands_on_head",
+     "face": "shock",
+     "at": "w12+0.3"
+    },
+    {
+     "who": "ben",
+     "do": "run",
+     "to": [
+      -6.5,
+      1.5
+     ],
+     "at": "w13"
+    },
+    {
+     "who": "ben",
+     "do": "pose",
+     "pose": "hold_forward",
+     "face": "worried",
+     "at": "w16"
+    },
+    {
+     "who": "mia",
+     "do": "pose",
+     "pose": "hands_on_face",
+     "face": "worried",
+     "at": "w16"
+    }
+   ],
+   "signs": [
+    {
+     "text": "97",
+     "over": "boss",
+     "show": "w6",
+     "color": "#ffffff",
+     "hide": "w7"
+    },
+    {
+     "text": "97",
+     "over": "boss",
+     "show": "w12+0.4",
+     "color": "#ffffff"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "boss",
+     "size": "medium",
+     "height": "chest",
+     "az": 30,
+     "move": "hold"
+    },
+    {
+     "at": "w7",
+     "on": "boss",
+     "size": "medium",
+     "height": "chest",
+     "az": 45,
+     "move": "hold",
+     "follow": true
+    },
+    {
+     "at": "w12",
+     "on": "boss",
+     "size": "medium",
+     "height": "chest",
+     "az": 30,
+     "move": "hold",
+     "pose_at": "w12+0.4"
+    },
+    {
+     "at": "w16",
+     "on": "mia",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "hold"
+    }
+   ],
+   "not_shown": {
+    "lamp": "the street lamp is part of the set, not a prop"
+   }
+  },
+  {
+   "text": "The man who empties our bins has a twenty-nine, and I once watched him fix his whole truck with a paperclip.",
+   "set": "driveway",
+   "place": {
+    "binman": [
+     -2,
+     6,
+     0
+    ],
+    "sam": [
+     4,
+     9,
+     -30
+    ]
+   },
+   "do": [
+    {
+     "who": "binman",
+     "do": "loop",
+     "kind": "scrub",
+     "at": "w12",
+     "until": "w20"
+    },
+    {
+     "who": "binman",
+     "do": "face",
+     "face": "grin",
+     "at": 0
+    },
+    {
+     "who": "sam",
+     "do": "face",
+     "face": "happy",
+     "at": 0
+    },
+    {
+     "who": "binman",
+     "do": "pose",
+     "pose": "flex_r",
+     "face": "grin",
+     "at": "w20"
+    }
+   ],
+   "signs": [
+    {
+     "text": "29",
+     "over": "binman",
+     "show": "w8",
+     "color": "#ffffff"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "binman",
+     "size": "medium",
+     "height": "chest",
+     "az": 10,
+     "move": "hold"
+    },
+    {
+     "at": "w9",
+     "on": "sam",
+     "size": "medium",
+     "height": "chest",
+     "az": -10,
+     "move": "hold"
+    },
+    {
+     "at": "w14",
+     "on": "binman",
+     "size": "close",
+     "height": "chest",
+     "az": -20,
+     "move": "hold"
+    }
+   ],
+   "not_shown": {
+    "truck": "no bin lorry; he works at the air with his hands",
+    "paperclip": "no paperclip prop"
+   },
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "Nobody claps for him.",
+   "set": "driveway",
+   "place": {
+    "binman": [
+     0,
+     8,
+     0
+    ],
+    "ben": [
+     -6,
+     4.5,
+     -90
+    ]
+   },
+   "do": [
+    {
+     "who": "binman",
+     "do": "face",
+     "face": "sad",
+     "at": 0
+    },
+    {
+     "who": "ben",
+     "do": "walk",
+     "to": [
+      8,
+      4.5
+     ],
+     "at": 0
+    }
+   ],
+   "signs": [
+    {
+     "text": "29",
+     "over": "binman",
+     "show": 0,
+     "color": "#ffffff"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "binman",
+     "size": "medium",
+     "height": "chest",
+     "az": 10,
+     "move": "hold"
+    }
+   ],
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "My mom has a forty-one.",
+   "set": "dining_room",
+   "place": {
+    "mom": [
+     8,
+     -10,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "sit",
+     "on": "chair5",
+     "face": "happy",
+     "at": 0
+    }
+   ],
+   "signs": [
+    {
+     "text": "41",
+     "over": "mom",
+     "show": "w4",
+     "color": "#ffffff",
+     "z": 7.8
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "mom",
+     "size": "medium",
+     "height": "chest",
+     "az": -25,
+     "move": "hold"
+    }
+   ],
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "She drives a delivery van.",
+   "set": "driveway",
+   "place": {
+    "mom": [
+     0,
+     4,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "wave",
+     "face": "happy",
+     "at": "w1"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "mom",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "hold"
+    }
+   ],
+   "not_shown": {
+    "van": "no van; Mom waves from the driveway"
+   },
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "She knows every street without a map.",
+   "set": "school_front",
+   "place": {
+    "mom": [
+     -5,
+     0,
+     -90
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "hold",
+     "item": "mailbag",
+     "at": 0
+    },
+    {
+     "who": "mom",
+     "do": "walk",
+     "to": [
+      4,
+      0
+     ],
+     "at": 0
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "face": "smug",
+     "at": 0
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "mom",
+     "size": "medium",
+     "height": "chest",
+     "az": 20,
+     "move": "hold",
+     "follow": true
+    }
+   ],
+   "not_shown": {
+    "map": "the line says she needs no map"
+   },
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "And last Saturday she fixed the car, the oven and my bike before lunch.",
+   "set": "driveway",
+   "place": {
+    "mom": [
+     -2,
+     4,
+     20
+    ],
+    "sam": [
+     -6,
+     9,
+     -90
+    ]
+   },
+   "props": [
+    {
+     "prop": "bike",
+     "pos": [
+      -0.6,
+      5.5,
+      0
+     ],
+     "yaw": 90
+    }
+   ],
+   "do": [
+    {
+     "who": "mom",
+     "do": "loop",
+     "kind": "scrub",
+     "at": 0,
+     "until": "w9"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "face": "grin",
+     "at": 0
+    },
+    {
+     "who": "sam",
+     "do": "ride",
+     "to": [
+      6,
+      9
+     ],
+     "at": "w9"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "mom",
+     "size": "medium",
+     "height": "chest",
+     "az": -10,
+     "move": "hold"
+    },
+    {
+     "at": "w9",
+     "on": "sam",
+     "size": "medium",
+     "height": "chest",
+     "az": 20,
+     "move": "hold",
+     "follow": true
+    }
+   ],
+   "not_shown": {
+    "car": "no car with its bonnet up",
+    "oven": "no oven in this set",
+    "lunch": "no lunch shown"
+   },
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "At school, every classroom has the same three words on the wall.",
+   "set": "school_hall",
+   "place": {
+    "sam": [
+     -8,
+     0,
+     -90
+    ],
+    "suit": [
+     4,
+     -2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "sam",
+     "do": "walk",
+     "to": [
+      -1,
+      0
+     ],
+     "at": 0
+    },
+    {
+     "who": "suit",
+     "do": "point",
+     "xy": [
+      4,
+      -10
+     ],
+     "face": "neutral",
+     "at": "w8"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "sam",
+     "size": "medium",
+     "height": "chest",
+     "az": 20,
+     "move": "hold",
+     "follow": true
+    },
+    {
+     "at": "w8",
+     "on": "suit",
+     "size": "medium",
+     "height": "chest",
+     "az": -15,
+     "move": "hold"
+    }
+   ],
+   "not_shown": {
+    "wall": "no wall sign with our words; the words float over the kids next"
+   },
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "Sit.",
+   "set": "school_hall",
+   "place": {
+    "ben": [
+     0,
+     0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "ben",
+     "do": "sit",
+     "on": "floor",
+     "face": "blank",
+     "at": 0
+    }
+   ],
+   "signs": [
+    {
+     "text": "SIT",
+     "over": "ben",
+     "show": 0,
+     "color": "#facc15"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "ben",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "hold"
+    }
+   ],
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "Stay.",
+   "set": "school_hall",
+   "place": {
+    "mia": [
+     0,
+     0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mia",
+     "do": "pose",
+     "pose": "arms_crossed",
+     "face": "blank",
+     "at": 0
+    }
+   ],
+   "signs": [
+    {
+     "text": "STAY",
+     "over": "mia",
+     "show": 0,
+     "color": "#facc15"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "mia",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "hold"
+    }
+   ],
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "Listen.",
+   "set": "school_hall",
+   "place": {
+    "lily": [
+     0,
+     0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "lily",
+     "do": "pose",
+     "pose": "think",
+     "face": "blank",
+     "at": 0
+    }
+   ],
+   "signs": [
+    {
+     "text": "LISTEN",
+     "over": "lily",
+     "show": 0,
+     "color": "#facc15"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "lily",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "hold"
+    }
+   ],
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "And then there's Biscuit.",
+   "set": "dining_room",
+   "place": {
+    "biscuit": [
+     0,
+     -2.0,
+     0,
+     2.0
+    ]
+   },
+   "do": [
+    {
+     "who": "biscuit",
+     "do": "hide",
+     "at": "w0-0.5"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "biscuit",
+     "size": "medium",
+     "height": "chest",
+     "az": 10,
+     "move": "hold"
+    }
+   ],
+   "not_shown": {
+    "Biscuit": "the bundled dog is brown, not old and grey-nosed"
+   },
+   "turkeys": [
+    {
+     "id": "dog",
+     "style": "dog",
+     "scale": 1.0,
+     "at": "biscuit",
+     "trail": "biscuit",
+     "pecks": [
+      "w3"
+     ]
+    }
+   ],
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "Biscuit is my dog, and Grandpa brought him home the same week I was born.",
+   "set": "bedroom",
+   "place": {
+    "grandpa": [
+     -1.5,
+     -3.0,
+     15
+    ],
+    "sam": [
+     2.5,
+     -1.0,
+     -10
+    ],
+    "biscuit": [
+     0.5,
+     1.5,
+     0,
+     2.0
+    ]
+   },
+   "do": [
+    {
+     "who": "biscuit",
+     "do": "hide",
+     "at": "w0-0.5"
+    },
+    {
+     "who": "grandpa",
+     "do": "pose",
+     "pose": "hold_forward",
+     "face": "happy",
+     "at": "w6"
+    },
+    {
+     "who": "sam",
+     "do": "face",
+     "face": "grin",
+     "at": 0
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "biscuit",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "hold"
+    },
+    {
+     "at": "w5",
+     "on": "grandpa",
+     "size": "medium",
+     "height": "chest",
+     "az": 10,
+     "move": "hold"
+    },
+    {
+     "at": "w11",
+     "on": "sam",
+     "size": "medium",
+     "height": "chest",
+     "az": -10,
+     "move": "hold"
+    }
+   ],
+   "not_shown": {
+    "born": "no baby or crib; Grandpa and the dog in Sam's room now"
+   },
+   "turkeys": [
+    {
+     "id": "dog",
+     "style": "dog",
+     "scale": 1.0,
+     "at": "biscuit",
+     "trail": "biscuit"
+    }
+   ],
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "He sleeps on my feet, he eats my homework, and every evening at six he sits by the door and waits for Mom's van.",
+   "set": "bedroom",
+   "place": {
+    "sam": [
+     -5.9,
+     -3.0,
+     -90
+    ],
+    "biscuit": [
+     -2.7,
+     -3.0,
+     90,
+     2.0
+    ]
+   },
+   "do": [
+    {
+     "who": "biscuit",
+     "do": "hide",
+     "at": "w0-0.5"
+    },
+    {
+     "who": "sam",
+     "do": "sit",
+     "on": "bed",
+     "face": "happy",
+     "at": 0
+    },
+    {
+     "who": "sam",
+     "do": "hold",
+     "item": "homework",
+     "at": "w5"
+    },
+    {
+     "who": "sam",
+     "do": "face",
+     "face": "shock",
+     "at": "w7"
+    },
+    {
+     "who": "biscuit",
+     "do": "walk",
+     "to": [
+      -4.0,
+      3.5
+     ],
+     "at": "w12"
+    },
+    {
+     "who": "biscuit",
+     "do": "turn",
+     "yaw": 0,
+     "at": "w16"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "biscuit",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "hold"
+    },
+    {
+     "at": "w5",
+     "on": "sam",
+     "size": "medium",
+     "height": "chest",
+     "az": -30,
+     "move": "hold"
+    },
+    {
+     "at": "w9",
+     "on": "biscuit",
+     "size": "medium",
+     "height": "chest",
+     "az": 20,
+     "move": "hold",
+     "follow": true
+    },
+    {
+     "at": "w15",
+     "on": "biscuit",
+     "size": "medium",
+     "height": "chest",
+     "az": 50,
+     "move": "hold"
+    }
+   ],
+   "not_shown": {
+    "sleeps": "the dog cannot lie down; he stands at Sam's feet",
+    "door": "the bedroom door is behind the dog, not checked in a still",
+    "van": "no van; Mom is not home yet"
+   },
+   "turkeys": [
+    {
+     "id": "dog",
+     "style": "dog",
+     "scale": 1.0,
+     "at": "biscuit",
+     "trail": "biscuit",
+     "pecks": [
+      "w6",
+      "w7"
+     ]
+    }
+   ],
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "He has never once been late for that.",
+   "set": "driveway",
+   "place": {
+    "biscuit": [
+     16,
+     -19.5,
+     0,
+     2.0
+    ]
+   },
+   "do": [
+    {
+     "who": "biscuit",
+     "do": "hide",
+     "at": "w0-0.5"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "biscuit",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "hold"
+    },
+    {
+     "at": "w4",
+     "on": "biscuit",
+     "size": "close",
+     "height": "chest",
+     "az": 25,
+     "move": "hold"
+    }
+   ],
+   "not_shown": {
+    "late": "no headlights or van arriving"
+   },
+   "turkeys": [
+    {
+     "id": "dog",
+     "style": "dog",
+     "scale": 1.0,
+     "at": "biscuit",
+     "trail": "biscuit"
+    }
+   ],
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "When I have a bad day, he puts his chin on my knee and stays there.",
+   "set": "bedroom",
+   "place": {
+    "sam": [
+     -5.9,
+     -3.0,
+     -90
+    ],
+    "biscuit": [
+     -2.8,
+     -3.0,
+     90,
+     2.0
+    ]
+   },
+   "do": [
+    {
+     "who": "biscuit",
+     "do": "hide",
+     "at": "w0-0.5"
+    },
+    {
+     "who": "sam",
+     "do": "sit",
+     "on": "bed",
+     "face": "sad",
+     "at": 0
+    },
+    {
+     "who": "sam",
+     "do": "face",
+     "face": "happy",
+     "at": "w13"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "sam",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "hold"
+    },
+    {
+     "at": "w6",
+     "on": [
+      "sam",
+      "biscuit"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 45,
+     "move": "hold",
+     "pose_at": "w10"
+    },
+    {
+     "at": "w12",
+     "on": "sam",
+     "size": "close",
+     "height": "chest",
+     "az": 10,
+     "move": "hold"
+    }
+   ],
+   "not_shown": {
+    "chin": "the dog cannot rest his chin; he dips his head at Sam's knee"
+   },
+   "turkeys": [
+    {
+     "id": "dog",
+     "style": "dog",
+     "scale": 1.0,
+     "at": "biscuit",
+     "trail": "biscuit",
+     "pecks": [
+      "w9",
+      "w12"
+     ]
+    }
+   ],
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "When Grandpa told his long stories, Biscuit was the only one who sat, stayed and listened to the end.",
+   "set": "dining_room",
+   "place": {
+    "grandpa": [
+     4,
+     -10,
+     0
+    ],
+    "mom": [
+     -8,
+     -10,
+     0
+    ],
+    "biscuit": [
+     0,
+     -2.5,
+     0,
+     2.0
+    ]
+   },
+   "do": [
+    {
+     "who": "biscuit",
+     "do": "hide",
+     "at": "w0-0.5"
+    },
+    {
+     "who": "grandpa",
+     "do": "sit",
+     "on": "chair4",
+     "face": "talk",
+     "at": 0
+    },
+    {
+     "who": "grandpa",
+     "do": "pose",
+     "pose": "shrug",
+     "face": "talk",
+     "at": "w2"
+    },
+    {
+     "who": "mom",
+     "do": "sit",
+     "on": "chair1",
+     "face": "blank",
+     "at": 0
+    },
+    {
+     "who": "mom",
+     "do": "pose",
+     "pose": "facepalm",
+     "face": "blank",
+     "at": "w4"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "grandpa",
+     "size": "medium",
+     "height": "chest",
+     "az": -15,
+     "move": "hold"
+    },
+    {
+     "at": "w4",
+     "on": "mom",
+     "size": "medium",
+     "height": "chest",
+     "az": 20,
+     "move": "hold"
+    },
+    {
+     "at": "w6",
+     "on": "biscuit",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "hold"
+    },
+    {
+     "at": "w12",
+     "on": "biscuit",
+     "size": "close",
+     "height": "chest",
+     "az": 20,
+     "move": "hold"
+    }
+   ],
+   "not_shown": {
+    "stories": "Grandpa cannot talk on screen; he shrugs and gestures",
+    "sat": "the dog cannot sit; he stands still and faces us"
+   },
+   "turkeys": [
+    {
+     "id": "dog",
+     "style": "dog",
+     "scale": 1.0,
+     "at": "biscuit",
+     "trail": "biscuit"
+    }
+   ],
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "On my sixteenth birthday, I walked to school for the test, and Biscuit walked with me, because Biscuit had turned sixteen too.",
+   "set": "school_front",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "sam": [
+     -14,
+     1.4,
+     -90
+    ],
+    "biscuit": [
+     -14,
+     -1.8,
+     -90,
+     2.0
+    ]
+   },
+   "do": [
+    {
+     "who": "biscuit",
+     "do": "hide",
+     "at": "w0-0.5"
+    },
+    {
+     "who": "sam",
+     "do": "walk",
+     "to": [
+      8,
+      1.4
+     ],
+     "at": 0
+    },
+    {
+     "who": "sam",
+     "do": "face",
+     "face": "worried",
+     "at": 0
+    },
+    {
+     "who": "biscuit",
+     "do": "walk",
+     "to": [
+      8,
+      -1.8
+     ],
+     "at": 0
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "sam",
+     "size": "medium",
+     "height": "chest",
+     "az": 10,
+     "move": "hold",
+     "follow": true
+    },
+    {
+     "at": "w11",
+     "on": "biscuit",
+     "size": "medium",
+     "height": "chest",
+     "az": 10,
+     "move": "hold",
+     "follow": true
+    },
+    {
+     "at": "w17",
+     "on": "biscuit",
+     "size": "medium",
+     "height": "chest",
+     "az": -20,
+     "move": "hold",
+     "follow": true
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "dog",
+     "style": "dog",
+     "scale": 1.0,
+     "at": "biscuit",
+     "trail": "biscuit"
+    }
+   ]
+  },
+  {
+   "text": "The lady at the door checked her list.",
+   "set": "school_hall",
+   "place": {
+    "lady": [
+     0,
+     0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "lady",
+     "do": "hold",
+     "item": "homework",
+     "at": 0
+    },
+    {
+     "who": "lady",
+     "do": "face",
+     "face": "sus",
+     "at": 0
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "lady",
+     "size": "medium",
+     "height": "chest",
+     "az": 10,
+     "move": "hold"
+    }
+   ],
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "It said: everyone who turns sixteen today.",
+   "set": "school_hall",
+   "place": {
+    "lady": [
+     0,
+     0,
+     0
+    ],
+    "biscuit": [
+     0.5,
+     4.0,
+     180,
+     2.0
+    ]
+   },
+   "do": [
+    {
+     "who": "biscuit",
+     "do": "hide",
+     "at": "w0-0.5"
+    },
+    {
+     "who": "lady",
+     "do": "hold",
+     "item": "homework",
+     "at": 0
+    },
+    {
+     "who": "lady",
+     "do": "face",
+     "face": "neutral",
+     "at": 0
+    }
+   ],
+   "signs": [
+    {
+     "text": "TURNS 16 TODAY",
+     "over": "lady",
+     "show": "w2",
+     "color": "#ffffff"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "lady",
+     "size": "medium",
+     "height": "chest",
+     "az": -10,
+     "move": "hold"
+    },
+    {
+     "at": "w4",
+     "on": "biscuit",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "hold"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "dog",
+     "style": "dog",
+     "scale": 1.0,
+     "at": "biscuit",
+     "trail": "biscuit"
+    }
+   ],
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "She looked at Biscuit.",
+   "set": "school_hall",
+   "place": {
+    "lady": [
+     0,
+     0,
+     0
+    ],
+    "biscuit": [
+     1.0,
+     3.8,
+     180,
+     2.0
+    ]
+   },
+   "do": [
+    {
+     "who": "biscuit",
+     "do": "hide",
+     "at": "w0-0.5"
+    },
+    {
+     "who": "lady",
+     "do": "face",
+     "face": "sus",
+     "at": 0
+    },
+    {
+     "who": "lady",
+     "do": "look",
+     "turn": -15,
+     "nod": 10,
+     "at": "w1"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "lady",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "hold"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "dog",
+     "style": "dog",
+     "scale": 1.0,
+     "at": "biscuit",
+     "trail": "biscuit"
+    }
+   ],
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "Biscuit looked at her.",
+   "set": "school_hall",
+   "place": {
+    "lady": [
+     0,
+     0,
+     0
+    ],
+    "biscuit": [
+     1.0,
+     3.8,
+     180,
+     2.0
+    ]
+   },
+   "do": [
+    {
+     "who": "biscuit",
+     "do": "hide",
+     "at": "w0-0.5"
+    },
+    {
+     "who": "lady",
+     "do": "face",
+     "face": "sus",
+     "at": 0
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "biscuit",
+     "size": "medium",
+     "height": "chest",
+     "az": -20,
+     "move": "hold"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "dog",
+     "style": "dog",
+     "scale": 1.0,
+     "at": "biscuit",
+     "trail": "biscuit",
+     "pecks": [
+      "w1"
+     ]
+    }
+   ],
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "Rules are rules, so she pointed him to desk forty-two.",
+   "set": "cafeteria",
+   "place": {
+    "lady": [
+     8,
+     0,
+     0
+    ],
+    "biscuit": [
+     11.5,
+     1.5,
+     0,
+     2.0
+    ]
+   },
+   "do": [
+    {
+     "who": "biscuit",
+     "do": "hide",
+     "at": "w0-0.5"
+    },
+    {
+     "who": "lady",
+     "do": "pose",
+     "pose": "shrug",
+     "face": "blank",
+     "at": 0
+    },
+    {
+     "who": "lady",
+     "do": "point",
+     "xy": [
+      20,
+      4
+     ],
+     "face": "neutral",
+     "at": "w5"
+    },
+    {
+     "who": "biscuit",
+     "do": "walk",
+     "to": [
+      17.5,
+      2.4
+     ],
+     "at": "w6"
+    }
+   ],
+   "signs": [
+    {
+     "text": "42",
+     "pos": [
+      19,
+      5.0,
+      5.0
+     ],
+     "show": "w9",
+     "color": "#ffffff"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "lady",
+     "size": "medium",
+     "height": "chest",
+     "az": -10,
+     "move": "hold"
+    },
+    {
+     "at": "w7",
+     "on": "biscuit",
+     "size": "medium",
+     "height": "chest",
+     "az": 30,
+     "move": "hold",
+     "follow": true
+    }
+   ],
+   "not_shown": {
+    "desk": "no test desks; a cafeteria table stands in"
+   },
+   "turkeys": [
+    {
+     "id": "dog",
+     "style": "dog",
+     "scale": 1.0,
+     "at": "biscuit",
+     "trail": "biscuit"
+    }
+   ],
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "The test took three hours, and a man in grey walked up and down with a clipboard.",
+   "set": "cafeteria",
+   "place": {
+    "sam": [
+     -6.5,
+     2.5,
+     0
+    ],
+    "girl": [
+     -2.0,
+     2.5,
+     0
+    ],
+    "grey": [
+     4,
+     -1,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "sam",
+     "do": "face",
+     "face": "worried",
+     "at": 0
+    },
+    {
+     "who": "grey",
+     "do": "hold",
+     "item": "homework",
+     "at": 0
+    },
+    {
+     "who": "grey",
+     "do": "walk",
+     "to": [
+      -8,
+      -1
+     ],
+     "at": "w5"
+    },
+    {
+     "who": "grey",
+     "do": "face",
+     "face": "sus",
+     "at": 0
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "sam",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "hold"
+    },
+    {
+     "at": "w5",
+     "on": "grey",
+     "size": "medium",
+     "height": "chest",
+     "az": 20,
+     "move": "hold",
+     "follow": true
+    },
+    {
+     "at": "w14",
+     "on": "grey",
+     "size": "close",
+     "height": "chest",
+     "az": 10,
+     "move": "hold"
+    }
+   ],
+   "not_shown": {
+    "test": "no hall of desks; kids stand at cafeteria tables",
+    "clipboard": "a sheet of paper stands in"
+   },
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "On question twelve, I asked him what a word meant.",
+   "set": "cafeteria",
+   "place": {
+    "sam": [
+     -6.5,
+     2.5,
+     0
+    ],
+    "girl": [
+     -2.0,
+     2.5,
+     0
+    ],
+    "grey": [
+     3,
+     -1.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "sam",
+     "do": "wave",
+     "face": "talk",
+     "at": "w3"
+    },
+    {
+     "who": "grey",
+     "do": "hold",
+     "item": "homework",
+     "at": 0
+    },
+    {
+     "who": "grey",
+     "do": "face",
+     "face": "sus",
+     "at": "w6"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "sam",
+     "size": "medium",
+     "height": "chest",
+     "az": 10,
+     "move": "hold"
+    },
+    {
+     "at": "w6",
+     "on": "grey",
+     "size": "medium",
+     "height": "chest",
+     "az": -10,
+     "move": "hold"
+    }
+   ],
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "He drew a big red minus on his clipboard.",
+   "set": "cafeteria",
+   "place": {
+    "sam": [
+     -6.5,
+     2.5,
+     0
+    ],
+    "girl": [
+     -2.0,
+     2.5,
+     0
+    ],
+    "grey": [
+     3,
+     -1.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "grey",
+     "do": "draw",
+     "at": "w1",
+     "until": "w6"
+    },
+    {
+     "who": "grey",
+     "do": "face",
+     "face": "smug",
+     "at": 0
+    }
+   ],
+   "signs": [
+    {
+     "text": "-",
+     "over": "grey",
+     "show": "w4",
+     "color": "#ef4444"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "grey",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "hold"
+    },
+    {
+     "at": "w5",
+     "on": "grey",
+     "size": "close",
+     "height": "chest",
+     "az": 20,
+     "move": "hold"
+    }
+   ],
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "On question thirty, I picked up a girl's pencil for her.",
+   "set": "cafeteria",
+   "place": {
+    "sam": [
+     -5,
+     0.5,
+     -45
+    ],
+    "girl": [
+     -2,
+     3.5,
+     135
+    ],
+    "grey": [
+     4,
+     -2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "sam",
+     "do": "give",
+     "to": "girl",
+     "item": "marker",
+     "at": "w4",
+     "until": "w7"
+    },
+    {
+     "who": "sam",
+     "do": "face",
+     "face": "happy",
+     "at": 0
+    },
+    {
+     "who": "girl",
+     "do": "face",
+     "face": "happy",
+     "at": "w7"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "sam",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "hold",
+     "world_az": true
+    },
+    {
+     "at": "w7",
+     "on": "girl",
+     "size": "medium",
+     "height": "chest",
+     "az": 90,
+     "move": "hold",
+     "world_az": true
+    }
+   ],
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "Another red minus.",
+   "set": "cafeteria",
+   "place": {
+    "sam": [
+     -6.5,
+     2.5,
+     0
+    ],
+    "girl": [
+     -2.0,
+     2.5,
+     0
+    ],
+    "grey": [
+     3,
+     -1.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "grey",
+     "do": "draw",
+     "at": 0,
+     "until": "w2"
+    },
+    {
+     "who": "grey",
+     "do": "face",
+     "face": "smug",
+     "at": 0
+    }
+   ],
+   "signs": [
+    {
+     "text": "- -",
+     "over": "grey",
+     "show": "w1",
+     "color": "#ef4444"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "grey",
+     "size": "close",
+     "height": "chest",
+     "az": -15,
+     "move": "hold"
+    }
+   ],
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "On question fifty, I asked why we were doing this at all, and he ran out of red.",
+   "set": "cafeteria",
+   "place": {
+    "sam": [
+     -6.5,
+     2.5,
+     0
+    ],
+    "girl": [
+     -2.0,
+     2.5,
+     0
+    ],
+    "grey": [
+     3,
+     -1.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "sam",
+     "do": "pose",
+     "pose": "shrug",
+     "face": "talk",
+     "at": "w4"
+    },
+    {
+     "who": "grey",
+     "do": "draw",
+     "at": "w11",
+     "until": "w14"
+    },
+    {
+     "who": "grey",
+     "do": "pose",
+     "pose": "headscrub",
+     "face": "shock",
+     "at": "w14"
+    }
+   ],
+   "signs": [
+    {
+     "text": "- - - -",
+     "over": "grey",
+     "show": 0,
+     "color": "#ef4444"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "sam",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "hold"
+    },
+    {
+     "at": "w12",
+     "on": "grey",
+     "size": "medium",
+     "height": "chest",
+     "az": 10,
+     "move": "hold"
+    }
+   ],
+   "not_shown": {
+    "red": "the pen running dry is not shown; he scratches his head",
+    "ran": "ran out, nobody runs"
+   },
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "Biscuit did not ask a single question.",
+   "set": "cafeteria",
+   "place": {
+    "girl": [
+     -2.5,
+     2.5,
+     0
+    ],
+    "biscuit": [
+     -6,
+     2.5,
+     0,
+     2.0
+    ]
+   },
+   "do": [
+    {
+     "who": "biscuit",
+     "do": "hide",
+     "at": "w0-0.5"
+    },
+    {
+     "who": "girl",
+     "do": "pose",
+     "pose": "think",
+     "face": "worried",
+     "at": 0
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "biscuit",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "hold"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "dog",
+     "style": "dog",
+     "scale": 1.0,
+     "at": "biscuit",
+     "trail": "biscuit"
+    }
+   ],
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "He did not look at anyone else's paper.",
+   "set": "cafeteria",
+   "place": {
+    "girl": [
+     -2.5,
+     2.5,
+     0
+    ],
+    "biscuit": [
+     -6,
+     2.5,
+     0,
+     2.0
+    ]
+   },
+   "do": [
+    {
+     "who": "biscuit",
+     "do": "hide",
+     "at": "w0-0.5"
+    },
+    {
+     "who": "girl",
+     "do": "look",
+     "turn": -30,
+     "at": "w3"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "biscuit",
+     "size": "close",
+     "height": "chest",
+     "az": -30,
+     "move": "hold"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "dog",
+     "style": "dog",
+     "scale": 1.0,
+     "at": "biscuit",
+     "trail": "biscuit"
+    }
+   ],
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "When the man said eyes front, Biscuit's eyes went front.",
+   "set": "cafeteria",
+   "place": {
+    "grey": [
+     -6,
+     -3.5,
+     180
+    ],
+    "biscuit": [
+     -6,
+     2.5,
+     230,
+     2.0
+    ]
+   },
+   "do": [
+    {
+     "who": "biscuit",
+     "do": "hide",
+     "at": "w0-0.5"
+    },
+    {
+     "who": "grey",
+     "do": "pose",
+     "pose": "point",
+     "face": "angry",
+     "at": "w3"
+    },
+    {
+     "who": "biscuit",
+     "do": "turn",
+     "yaw": 180,
+     "at": "w7"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "grey",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "hold"
+    },
+    {
+     "at": "w6",
+     "on": "biscuit",
+     "size": "close",
+     "height": "chest",
+     "az": 0,
+     "move": "hold",
+     "pose_at": "w8"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "dog",
+     "style": "dog",
+     "scale": 1.0,
+     "at": "biscuit",
+     "trail": "biscuit"
+    }
+   ],
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "When the man said stay, Biscuit stayed, for three whole hours.",
+   "set": "cafeteria",
+   "place": {
+    "grey": [
+     2,
+     -3.0,
+     30
+    ],
+    "sam": [
+     -1.5,
+     2.5,
+     0
+    ],
+    "biscuit": [
+     -6,
+     2.5,
+     0,
+     2.0
+    ]
+   },
+   "do": [
+    {
+     "who": "biscuit",
+     "do": "hide",
+     "at": "w0-0.5"
+    },
+    {
+     "who": "grey",
+     "do": "pose",
+     "pose": "hold_forward",
+     "face": "sus",
+     "at": "w3"
+    },
+    {
+     "who": "sam",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "face": "blank",
+     "at": "w8"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "grey",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "hold"
+    },
+    {
+     "at": "w5",
+     "on": "biscuit",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "hold"
+    },
+    {
+     "at": "w8",
+     "on": "sam",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "hold"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "dog",
+     "style": "dog",
+     "scale": 1.0,
+     "at": "biscuit",
+     "trail": "biscuit"
+    }
+   ],
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "His paper was blank, except for one small bite.",
+   "set": "cafeteria",
+   "place": {
+    "grey": [
+     -3,
+     -1,
+     90
+    ],
+    "biscuit": [
+     -6.5,
+     -1,
+     -90,
+     2.0
+    ]
+   },
+   "do": [
+    {
+     "who": "biscuit",
+     "do": "hide",
+     "at": "w0-0.5"
+    },
+    {
+     "who": "grey",
+     "do": "hold",
+     "item": "homework",
+     "at": 0
+    },
+    {
+     "who": "grey",
+     "do": "face",
+     "face": "shock",
+     "at": "w3"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "grey",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "hold"
+    },
+    {
+     "at": "w7",
+     "on": "biscuit",
+     "size": "close",
+     "height": "chest",
+     "az": 20,
+     "move": "hold"
+    }
+   ],
+   "not_shown": {
+    "bite": "no bitten paper; the man holds a sheet and the dog snaps at it"
+   },
+   "turkeys": [
+    {
+     "id": "dog",
+     "style": "dog",
+     "scale": 1.0,
+     "at": "biscuit",
+     "trail": "biscuit",
+     "pecks": [
+      "w8"
+     ]
+    }
+   ],
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "Then the badges came out.",
+   "set": "cafeteria",
+   "place": {
+    "grey": [
+     6,
+     -1,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "grey",
+     "do": "hold",
+     "item": "tray",
+     "at": 0
+    },
+    {
+     "who": "grey",
+     "do": "walk",
+     "to": [
+      -2,
+      -1
+     ],
+     "at": 0
+    },
+    {
+     "who": "grey",
+     "do": "face",
+     "face": "smug",
+     "at": 0
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "grey",
+     "size": "medium",
+     "height": "chest",
+     "az": 20,
+     "move": "hold",
+     "follow": true
+    }
+   ],
+   "not_shown": {
+    "badges": "no badge box; a tray stands in"
+   },
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "Mine said forty-four.",
+   "set": "cafeteria",
+   "place": {
+    "sam": [
+     0,
+     0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "sam",
+     "do": "face",
+     "face": "blank",
+     "at": 0
+    },
+    {
+     "who": "sam",
+     "do": "pose",
+     "pose": "shrug",
+     "face": "sad",
+     "at": "w2"
+    }
+   ],
+   "signs": [
+    {
+     "text": "44",
+     "over": "sam",
+     "show": "w2",
+     "color": "#ffffff"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "sam",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "hold"
+    }
+   ],
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "Biscuit's said ninety-nine, the highest score in the history of the town.",
+   "set": "cafeteria",
+   "place": {
+    "girl": [
+     -4,
+     0.5,
+     30
+    ],
+    "grey": [
+     4,
+     0.5,
+     -30
+    ],
+    "biscuit": [
+     0,
+     2.5,
+     0,
+     2.0
+    ]
+   },
+   "do": [
+    {
+     "who": "biscuit",
+     "do": "hide",
+     "at": "w0-0.5"
+    },
+    {
+     "who": "girl",
+     "do": "face",
+     "face": "shock",
+     "at": "w3"
+    },
+    {
+     "who": "grey",
+     "do": "pose",
+     "pose": "hands_on_head",
+     "face": "terror",
+     "at": "w4"
+    }
+   ],
+   "signs": [
+    {
+     "text": "99",
+     "over": "biscuit",
+     "show": "w2",
+     "color": "#facc15",
+     "z": 4.0
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "biscuit",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "hold"
+    },
+    {
+     "at": "w4",
+     "on": "grey",
+     "size": "medium",
+     "height": "chest",
+     "az": 10,
+     "move": "hold"
+    },
+    {
+     "at": "w8",
+     "on": "biscuit",
+     "size": "medium",
+     "height": "chest",
+     "az": 15,
+     "move": "hold"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "dog",
+     "style": "dog",
+     "scale": 1.0,
+     "at": "biscuit",
+     "trail": "biscuit"
+    }
+   ],
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "By Monday, Biscuit had a tie, a long black car, and an office.",
+   "set": "map_room",
+   "place": {
+    "boss": [
+     4,
+     -1,
+     -60
+    ],
+    "biscuit": [
+     0,
+     0.5,
+     0,
+     2.0
+    ]
+   },
+   "do": [
+    {
+     "who": "biscuit",
+     "do": "hide",
+     "at": "w0-0.5"
+    },
+    {
+     "who": "boss",
+     "do": "pose",
+     "pose": "hold_forward",
+     "face": "happy",
+     "at": "w6"
+    }
+   ],
+   "signs": [
+    {
+     "text": "99",
+     "over": "biscuit",
+     "show": 0,
+     "color": "#facc15",
+     "z": 4.0
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "biscuit",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "hold"
+    },
+    {
+     "at": "w6",
+     "on": "boss",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "hold"
+    },
+    {
+     "at": "w10",
+     "on": "biscuit",
+     "size": "close",
+     "height": "chest",
+     "az": -20,
+     "move": "hold"
+    }
+   ],
+   "not_shown": {
+    "tie": "no tie on the dog",
+    "car": "no long black car"
+   },
+   "turkeys": [
+    {
+     "id": "dog",
+     "style": "dog",
+     "scale": 1.0,
+     "at": "biscuit",
+     "trail": "biscuit"
+    }
+   ],
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "People stepped aside for him on the street.",
+   "set": "school_front",
+   "life": [
+    0,
+    2
+   ],
+   "place": {
+    "ben": [
+     0,
+     1.6,
+     180
+    ],
+    "mia": [
+     -3,
+     -2.6,
+     0
+    ],
+    "biscuit": [
+     -3,
+     -0.5,
+     -90,
+     2.0
+    ]
+   },
+   "do": [
+    {
+     "who": "biscuit",
+     "do": "hide",
+     "at": "w0-0.5"
+    },
+    {
+     "who": "ben",
+     "do": "backwards",
+     "dist": 3.5,
+     "dur": 0.8,
+     "at": "w1"
+    },
+    {
+     "who": "ben",
+     "do": "face",
+     "face": "shock",
+     "at": "w1"
+    },
+    {
+     "who": "mia",
+     "do": "backwards",
+     "dist": 3.5,
+     "dur": 0.8,
+     "at": "w2"
+    },
+    {
+     "who": "biscuit",
+     "do": "walk",
+     "to": [
+      0,
+      -0.5
+     ],
+     "at": 0
+    }
+   ],
+   "signs": [
+    {
+     "text": "99",
+     "over": "biscuit",
+     "show": "w4",
+     "color": "#facc15",
+     "z": 4.0
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "ben",
+     "size": "medium",
+     "height": "chest",
+     "az": 25,
+     "move": "hold"
+    },
+    {
+     "at": "w4",
+     "on": "biscuit",
+     "size": "medium",
+     "height": "chest",
+     "az": 40,
+     "move": "hold"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "dog",
+     "style": "dog",
+     "scale": 1.0,
+     "at": "biscuit",
+     "trail": "biscuit"
+    }
+   ]
+  },
+  {
+   "text": "A man with a ninety-seven asked him what we should do about money.",
+   "set": "school_front",
+   "life": [
+    0,
+    2
+   ],
+   "place": {
+    "boss": [
+     0,
+     -3.5,
+     0
+    ],
+    "biscuit": [
+     0,
+     0.0,
+     180,
+     2.0
+    ]
+   },
+   "do": [
+    {
+     "who": "biscuit",
+     "do": "hide",
+     "at": "w0-0.5"
+    },
+    {
+     "who": "boss",
+     "do": "pose",
+     "pose": "hold_forward",
+     "face": "talk",
+     "at": "w5"
+    }
+   ],
+   "signs": [
+    {
+     "text": "97",
+     "over": "boss",
+     "show": 0,
+     "color": "#ffffff"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "boss",
+     "size": "medium",
+     "height": "chest",
+     "az": 20,
+     "move": "hold"
+    },
+    {
+     "at": "w6",
+     "on": "biscuit",
+     "size": "medium",
+     "height": "chest",
+     "az": 10,
+     "move": "hold"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "dog",
+     "style": "dog",
+     "scale": 1.0,
+     "at": "biscuit",
+     "trail": "biscuit"
+    }
+   ]
+  },
+  {
+   "text": "Biscuit licked his face, and the man nodded and wrote it down.",
+   "set": "school_front",
+   "life": [
+    0,
+    2
+   ],
+   "place": {
+    "boss": [
+     0,
+     -3.0,
+     0
+    ],
+    "biscuit": [
+     0,
+     -0.6,
+     180,
+     2.0
+    ]
+   },
+   "do": [
+    {
+     "who": "biscuit",
+     "do": "hide",
+     "at": "w0-0.5"
+    },
+    {
+     "who": "boss",
+     "do": "face",
+     "face": "shock",
+     "at": "w1"
+    },
+    {
+     "who": "boss",
+     "do": "nod",
+     "at": "w7"
+    },
+    {
+     "who": "boss",
+     "do": "draw",
+     "at": "w9",
+     "until": "w11"
+    },
+    {
+     "who": "boss",
+     "do": "face",
+     "face": "happy",
+     "at": "w7"
+    }
+   ],
+   "signs": [
+    {
+     "text": "97",
+     "over": "boss",
+     "show": 0,
+     "color": "#ffffff"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "boss",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "hold"
+    },
+    {
+     "at": "w5",
+     "on": "boss",
+     "size": "medium",
+     "height": "chest",
+     "az": 25,
+     "move": "hold"
+    }
+   ],
+   "not_shown": {
+    "licked": "the dog cannot lick; he lunges up at the man"
+   },
+   "turkeys": [
+    {
+     "id": "dog",
+     "style": "dog",
+     "scale": 1.0,
+     "at": "biscuit",
+     "trail": "biscuit",
+     "pecks": [
+      "w1",
+      "w2"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "He fell asleep in his first big meeting, and everyone whispered so he would not wake up.",
+   "set": "map_room",
+   "place": {
+    "boss": [
+     -5,
+     -1,
+     30
+    ],
+    "suit": [
+     5,
+     -1,
+     -30
+    ],
+    "biscuit": [
+     0,
+     0.5,
+     0,
+     2.0
+    ]
+   },
+   "do": [
+    {
+     "who": "biscuit",
+     "do": "hide",
+     "at": "w0-0.5"
+    },
+    {
+     "who": "boss",
+     "do": "pose",
+     "pose": "think",
+     "face": "worried",
+     "at": "w9"
+    },
+    {
+     "who": "suit",
+     "do": "pose",
+     "pose": "think",
+     "face": "worried",
+     "at": "w10"
+    }
+   ],
+   "signs": [
+    {
+     "text": "99",
+     "over": "biscuit",
+     "show": 0,
+     "color": "#facc15",
+     "z": 4.0
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "biscuit",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "hold"
+    },
+    {
+     "at": "w9",
+     "on": "boss",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "hold"
+    },
+    {
+     "at": "w13",
+     "on": "suit",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "hold"
+    }
+   ],
+   "not_shown": {
+    "asleep": "the dog cannot close his eyes or lie down",
+    "fell": "fell asleep, nobody falls",
+    "whispered": "no finger-to-lips pose; they hold a hand to the chin"
+   },
+   "turkeys": [
+    {
+     "id": "dog",
+     "style": "dog",
+     "scale": 1.0,
+     "at": "biscuit",
+     "trail": "biscuit"
+    }
+   ],
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "Nobody laughed, because a ninety-nine is a ninety-nine.",
+   "set": "map_room",
+   "place": {
+    "bigwig": [
+     5,
+     -1,
+     -30
+    ],
+    "biscuit": [
+     0,
+     0.5,
+     0,
+     2.0
+    ]
+   },
+   "do": [
+    {
+     "who": "biscuit",
+     "do": "hide",
+     "at": "w0-0.5"
+    },
+    {
+     "who": "bigwig",
+     "do": "nod",
+     "at": "w2"
+    },
+    {
+     "who": "bigwig",
+     "do": "face",
+     "face": "blank",
+     "at": 0
+    }
+   ],
+   "signs": [
+    {
+     "text": "99",
+     "over": "biscuit",
+     "show": 0,
+     "color": "#facc15",
+     "z": 4.0
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "bigwig",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "hold"
+    },
+    {
+     "at": "w4",
+     "on": "biscuit",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "hold"
+    }
+   ],
+   "not_shown": {
+    "laughed": "nobody laughed: serious faces"
+   },
+   "turkeys": [
+    {
+     "id": "dog",
+     "style": "dog",
+     "scale": 1.0,
+     "at": "biscuit",
+     "trail": "biscuit"
+    }
+   ],
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "That night, Mom came home, saw the news, and sat at the table for a long time.",
+   "set": "dining_room",
+   "place": {
+    "mom": [
+     4.5,
+     -11.5,
+     -90
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "walk",
+     "to": [
+      8.5,
+      -11.5
+     ],
+     "at": 0
+    },
+    {
+     "who": "mom",
+     "do": "turn",
+     "yaw": 0,
+     "at": "w4"
+    },
+    {
+     "who": "mom",
+     "do": "hold",
+     "item": "phone",
+     "at": "w5",
+     "until": "w9"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "face": "shock",
+     "at": "w5"
+    },
+    {
+     "who": "mom",
+     "do": "sit",
+     "on": "chair5",
+     "face": "blank",
+     "at": "w9"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "mom",
+     "size": "medium",
+     "height": "chest",
+     "az": -30,
+     "move": "hold",
+     "world_az": true,
+     "follow": true
+    },
+    {
+     "at": "w5",
+     "on": "mom",
+     "size": "close",
+     "height": "chest",
+     "az": -20,
+     "move": "hold",
+     "world_az": true
+    },
+    {
+     "at": "w9",
+     "on": "mom",
+     "size": "medium",
+     "height": "chest",
+     "az": -40,
+     "move": "hold",
+     "world_az": true
+    }
+   ],
+   "not_shown": {
+    "news": "no newspaper with the dog's face; she reads her phone"
+   },
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "The clock on the wall ticked.",
+   "set": "dining_room",
+   "place": {
+    "mom": [
+     8,
+     -10,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "sit",
+     "on": "chair5",
+     "face": "blank",
+     "at": 0
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "mom",
+     "size": "medium",
+     "height": "chest",
+     "az": -25,
+     "move": "hold"
+    },
+    {
+     "at": "w4",
+     "on": "mom",
+     "size": "close",
+     "height": "chest",
+     "az": -40,
+     "move": "hold"
+    }
+   ],
+   "not_shown": {
+    "clock": "no clock in the dining room set",
+    "wall": "no clock on the wall"
+   },
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "Biscuit put his chin on her knee.",
+   "set": "dining_room",
+   "place": {
+    "mom": [
+     8,
+     -10,
+     0
+    ],
+    "biscuit": [
+     12.5,
+     -5.0,
+     180,
+     2.0
+    ]
+   },
+   "do": [
+    {
+     "who": "biscuit",
+     "do": "hide",
+     "at": "w0-0.5"
+    },
+    {
+     "who": "mom",
+     "do": "sit",
+     "on": "chair5",
+     "face": "teary",
+     "at": 0
+    },
+    {
+     "who": "biscuit",
+     "do": "walk",
+     "to": [
+      11.4,
+      -9.0
+     ],
+     "at": 0
+    },
+    {
+     "who": "biscuit",
+     "do": "turn",
+     "yaw": 90,
+     "at": "w4"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "mom",
+     "size": "medium",
+     "height": "chest",
+     "az": -25,
+     "move": "hold"
+    },
+    {
+     "at": "w3",
+     "on": [
+      "mom",
+      "biscuit"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": -50,
+     "move": "hold",
+     "pose_at": "w6"
+    }
+   ],
+   "not_shown": {
+    "chin": "the dog dips his head at her knee"
+   },
+   "turkeys": [
+    {
+     "id": "dog",
+     "style": "dog",
+     "scale": 1.0,
+     "at": "biscuit",
+     "trail": "biscuit",
+     "pecks": [
+      "w6"
+     ]
+    }
+   ],
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "Then she looked at my forty-four, and she smiled.",
+   "set": "dining_room",
+   "place": {
+    "mom": [
+     8,
+     -10,
+     0
+    ],
+    "sam": [
+     -4,
+     -10,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "sit",
+     "on": "chair5",
+     "face": "teary",
+     "at": 0
+    },
+    {
+     "who": "sam",
+     "do": "sit",
+     "on": "chair2",
+     "face": "blank",
+     "at": 0
+    },
+    {
+     "who": "mom",
+     "do": "look",
+     "turn": 30,
+     "at": "w2"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "face": "happy",
+     "at": "w8"
+    }
+   ],
+   "signs": [
+    {
+     "text": "44",
+     "over": "sam",
+     "show": 0,
+     "color": "#ffffff",
+     "z": 7.8
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "mom",
+     "size": "medium",
+     "height": "chest",
+     "az": -20,
+     "move": "hold"
+    },
+    {
+     "at": "w5",
+     "on": "sam",
+     "size": "medium",
+     "height": "chest",
+     "az": 15,
+     "move": "hold"
+    },
+    {
+     "at": "w7",
+     "on": "mom",
+     "size": "close",
+     "height": "chest",
+     "az": -30,
+     "move": "hold"
+    }
+   ],
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "\"You asked questions, didn't you?",
+   "set": "dining_room",
+   "place": {
+    "mom": [
+     8,
+     -10,
+     0
+    ],
+    "sam": [
+     -4,
+     -10,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "sit",
+     "on": "chair5",
+     "face": "happy",
+     "at": 0
+    },
+    {
+     "who": "sam",
+     "do": "sit",
+     "on": "chair2",
+     "face": "blank",
+     "at": 0
+    },
+    {
+     "who": "mom",
+     "do": "point",
+     "xy": [
+      -4,
+      -10
+     ],
+     "face": "happy",
+     "at": "w1"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "mom",
+     "size": "medium",
+     "height": "chest",
+     "az": -20,
+     "move": "hold"
+    }
+   ],
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "And you helped someone.\"",
+   "set": "dining_room",
+   "place": {
+    "mom": [
+     8,
+     -10,
+     0
+    ],
+    "sam": [
+     -4,
+     -10,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "sit",
+     "on": "chair5",
+     "face": "happy",
+     "at": 0
+    },
+    {
+     "who": "sam",
+     "do": "sit",
+     "on": "chair2",
+     "face": "blank",
+     "at": 0
+    },
+    {
+     "who": "sam",
+     "do": "face",
+     "face": "blushing",
+     "at": "w2"
+    }
+   ],
+   "signs": [
+    {
+     "text": "44",
+     "over": "sam",
+     "show": 0,
+     "color": "#ffffff",
+     "z": 7.8
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "sam",
+     "size": "medium",
+     "height": "chest",
+     "az": 15,
+     "move": "hold"
+    }
+   ],
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "I nodded.",
+   "set": "dining_room",
+   "place": {
+    "mom": [
+     8,
+     -10,
+     0
+    ],
+    "sam": [
+     -4,
+     -10,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "sit",
+     "on": "chair5",
+     "face": "happy",
+     "at": 0
+    },
+    {
+     "who": "sam",
+     "do": "sit",
+     "on": "chair2",
+     "face": "happy",
+     "at": 0
+    },
+    {
+     "who": "sam",
+     "do": "nod",
+     "at": "w1"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "sam",
+     "size": "medium",
+     "height": "chest",
+     "az": -15,
+     "move": "hold"
+    }
+   ],
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "\"So did I,\" she said.",
+   "set": "dining_room",
+   "place": {
+    "mom": [
+     8,
+     -10,
+     0
+    ],
+    "sam": [
+     -4,
+     -10,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "sit",
+     "on": "chair5",
+     "face": "grin",
+     "at": 0
+    },
+    {
+     "who": "sam",
+     "do": "sit",
+     "on": "chair2",
+     "face": "happy",
+     "at": 0
+    },
+    {
+     "who": "mom",
+     "do": "pose",
+     "pose": "hips",
+     "face": "grin",
+     "at": "w2"
+    }
+   ],
+   "signs": [
+    {
+     "text": "41",
+     "over": "mom",
+     "show": "w1",
+     "color": "#ffffff",
+     "z": 7.8
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "mom",
+     "size": "medium",
+     "height": "chest",
+     "az": -20,
+     "move": "hold"
+    }
+   ],
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "At six o'clock, a long black car stopped outside.",
+   "set": "driveway",
+   "look": "dusk",
+   "place": {
+    "sam": [
+     2,
+     8,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "sam",
+     "do": "face",
+     "face": "neutral",
+     "at": 0
+    },
+    {
+     "who": "sam",
+     "do": "shock",
+     "at": "w7"
+    },
+    {
+     "who": "sam",
+     "do": "face",
+     "face": "shock",
+     "at": "w7"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "sam",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "hold"
+    },
+    {
+     "at": "w6",
+     "on": "sam",
+     "size": "close",
+     "height": "chest",
+     "az": 20,
+     "move": "hold"
+    }
+   ],
+   "not_shown": {
+    "car": "no long black car; Sam reacts to it off screen"
+   },
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "Biscuit jumped out.",
+   "set": "driveway",
+   "look": "dusk",
+   "place": {
+    "biscuit": [
+     2,
+     12,
+     180,
+     2.0
+    ]
+   },
+   "do": [
+    {
+     "who": "biscuit",
+     "do": "hide",
+     "at": "w0-0.5"
+    },
+    {
+     "who": "biscuit",
+     "do": "walk",
+     "to": [
+      2,
+      6
+     ],
+     "at": "w2"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "biscuit",
+     "size": "medium",
+     "height": "chest",
+     "az": 10,
+     "move": "hold",
+     "follow": true
+    }
+   ],
+   "not_shown": {
+    "jumped": "the dog hops by its own height keys, not a jump verb"
+   },
+   "turkeys": [
+    {
+     "id": "dog",
+     "style": "dog",
+     "scale": 1.0,
+     "at": "biscuit",
+     "trail": "biscuit",
+     "z_keys": [
+      [
+       "w1",
+       0
+      ],
+      [
+       "w1+0.18",
+       1.6
+      ],
+      [
+       "w1+0.4",
+       0
+      ]
+     ]
+    }
+   ],
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "And he sat by the door to wait for her van, same as always.",
+   "set": "driveway",
+   "look": "dusk",
+   "place": {
+    "biscuit": [
+     10,
+     -12,
+     -120,
+     2.0
+    ]
+   },
+   "do": [
+    {
+     "who": "biscuit",
+     "do": "hide",
+     "at": "w0-0.5"
+    },
+    {
+     "who": "biscuit",
+     "do": "walk",
+     "to": [
+      16,
+      -19.5
+     ],
+     "at": 0
+    },
+    {
+     "who": "biscuit",
+     "do": "turn",
+     "yaw": 0,
+     "at": "w9"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "biscuit",
+     "size": "medium",
+     "height": "chest",
+     "az": 20,
+     "move": "hold",
+     "follow": true
+    },
+    {
+     "at": "w10",
+     "on": "biscuit",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "hold"
+    }
+   ],
+   "not_shown": {
+    "van": "no van or headlights",
+    "sat": "the dog cannot sit; he stands",
+    "door": "the front door of the house set is behind him"
+   },
+   "turkeys": [
+    {
+     "id": "dog",
+     "style": "dog",
+     "scale": 1.0,
+     "at": "biscuit",
+     "trail": "biscuit"
+    }
+   ],
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "So yes, in my town, a test at sixteen decides your whole life.",
+   "set": "school_front",
+   "look": "dusk",
+   "place": {
+    "ben": [
+     -5,
+     2.5,
+     0
+    ],
+    "mia": [
+     1,
+     -1,
+     0
+    ],
+    "milo": [
+     6,
+     -3,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "ben",
+     "do": "pose",
+     "pose": "hips",
+     "face": "smug",
+     "at": 0
+    },
+    {
+     "who": "mia",
+     "do": "pose",
+     "pose": "hips",
+     "face": "grin",
+     "at": 0
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "pose": "arms_crossed",
+     "face": "sad",
+     "at": 0
+    }
+   ],
+   "signs": [
+    {
+     "text": "52",
+     "over": "ben",
+     "show": 0,
+     "color": "#ffffff"
+    },
+    {
+     "text": "88",
+     "over": "mia",
+     "show": 0,
+     "color": "#ffffff"
+    },
+    {
+     "text": "31",
+     "over": "milo",
+     "show": 0,
+     "color": "#ffffff"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "ben",
+     "size": "medium",
+     "height": "chest",
+     "az": 10,
+     "move": "hold"
+    },
+    {
+     "at": "w6",
+     "on": "mia",
+     "size": "medium",
+     "height": "chest",
+     "az": -10,
+     "move": "hold"
+    },
+    {
+     "at": "w10",
+     "on": "milo",
+     "size": "medium",
+     "height": "chest",
+     "az": -15,
+     "move": "hold"
+    }
+   ],
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "It just never asked how smart you are.",
+   "set": "dining_room",
+   "place": {
+    "mom": [
+     -4,
+     -10,
+     0
+    ],
+    "sam": [
+     4,
+     -10,
+     0
+    ],
+    "biscuit": [
+     3.5,
+     -2.5,
+     0,
+     2.0
+    ]
+   },
+   "do": [
+    {
+     "who": "biscuit",
+     "do": "hide",
+     "at": "w0-0.5"
+    },
+    {
+     "who": "mom",
+     "do": "sit",
+     "on": "chair2",
+     "face": "happy",
+     "at": 0
+    },
+    {
+     "who": "sam",
+     "do": "sit",
+     "on": "chair4",
+     "face": "happy",
+     "at": 0
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "sam",
+     "size": "medium",
+     "height": "chest",
+     "az": -10,
+     "move": "hold"
+    },
+    {
+     "at": "w4",
+     "on": "mom",
+     "size": "medium",
+     "height": "chest",
+     "az": 10,
+     "move": "hold"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "dog",
+     "style": "dog",
+     "scale": 1.0,
+     "at": "biscuit",
+     "trail": "biscuit"
+    }
+   ],
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "It only ever asked one thing.",
+   "set": "dining_room",
+   "place": {
+    "mom": [
+     -4,
+     -10,
+     0
+    ],
+    "sam": [
+     4,
+     -10,
+     0
+    ],
+    "biscuit": [
+     3.5,
+     -2.5,
+     0,
+     2.0
+    ]
+   },
+   "do": [
+    {
+     "who": "biscuit",
+     "do": "hide",
+     "at": "w0-0.5"
+    },
+    {
+     "who": "mom",
+     "do": "sit",
+     "on": "chair2",
+     "face": "happy",
+     "at": 0
+    },
+    {
+     "who": "sam",
+     "do": "sit",
+     "on": "chair4",
+     "face": "happy",
+     "at": 0
+    }
+   ],
+   "signs": [
+    {
+     "text": "99",
+     "over": "biscuit",
+     "show": 0,
+     "color": "#facc15",
+     "z": 4.0
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "biscuit",
+     "size": "medium",
+     "height": "chest",
+     "az": -20,
+     "move": "hold"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "dog",
+     "style": "dog",
+     "scale": 1.0,
+     "at": "biscuit",
+     "trail": "biscuit"
+    }
+   ],
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "Who's a good boy?",
+   "set": "dining_room",
+   "place": {
+    "mom": [
+     -4,
+     -10,
+     0
+    ],
+    "sam": [
+     4,
+     -10,
+     0
+    ],
+    "biscuit": [
+     3.5,
+     -2.5,
+     0,
+     2.0
+    ]
+   },
+   "do": [
+    {
+     "who": "biscuit",
+     "do": "hide",
+     "at": "w0-0.5"
+    },
+    {
+     "who": "mom",
+     "do": "sit",
+     "on": "chair2",
+     "face": "grin",
+     "at": 0
+    },
+    {
+     "who": "sam",
+     "do": "sit",
+     "on": "chair4",
+     "face": "grin",
+     "at": 0
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "biscuit",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "hold"
+    }
+   ],
+   "not_shown": {
+    "boy": "the dog cannot tilt his head; he looks at the lens"
+   },
+   "turkeys": [
+    {
+     "id": "dog",
+     "style": "dog",
+     "scale": 1.0,
+     "at": "biscuit",
+     "trail": "biscuit"
+    }
+   ],
+   "life": [
+    2,
+    0
+   ]
+  }
+ ]
+}

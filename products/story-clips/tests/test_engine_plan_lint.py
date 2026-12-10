@@ -52,7 +52,8 @@ def test_taster_gives_the_two_errors():
     errs = rules(res, L.ERROR)
     assert ("shot-on-prop", 0) in errs, errs
     assert ("no-shots", 3) in errs, errs
-    assert len(errs) == 2, errs
+    # the knife held while eating is an error since 10 Dec 2026 (eat-with-item), so three errors now
+    assert ("eat-with-item", 0) in errs and len(errs) == 3, errs
     shot = [x for x in res.issues if x["rule"] == "shot-on-prop"][0]
     assert shot["shot"] == 2 and "shot 3 of 5" in shot["message"] and "prop:food" in shot["message"]
     # the shareholder's other faults are found too
@@ -245,6 +246,81 @@ def test_eat_with_the_wrong_prop():
     assert has(L.lint(one(do=[dict(who="leo", do="eat", item="knife", at="w2")])), "eat-wrong-prop", 0)
 
 
+def _eat(**kw):
+    return dict(dict(who="leo", do="eat", at="w2"), **kw)
+
+
+def test_eat_with_an_item_is_an_error():
+    for verb in ("eat", "drink"):
+        res = L.lint(one(do=[dict(who="leo", do=verb, item="mug", at="w2")]))
+        assert has(res, "eat-with-item", 0, L.ERROR) and not has(res, "eat-bare-hand"), verb
+    msg = [x for x in L.lint(one(do=[_eat(item="cookie")])).issues if x["rule"] == "eat-with-item"][0]["message"]
+    assert "plate or cup on the table" in msg and "narration" in msg and "a cookie" in msg
+    # an item held at that moment counts too
+    held = [dict(who="leo", do="hold", item="mug", at=0, until="w4"), _eat()]
+    assert has(L.lint(one(do=held)), "eat-with-item", 0, L.ERROR)
+    # a hold that ends before the eating, or someone else's hold, does not
+    assert not has(L.lint(one(do=[dict(who="leo", do="hold", item="mug", at="w3"), _eat(at="w1")])), "eat-with-item")
+    assert not has(L.lint(one(do=[dict(who="mia", do="hold", item="mug", at=0), _eat()])), "eat-with-item")
+
+
+def test_eat_with_nothing_in_the_hand_is_a_warning():
+    for verb in ("eat", "drink"):
+        res = L.lint(one(do=[dict(who="leo", do=verb, at="w2")]))
+        assert has(res, "eat-bare-hand", 0, L.WARNING) and not has(res, "eat-with-item"), verb
+    assert not rules(L.lint(one(do=[_eat()])), L.ERROR)
+    # no eating, no finding
+    res = L.lint(one(do=[dict(who="leo", do="nod", at="w2")]))
+    assert not has(res, "eat-bare-hand") and not has(res, "eat-with-item")
+
+
+def test_subject_with_no_face_at_the_start():
+    assert has(L.lint(one()), "no-start-face", 0, L.WARNING)
+    # a face at word 0, or at 0 seconds, is enough
+    for at in (0, "w0"):
+        assert not has(L.lint(one(do=[dict(who="leo", do="face", face="grin", at=at)])), "no-start-face"), at
+    # a face set later in the beat is not "at the start"
+    assert has(L.lint(one(do=[dict(who="leo", do="face", face="grin", at="w3")])), "no-start-face", 0)
+    # another verb with a face counts; so does a fall (its face is keyed just before the fall)
+    assert not has(L.lint(one(do=[dict(who="leo", do="pose", pose="shrug", face="smug", at=0)])), "no-start-face")
+    assert not has(L.lint(one(do=[dict(who="leo", do="fall", face="shock", at=0.2)])), "no-start-face")
+    # only someone a shot is about: mia is placed but not shown
+    res = L.lint(one(do=[dict(who="leo", do="face", face="grin", at=0)]))
+    assert not has(res, "no-start-face")
+    # a face set in an earlier beat does not carry over: each beat is a fresh scene
+    p = one(do=[dict(who="leo", do="face", face="grin", at=0)])
+    p["beats"].append(dict(p["beats"][0], do=[]))
+    res = L.lint(p)
+    assert not has(res, "no-start-face", 0) and has(res, "no-start-face", 1)
+    assert "tess" in [x for x in res.issues if x["rule"] == "no-start-face"][0]["message"]
+
+
+def test_follow_with_other_people_in_the_beat():
+    fol = [dict(on="leo", at=0, follow=True)]
+    res = L.lint(one(shots=fol))
+    assert has(res, "follow-crowded", 0, L.WARNING) and "preview" in [x for x in res.issues if x["rule"] == "follow-crowded"][0]["message"]
+    # nobody else in the beat, or no follow: silent
+    assert not has(L.lint(one(shots=fol, place={"leo": [0, 0, 0]})), "follow-crowded")
+    assert not has(L.lint(one(shots=[dict(on="leo", at=0)])), "follow-crowded")
+    assert not has(L.lint(one(shots=[dict(on="leo", at=0, follow=False)])), "follow-crowded")
+    # a shot on both of them has no one else to block the lens
+    assert not has(L.lint(one(shots=[dict(on=["leo", "mia"], at=0, follow=True)])), "follow-crowded")
+
+
+def test_fall_shot_turned_too_far():
+    fall = [dict(who="leo", do="fall", face="shock", at="w2")]
+    for az in (50, -50, 26, 330, -26):
+        res = L.lint(one(do=fall, shots=[dict(on="leo", at=0, az=az)]))
+        assert has(res, "fall-angle", 0, L.WARNING), az
+    for az in (0, 25, -25, 15, 345):
+        assert not has(L.lint(one(do=fall, shots=[dict(on="leo", at=0, az=az)])), "fall-angle"), az
+    assert not has(L.lint(one(do=fall, shots=[dict(on="leo", at=0)])), "fall-angle")                 # no az
+    assert not has(L.lint(one(do=fall, shots=[dict(on="leo", at=0, az=50, world_az=True)])), "fall-angle")
+    assert not has(L.lint(one(do=fall, shots=[dict(on="mia", at=0, az=50)])), "fall-angle")         # shot not on the faller
+    assert not has(L.lint(one(do=[dict(who="leo", do="nod", at=0)], shots=[dict(on="leo", at=0, az=50)])), "fall-angle")
+    assert has(L.lint(one(do=[dict(who="leo", do="fall_back", face="shock", at=0)], shots=[dict(on="leo", at=0, az=50)])), "fall-angle")
+
+
 def test_character_named_but_not_on_screen():
     p = one(text="Leo hands Mia the cup.", shots=[dict(on="leo", at=0)])
     res = L.lint(p)
@@ -280,7 +356,7 @@ def test_cli_exit_codes_and_json():
     assert r.returncode == 1 and "[shot-on-prop]" in r.stdout and "beat 0: 21 words" in r.stdout, r.stdout + r.stderr
     r = run_cli(plan, "--timings", tm, "--json")
     out = json.loads(r.stdout)
-    assert r.returncode == 1 and out["errors"] == 2 and len(out["beats"]) == 6
+    assert r.returncode == 1 and out["errors"] == 3 and len(out["beats"]) == 6
     assert {"level", "rule", "beat", "shot", "message"} <= set(out["issues"][0])
     clean = os.path.join(HERE, "data", "_clean_plan.json")
     with open(clean, "w") as f:
