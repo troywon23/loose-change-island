@@ -13,60 +13,41 @@
    "set": "dining_room",
    "place": {
     "king": [
-     3.0,
+     2.5,
      0.5,
-     -20
+     15
     ],
     "taster": [
-     -2.0,
-     1.0,
-     25
-    ],
-    "cook": [
-     9.5,
-     -1.0,
-     -10
+     -4.5,
+     1.5,
+     -15
     ]
    },
-   "props": [
-    {
-     "prop": "cereal_bowl",
-     "name": "food",
-     "on": "dining_table",
-     "x": -3
-    }
-   ],
    "do": [
     {
-     "who": "cook",
-     "do": "run",
-     "to": [
-      9.0,
-      3.0
-     ],
-     "at": "w0"
+     "who": "taster",
+     "do": "face",
+     "face": "neutral",
+     "at": 0
+    },
+    {
+     "who": "king",
+     "do": "pose",
+     "pose": "hips",
+     "at": 0
+    },
+    {
+     "who": "king",
+     "do": "pose",
+     "pose": "arms_crossed",
+     "keep": true,
+     "at": "w3"
     },
     {
      "who": "king",
      "do": "face",
      "face": "smug",
      "at": "w6"
-    },
-    {
-     "who": "king",
-     "do": "point",
-     "xy": [
-      -2.0,
-      1.0
-     ],
-     "at": "w9"
-    },
-    {
-     "who": "taster",
-     "do": "hold",
-     "item": "knife",
-     "at": "w9",
-     "until": "w20"
     },
     {
      "who": "taster",
@@ -78,12 +59,13 @@
      "who": "taster",
      "do": "eat",
      "at": "w12",
-     "until": "w17"
+     "until": "w20"
     },
     {
      "who": "taster",
-     "do": "face",
-     "face": "joy",
+     "do": "pose",
+     "pose": "hips",
+     "face": "grin",
      "at": "w20"
     }
    ],
@@ -93,38 +75,32 @@
    ],
    "shots": [
     {
-     "on": "cook",
-     "size": "medium",
-     "height": "chest",
-     "az": 0,
-     "at": 0,
-     "follow": true
-    },
-    {
      "on": "king",
-     "size": "medium",
-     "height": "chest",
+     "size": 0.56,
+     "height": 6.5,
      "az": -15,
-     "at": "w5"
-    },
-    {
-     "on": "prop:food",
-     "size": "medium",
-     "height": "chest",
-     "az": 0,
-     "at": "w7"
+     "at": 0,
+     "amount": 0.45,
+     "pose_at": "w3+0.3"
     },
     {
      "on": "taster",
-     "size": "medium",
-     "height": "chest",
-     "az": 15,
-     "at": "w10"
+     "size": 0.6,
+     "height": 6.5,
+     "az": 20,
+     "at": "w8"
     },
     {
      "on": "taster",
-     "size": "close",
-     "height": "chest",
+     "size": 0.6,
+     "height": 6.5,
+     "az": -15,
+     "at": "w12"
+    },
+    {
+     "on": "taster",
+     "size": 0.56,
+     "height": 6.5,
      "az": 15,
      "at": "w17"
     }
@@ -135,14 +111,9 @@
    "set": "dining_room",
    "place": {
     "taster": [
-     -2.0,
-     1.0,
-     10
-    ],
-    "king": [
-     3.0,
-     0.5,
-     -20
+     -0.8,
+     1.2,
+     -35
     ]
    },
    "do": [
@@ -156,6 +127,15 @@
      "who": "taster",
      "do": "nod",
      "at": "w3"
+    },
+    {
+     "who": "taster",
+     "do": "point",
+     "xy": [
+      6.2,
+      8.2
+     ],
+     "at": "w5"
     }
    ],
    "life": [
@@ -165,9 +145,9 @@
    "shots": [
     {
      "on": "taster",
-     "size": "close",
-     "height": "chest",
-     "az": 10,
+     "size": 0.62,
+     "height": 6.5,
+     "az": -10,
      "at": 0
     }
    ]
@@ -176,35 +156,41 @@
    "text": "Except tasters don't last.",
    "set": "dining_room",
    "place": {
-    "taster": [
-     -2.0,
-     1.0,
-     30
-    ],
     "cook": [
-     2.5,
+     3.0,
+     -0.5,
+     15
+    ],
+    "taster": [
+     -4.5,
      1.5,
-     -30
+     -15
     ]
    },
    "do": [
     {
      "who": "cook",
-     "do": "face",
+     "do": "pose",
+     "pose": "arms_crossed",
      "face": "worried",
+     "keep": true,
      "at": 0
     },
     {
      "who": "cook",
-     "do": "look",
-     "turn": -15,
-     "nod": 1,
+     "do": "nod",
      "at": "w2"
     },
     {
      "who": "taster",
      "do": "face",
-     "face": "sus",
+     "face": "grin",
+     "at": 0
+    },
+    {
+     "who": "taster",
+     "do": "face",
+     "face": "worried",
      "at": "w3"
     }
    ],
@@ -214,14 +200,20 @@
    ],
    "shots": [
     {
-     "on": [
-      "taster",
-      "cook"
-     ],
-     "size": "medium",
-     "height": "chest",
-     "az": 0,
-     "at": 0
+     "on": "cook",
+     "size": 0.6,
+     "height": 6.5,
+     "az": -15,
+     "at": 0,
+     "move": "hold"
+    },
+    {
+     "on": "taster",
+     "size": 0.6,
+     "height": 6.5,
+     "az": 20,
+     "at": "w2",
+     "move": "hold"
     }
    ]
   },
@@ -231,7 +223,7 @@
    "place": {
     "t1": [
      0.0,
-     1.0,
+     2.5,
      0
     ]
    },
@@ -239,18 +231,37 @@
     {
      "who": "t1",
      "do": "face",
-     "face": "happy",
+     "face": "grin",
      "at": 0
     },
     {
      "who": "t1",
+     "do": "pose",
+     "pose": "hips",
+     "at": "w1"
+    },
+    {
+     "who": "t1",
      "do": "fall",
+     "direction": -1,
+     "face": "shock",
      "at": "w5"
     }
    ],
    "life": [
     0,
     0
+   ],
+   "shots": [
+    {
+     "on": "t1",
+     "size": 0.56,
+     "height": 6.5,
+     "az": -25,
+     "at": 0,
+     "move": "hold",
+     "kick": "w5"
+    }
    ]
   },
   {
@@ -258,8 +269,8 @@
    "set": "dining_room",
    "place": {
     "t2": [
-     0.0,
-     1.0,
+     0.5,
+     2.5,
      0
     ]
    },
@@ -267,13 +278,26 @@
     {
      "who": "t2",
      "do": "face",
-     "face": "shock",
+     "face": "happy",
      "at": 0
     },
     {
      "who": "t2",
+     "do": "pose",
+     "pose": "cover",
+     "face": "worried",
+     "at": "w1"
+    },
+    {
+     "who": "t2",
      "do": "fall_back",
-     "at": "w4"
+     "at": "w4-0.15"
+    },
+    {
+     "who": "t2",
+     "do": "face",
+     "face": "shock",
+     "at": "w4-0.15"
     }
    ],
    "life": [
@@ -283,10 +307,12 @@
    "shots": [
     {
      "on": "t2",
-     "size": "wide",
-     "height": "chest",
-     "az": 0,
-     "at": 0
+     "size": 0.6,
+     "height": 6.5,
+     "az": 25,
+     "at": 0,
+     "move": "hold",
+     "kick": "w4"
     }
    ]
   },
@@ -296,13 +322,8 @@
    "place": {
     "t3": [
      -3.0,
-     1.0,
+     2.5,
      0
-    ],
-    "taster": [
-     4.0,
-     1.5,
-     -40
     ]
    },
    "props": [
@@ -310,10 +331,18 @@
      "prop": "cereal_bowl",
      "name": "soup",
      "on": "dining_table",
-     "x": -3
+     "x": -3,
+     "y": -4.1,
+     "scale": 1.3
     }
    ],
    "do": [
+    {
+     "who": "t3",
+     "do": "face",
+     "face": "happy",
+     "at": 0
+    },
     {
      "who": "t3",
      "do": "eat",
@@ -322,19 +351,9 @@
     },
     {
      "who": "t3",
-     "do": "face",
-     "face": "pain",
-     "at": "w2"
-    },
-    {
-     "who": "t3",
      "do": "fall",
-     "at": "w4"
-    },
-    {
-     "who": "taster",
-     "do": "face",
-     "face": "terror",
+     "direction": -1,
+     "face": "shock",
      "at": "w3"
     }
    ],
@@ -345,17 +364,11 @@
    "shots": [
     {
      "on": "t3",
-     "size": "medium",
-     "height": "chest",
+     "size": 0.6,
+     "height": 6.5,
      "az": 0,
-     "at": 0
-    },
-    {
-     "on": "taster",
-     "size": "close",
-     "height": "chest",
-     "az": -20,
-     "at": "w3"
+     "at": 0,
+     "move": "hold"
     }
    ]
   }
