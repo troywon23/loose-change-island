@@ -1,14 +1,18 @@
 # Engine test results
 
-**Status: checkpoint, not final.** Set-up (brief section 4) is complete and every check passed. The timed runs (section 5) have started. Cells marked "pending" are not measured yet. This file is pushed early so the work can be picked up if the contractor's session is cut off; see "Handover" at the end.
-
-Brief: `company/ENGINE-TEST.md`. Filled in by the contractor (Reel) on the shareholder's Windows computer, 10 December 2026.
+Brief: `company/ENGINE-TEST.md`. Filled in by the contractor (Reel) on the shareholder's Windows computer, 10 December 2026. Every number below was read from `$env:LCI_TSE\out\times.txt`, the run logs, the GPU logs or the console on the PC. No picture, video, log or GPU file is in the repository. Before it was pushed, this file was checked by three independent auditors (numbers against the timing files, private details, completeness); their corrections are in.
 
 ## 1. Result in three lines
 
 - Pass mark (set in advance): one finished clip in **2 hours or less**.
-- 2:45 clip (3,960 frames), best estimate: pending.
-- 1:45 clip (2,520 frames), best estimate: pending.
+- 2:45 clip (3,960 frames), best estimate: **0 h 43 min. Pass.** Range across both methods and both test clips: 40 to 46 min.
+- 1:45 clip (2,520 frames), best estimate: **0 h 27 min. Pass.** Range: 25 to 29 min.
+
+What these figures are, and are not:
+- They are scaled from one 16-second clip (the taster). The 13-second demo was timed too; it ran 4 to 7 percent slower per frame, and scaling from it gives 46 min and 29 min. **No long clip was rendered.**
+- They cover the `final` command only: render plus post. Aligning the narration, the staging check and any preview are extra, and were not timed for a long clip.
+- The post step is half of the time, does not use the graphics card, and is assumed to grow in proportion to clip length. That was not tested.
+- The pictures of our own taster have staging faults (section 7). Nobody has heard the sound.
 
 ## 2. Machine and versions
 
@@ -19,9 +23,9 @@ Brief: `company/ENGINE-TEST.md`. Filled in by the contractor (Reel) on the share
 | GPU memory total | 12282 MiB | same |
 | Windows version | 10.0.26300.0 | `[Environment]::OSVersion.Version` |
 | PowerShell version | 5.1.26100.10248 | `$PSVersionTable.PSVersion` |
-| Free disk before / after | 2628.9 GB before / pending | `Get-PSDrive` |
+| Free disk before / after | 2628.9 GB / 2622.6 GB (down 6.3 GB; see section 11) | `Get-PSDrive` |
 | How the blocks were run, and whether the `throw` test passed | The session's PowerShell tool (Windows PowerShell 5.1). One block per tool call, each starting with the prelude. The `throw` test passed: the error showed and `AFTER` did not print. | brief, step 4.0 |
-| Execution policy (report only) | MachinePolicy Undefined, UserPolicy Undefined, Process Bypass, CurrentUser Undefined, LocalMachine RemoteSigned. Not changed, and `-ExecutionPolicy` was never passed for this job. The Process scope reads Bypass because that is how the session's PowerShell tool starts its own shell. | `Get-ExecutionPolicy -List` |
+| Execution policy (report only) | MachinePolicy Undefined, UserPolicy Undefined, Process Bypass, CurrentUser Undefined, LocalMachine RemoteSigned. Nothing was changed by us and `-ExecutionPolicy` was never passed for this job. Process scope already read Bypass when the session's shell started; the likely cause is how the session's tool starts its shell (not verified). | `Get-ExecutionPolicy -List` |
 | Python used for the venv, and 64-bit? | 3.13.7, 64-bit | the venv line in step 4.4 |
 | Python was already there? | yes (3.14 and 3.13 were both listed) | `py -0p` (versions only) |
 | Requirements file used | py313 | |
@@ -57,91 +61,262 @@ typing_extensions==4.16.0
 | Official `.sha256` file line agrees | yes | yes |
 | pip install with `--require-hashes --only-binary=:all:` | passed | passed (exit 0, 29 s) |
 | `edge_tts` and `kokoro_onnx` absent | `None None` | `None None` |
-| Engine HEAD | 709befbdfc002d8065014fffa1e86fe174f5b930 | 709befbdfc002d8065014fffa1e86fe174f5b930 |
+| Engine HEAD | 709befbdfc002d8065014fffa1e86fe174f5b930 | 709befbdfc002d8065014fffa1e86fe174f5b930 (read after the clone and again after all runs) |
 | CLAUDE.md and .claude renamed in the clone command | yes | yes (the four `Test-Path` lines read False, False, True, True) |
-| `keys.env` absent | False | False |
+| `keys.env` absent | False | False (after the clone and after all runs) |
 | ELEVENLABS_API_KEY / ROBLOX_API_KEY absent in the engine shell | prelude ran with no error | prelude ran with no error in every block |
-| Variable names the prelude cleared (names only, never values) | | `CLAUDE_CODE_MESSAGING_TOKEN`, `ROBLOX_OPEN_CLOUD_API_KEY` |
-| Engine used our Blender (path check during a final) | only True | pending |
+| Variable names the prelude cleared (names only, never values) | | `CLAUDE_CODE_MESSAGING_TOKEN`, `ROBLOX_OPEN_CLOUD_API_KEY`, in every block. Both were inherited by the session's shell. The prelude removed them from each engine shell only; nothing else was changed and no value was read or printed. Whether a variable of either name exists at user or machine level was not checked. |
+| Engine used our Blender (path check during a final) | only True | True. Checked once, during the demo final at 1 job: one Blender process, and `nvidia-smi` listed `blender.exe` as type C+G. Not repeated during a 2-job or 3-job run. |
 | Either key set at user or machine level? (True/False only) | | ELEVENLABS_API_KEY: False / False. ROBLOX_API_KEY: False / False. |
 | Kit WAV hashes after the pull | demo 1699a42c..., taster fcf94140... | both matched |
-| `vo_raw.wav` hashes unchanged after all runs (`Assert-Narration`) | demo 1699a42c..., taster fcf94140... | taster unchanged after `voice`, `check` and the cold frame; the rest pending |
-| No `vo_raw.mp3`, no new `%USERPROFILE%\.cache\kokoro` | none | none so far (kokoro cache: False before, False after 5.1) |
-| Voice lines in logs | none | none so far |
-| Alignment | pocketsphinx on the PC / Linux fallback files | pocketsphinx on the PC. Taster: `raw 17.3s tidy 15.8s speed 1.000 final 15.8s words 48 unaligned 0`. Demo: pending. |
+| `vo_raw.wav` hashes unchanged after all runs (`Assert-Narration`) | demo 1699a42c..., taster fcf94140... | both unchanged; checked before and after every engine step and once more at the end |
+| No `vo_raw.mp3`, no new `%USERPROFILE%\.cache\kokoro` | none | none (of the `vo_raw.*` files, each clip's audio folder holds only `vo_raw.wav`; kokoro cache False before and after) |
+| Voice lines in logs (`voice made with`, `did not work`, `Kokoro`, `No voice could be made`) | none | none (0 matches across all logs) |
+| Alignment | pocketsphinx on the PC / Linux fallback files | pocketsphinx on the PC for both clips. Taster: `raw 17.3s tidy 15.8s speed 1.000 final 15.8s words 48 unaligned 0`. Demo: `raw 12.8s tidy 12.7s speed 1.000 final 12.6s words 38 unaligned 0`. The fallback files were not used. |
 
-`check taster` on the PC: 6 beats, all `ok`, `0 problem(s)`.
+`check taster` on the PC: 6 beats, all `ok`, `0 problem(s)`. The demo's check showed its `2 problem(s)`, both in beat 2, as the brief expects.
+
+Frame counts: the taster made 380 frames, as on Linux. The demo made **304 frames, against 301 on Linux**. The brief allows one or two frames of difference after re-alignment; this is three. The demo's aligned narration on the PC is 12.65 s, which is 304 frames at 24 a second.
 
 ## 4. Whole runs
 
-Pending. The demo preview is in progress; no whole run has finished yet.
+Frames and total wall time come from `out\times.txt`. Seconds per frame = total wall time / frames. No run was spoiled: nothing timed out and no two renders overlapped.
+
+Roblox Studio: the shareholder said in the session that they had closed it before the first render. The cold-frame block and every timed-run block printed the names of any running Studio or Blender process just before starting, and printed none each time. The warm-frame runs had no such line of their own; they followed a timed run in the same command.
+
+| Clip | Quality | Jobs | Frames | Total wall time (s) | Seconds per frame | GPU load avg / max (%) | GPU memory max (MiB) | Exit code | Notes |
+|---|---|---|---|---|---|---|---|---|---|
+| demo | preview | 4 (fixed, per the brief; not verified) | 304 | 80 | 0.263 | not captured | not captured | 0 | Includes alignment and the staging check. GPU log file was empty (section 9). |
+| demo | final | 1 | 304 | 273 | 0.898 | 53 / 94 | 3679 | 0 | GPU log covers about the first 160 s, all of it rendering. |
+| taster | preview | 4 (fixed, per the brief; not verified) | 380 | 67 | 0.176 | not captured | not captured | 0 | GPU log file was empty. The run printed `0 empty-frame problem(s)`. |
+| taster | final | 1 | 380 | 329 | 0.866 | 48 / 96 | 3641 | 0 | GPU log covers about the first 320 s, which includes most of the post step. |
+| taster | final | 3 | 380 | 246 | 0.647 | 66 / 100 | 6514 | 0 | GPU log covers about the first 160 s. |
+| taster | final | 3 (repeat) | 380 | 242 | 0.637 | 49 / 100 (whole run) | 6513 | 0 | Extra run with a fixed logger: complete GPU log, 118 samples. |
+| taster | final | 2 | 380 | 256 | 0.674 | 64 / 100 | 5051 | 0 | GPU log covers about the first 160 s. |
+| demo | final | 3 | 304 | 211 | 0.694 | 57 / 100 | 6736 | 0 | GPU log covers about the first 160 s. |
+
+`post taster` alone (grade, captions, mix, encode; no Blender): **127 s**, exit 0.
+
+GPU load, from the complete log of the repeat run, in 20-second slices of average load: 87, 91, 87, 99, 95, 42, 13, 16, 9, 13, 16, 12 percent (the last slice has 8 samples, not 10). On the console the last segment was reported 115 s after the start, and the remaining 127 s was the post step. So at 3 jobs the card works at about 90 percent while Blender renders and is nearly idle during post.
+
+That 90 percent is for 3 jobs only. At 1 job the card is much less busy: the demo final at 1 job averaged 53 percent over a window that was all rendering. One of the auditors recomputed the load over the render part of each partial log and got about 76 percent at 2 jobs, 81 to 88 percent for the other 3-job runs, and 65 percent for the taster at 1 job; I have not re-checked those figures myself. The averages in the table are lower than these where the log window includes idle post time.
+
+Best job count for the final: **3**. Why: it gave the shortest total twice (246 s and 242 s), against 256 s at 2 jobs and 329 s at 1 job, with no failed segment at any job count. Peak memory at 3 jobs was 6,514 MiB of 12,282 MiB for the taster (53 percent) and 6,736 MiB for the demo (55 percent). The gain from 2 to 3 jobs is small: 10 s (4 percent) against the first 3-job run and 14 s (5 percent) against the repeat. The two 3-job runs differed by 4 s (under 2 percent). 4 or more jobs were not tested.
+
+Render time alone (total minus the 127 s post): 202 s at 1 job, 129 s at 2 jobs, 119 s at 3 jobs. At 3 jobs the post step is 52 percent of the whole run. It is the larger half and it does not use the graphics card.
 
 ## 5. Start-up and warm frames (taster, segment 0, final quality)
 
 | Run | Wall time (s) |
 |---|---|
-| `--frames 1-1`, first engine render (cold, brief 5.2; only the 4.9 probe ran before it) | 14.5 (exit 0; the run reported "baked 166 frames" and wrote one 1080x1920 frame) |
-| `--frames 1-1`, after the finals (warm, brief 5.6) | pending |
-| `--frames 1-25`, after the finals | pending |
+| `--frames 1-1`, first engine render (cold, brief 5.2; only the 4.9 probe ran before it) | 14.5 |
+| `--frames 1-1`, after the finals (warm, brief 5.6) | 2.5 |
+| `--frames 1-25`, after the finals | 12.9 |
 
-The 4.9 probe (a 64x64 Eevee render) ran before the cold frame, so the driver may already have held a few of Blender's basic shaders.
+All three ended with exit code 0 (the cold one is in `times.txt`; the two warm ones were printed on the console) and each reported `baked 166 frames`. The 4.9 probe (a 64x64 Eevee render) ran before the cold frame, so the driver may already have held a few of Blender's basic shaders; the true cold start could be a little longer than 14.5 s.
+
+- Warm seconds per final frame = (T25 - T1 warm) / 24 = (12.9 - 2.5) / 24 = **0.433** (the block printed 0.435 from the unrounded times; 0.435 is used below)
+- Cross-check from frame file times (median gap between frames 2 to 25): **0.41 s** (24 gaps, all between 0.39 and 0.42 s, 9.78 s in total)
+- Start-up per Blender process (T1 warm minus one warm frame) = 2.5 - 0.435 = **2.07 s** (this includes the bake)
+- Cold start-up extra (T1 cold minus T1 warm) = 14.5 - 2.5 = **12.0 s**
+- Bake time before Blender starts: **about 0.7 s, by difference, not read directly.** In the time-stamped one-frame run, 1.84 s passed between the "baked" line and the "done" line; subtracting that from the 2.5 s warm one-frame total leaves about 0.7 s. The start of that run was not time-stamped.
 
 ## 6. Arithmetic for real clip lengths
 
-Pending.
+Method A, simple scaling from the taster final at the best job count (3 jobs, first run):
+- seconds per frame (whole run) = 246 / 380 = 0.6474
+- 2:45: 3,960 x 0.6474 = 2,564 s = 0.71 h = **42.7 min**
+- 1:45: 2,520 x 0.6474 = 1,631 s = 0.45 h = **27.2 min**
+- With the repeat run instead (242 s): 2,522 s = 42.0 min and 1,605 s = 26.7 min.
+- The same scaling from the demo final at 3 jobs (211 / 304 = 0.6941): 2,749 s = **45.8 min** and 1,749 s = **29.1 min**.
+
+Method B, from the parts (taster figures only):
+- Beats: 70 to 100 for 2:45, 45 to 60 for 1:45 (from the evaluation report).
+- Parallel speed-up S = render time at 1 job / render time at 3 jobs = (329 - 127) / (246 - 127) = 202 / 119 = 1.697.
+- Time = beats x start-up / jobs + frames x warm seconds per frame / S + post time x frames / 380, with start-up 2.07 s, jobs 3, warm 0.435 s per frame, post 127 s. Each term is rounded to a whole second before adding.
+- 2:45 at 70 beats: 70 x 2.07 / 3 + 3,960 x 0.435 / 1.697 + 127 x 3,960 / 380 = 48 + 1,015 + 1,323 = 2,386 s = **39.8 min**
+- 2:45 at 100 beats: 69 + 1,015 + 1,323 = 2,407 s = **40.1 min**
+- 1:45 at 45 beats: 45 x 2.07 / 3 + 2,520 x 0.435 / 1.697 + 127 x 2,520 / 380 = 31 + 646 + 842 = 1,519 s = **25.3 min**
+- 1:45 at 60 beats: 41 + 646 + 842 = 1,529 s = **25.5 min**
+
+Which method to trust more, and why: **Method A**, slightly. It is a whole run measured end to end, twice, and it is the higher of the two, so it is the safer figure. Method B takes its warm frame time from the first 25 frames of one segment, and the whole 1-job run implies a slower average (about 0.50 s per frame after start-ups) than those 25 frames did (0.435). Method A is about 7 percent above Method B. The demo's rate is 7 percent above Method A again.
+
+On Method A the margin under the 2-hour mark is about 2.8 times at 2:45 and 4.4 times at 1:45 (2.6 and 4.1 times at the demo's rate). What could eat the margin, none of it tested:
+- A long clip was not rendered. Both test clips are 13 to 16 seconds with one simple set at a time and two or three characters. Heavier scenes will take longer per frame; the demo, with its outdoor set, was already 7 percent slower than the taster.
+- The post step is assumed to grow in proportion to length. It is half the time already, so if it grows faster than that, it decides the result.
+- The speed-up from 3 jobs was measured with 6 segments. A long clip has 70 to 100 beats; the balance between them was not tested.
+- Aligning the narration, the staging check and any preview are not in these figures. On the 13-second demo, alignment, check and a whole preview together took 80 s.
+- The cold start adds about 12 s once.
 
 ## 7. Pictures
 
-Pending. Sound: nobody can hear the sound; only the presence of an audio track will be checked.
+I looked at 18 final frames. Eight evenly spaced frames from each of `taster-final-j3.mp4` and `demo-final-j3.mp4` (taster: about frames 1, 48, 96, 143, 191, 238, 286, 333; demo: about frames 1, 39, 77, 115, 153, 191, 229, 267), and two full-size frames from the frame folders: taster 0071 and demo 0265.
+
+Faults seen:
+1. Taster, frame 0071 and the frame near 0048: no character in the picture. A blurred wall, a white slab in the lower left and a coloured strip along the bottom edge. A flat, empty frame.
+2. Taster, near frame 0096: a knife floats beside the character's raised hand instead of being held, and a second character is cut off by the left edge.
+3. Taster, near frame 0143: the character's head is bowed and hair covers most of the face.
+4. Taster, near frames 0191 to 0286: the top half of the picture is empty wall and ceiling, with the characters small and low.
+5. Demo, near frame 0039: another character's body fills the right foreground out of focus and the ground fills the lower half. It may be intended, but it is cluttered.
+6. Demo, near frame 0229: the school sign runs around the building's corner, so from that angle the two halves read together as a jumble. In frame 0265 the same sign is clean and readable.
+
+Not seen in these 18 frames: a black or missing frame; captions over a face (they sat over the torso each time); clipping; floating feet. Apart from points 5 and 6 the demo looks right: lit, textured, readable. The taster's faults are in the staging of our plan, the same kind the cloud run reported, not rendering failures.
+
+Did the demo's school sign letters differ from Linux? Cannot be compared: the Linux picture is not on the PC. On the PC the sign reads "MAPLE HILL SCHOOL" in a bold sans-serif and is readable.
+
+Sound: nobody can hear the sound. The two final videos named above each have an audio track (AAC, stereo, 48 kHz) next to the video (H.264, 1080x1920, 24 fps), read from the stream lines printed by our ffmpeg (`ffmpeg -hide_banner -i <file>`). The other seven videos were not checked.
 
 ## 8. Exact commands that worked
 
-Every block was the brief's block, unchanged except for the fixes in section 9. Paths as `$env:LCI_TSE\...` only. The full list will be pasted here in the final version.
+The brief's blocks ran in the brief's order: 4.1, 4.2, 4.3 (two blocks), 4.4, 4.5, 4.6, 4.7 (with 4.8), 4.9, 5.1 (with 5.8), 5.2, 5.3 (with the 5.0 timed-run block), 5.8, 5.4, 5.5, 5.6, 5.8. The prelude is the brief's, unchanged, at the start of every tool call. The blocks are the brief's except for the lines pasted here.
+
+Shape of every tool call:
+
+```powershell
+Set-Location -LiteralPath <the repo clone>     # typed in the session only, never in a file
+# prelude here
+try {
+  Set-Location -LiteralPath "$env:LCI_TSE\engine" -ErrorAction Stop
+  # the brief's block
+} finally { Set-Location -LiteralPath $Repo }
+```
+
+Lines changed or added inside the brief's blocks:
+
+```powershell
+# 4.1: show version tags only, because the paths hold the user name
+py -0p 2>$null | ForEach-Object { ($_ -split '\s+' | Where-Object { $_ -match '^-V:|^\*?-?[0-9]' -or $_ -eq '*' }) -join ' ' }
+# 4.4: the brief's pip line, with its progress lines filtered and folder paths masked in what is shown
+& $Py -m pip install --no-cache-dir --require-hashes --only-binary=:all: -r "$Kit\requirements-win-py313.txt" 2>&1 | ForEach-Object { "$_" } | Where-Object { $_ -notmatch '^\s*(Downloading|Collecting|Using cached)\b|━' } | ForEach-Object { $_ -replace [regex]::Escape($env:LCI_TSE), '$env:LCI_TSE' -replace [regex]::Escape($Repo), '<repo>' }
+# 4.6: quieter git; same URL, same commit, same renames
+git clone -q -c core.autocrlf=false --no-checkout <the engine URL from the brief> $E
+git -C $E -c advice.detachedHead=false checkout -q --detach 709befbdfc002d8065014fffa1e86fe174f5b930
+# 4.7: do not overwrite a settings file this block did not make
+if (Test-Path -LiteralPath "$env:LCI_TSE\engine\settings.json") { throw 'settings.json already there. Stop.' }
+# 5.2: the cold frame can only be a first render
+if (Get-Process blender -ErrorAction SilentlyContinue) { throw 'a Blender is already running. Stop.' }
+if (Test-Path bounce\out\time_s0_f1a) { throw 'the cold-frame folder already exists, so this would not be a first render. Stop.' }
+# 5.6: nothing else rendering, and new output folders only
+if (Get-Process blender -ErrorAction SilentlyContinue) { throw 'a Blender is still running. Stop.' }
+foreach ($d in 'time_s0_f1', 'time_s0_f25', 'time_ts') { if (Test-Path "bounce\out\$d") { throw "bounce\out\$d already exists. Stop." } }
+# 5.8, when run before a render: stop instead of only printing
+if ($v.Count) { throw 'a voice-service sign appeared. Stop.' }
+```
+
+The timed-run block, wrapped as a function so two or three runs could follow one another in one background command (never two at once). It is the brief's block with four additions: the first three lines of the body and the last line.
+
+```powershell
+function Invoke-TimedRun([string]$Run, [string]$Clip, [string[]]$EngineArgs) {
+  "=== 5.0 timed run: $Run"
+  "Studio or Blender running before the run: [$((Get-Process RobloxStudioBeta, blender -ErrorAction SilentlyContinue | ForEach-Object { $_.ProcessName }) -join ' ')]"
+  if (Test-Path -LiteralPath "$env:LCI_TSE\engine\keys.env") { throw 'keys.env in the engine folder. Stop.' }
+  Assert-Narration $Clip
+  if (Get-Process blender -ErrorAction SilentlyContinue) { throw 'a Blender is already running. Stop (see After a time-out).' }
+  $csv = "$env:LCI_TSE\out\gpu-$Run.csv"
+  $smi = Start-Process -FilePath nvidia-smi -ArgumentList "--query-gpu=timestamp,utilization.gpu,memory.used,memory.total --format=csv -l 2 -f `"$csv`"" -PassThru -WindowStyle Hidden
+  $s = Get-Date
+  & $Py @EngineArgs 2>&1 | Tee-Object -FilePath "$env:LCI_TSE\out\$Run.log" | Out-Host
+  $code = $LASTEXITCODE
+  $e = Get-Date
+  Stop-Process -Id $smi.Id -ErrorAction SilentlyContinue
+  $frames = (Get-ChildItem "bounce\clips\$Clip\frames\*.png" -ErrorAction SilentlyContinue).Count
+  $line = '{0} start {1:HH:mm:ss} end {2:HH:mm:ss} secs {3:N0} exit {4} frames {5}' -f $Run, $s, $e, ($e - $s).TotalSeconds, $code, $frames
+  $line | Add-Content "$env:LCI_TSE\out\times.txt"
+  $line
+  if ($code -eq 0 -and (Test-Path "bounce\clips\$Clip\out.mp4")) { Copy-Item "bounce\clips\$Clip\out.mp4" "$env:LCI_TSE\out\$Run.mp4" -Force }
+  Assert-Narration $Clip
+  if ($code -ne 0) { throw "run $Run ended with exit code $code. Stop." }
+}
+```
+
+Runs, in order: `demo-preview` (`make_video.py demo`), `demo-final-j1`, then in one command `taster-preview` and `taster-final-j1`, then in one command `taster-final-j3` and `taster-final-j2`, then in one command `taster-post`, `demo-final-j3` and the 5.6 warm-frame runs, then `taster-final-j3-b` (the repeat, with the logger below).
+
+The GPU logger that writes every sample (used only for the repeat run), in place of the two `nvidia-smi` lines above. In that run each console line of the engine was also given a clock time:
+
+```powershell
+$job = Start-Job -ArgumentList $csv -ScriptBlock { param($csv) while ($true) { (nvidia-smi --query-gpu=timestamp,utilization.gpu,memory.used,memory.total --format=csv,noheader) | Add-Content -LiteralPath $csv; Start-Sleep -Seconds 2 } }
+# ... the engine command ...
+Stop-Job $job; Remove-Job $job -Force
+```
 
 ## 9. Every problem and its fix
 
 | Step | What happened | What was done | Worked? |
 |---|---|---|---|
+| 5.0 | **The brief's GPU logger loses most of its data on Windows.** `nvidia-smi -f` buffers its file output and the block stops it by force, so only whole 4 KB chunks reach the file: 79 or 80 samples (about the first 160 s) for four finals, 160 for the longest, and an empty file for any run shorter than that (both previews and the post-only run). | Reported the partial figures with their coverage in section 4. Ran the best configuration once more with a logger that appends one line every 2 s (section 8). That log is complete. | yes |
 | every block | The session's shell keeps its working folder between tool calls, and several blocks move into the engine folder. | Each tool call starts by moving to our repo clone before the prelude, and each engine block is wrapped in `try { ... } finally { Set-Location -LiteralPath $Repo }`. No rule changed. | yes |
-| 4.1 | `py -0p` prints paths that hold the Windows user name. | The output was filtered to version tags only before it was shown. | yes |
-| 4.4 | pip's progress lines flooded the output. | Lines starting with Downloading, Collecting or a progress bar were filtered from what was shown. The install command itself is the brief's. | yes |
-| 4.4 | pip printed a notice that a newer pip exists. | Ignored. pip was not upgraded: that is not on the approved list. | n/a |
-| 4.6 | git's progress and detached-HEAD advice are noise. | Added `-q` to `git clone` and `git checkout`, and `-c advice.detachedHead=false` to the checkout. Same clone, same commit, same renames. | yes |
-| 4.7 | (extra guard) | Added one line that stops if `settings.json` already exists, so the block cannot overwrite a file it did not make. | yes |
-| 5.2 | (extra guard) | Added one line that stops if the cold-frame output folder already exists, so the run can only be a first render. | yes |
+| every run block | The session's tool reported "failed, exit code 255" for most blocks that ran the engine, although every line printed, every check passed and the engine's own exit code (in `times.txt`) was 0. | Treated the engine's exit code and the timing line as the truth. The cause was not investigated; it looks like how Windows PowerShell 5.1 reports a native program's stderr lines under `2>&1`. | n/a |
+| most blocks | The session has a safety hook that stopped most blocks once and asked for a plain statement of what the block would change before it could run. | The statement was given and the same block was sent again, unchanged. | yes |
+| 5.5, 5.6 | Runs were chained. | Two or three timed runs were sent as one background command that runs them one after another, each writing its own line to `times.txt`. No two renders ever overlapped. | yes |
+| 4.1 | `py -0p` prints paths that hold the Windows user name. | The output was filtered to version tags only before it was shown (section 8). | yes |
+| 4.4 | pip's progress lines flooded the output, and pip printed a notice that a newer pip exists. | Progress lines were filtered from what was shown (section 8); the install command is the brief's. pip was not upgraded: that is not on the approved list. | yes |
+| 4.6 | git's progress and detached-HEAD advice are noise. | Added `-q` and `-c advice.detachedHead=false` (section 8). Same clone, same commit, same renames. | yes |
+| 4.7, 5.2, 5.6, 5.8 | (extra guards) | Added lines that stop if `settings.json` or a frame-range output folder already exists, if a Blender is running before a frame-range run, or if a voice-service sign is found before a render (section 8). | yes |
+| 5.0 | (extra lines) | The timed-run block also prints any running Studio or Blender process, checks for `keys.env`, and stops the chain if the engine's exit code is not 0 (section 8). | yes |
 | 5.3 | (convenience) | The narration copy for the demo and the timed-run block were sent as one tool call with one prelude, in the brief's order. | yes |
-| 4.1, 5.1 | The tool reported exit code 255 for two blocks although every line printed and every check passed. | Not a failure of any step. It appears to come from how Windows PowerShell 5.1 reports a native program's stderr lines. Noted, not fixed. | n/a |
+| 5.3 | The demo made 304 frames, not the 301 seen on Linux. | Nothing. The clip's aligned length on the PC is 12.65 s, which is 304 frames. Noted in section 3. | n/a |
+| 5.6 | The time-stamped one-frame run stamps the engine's lines but not its own start. | The bake time is given by difference and marked as not read directly (section 5). | partly |
+| 5.1, 5.3 | The engine printed next-step advice meant for its own users. | Ignored, as the brief says. Nothing it suggested was run. It never asked for `setup_check.py`, winget, a key, a browser or a window. | n/a |
+| picture check | Opening hundreds of frames one by one is slow. | Made two contact sheets from the final videos with our ffmpeg, into `$env:LCI_TSE\out`. They stay on the PC. | yes |
+
+Nothing on the stop list happened: no administrator or security prompt, no licence screen, no request for a key or sign-in, no hash mismatch, no voice-service sign, no stuck render, no step failing three times. No engine code was edited, `setup_check.py` was never run, and nothing was installed beyond the approved list.
 
 ## 10. Changes to the local engine copy
 
-Pending (to be pasted from the two commands in brief section 7).
+```
+ D .claude/skills/make-town-video/SKILL.md
+ D .claude/skills/new-character/SKILL.md
+ D .claude/skills/setup/SKILL.md
+ D .claude/skills/town-story-scripts/SKILL.md
+ D CLAUDE.md
+?? CLAUDE.md.untrusted
+?? _claude.untrusted/
+```
+
+The `diff --stat` command printed nothing. No other file shows as changed. The renamed files were never opened.
 
 ## 11. What was installed, and how to remove it
 
 | Item | Where | Size | How to remove |
 |---|---|---|---|
-| Blender 5.2.5 portable | `$env:LCI_TSE\blender` | 0.89 GB, 6,952 files | delete the folder |
-| venv (11 packages, ffmpeg wheel inside) | `$env:LCI_TSE\venv` | pending | delete the folder |
-| ffmpeg.exe copy | `$env:LCI_TSE\tools` | pending | delete the folder |
-| Engine clone | `$env:LCI_TSE\engine` | 0.28 GB after the clone | delete the folder |
-| Logs, timings, videos | `$env:LCI_TSE\out` | pending | delete the folder |
-| Blender ZIP | `$env:LCI_TSE\blender-5.2.5-windows-x64.zip` | 0.41 GB | delete the file |
+| Blender 5.2.5 portable | `$env:LCI_TSE\blender` | 0.89 GB | delete the folder |
+| venv (11 packages, ffmpeg wheel inside) | `$env:LCI_TSE\venv` | 0.47 GB | delete the folder |
+| ffmpeg.exe copy | `$env:LCI_TSE\tools` | 0.10 GB | delete the folder |
+| Engine clone, with both clips' frames and segments | `$env:LCI_TSE\engine` | 3.02 GB | delete the folder |
+| Logs, timings, GPU logs, nine video copies, two contact sheets | `$env:LCI_TSE\out` | 0.07 GB | delete the folder |
+| Blender ZIP | `$env:LCI_TSE\blender-5.2.5-windows-x64.zip` | 0.38 GB | delete the file |
 | Per-user Python | not installed; Python 3.13 was already on the PC | n/a | n/a |
 
-Anything written outside `$env:LCI_TSE`: none seen so far. To be checked at the end.
+The top level of `$env:LCI_TSE` holds exactly `blender`, `engine`, `out`, `tools`, `venv` and the ZIP. The folder is still in place, as section 9 of the brief asks, until the shareholder has watched the videos and the CEO closes the test.
+
+Disk: the items above total 4.9 GB by file size. The drive's free space fell by 6.3 GB over the same period. **The other 1.4 GB was not traced.** The drive was in normal use during the test (this session's own files, Windows itself, possibly the driver's shader cache), and thousands of small files each take a little more room on disk than their size.
+
+Anything written outside `$env:LCI_TSE` that I saw: nothing made by this test. Checked: no `%TEMP%\blender*` items (listed by name), no kokoro cache (`Test-Path`), and the place Blender uses for settings when it is not portable has nothing dated the day of the test. Not checked directly: PATH, the registry and the Start menu. No command in this test writes to them, but none of them was read afterwards. The NVIDIA driver's own shader cache was not looked at.
+
+Commit author check in brief section 7: passed for the checkpoint commit of this file (the author line matched the one the brief gives). The same check is run on the final commit before it is pushed, and the push does not happen if it fails. The private-details search of the staged text (brief section 7) printed nothing before each commit.
 
 ## 12. Where the videos are
 
-Pending.
+Told the shareholder in the session where the finished videos are: yes.
 
 ## 13. Not verified
 
-- Whether Roblox Studio stayed closed for every run rests on the shareholder's word plus a process check printed at the start of each run block.
-- The rest will be listed in the final version.
-
-## Handover (remove when final)
-
-- Everything for the test is in `$env:LCI_TSE` on the shareholder's Windows computer. Set-up is finished; do not repeat sections 4.2 to 4.7 (their blocks stop if the folders already exist).
-- Each finished run writes one line to `$env:LCI_TSE\out\times.txt`. Read that file first to see which runs are done. Done so far: the cold frame (5.2). Order still to run, from brief section 5: demo preview (5.3), demo final at 1 job (5.4), then the taster runs in the table in 5.5, then the warm frames (5.6), with the 5.8 checks after each `demo` or `voice` step and at the end.
-- If a run was cut off, follow "After a time-out" in brief 5.0 before anything else, and count that run as spoiled.
-- Radio: the contractor posts to `ceo` as `contractor` at each milestone.
+- **No long clip was rendered.** The 2:45 and 1:45 figures are scaled from clips of 13 and 16 seconds.
+- That the post step grows in proportion to clip length. It was timed once, on the taster only. The demo's post was not timed on its own.
+- The time to align, check and preview a long clip. Not in the estimates.
+- 4 or more jobs. Only 1, 2 and 3 were run.
+- Run-to-run variation, beyond the two 3-job taster runs (246 s and 242 s).
+- GPU load and memory for the whole of five of the finals (partial logs, section 9), and for the previews and the post-only run (no data). The auditor's render-only load figures in section 4 were not re-checked by me.
+- That the Blender in use was ours during the 2-job and 3-job runs. The path check was made once, in a 1-job run.
+- That the previews used 4 Blender processes. Taken from the brief.
+- The true cold start. The 4.9 probe ran first and may have warmed part of the shader cache.
+- The sound. Nobody heard it; only the presence of an audio track was checked, on two of the nine videos.
+- Network traffic. Nothing was watched. The guards were the ones in the brief: no voice packages, our narration checked by hash, no keys in the shell, the 5.8 checks.
+- That Roblox Studio stayed closed and the PC stayed awake on the desktop for the whole of each run. The process list was read at the start of each run only, and closing Studio rests on the shareholder's word.
+- Why the Process execution policy reads Bypass, and whether the two cleared variable names exist at user or machine level.
+- The 1.4 GB of free-space change not explained by the listed items; and PATH, the registry, the Start menu and the driver's shader cache, none of which was read after the test.
+- The bake time, directly (section 5). The 115 s render time of the repeat run comes from clock times on the console, which are not in the saved log.
+- Whether the demo's sign differs from the Linux picture, which Windows font it used, and why the demo is 304 frames rather than 301.
+- Pictures beyond the 18 frames listed in section 7.
+- The cause of the tool's "exit code 255" report.
+- The Linux fallback files. pocketsphinx worked, so they were not used.
