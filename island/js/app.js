@@ -25,13 +25,13 @@
   }
   function clock(n) { return new Date(n).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }); }
 
-  var ALIAS = { engineer: 'eng', engineering: 'eng', dev: 'eng', builder: 'eng', marketer: 'mkt', marketing: 'mkt', research: 'scout', researcher: 'scout', inspector: 'qa', quality: 'qa', reporter: 'news', gazette: 'news', reporting: 'news', shareholder: 'owner', you: 'owner', user: 'owner', human: 'owner', market: 'shop', support: 'shop', shopkeeper: 'shop', sales: 'shop', cfo: 'bank', banker: 'bank', finance: 'bank', chief: 'ceo', record: 'rec', records: 'rec', recordkeeper: 'rec', archivist: 'rec', archive: 'rec', keeper: 'rec', ideator: 'idea', ideas: 'idea', ideation: 'idea', greenhouse: 'idea', clover: 'idea', critic: 'qa', juno: 'qa', odessa: 'ceo', paige: 'rec', fen: 'scout', wren: 'news', rivet: 'eng', piper: 'mkt', penny: 'bank', moss: 'shop' };
+  var ALIAS = { engineer: 'eng', engineering: 'eng', dev: 'eng', builder: 'eng', marketer: 'mkt', marketing: 'mkt', research: 'scout', researcher: 'scout', inspector: 'qa', quality: 'qa', reporter: 'news', gazette: 'news', reporting: 'news', shareholder: 'owner', you: 'owner', user: 'owner', human: 'owner', market: 'shop', support: 'shop', shopkeeper: 'shop', sales: 'shop', cfo: 'bank', banker: 'bank', finance: 'bank', chief: 'ceo', record: 'rec', records: 'rec', recordkeeper: 'rec', archivist: 'rec', archive: 'rec', keeper: 'rec', ideator: 'idea', ideas: 'idea', ideation: 'idea', greenhouse: 'idea', clover: 'idea', critic: 'qa', juno: 'qa', odessa: 'ceo', paige: 'rec', fen: 'scout', wren: 'news', rivet: 'eng', piper: 'mkt', penny: 'bank', moss: 'shop', marlow: 'writer', writers: 'writer', tully: 'aud', audience: 'aud', editor: 'aud', sage: 'teach', teacher: 'teach', school: 'teach', reel: 'contractor', camera: 'contractor', crew: 'contractor' };
   function who(v) { v = String(v || '').toLowerCase().trim(); if (STAFF[v]) return v; if (ALIAS[v]) return ALIAS[v]; return (v === 'all' || v === 'everyone' || v === 'team') ? 'all' : null; }
   var KIND = { directive: 'Directive', report: 'Report', question: 'Question', answer: 'Answer', handoff: 'Handoff', decision: 'Decision', money: 'Money', note: 'Note', news: 'News', hire: 'Hire', objection: 'Objection', party: 'Party' };
   var PHASES = [['research', 'Research'], ['decide', 'Decide'], ['build', 'Build'], ['launch', 'Launch'], ['earn', 'Earn']];
   var MODELS = { top: 'Top tier (decisions only)', deep: 'Deep tier (hard problems)', builder: 'Builder tier', light: 'Light tier (quick tasks)' }; MODELS.fable = MODELS.top; MODELS.opus = MODELS.deep; MODELS.sonnet = MODELS.builder; MODELS.haiku = MODELS.light;
 
-  var S = { db: null, connected: false, got: false, busLoaded: false, msgs: [], seen: {}, company: {}, agents: {}, bank: {}, tasks: [], asks: [], reports: [], ledger: [], products: [], decisions: [], lessons: [], ideas: [], kudos: [], filter: 'all', tab: 'radio', speed: 1, routes: true, canWrite: null, sel: null, partyDone: {} };
+  var S = { db: null, connected: false, got: false, busLoaded: false, msgs: [], seen: {}, company: {}, agents: {}, bank: {}, tasks: [], asks: [], reports: [], ledger: [], products: [], decisions: [], lessons: [], ideas: [], kudos: [], votes: [], town: {}, school: {}, stateLoaded: false, filter: 'all', tab: 'radio', speed: 1, routes: true, canWrite: null, sel: null, partyDone: {} };
   var queue = [], playing = false, rowById = {}, chipById = {}, timer = null;
 
   /* ---------- HUD ---------- */
@@ -70,7 +70,7 @@
   function renderAgents() {
     IDS.forEach(function (id) {
       var a = agentInfo(id), st = str(a.status, 20) || 'idle';
-      World.setStatus(id, st); chipById[id].dataset.status = st;
+      if (S.stateLoaded) World.setStatus(id, st); chipById[id].dataset.status = st;
       chipById[id].title = STAFF[id].name + ': ' + (str(a.doing, 200) || st);
     });
     if (S.sel) renderCard();
@@ -151,6 +151,12 @@
       feed.appendChild(li); rowById[m.id] = li;
     });
     if (atEnd) pane.scrollTop = pane.scrollHeight;
+  }
+  /* The three most recent radio speakers show the start of their last line on the map. */
+  function chatter() {
+    var seen = {}, out = [];
+    for (var i = S.msgs.length - 1; i >= 0 && out.length < 3; i--) { var m = S.msgs[i], f = who(m.from); if (!f || f === 'all' || seen[f] || !m.text) continue; seen[f] = 1; out.push({ id: f, text: m.text }); }
+    World.setChatter(out);
   }
   function routes() {
     var since = Date.now() - 864e5, out = {};
@@ -248,6 +254,7 @@
     var figs = el('div', { class: 'figs' });
     [[money(rev), 'Earned this month'], [money(spent), 'Spent this month'], [money(rev - spent), 'Net this month'], [money(goal), 'Monthly goal'], [money(Number(b.allTimeRevenue) || 0), 'Earned all time'], [Math.round(clamp(rev / goal, 0, 9.99) * 100) + '%', 'Of goal reached']].forEach(function (f) { figs.appendChild(el('div', { class: 'fig' }, el('b', { text: f[0] }), el('span', { text: f[1] }))); });
     pane.appendChild(figs);
+    pane.appendChild(goalRoad());
     var revs = S.ledger.filter(function (e) { return e.type === 'revenue'; });
     if (revs.length) {
       pane.appendChild(el('h3', { text: 'Revenue per day, last 30 days' }));
@@ -407,11 +414,267 @@
     if (focusId) { var f2 = document.getElementById(focusId); if (f2) f2.focus(); }
   }
 
+  /* ---------- shared helpers for the town panels ---------- */
+  // Shells are play money. Every shell figure goes through this, so it always says so, and it never touches money().
+  function shells(v) { v = Math.round(Number(v) || 0); return v + ' shell' + (Math.abs(v) === 1 ? '' : 's') + ' (play money)'; }
+  function nameOnly(raw) { var id = who(raw); return id === 'owner' ? 'You' : id && STAFF[id] ? STAFF[id].name : str(raw, 30) || 'Someone'; }
+  function tint(node, id) { if (id && STAFF[id]) node.style.setProperty('--c', STAFF[id].color); return node; }
+  function sortByName(ids) { return ids.slice().sort(function (a, b) { return nameOnly(a).localeCompare(nameOnly(b)); }); }
+  function shortDate(s) { var t = Date.parse(String(s || '') + 'T12:00:00'); return t ? new Date(t).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' }) : str(s, 20); }
+
+  /* ---------- town hall: the daily vote on the CEO ---------- */
+  function voteList() {
+    return S.votes.map(function (v) {
+      var bal = Array.isArray(v.ballots) ? v.ballots.filter(function (b) { return b && typeof b === 'object'; }) : [];
+      var keep = Number(v.keep), rep = Number(v.replace);
+      if (!isFinite(keep) || v.keep == null) keep = bal.filter(function (b) { return b.vote === 'keep'; }).length;
+      if (!isFinite(rep) || v.replace == null) rep = bal.filter(function (b) { return b.vote === 'replace'; }).length;
+      return { id: str(v.id, 40), date: str(v.date, 20) || str(v.id, 40).replace(/^v-/, ''), day: Number(v.day) || 0, keep: keep, replace: rep, result: str(v.result, 20), by: v.counted_by, ballots: bal };
+    }).sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : b.day - a.day; });
+  }
+  function resultText(r) { return r === 'kept' ? 'CEO kept' : r === 'replace' ? 'Vote to replace the CEO' : str(r, 20) || 'Not counted yet'; }
+  // A ballot line as written. Only a line longer than 4000 characters is cut, and then it says so and keeps the whole line in the tooltip.
+  function asWritten(label, text) {
+    var t = String(text), p = el('p'); p.appendChild(el('b', { text: label }));
+    if (t.length > 4000) { p.title = t.slice(0, 20000); p.appendChild(document.createTextNode(t.slice(0, 4000) + ' … (cut here; hover or long-press to read the rest)')); }
+    else p.appendChild(document.createTextNode(t));
+    return p;
+  }
+  function ballotsEl(bal) {
+    var ul = el('ul', { class: 'ballots' });
+    bal.forEach(function (b) {
+      var id = who(b.who), li = tint(el('li', { class: 'ballot' }), id), head = el('div', { class: 'ballot-head' }, el('b', { text: nameOnly(b.who) + (id && STAFF[id] && id !== 'owner' ? ', ' + STAFF[id].role : '') }), el('span', { class: 'vote', 'data-v': b.vote === 'keep' ? 'keep' : b.vote === 'replace' ? 'replace' : '', text: b.vote === 'keep' ? 'Keep' : b.vote === 'replace' ? 'Replace' : str(b.vote, 20) || 'No vote' }));
+      li.appendChild(head);
+      if (b.reason) li.appendChild(asWritten('Why: ', b.reason));
+      if (b.do_better) li.appendChild(asWritten('Do better: ', b.do_better));
+      ul.appendChild(li);
+    });
+    return ul;
+  }
+  function renderHall() {
+    var pane = $('#pane-hall'), ceo = STAFF.ceo.name; pane.textContent = '';
+    pane.appendChild(el('h2', { text: 'Town hall' }));
+    pane.appendChild(el('p', { class: 'note', text: 'Every night the residents vote on one question: keep the CEO, or replace the CEO. Paige counts the ballots. Each reason and each “do better” line is shown exactly as written. Nobody is ranked or rewarded for how they vote.' }));
+    var vs = voteList();
+    if (!vs.length) { pane.appendChild(el('p', { class: 'empty', text: 'The first vote is tonight.' })); return; }
+    var v = vs[0], streak = 0;
+    // Days in a row: count back from the latest vote while each day was kept and is exactly one calendar day before the one after it.
+    for (var i = 0; i < vs.length && vs[i].result === 'kept'; i++) {
+      if (i > 0) { var d0 = Date.parse(vs[i - 1].date + 'T00:00:00Z'), d1 = Date.parse(vs[i].date + 'T00:00:00Z'); if (!(d0 - d1 === 864e5)) break; }
+      streak++;
+    }
+    pane.appendChild(el('h3', { text: 'Latest vote' }));
+    pane.appendChild(el('p', { class: 'meta-line', text: (v.day ? 'Day ' + v.day + ' · ' : '') + shortDate(v.date) + (v.by ? ' · counted by ' + nameOnly(v.by) : '') }));
+    var figs = el('div', { class: 'figs' });
+    [[String(v.keep), 'Keep'], [String(v.replace), 'Replace'], [v.result === 'kept' ? 'Kept' : v.result === 'replace' ? 'Replace' : '–', 'Result']].forEach(function (f) { figs.appendChild(el('div', { class: 'fig' }, el('b', { text: f[0] }), el('span', { text: f[1] }))); });
+    pane.appendChild(figs);
+    pane.appendChild(el('p', { class: 'prose', text: streak ? ceo + ' has been kept ' + streak + (streak === 1 ? ' day' : ' days') + ' in a row.' : 'The latest vote was to replace the CEO. The run of days kept is at zero.' }));
+    pane.appendChild(el('h3', { text: 'Ballots (' + v.ballots.length + ')' }));
+    if (v.ballots.length) pane.appendChild(ballotsEl(v.ballots)); else pane.appendChild(el('p', { class: 'empty', text: 'The ballots for this day are not in the record.' }));
+    pane.appendChild(el('h3', { text: 'Earlier days (' + (vs.length - 1) + ')' }));
+    if (vs.length < 2) { pane.appendChild(el('p', { class: 'empty', text: 'This was the first vote.' })); return; }
+    vs.slice(1).forEach(function (o) {
+      var det = el('details', { class: 'prod day-vote' }, el('summary', null, el('b', { text: (o.day ? 'Day ' + o.day + ' · ' : '') + shortDate(o.date) }), ' ', el('span', { class: 'status', 'data-s': o.result === 'kept' ? 'working' : o.result === 'replace' ? 'blocked' : '', text: resultText(o.result) }), el('span', { class: 'note', text: ' ' + o.keep + ' keep, ' + o.replace + ' replace' })));
+      det.appendChild(ballotsEl(o.ballots)); pane.appendChild(det);
+    });
+  }
+
+  /* ---------- town: the play-money economy and the schoolhouse ---------- */
+  var CATS = [['food', 'Food and drink'], ['fun', 'Things to do'], ['clothes', 'Clothes'], ['decor', 'Decorations'], ['home', 'For the home']];
+  function renderTown() {
+    var pane = $('#pane-town'), t = S.town && typeof S.town === 'object' ? S.town : {}; pane.textContent = '';
+    pane.appendChild(el('h2', { text: 'The town (play money)' }));
+    var cur = t.currency && typeof t.currency === 'object' ? t.currency : {};
+    pane.appendChild(el('p', { class: 'playnote', text: str(cur.note, 400) || 'Shells are play money for life in the town. They are not dollars and never count toward the goal.' }));
+    if (!Object.keys(t).length) { pane.appendChild(el('p', { class: 'empty', text: S.got ? 'The town has not opened yet.' : 'Waiting for the island’s records.' })); renderSchool(pane); return; }
+    var pd = t.payday && typeof t.payday === 'object' ? t.payday : null;
+    if (pd) pane.appendChild(el('p', { class: 'note', text: [str(pd.label, 40), str(pd.every, 80) ? 'paid ' + str(pd.every, 80).replace(/^\w/, function (c) { return c.toLowerCase(); }) : '', pd.n ? 'last on ' + dayLabel(Number(pd.n)) : '', str(pd.upkeepNote, 160)].filter(Boolean).join(' · ') }));
+    var wal = t.wallets && typeof t.wallets === 'object' ? t.wallets : {}, pay = t.pay && typeof t.pay === 'object' ? t.pay : {};
+    var ids = Object.keys(wal).concat(Object.keys(pay).filter(function (k) { return !wal[k]; }));
+    pane.appendChild(el('h3', { text: 'Wallets and pay (play money)' }));
+    pane.appendChild(el('p', { class: 'note', text: 'In name order. Shells are not a score.' }));
+    if (!ids.length) pane.appendChild(el('p', { class: 'empty', text: 'No wallets yet.' }));
+    var ul = el('ul', { class: 'rows' });
+    sortByName(ids).forEach(function (id) {
+      var w = wal[id] || {}, p = pay[id] || {}, sid = who(id);
+      var li = tint(el('li', { class: 'task' }, el('i'), el('div', null,
+        el('b', { text: nameOnly(id) + (sid && STAFF[sid] && sid !== 'owner' ? ', ' + STAFF[sid].role : '') }),
+        el('span', { text: 'Wallet: ' + shells(w.balance) + ' · Pay: ' + (p.rate != null ? shells(p.rate) + ' a cycle' : 'not set') + (p.note ? ' · ' + str(p.note, 200) : '') }))), sid);
+      ul.appendChild(li);
+    });
+    pane.appendChild(ul);
+    // the shop
+    var owned = t.owned && typeof t.owned === 'object' ? t.owned : {}, owners = {};
+    Object.keys(owned).forEach(function (id) { (Array.isArray(owned[id]) ? owned[id] : []).forEach(function (it) { it = str(it, 60); (owners[it] = owners[it] || []).push(nameOnly(id)); }); });
+    var cat = Array.isArray(t.catalogue) ? t.catalogue.filter(function (x) { return x && typeof x === 'object'; }) : [];
+    var shop = el('section', { id: 'town-shop' });
+    shop.appendChild(el('h3', { text: 'The town shop (play money)' }));
+    shop.appendChild(el('p', { class: 'note', text: (t.shopkeeper ? nameOnly(t.shopkeeper) + ' runs the shop. ' : '') + cat.length + ' things for sale, priced in shells. Food and outings are used up; the rest is kept.' }));
+    var groups = CATS.slice(); cat.forEach(function (x) { if (!CATS.some(function (c) { return c[0] === x.cat; }) && !groups.some(function (c) { return c[0] === x.cat; })) groups.push([str(x.cat, 30), str(x.cat, 30) || 'Other']); });
+    groups.forEach(function (g) {
+      var items = cat.filter(function (x) { return (x.cat || '') === g[0]; }); if (!items.length) return;
+      shop.appendChild(el('h4', { class: 'sub', text: g[1] }));
+      var list2 = el('ul', { class: 'items' });
+      items.forEach(function (x) {
+        var o = owners[str(x.id, 60)] || [];
+        list2.appendChild(el('li', null, el('div', { class: 'item-top' }, el('b', { text: str(x.name, 80) }), el('span', { class: 'price', text: shells(x.price) })),
+          el('span', { class: 'item-sub', text: (x.blurb ? str(x.blurb, 160) + ' ' : '') + (x.keeps ? (o.length ? 'Owned by ' + o.join(', ') + '.' : 'Nobody owns one yet.') : 'Used up when bought.') })));
+      });
+      shop.appendChild(list2);
+    });
+    if (!cat.length) shop.appendChild(el('p', { class: 'empty', text: 'Nothing on the shelves yet.' }));
+    pane.appendChild(shop);
+    // the log
+    var VERB = { buy: 'bought', pay: 'pay', gift: 'gift', bonus: 'bonus', fine: 'fine', raise: 'raise', upkeep: 'upkeep' };
+    var names = {}; cat.forEach(function (x) { names[str(x.id, 60)] = str(x.name, 80); });
+    var log = (Array.isArray(t.log) ? t.log.filter(function (x) { return x && typeof x === 'object'; }) : []).slice().sort(function (a, b) { return (Number(b.n) || 0) - (Number(a.n) || 0); });
+    pane.appendChild(el('h3', { text: 'Latest in the town log (play money)' }));
+    if (!log.length) pane.appendChild(el('p', { class: 'empty', text: 'No shells have moved yet.' }));
+    var lg = el('ul', { class: 'rows' });
+    log.slice(0, 12).forEach(function (x) {
+      var id = who(x.who), amt = Number(x.amount) || 0, head = x.kind === 'buy' ? nameOnly(x.who) + ' bought ' + (names[str(x.item, 60)] || str(x.item, 60) || 'something') : nameOnly(x.who) + ': ' + (VERB[x.kind] || str(x.kind, 20) || 'movement');
+      lg.appendChild(tint(el('li', { class: 'task' }, el('i'), el('div', null, el('b', { text: head + ', ' + (amt > 0 ? '+' : '') + shells(amt) }), el('span', { text: (x.text ? '“' + str(x.text, 240) + '” · ' : '') + (x.n ? dayLabel(Number(x.n)) + ' ' + clock(Number(x.n)) : '') }))), id));
+    });
+    pane.appendChild(lg);
+    var rules = list(t.rules);
+    if (rules.length) { pane.appendChild(el('h3', { text: 'Town rules' })); var ru = el('ul', { class: 'bul' }); rules.forEach(function (r) { ru.appendChild(el('li', { text: r })); }); pane.appendChild(ru); }
+    renderSchool(pane);
+  }
+  function renderSchool(pane) {
+    var sc = S.school && typeof S.school === 'object' ? S.school : {}, sec = el('section', { id: 'town-school' });
+    sec.appendChild(el('h3', { text: str(sc.name, 60) || 'The Schoolhouse' }));
+    if (!Object.keys(sc).length) { sec.appendChild(el('p', { class: 'empty', text: 'The Schoolhouse has no courses on record yet.' })); pane.appendChild(sec); return; }
+    var bits = []; if (sc.teacher) bits.push('Teacher: ' + nameOnly(sc.teacher)); if (sc.motto) bits.push('Motto: “' + str(sc.motto, 120) + '”');
+    if (bits.length) sec.appendChild(el('p', { class: 'meta-line', text: bits.join(' · ') }));
+    sec.appendChild(el('p', { class: 'note', text: 'Each course is a written playbook that residents read before a job and add to after it.' }));
+    var cs = Array.isArray(sc.courses) ? sc.courses.filter(function (x) { return x && typeof x === 'object'; }) : [];
+    sec.appendChild(el('h4', { class: 'sub', text: 'Course shelf (' + cs.length + ')' }));
+    cs.forEach(function (x) {
+      var st = str(x.status, 30) || 'open', d = el('div', { class: 'prod' }, el('b', { text: str(x.title, 140) }), ' ', el('span', { class: 'status', 'data-s': st === 'open' ? 'working' : st === 'being written' ? 'waiting' : '', text: st }));
+      var forW = Array.isArray(x.for) ? x.for.map(nameOnly).join(', ') : '';
+      d.appendChild(el('p', { text: [forW ? 'For ' + forW : '', (Number(x.lessons) || 0) + (Number(x.lessons) === 1 ? ' lesson' : ' lessons') + ' so far'].filter(Boolean).join(' · ') }));
+      if (x.lastLesson) d.appendChild(el('p', { class: 'kv', text: 'Latest lesson: ' + str(x.lastLesson, 400) }));
+      sec.appendChild(d);
+    });
+    var ss = (Array.isArray(sc.sessions) ? sc.sessions.filter(function (x) { return x && typeof x === 'object'; }) : []).slice().sort(function (a, b) { return (Number(b.n) || 0) - (Number(a.n) || 0); });
+    sec.appendChild(el('h4', { class: 'sub', text: 'Who studied what (' + ss.length + ')' }));
+    if (!ss.length) sec.appendChild(el('p', { class: 'empty', text: 'No one has studied here yet.' }));
+    var ul = el('ul', { class: 'rows' });
+    ss.forEach(function (x) {
+      var id = who(x.who);
+      ul.appendChild(tint(el('li', { class: 'task' }, el('i'), el('div', null, el('b', { text: nameOnly(x.who) + ': ' + str(x.topic, 160) }), el('span', { text: str(x.learned, 600) + (x.source ? ' · From: ' + str(x.source, 200) : '') + (x.n ? ' · ' + dayLabel(Number(x.n)) : '') }))), id));
+    });
+    sec.appendChild(ul);
+    pane.appendChild(sec);
+  }
+
+  /* ---------- honesty board: every finished task, and whether its note names a proof ---------- */
+  var PUBLIC_DOCS = { 'CYCLE.md': 1, 'ENGINE-LONG-TEST.md': 1, 'ENGINE-TEST.md': 1, 'HANDBOOK.md': 1, 'HANDOVER.md': 1, 'README.md': 1, 'ROBLOX-BUILD.md': 1, 'council-001.json': 1, 'engine-evaluation-2026-12-10.md': 1, 'pitch-apify.md': 1, 'pitches-council-002.md': 1, 'pitches-council-003.md': 1, 'premises-002.md': 1, 'research-sweep-2026-12-10.md': 1, 'story-shorts-study-2026-12-10.md': 1 };
+  function proofsIn(text) {
+    var out = [], seen = {}, rest = String(text || '');
+    function add(v) { v = v.replace(/[.,;:!?'"”’)\]]+$/, ''); if (v.length > 3 && !seen[v]) { seen[v] = 1; out.push(v); } }
+    rest = rest.replace(/\bhttps?:\/\/[^\s<>"'()\[\]]+/gi, function (m) { add(m); return ' '; });
+    rest = rest.replace(/\b(?:[a-z0-9-]+\.)+(?:com|io|org|net|dev|app|ai|co|tv|gg|me)\b(?:\/[^\s<>"'()\[\]]*)?/gi, function (m) { add(m); return ' '; });
+    // a file or folder: at least one folder name followed by "/", then a file name with an extension, or nothing (a folder)
+    var re = /(^|[\s(:'"“])((?:[A-Za-z0-9_][A-Za-z0-9_.-]*\/)+(?:[A-Za-z0-9_-][A-Za-z0-9_.-]*\.[A-Za-z0-9]{1,5})?)(?=$|[\s).,;:'"”!?])/g, m;
+    while ((m = re.exec(rest))) add(m[2]);
+    return out;
+  }
+  function isLink(p) { return /^https?:\/\//i.test(p) || /^(?:[a-z0-9-]+\.)+(?:com|io|org|net|dev|app|ai|co|tv|gg|me)\b/i.test(p); }
+  function proofEl(p) {
+    var mm = /^(?:island\/)?docs\/([A-Za-z0-9_.-]+)$/.exec(p);
+    if (S.web && mm && PUBLIC_DOCS[mm[1]]) return el('a', { class: 'proof', href: 'docs/' + mm[1], target: '_blank', rel: 'noopener', text: p });
+    return el('code', { class: 'proof', text: p });
+  }
+  function renderHonesty() {
+    var pane = $('#pane-honesty'); pane.textContent = '';
+    pane.appendChild(el('h2', { text: 'Honesty board' }));
+    pane.appendChild(el('p', { class: 'note', text: 'Every task marked done, newest first. When the task’s note names a file or a link, it is shown here as written. The board cannot check that the file exists; only files in the company’s public notes become links. Otherwise the task gets a grey “no proof yet” tag. The tag is not a verdict: it only means the note names nothing that can be checked.' }));
+    var done = S.tasks.filter(function (t) { return t.status === 'done'; }).sort(function (a, b) { return str(b.id) < str(a.id) ? -1 : str(b.id) > str(a.id) ? 1 : 0; });
+    if (!done.length) { pane.appendChild(el('p', { class: 'empty', text: S.got ? 'No task is marked done yet.' : 'Waiting for the island’s records.' })); return; }
+    var withP = 0, rows = done.map(function (t) { var ps = proofsIn(t.note); if (ps.length) withP++; return { t: t, ps: ps }; });
+    pane.appendChild(el('p', { class: 'meta-line', text: done.length + ' tasks done · ' + withP + ' name a file or a link · ' + (done.length - withP) + ' have no proof yet' }));
+    rows.forEach(function (r) {
+      var t = r.t, o = who(t.owner), box = tint(el('div', { class: 'task honest' }, el('i')), o), body = el('div');
+      body.appendChild(el('b', { text: str(t.title, 200) }));
+      body.appendChild(el('span', { text: (o && STAFF[o] ? STAFF[o].name : str(t.owner, 30) || 'Unassigned') + (t.note ? ' · ' + str(t.note, 400) : '') }));
+      var pr = el('div', { class: 'proofs' });
+      if (r.ps.length) { var hasL = r.ps.some(isLink), hasF = r.ps.some(function (p) { return !isLink(p); }); pr.appendChild(el('span', { class: 'ptag', text: hasL && hasF ? 'Names a file and a link' : hasL ? 'Names a link' : 'Names a file' })); r.ps.forEach(function (p) { pr.appendChild(proofEl(p)); }); }
+      else pr.appendChild(el('span', { class: 'ptag none', text: 'no proof yet' }));
+      body.appendChild(pr); box.appendChild(body); pane.appendChild(box);
+    });
+  }
+
+  /* ---------- ticker: the last five happenings, each one a way into its tab ---------- */
+  function renderTicker() {
+    var box = $('#ticker'); if (!box) return;
+    var items = [], t = S.town && typeof S.town === 'object' ? S.town : {}, names = {};
+    (Array.isArray(t.catalogue) ? t.catalogue : []).forEach(function (x) { if (x && x.id) names[str(x.id, 60)] = str(x.name, 80); });
+    // At most two radio posts, so the other records get a line too.
+    S.msgs.slice(-2).forEach(function (m) { items.push({ n: m.n, k: 'Radio', tab: 'radio', text: nameOf(who(m.from), m.from) + ': ' + m.text }); });
+    S.tasks.forEach(function (x) { var n = Number(x.doneAt) || Date.parse(x.doneAt) || Number(x.n) || 0; if (x.status === 'done' && n > 1e12) items.push({ n: n, k: 'Done', tab: 'honesty', text: nameOnly(x.owner) + ' finished: ' + str(x.title, 160) }); });
+    S.decisions.forEach(function (d) { if (d.n > 1e12) items.push({ n: d.n, k: 'Decision', tab: 'archive', text: str(d.title, 160) }); });
+    (Array.isArray(t.log) ? t.log : []).forEach(function (x) { if (x && x.kind === 'buy' && Number(x.n) > 1e12) items.push({ n: Number(x.n), k: 'Shop, play money', tab: 'town', text: nameOnly(x.who) + ' bought ' + (names[str(x.item, 60)] || str(x.item, 60) || 'something') + ' for ' + shells(Math.abs(Number(x.amount) || 0)) }); });
+    items.sort(function (a, b) { return b.n - a.n; });
+    box.textContent = '';
+    if (!items.length) { box.appendChild(el('li', { class: 'tick-empty', text: S.got ? 'Nothing has happened yet.' : 'Waiting for the island’s records.' })); return; }
+    items.slice(0, 5).forEach(function (it) {
+      var b = el('button', { type: 'button', class: 'tick', title: it.text.slice(0, 300), 'aria-label': it.k + ': ' + it.text.slice(0, 200) + '. Open the ' + (TABNAME[it.tab] || it.tab) + ' tab.' }, el('b', { 'data-k': it.tab, text: it.k }), el('span', { text: it.text.replace(/\s+/g, ' ') }));
+      b.addEventListener('click', function () { setTab(it.tab); revealPanel(); });
+      box.appendChild(el('li', null, b));
+    });
+  }
+  var TABNAME = { radio: 'Radio', gazette: 'Gazette', bank: 'Bank', board: 'Board', archive: 'Archive', mail: 'Mail', hall: 'Town hall', town: 'Town (play money)', honesty: 'Honesty' };
+  function revealPanel(id) {
+    var target = id ? document.getElementById(id) : $('#tabs');
+    if (target && window.matchMedia && window.matchMedia('(max-width: 940px)').matches) target.scrollIntoView({ block: 'start', behavior: World.isReduced() ? 'auto' : 'smooth' });
+    else if (target && id) { var pane = target.closest('.pane'); if (pane) pane.scrollTop = target.offsetTop - pane.offsetTop - 6; }
+  }
+
+  /* ---------- goal road: real dollars only ---------- */
+  function goalRoad() {
+    var b = S.bank, c = S.company, goal = Number(b.goal || c.goal) || 25, rev = Number(b.revenue) || 0, now = Date.now(), week = now - 7 * 864e5;
+    var cameIn = S.ledger.some(function (e) { return e.type === 'revenue' && (Number(e.amount) || 0) > 0 && e.n >= week && e.n <= now + 864e5; });
+    var bal = typeof b.balance === 'number' ? b.balance : S.ledger.reduce(function (sum, e) { var a = Math.abs(Number(e.amount) || 0); return sum + (e.type === 'revenue' ? a : e.type === 'expense' ? -a : 0); }, 0);
+    var founded = Date.parse(c.foundedAt), days = founded ? Math.max(0, Math.floor((now - founded) / 864e5)) : null;
+    var NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg');
+    function mk(tag, at) { var n = document.createElementNS(NS, tag); for (var k in at) n.setAttribute(k, at[k]); svg.appendChild(n); return n; }
+    svg.setAttribute('viewBox', '0 0 320 120'); svg.setAttribute('class', 'road'); svg.setAttribute('role', 'img');
+    svg.setAttribute('aria-label', 'The goal road: a cart at ' + money(rev) + ' of the ' + money(goal) + ' flag. The sky is ' + (cameIn ? 'clear, because real dollars came in during the last seven days.' : 'overcast, because the books show no real dollars in during the last seven days.'));
+    mk('rect', { x: 0, y: 0, width: 320, height: 120, rx: 14, fill: cameIn ? 'var(--sky-clear)' : 'var(--sky-grey)' });
+    if (cameIn) { mk('circle', { cx: 268, cy: 26, r: 13, fill: '#F3B92B' }); mk('circle', { cx: 268, cy: 26, r: 19, fill: '#F3B92B', opacity: '.25' }); }
+    else [[70, 24, 1], [170, 18, 1.2], [262, 28, .9]].forEach(function (q) { var g2 = document.createElementNS(NS, 'g'); g2.setAttribute('fill', 'var(--cloud)'); g2.setAttribute('transform', 'translate(' + q[0] + ' ' + q[1] + ') scale(' + q[2] + ')'); [[0, 0, 12], [14, -5, 14], [29, 0, 11]].forEach(function (d) { var ci = document.createElementNS(NS, 'circle'); ci.setAttribute('cx', d[0]); ci.setAttribute('cy', d[1]); ci.setAttribute('r', d[2]); g2.appendChild(ci); }); svg.appendChild(g2); });
+    mk('path', { d: 'M0 92 Q 80 70 160 84 T 320 76 L 320 120 L 0 120 Z', fill: 'var(--hill)' });
+    var A = [22, 100], B1 = [110, 60], B2 = [210, 118], D = [292, 74];
+    function at(t) { var u = 1 - t; return [u * u * u * A[0] + 3 * u * u * t * B1[0] + 3 * u * t * t * B2[0] + t * t * t * D[0], u * u * u * A[1] + 3 * u * u * t * B1[1] + 3 * u * t * t * B2[1] + t * t * t * D[1]]; }
+    var dPath = 'M' + A + ' C' + B1 + ' ' + B2 + ' ' + D;
+    mk('path', { d: dPath, fill: 'none', stroke: 'var(--road-edge)', 'stroke-width': 12, 'stroke-linecap': 'round' });
+    mk('path', { d: dPath, fill: 'none', stroke: 'var(--road)', 'stroke-width': 8, 'stroke-linecap': 'round' });
+    mk('path', { d: dPath, fill: 'none', stroke: 'var(--road-edge)', 'stroke-width': 1.2, 'stroke-dasharray': '4 6' });
+    [0.2, 0.4, 0.6, 0.8].forEach(function (t) { var q = at(t); mk('circle', { cx: q[0].toFixed(1), cy: q[1].toFixed(1), r: 2.2, fill: 'var(--road-edge)' }); });
+    var s0 = at(0); mk('text', { x: s0[0] - 6, y: s0[1] + 16, class: 'road-t' }).textContent = '$0';
+    var f = at(1); mk('line', { x1: f[0], y1: f[1], x2: f[0], y2: f[1] - 40, stroke: '#3A4656', 'stroke-width': 2 });
+    mk('path', { d: 'M' + f[0] + ' ' + (f[1] - 40) + ' l 20 6 l -20 7 z', fill: '#E2533A' });
+    mk('text', { x: f[0] - 14, y: f[1] + 18, class: 'road-t' }).textContent = money(goal);
+    var p = at(clamp(rev / goal, 0, 1)), cart = document.createElementNS(NS, 'g');
+    cart.setAttribute('transform', 'translate(' + p[0].toFixed(1) + ' ' + (p[1] - 6).toFixed(1) + ')');
+    [['rect', { x: -11, y: -12, width: 22, height: 11, rx: 2.5, fill: '#9C6B3F' }], ['rect', { x: -9, y: -16, width: 18, height: 5, rx: 2, fill: '#F3B92B' }], ['circle', { cx: -6, cy: 1, r: 4, fill: '#3A4656' }], ['circle', { cx: 6, cy: 1, r: 4, fill: '#3A4656' }]].forEach(function (q) { var n = document.createElementNS(NS, q[0]); for (var k in q[1]) n.setAttribute(k, q[1][k]); cart.appendChild(n); });
+    svg.appendChild(cart);
+    var wrap = el('div', { class: 'roadbox' });
+    wrap.appendChild(el('h3', { text: 'The goal road' }));
+    wrap.appendChild(svg);
+    var facts = el('div', { class: 'figs' });
+    [[money(rev), 'Real dollars earned this month'], [days == null ? '–' : 'Day ' + (days + 1), 'Since the company was founded'], [money(bal), 'Real balance (money in minus money out)']].forEach(function (q) { facts.appendChild(el('div', { class: 'fig' }, el('b', { text: q[0] }), el('span', { text: q[1] }))); });
+    wrap.appendChild(facts);
+    wrap.appendChild(el('p', { class: 'note', text: (cameIn ? 'Sky: clear. Real dollars came in during the last seven days.' : 'Sky: overcast. The books show no real dollars in during the last seven days.') + ' Only real dollars move the cart. Shells are play money and never count.' }));
+    return wrap;
+  }
+
   /* ---------- tabs and tools ---------- */
   function setTab(t) {
     S.tab = t;
     document.querySelectorAll('#tabs button').forEach(function (b) { b.setAttribute('aria-selected', String(b.dataset.tab === t)); });
-    ['radio', 'gazette', 'bank', 'board', 'archive', 'mail'].forEach(function (k) { $('#pane-' + k).dataset.on = String(k === t); });
+    ['radio', 'gazette', 'bank', 'board', 'archive', 'mail', 'hall', 'town', 'honesty'].forEach(function (k) { $('#pane-' + k).dataset.on = String(k === t); });
     if (t === 'radio') { var p = $('#pane-radio'); p.scrollTop = p.scrollHeight; }
     gazetteBadge();
   }
@@ -436,24 +699,29 @@
     var fresh = [], all = docsOf(snap).map(function (d) { return { id: d.id, n: Number(d.n) || Date.parse(d.ts) || 0, from: str(d.from, 30), to: str(d.to, 30), kind: str(d.kind, 20) || 'note', text: str(d.text, 4000), amount: Number(d.amount) || 0 }; });
     all.sort(function (a, b) { return a.n - b.n || (a.id < b.id ? -1 : 1); });
     all.forEach(function (m) { if (!S.seen[m.id]) { S.seen[m.id] = 1; fresh.push(m); } });
-    S.msgs = all; renderFeed(); routes(); if (S.sel) renderCard();
+    S.msgs = all; renderFeed(); routes(); if (S.sel) renderCard(); chatter(); renderTicker();
     if (!S.busLoaded) { S.busLoaded = true; all.slice(-5).forEach(function (m) { enqueue(m, 'replay'); }); }
     else fresh.slice(-15).forEach(function (m) { enqueue(m, 'live'); });
   }
   function onState(snap) {
-    docsOf(snap).forEach(function (d) { if (d.id === 'company') S.company = d; else if (d.id === 'agents') S.agents = d; else if (d.id === 'bank') S.bank = d; });
-    renderHud(); renderAgents(); renderBank(); renderBoard(); renderArchive();
+    docsOf(snap).forEach(function (d) { if (d.id === 'company') S.company = d; else if (d.id === 'agents') S.agents = d; else if (d.id === 'bank') S.bank = d; else if (d.id === 'town') S.town = d; else if (d.id === 'school') S.school = d; });
+    S.stateLoaded = true;
+    renderHud(); renderAgents(); renderBank(); renderBoard(); renderArchive(); renderTown(); renderTicker();
   }
   function connect() {
     var c = window.claude;
     if (!c || typeof c.use !== 'function') { webMode(); return; }
     timer = setTimeout(function () { if (!S.got) pill('wait', 'The island’s records can’t be reached yet. Still trying'); }, 10000);
-    function sub(q, fn) {
+    // optional: a collection that may not exist yet (votes). If it fails, it shows as empty and the connection pill is left alone.
+    function sub(q, fn, optional) {
       q.onSnapshot(function (snap) {
         S.got = true; clearTimeout(timer);
         if (!S.connected) { S.connected = true; if (!playing) idlePill(); }
         try { fn(snap); } catch (e) { if (window.console) console.error(e); }
-      }, function () { S.connected = false; pill('off', 'Lost the connection to the island’s records'); });
+      }, function () {
+        if (optional) { try { optional(); } catch (e) { if (window.console) console.error(e); } return; }
+        S.connected = false; pill('off', 'Lost the connection to the island’s records');
+      });
     }
     c.use('db').then(function (db) {
       if (!db) { clearTimeout(timer); pill('off', 'Live records are not available in this view'); renderMail(); return; }
@@ -466,11 +734,12 @@
   function subscribeAll(db, sub) {
       sub(db.collection('bus').orderBy('n', 'desc').limit(300), onBus);
       sub(db.collection('state'), onState);
-      sub(db.collection('tasks'), function (s) { S.tasks = docsOf(s).map(stamp).sort(function (a, b) { return a.n - b.n; }); renderBoard(); });
+      sub(db.collection('tasks'), function (s) { S.tasks = docsOf(s).map(stamp).sort(function (a, b) { return a.n - b.n; }); renderBoard(); renderHonesty(); renderTicker(); });
+      sub(db.collection('votes'), function (s) { S.votes = docsOf(s); renderHall(); }, function () { S.votes = []; renderHall(); });
       sub(db.collection('asks'), function (s) { S.asks = docsOf(s).map(stamp).sort(function (a, b) { return b.n - a.n; }); renderHud(); renderMail(); });
       sub(db.collection('reports'), function (s) { S.reports = docsOf(s).sort(function (a, b) { return str(a.id) < str(b.id) ? 1 : -1; }); renderGazette(); gazetteBadge(); });
       sub(db.collection('ledger').orderBy('n', 'desc').limit(200), function (s) { S.ledger = docsOf(s).map(stamp).sort(function (a, b) { return b.n - a.n; }); renderBank(); });
-      sub(db.collection('decisions'), function (s) { S.decisions = docsOf(s).map(stamp).sort(function (a, b) { return b.n - a.n; }); renderArchive(); });
+      sub(db.collection('decisions'), function (s) { S.decisions = docsOf(s).map(stamp).sort(function (a, b) { return b.n - a.n; }); renderArchive(); renderTicker(); });
       sub(db.collection('lessons'), function (s) { S.lessons = docsOf(s).map(stamp).sort(function (a, b) { return b.n - a.n; }); renderArchive(); });
       sub(db.collection('kudos'), function (s) { S.kudos = docsOf(s).map(stamp).sort(function (a, b) { return b.n - a.n; }); renderArchive(); renderCard(); });
       sub(db.collection('ideas'), function (s) { S.ideas = docsOf(s).map(stamp).sort(function (a, b) { return b.n - a.n; }); renderBoard(); });
@@ -515,9 +784,9 @@
     saved = saved || {};
     if (saved.filter && (saved.filter === 'all' || STAFF[saved.filter])) S.filter = saved.filter;
     if (saved.speed) S.speed = saved.speed;
-    World.init({ canvas: $('#scene'), overlay: $('#overlay'), map: $('#map'), onSelect: function (id) { choose(id); } });
-    buildRoster(); renderFilters(); wire(); renderHud(); renderAgents(); renderFeed(); renderGazette(); renderBank(); renderBoard(); renderArchive(); renderMail();
-    if (saved.tab) setTab(saved.tab);
+    World.init({ canvas: $('#scene'), overlay: $('#overlay'), map: $('#map'), onSelect: function (id) { choose(id); }, onPlace: function (id, place) { setTab(place.tab); revealPanel(place.part ? 'town-' + place.part : null); } });
+    buildRoster(); renderFilters(); wire(); renderHud(); renderAgents(); renderFeed(); renderGazette(); renderBank(); renderBoard(); renderArchive(); renderMail(); renderHall(); renderTown(); renderHonesty(); renderTicker();
+    if (saved.tab && TABNAME[saved.tab]) setTab(saved.tab);
     $('#speedBtn').textContent = S.speed + 'x speed';
     connect();
   }

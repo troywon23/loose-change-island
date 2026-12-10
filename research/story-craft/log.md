@@ -20,3 +20,11 @@ One entry per study cycle: what was read, the one lesson with its label, what ch
 **Lesson (MEASURED, what-performs §4).** The opener "In this town" does nothing for views after age is allowed for (x1.08, p = 0.77), and the lane is flooded with new uploads. The shareholder's examples use that opener. So the rule itself has to be the fresh part, not the wording around it.
 
 **Open.** We have no retention numbers of our own yet. The first published clip's "Stayed to watch" figure beats everything in this log.
+
+## 2026-12-10, night. Skeptic's review
+
+**Studied.** The rebuilt playbook and the three notes, checked against their sources: the CSV recomputed with a separate script; 4 YouTube Help pages and 14 Wikipedia pages re-read; an overlap check against the private reference script. Full list in `review.md`.
+
+**Changed.** Corrected two MEASURED numbers (the feeling-title ratio; the "In this town" opener, which is x1.24 on 48 Shorts, not x1.08). Added the multiple-test warning. Called the spoiler evidence mixed. Lowered the rule of three and the callback ending to CRAFT LORE. Took the public showdown and the win out of the beat plan. Put "a young teen" in place of "a ten-year-old". Put a fifth-verdict banner on each note. Removed two quotes from the reference script and one harmful prank.
+
+**Lesson (RESEARCH, read today, page "Spoiler (media)").** The studies on telling the ending early disagree. Answering the rule early is a bet to test on our own retention, not a proven gain.

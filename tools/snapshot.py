@@ -13,7 +13,7 @@ Email addresses are removed, because this file is public.
 """
 import json, re, sys, datetime, pathlib
 
-COLLECTIONS = ["bus", "state", "tasks", "asks", "reports", "ledger", "decisions", "lessons", "ideas", "kudos", "products"]
+COLLECTIONS = ["bus", "state", "tasks", "asks", "reports", "ledger", "decisions", "lessons", "ideas", "kudos", "products", "votes"]
 EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 OUT = pathlib.Path(__file__).resolve().parent.parent / "island" / "data" / "snapshot.json"
 
