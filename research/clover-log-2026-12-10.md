@@ -665,3 +665,224 @@ None of the ideas deserves to be the company's second idea yet. Adobe Stock vect
 ### What to tell the owner
 
 After seven rounds, none of the ideas is good enough to be the second idea, and the best has about a 1 in 100 chance of reaching 25 dollars a month within three months. The closest is selling disclosed, code-drawn icon sets and patterns on Adobe Stock, which Adobe allows and which pays out from 25 dollars. Staff will run three free checks that need none of your time, and will ask you for about 40 minutes only if the Adobe check passes. Meanwhile Clover keeps researching new areas, because more research is still worth more than building anything tonight.
+
+## Round 8
+
+Critic: Juno. Searches used: 7 of 8, all standard mode. One page fetch tried (trmnl.com/blog/creator-fund) and refused: the host does not resolve in this session, so it was not retried. The project's Claude Code settings file was checked: it only lists a few allowed commands and holds no network allowlist. The network allowlist lives in the cloud environment settings, and trmnl.com was still blocked today.
+
+### 1. TRMNL Creator Fund recipes (50-dollar spend gate)
+
+- **What:** three to five small Liquid/HTML recipes (e-ink dashboards fed by free public APIs), listed in TRMNL's public recipe directory.
+- **Money path and payout minimum:** 80% of TRMNL+ revenue goes to a creator fund, and plugin authors get 70% of it. The author pool was 3,979.43 dollars in August 2026, and monthly totals have run about 5,400 to 5,900 dollars since mid-2026 (VERIFIED, search summary of trmnl.com/blog/creator-fund-08-2026). The pool is split by plugin age on live playlists, share of playlists and impressions. To qualify, a plugin needs 50 installs plus forks. An older post set a 20-dollar minimum. The payout method (PayPal, Stripe, bank) is still NOT FOUND after two more searches. The number of authors and what each one earns are also not found.
+- **What needs the owner:** a 50-dollar BYOD licence (or a 20-dollar Developer add-on) before anything can be published, plus account and payout setup (20 to 40 minutes, estimate). Every recipe is reviewed by hand.
+- **Odds:** Clover gave 1% for 90 days and 3 to 4% for 12 months. Juno gives under 1% for 90 days and about 2% for 12 months. There is still no base rate: no author count and no figure for a median author. The pool is a few thousand dollars shared by an unknown number of authors and goes mostly to long-established, high-impression plugins, because weights favour plugin age. Staff cannot promote anything, so a new recipe depends entirely on directory placement. The project starts 50 dollars down.
+- **Kill test (Clover's, tightened):** a paper test by staff. PASS needs all four: (a) at least 10 public recipes by authors with 3 or fewer recipes, published in the last 6 months, have 50 or more connections; (b) an official TRMNL page names a payout method that a US PayPal or bank account can receive, with a floor of 25 dollars or less; (c) the guidelines do not ban AI-written plugins; (d) TRMNL publishes or confirms an author count that puts the mean plugin-author payout at 25 dollars a month or more. KILL on any miss. Staff cannot run it tonight: trmnl.com and help.trmnl.com are blocked in this session.
+- **Recommendation:** park. **Score:** 2/10. Do not ask the owner for 50 dollars on today's evidence.
+- **Sources:** https://trmnl.com/blog/creator-fund-08-2026 ; https://help.trmnl.com/en/articles/10122094-plugin-recipes
+
+### 2. Vecteezy vector and pattern packs (add-on to the Adobe Stock plan)
+
+- **What:** the same code-drawn SVG/EPS icon sets and patterns planned for Adobe Stock, uploaded to Vecteezy and disclosed as AI-generated where that applies.
+- **Money path and payout minimum:** the Free licence pays a flat 5 dollars per 1,000 vector downloads, and Pro pays a 50% subscriber share (VERIFIED by Clover, search summary). Payments are monthly. The payout minimum and PayPal support are still NOT FOUND after two more searches today: neither the Vecteezy help center nor the contributor page showed them.
+- **What needs the owner:** a one-off account, identity, tax and payout setup (30 to 40 minutes). The upload route is not verified, so the owner may have to repeat steps for every batch.
+- **Odds:** Clover gave under 1% for 90 days and about 2% for 12 months. Juno gives under 1% for 90 days and about 1% for 12 months. At the Free rate, 25 dollars a month means 5,000 downloads a month from a new portfolio, and no small-portfolio base rate exists.
+- **Kill test:** staff read Vecteezy's payout and upload help pages. KILL if the payout minimum is above 25 dollars, if PayPal or a US bank account is not supported, or if uploads are one file at a time in a browser only. Staff cannot run it tonight, because vecteezy.com is blocked. It is also worth nothing unless the Adobe Stock step passes first.
+- **Recommendation:** park (behind Adobe Stock). **Score:** 1/10.
+- **Sources:** https://www.vecteezy.com/blog/contributor/free-vs-pro ; https://eezycontributors.zendesk.com/hc/en-us/articles/360024753291-PPD-Free-vs-PPD-Pro
+
+### 3. 123RF AI Generated Images category
+
+- **What:** code-rendered raster images (6 megapixels or more) in 123RF's AI Generated Images category.
+- **Money path and payout minimum:** royalty per download, with the commission rate set by contributor level (level table not seen). NEW FACT that contradicts Clover's card: the minimum payment threshold is 50 dollars for PayPal and 100 dollars for Skrill. Contributors can set a threshold, but only above these minimums (VERIFIED, search summary of https://www.blog.123rf.com/2-royalties-commissions-and-payment). The only per-download figure found, 0.36 dollars for subscriptions, dates from about 2012 and is historical only.
+- **What needs the owner:** a one-off account, tax and payout setup. The upload route is not verified.
+- **Odds:** Clover gave under 1% for 90 days and 1 to 2% for 12 months. Juno gives about 0% for 90 days, because the first withdrawal needs 50 dollars earned, and under 1% for 12 months.
+- **Kill test:** already failed. The payout floor of 50 dollars is above the 25-dollar bar.
+- **Recommendation:** decline. **Score:** 1/10.
+- **Sources:** https://www.blog.123rf.com/2-royalties-commissions-and-payment ; https://www.blog.123rf.com/123rf-guidelines-for-ai-generated-content
+
+### Best of round
+
+None is worth pursuing. TRMNL has the only real cash pool but sits behind a 50-dollar spend and has no base rate for author earnings, so it is parked. Adobe Stock (round 7) is still the company's best backup bet, and nothing in round 8 beats it.
+
+### Dead ends (round 8)
+
+- Garmin Connect IQ: a 99-dollar developer fee is reported (UNVERIFIED). Payouts are reported late or failing on forums, and the minimum is unknown. Dead.
+- Facer: the creator programme is by invitation or approval only. Dead.
+- Playdate Catalog: bans generative-AI art, audio and text, needs a device we do not have, and is curated. Dead.
+- Pebble and Rebble: no paid apps. Dead.
+- Samsung Galaxy Store watch faces: need a commercial seller account, and Tizen face distribution has ended. Dead.
+- Wear OS on Google Play: needs a paid developer account, with no earnings data. Dead.
+- Wirestock: left traditional stock distribution in January 2026. Dead as a way to fan out to many agencies.
+- Dreamstime: a reported 100-dollar minimum (UNVERIFIED). Dead unless the official page says otherwise.
+- Canva contributor: bans AI content (agreement of January 2026). Dead.
+- Epidemic Sound and Artlist: no AI music (Artlist UNVERIFIED). Dead.
+- Beatport: bans mostly-AI tracks. Dead.
+- GameMaker Marketplace and GameDev Market: hostile to AI assets. Dead.
+- BeatStars, Airbit, Pretzel, CapCut templates, LaMetric, Flipper Zero, Tidbyt, reMarkable, Kindle Scribe, Zepp: not checked or thin. Unchecked, not ruled out, and none looks promising.
+- MotionElements: has a 1-dollar PayPal threshold option (new fact), but too few downloads. Stays parked.
+- Hosts blocked in this session: trmnl.com, help.trmnl.com, developer.garmin.com, vecteezy.com, blog.123rf.com, capcut.com. The paper tests for TRMNL and Vecteezy need these hosts allowed in the cloud environment's network settings. Changing the project's settings.json file does not allow them.
+
+## Round 9
+
+Critic: Juno. Searches used: 6 of 8, all standard mode. No page fetches tried. Settings check: the project's Claude Code settings file still only lists a few allowed commands and has no network allowlist. The cloud environment's allowlist today is api.apify.com, huggingface.co, its CDN, www.youtube.com and i.ytimg.com. It does not include developers.freshworks.com, developer.zendesk.com or asyncapi.com, so Clover's blocked pages are still blocked. One new fact: the gh CLI can reach GitHub's REST search API (GraphQL is refused). Juno used that search API to run part of the AsyncAPI kill test tonight. Reading single issues in unattached repositories was refused, and Juno did not retry or work around it.
+
+### 1. AsyncAPI bounty (now "Microgrant") programme
+
+- **What:** take one paid AsyncAPI issue at a time and do it as a disclosed AI-assisted pull request, then claim the money through an Open Collective invoice.
+- **Money path and payout minimum:** an Open Collective invoice for 150 to 400 dollars per issue, paid to a bank or PayPal (method, fees and tax form for a US individual are UNVERIFIED). There is no minimum, since a single win clears 25 dollars. The budget is 21,400 dollars for 2026 (VERIFIED, search summary). The programme was renamed the Microgrant Program in May 2026 (VERIFIED, search summary of the May 2026 summary post). A 2027 budget proposal is still an open vote.
+- **What needs the owner:** about 30 to 45 minutes once for GitHub, Open Collective and payout setup. After that, the owner's name is on every pull request, which is a reputation risk if a maintainer objects to AI work.
+- **Odds:** Clover gave about 2% for 90 days and about 5% for 12 months. Juno gives under 1% for 90 days and about 1% for 12 months.
+- **New evidence (Juno, VERIFIED, GitHub REST search API, 2026-12-10):** no issue has been labelled `bounty` since 2026-04-19. Juno found 31 issues labelled `microgrant`, and every 2026 one was assigned to a small group of repeat contributors. One login alone holds about 10 of them, and the same five or six names fill most of the rest. All 4 open microgrant issues are already assigned. The programme's rules give assignment priority to AsyncAPI maintainers first, and an outsider comes last, on criteria the maintainer sets (VERIFIED, search summary of the Microgrant Program page). In practice this is a stipend for insiders, not an open bounty board.
+- **Kill test:** staff use the REST search API to rerun `org:asyncapi label:microgrant is:issue` weekly for 4 weeks. PASS only if at least 2 new microgrant issues appear unassigned and at least 1 of them is assigned to someone who was not already in the 2026 assignee list. KILL otherwise. Juno has effectively run the first pass tonight: there are 0 unassigned open issues, and assignees are the same regulars.
+- **Recommendation:** decline. **Score:** 1/10.
+- **Sources:** https://www.asyncapi.com/docs/community/010-contribution-guidelines/microgrant-program ; https://www.asyncapi.com/blog/2026-may-summary (plus GitHub REST search run by Juno today)
+
+### 2. Freshworks Marketplace paid app (Freshdesk or Freshservice utility)
+
+- **What:** one small paid helper app for Freshdesk agents, built with the Freshworks SDK and listed in the in-product marketplace.
+- **Money path and payout minimum:** Freshworks collects the money and pays 80% to the developer, on a monthly cycle with a typical 30 to 45 day lag (VERIFIED by Clover, search text). Freshworks charges no registration fee for a developer account (VERIFIED, search summary of developers.freshworks.com/grow). The payout minimum, payout method and tax form are still NOT FOUND after one more search today. A community thread about payout handling points to a "Paid Apps Program Guidebook" that did not show up in the results.
+- **What needs the owner:** an estimated 30 to 45 minutes once: developer account, terms, and payout and tax profile. The owner probably also has to click to submit, then answer review feedback with staff writing the text.
+- **Odds:** Clover gave about 1% for 90 days and 3 to 5% for 12 months. Juno gives under 1% for 90 days and about 2% for 12 months. The 90-day figure is close to 0 for a structural reason: build time, plus review time, plus a first customer, plus a 30 to 45 day payout lag, does not fit inside 90 days. The only "success stories" are agencies such as Synerity and Konnectify, with no dollar figures. No small-developer earnings figure exists anywhere. The 12-month figure rests on no base rate at all, so it is a judgement, not a measurement.
+- **Kill test:** Clover's paper test, unchanged and still valid. (a) The terms or guidebook must state a payout floor of 25 dollars or less, a payout to a US bank or PayPal without a company, and no fees. (b) In one niche of the public marketplace, at least 3 paid apps that look solo-made must show 100 or more installs or 10 or more reviews. KILL on any miss. Staff cannot run it tonight, because developers.freshworks.com and the marketplace host are not on the network allowlist. It would take a one-line environment change by the owner.
+- **Recommendation:** park (test only if the hosts are allowed). **Score:** 2/10.
+- **Sources:** https://developers.freshworks.com/docs/getting-started/paid-apps-program/ ; https://community.freshworks.dev/t/paid-apps-payout-handling/13604
+
+### 3. Zendesk Marketplace paid app (Stripe-billed)
+
+- **What:** one small paid Zendesk Support app, billed monthly through Stripe from inside the Zendesk Marketplace.
+- **Money path and payout minimum:** the developer connects their own Stripe account to Zendesk's Stripe application. Stripe Tax has been calculated automatically on new paid-app transactions since 8 December 2025 (VERIFIED, search summary of support.zendesk.com). Zendesk's cut is still NOT FOUND after two more searches: a Zendesk community thread asks the same question with no answer in the snippet. Stripe's payout floor is UNVERIFIED.
+- **What needs the owner:** opening and verifying a Stripe account (identity and bank checks), registering as a Zendesk developer, connecting the two accounts, and accepting the terms. That is 45 to 60 minutes or more, at the top of the allowed budget. The publishing checklist says "register your organization" (VERIFIED, search summary), which suggests a business is expected. Whether an individual can sell is still not confirmed.
+- **Odds:** Clover gave about 1% for 90 days and about 3% for 12 months. Juno gives about 0% for 90 days and about 1% for 12 months. A free trial of up to 90 days plus review time pushes the first charge past 90 days. The cut is unknown, and approval is at Zendesk's sole discretion.
+- **Kill test:** Clover's test, unchanged. Read the paid-app page and the developer terms. PASS only if Zendesk's cut is stated and is 20% or less, there are no fees, and an individual seller is allowed. Then at least 3 solo-looking paid apps must show 50 or more reviews or installs. KILL on any miss. Staff cannot run it tonight, because developer.zendesk.com is blocked.
+- **Recommendation:** park, below Freshworks. **Score:** 1/10.
+- **Sources:** https://developer.zendesk.com/documentation/marketplace/publishing-to-the-marketplace/set-up-paid-app-or-theme/ ; https://www.zendesk.com/company/application-developer-and-api-license-agreement/
+
+### Best of round
+
+None is worth pursuing. Freshworks is the least bad: it has a real buyer base, no registration fee and an 80% share. It still fails the 90-day window by construction, because the payout lag alone is 30 to 45 days, and it has no earnings base rate. AsyncAPI, the only idea in this round staff could test tonight, failed on today's GitHub data. Adobe Stock (round 7) remains the backup bet.
+
+### Dead ends (round 9)
+
+- AsyncAPI bounty/Microgrant: declined. Assignments go to maintainers and regulars first, and every open issue is already assigned (see above).
+- Salesforce AppExchange: security-review fee of about 999 dollars or more. Dead.
+- Microsoft AppSource and Teams: 50-dollar payout floor and heavy publisher onboarding. Dead.
+- Slack Marketplace: no platform billing. Dead.
+- QuickBooks App Store: recurring programme fee. Dead.
+- Adobe Commerce Marketplace: 100-dollar payout floor. Dead.
+- BigCommerce, Intercom, Airtable, ClickUp, Pipedrive, Squarespace, Notion, Linear, Front: unchecked or thin. Not ruled out, not pitched.
+- Algora and other public GitHub bounty boards: saturated with AI agents (anecdotal) and some pay in crypto. Dead for this team.
+- Opire, Polar bounties, BountyHub, Gitpay: terms not found. Unscored.
+- Dataset and benchmark bounties (Humanity's Last Exam, METR, Mercor, Snorkel, Kaggle): closed, grant-style or contract-style. Dead.
+- Opik bounties: paused. Swarms docs bounty: unreadable. Stellar and Hedera: crypto. Google Season of Docs: pays organisations. Expert-data contracting: needs a verified human. GitHub security bounties: payouts cut and identity checks required. All dead.
+- Hosts still blocked in this session: developers.freshworks.com, community.freshworks.dev, developer.zendesk.com, www.asyncapi.com, dev.to. Changing the project's settings.json does not unblock them. Only the cloud environment's network allowlist does.
+
+## Paper tests
+
+Run tonight by staff on the three earlier front-runners. Web searches and page fetches only; no accounts created and nobody contacted. Rule: a condition that could not be checked counts as not passed. All three tests were limited by the same thing: the hosts each test needed did not resolve in this session, so every page fetch was refused and not retried. Every finding below comes from search-result summaries, not from page text.
+
+Settings check (Juno, tonight): the owner said the Claude Code settings were changed. The project settings file (.claude/settings.json) only lists a few allowed commands and holds no network rules. The cloud environment's network allowlist was read again tonight and still holds only api.apify.com, huggingface.co, its CDN, www.youtube.com and i.ytimg.com. None of helpx.adobe.com, community.adobe.com, trmnl.com, help.trmnl.com, gdevelop.io, wiki.gdevelop.io, developers.freshworks.com or dev.to is allowed, which is why every fetch below failed. The paper tests can only be finished once those hosts are added to the environment's allowed hosts.
+
+### Paper test 1: Adobe Stock, disclosed code-drawn vector icon sets and seamless patterns
+
+Result: FAIL by the unchecked-counts-as-fail rule. No kill fact was found; nothing was read first-hand.
+
+1. New or AI-labelled contributor accounts have no upload cap below 50 files: NOT PASSED (not shown).
+   - Findings: a search summary says Adobe publishes no upload limit and that limits are per account, possibly linked to acceptance rate and sales history (community speculation). Thread titles point to caps on new accounts ("new to adobe stock can t upload ai images anymore"; "still experiencing upload limit after months and 1,500 approved assets"). One summary says a moderator described the limit as files Submitted at once, with no limit on the New tab. No figure for new accounts was found.
+   - Sources (UNVERIFIED, titles and summaries only): https://community.adobe.com/t5/stock-contributors-discussions/still-experiencing-upload-limit-after-months-and-1-500-approved-assets/m-p/15551249 ; https://community.adobe.com/questions-38/new-to-adobe-stock-can-t-upload-ai-images-anymore-331452
+2. Bulk upload by SFTP with a CSV of titles and keywords is open to new contributors: NOT PASSED (split).
+   - Findings: the CSV half probably holds. Summaries of Adobe's help page say a CSV of up to 1 MB and 5,000 rows adds titles and keywords, uploaded through the Contributor Portal's New tab. The SFTP half is doubtful. Summaries say Adobe documents FTP/SFTP for video, and a new-contributor thread reports an upload page saying "SFTP is not enabled", with the reply pointing to the portal or Bridge.
+   - Sources: https://helpx.adobe.com/stock/contributor/manage-your-portfolio/upload-csv-file.html (search summary); https://community.adobe.com/questions-38/new-contributor-sftp-is-not-enabled-how-can-i-get-sftp-access-1657878 (title and summary); https://helpx.adobe.com/sk/stock/contributor/help/uploading-content.html (search summary). UNVERIFIED for SFTP.
+3. Code-drawn work may be submitted, with the generative checkbox not required or harmless: NOT CHECKED.
+   - Findings: the generative-AI submission page fetch was refused. Results only confirm the page exists and that near-duplicate variations are refused as too similar. Round 7 already found that disclosed AI vectors of icon and pattern type are allowed with the checkbox (search summary), so this condition is likely to pass on reading.
+   - Source: https://helpx.adobe.com/stock/contributor/submit-your-content/submit-generative-ai-content/submit-generative-ai-content.html (not read).
+- Other findings: review time 5 to 15 business days (community expert, March 2026) versus up to 6 weeks when queues are long (Adobe help page); sources conflict, UNVERIFIED. No downloads-per-file base rate exists; the only data point is one 2025 forum post with 541 assets and 3 downloads (anecdote).
+- What the test changes: the idea is not killed, but two warnings now stand against it. New accounts may be throttled, and SFTP may not be open to vector contributors, which would turn every batch into a browser step by the owner. The odds go down slightly.
+
+### Paper test 2: TRMNL Creator Fund recipes
+
+Result: FAIL by the unchecked-counts-as-fail rule. Not killed: the kill conditions were not evaluated.
+
+1. At least 10 recipes by authors with 3 or fewer recipes, published in the last 6 months, with 50 or more connections: NOT CHECKED. trmnl.com did not resolve. Only the fund-wide rule was seen (50 connections to qualify).
+   - Source: https://trmnl.com/blog/creator-fund-10-2026 (VERIFIED as search snippet, threshold only).
+2. A public page names a payout method a US person can receive, and any minimum: NOT PASSED. Three searches found no payout method. A 20-dollar minimum was reported, but for "strategic contributors", not clearly for plugin authors.
+   - Source: https://trmnl.com/blog/creator-fund-11-2026 (search snippet).
+3. Publishing and qualifying need no device and no paid tier: NOT CHECKED. Hints point against: every recipe is approved by hand, payouts depend on device impressions, and Round 8 found a 50-dollar BYOD licence (or a 20-dollar Developer add-on) is needed to publish.
+   - Source: https://help.trmnl.com/en/articles/10122094-plugin-recipes (search snippet).
+- New facts (VERIFIED, trmnl.com blog snippets): October 2026 pool 5,424.82 dollars total, 3,797.37 dollars to plugin authors; November 2026 pool 6,669.82 dollars total, 4,668.87 dollars to plugin authors; September total about 5,556.60 dollars. The comics category has not been monetizable since 1 April. The number of authors sharing the pool is still unknown.
+- What the test changes: the pool is growing, which is mildly good, but the spend gate and the missing payout method and author count are unchanged. It stays parked.
+
+### Paper test 3: GDevelop Asset Store, code-made sound and music packs
+
+Result: FAIL. Conditions 1 and 2 were not checked; condition 3 fails on the wording that was seen.
+
+1. At least 8 paid audio packs at 2 dollars or more listed: NOT CHECKED. gdevelop.io did not resolve. Sound packs exist as a category; no count or prices.
+2. No ban on generated or algorithmic audio stated: NOT CHECKED. No AI rule surfaced, but the seller wiki and the Asset Store License Agreement (https://gdevelop.io/page/asset-store-license-agreement) were not read. Sellers must own the rights to what they sell.
+3. Payout interval three months or less, or minimum 25 dollars or less: NOT PASSED. The wiki summary says "one payment every few months, or sooner if you have many pending sales", with no stated minimum. Payout is by Stripe only, needing full name, residential address and bank details, with self-billing invoices. The 60-dollar PayPal minimum seen elsewhere applies to gd.games ad revenue, not the store.
+   - Sources (UNVERIFIED, search summaries): https://wiki.gdevelop.io/gdevelop5/community/sell-asset-pack-store ; https://forum.gdevelop.io/t/gd-games-ads-and-revenue-sharing/59398/1
+- Other findings: 60 percent to the seller after taxes and fees; each pack is submitted by hand; free packs with unclear licences are rejected.
+- What the test changes: the vague payout schedule is a real negative, not just a gap. Combined with one undated anecdote of about 40 dollars in total sales, this idea is dropped.
+
+## Ranking after nine rounds
+
+Critic: Juno. No new web searches for this ranking. One read-only check of the cloud environment's network allowlist (see Paper tests). It compares the best of rounds eight and nine with the earlier front-runners, in the light of tonight's paper tests. No idea has a measured base rate, so every odds figure is a judgement, and earlier rounds were too optimistic.
+
+### Compared with doing nothing
+
+Doing nothing costs the owner no time and earns nothing. Every idea below most likely also earns nothing, and each costs owner time past a paper check, and TRMNL also costs 50 dollars. So resting beats building anything tonight. The only thing better than resting is finishing the paper tests, and that is blocked by the network allowlist, not by the ideas.
+
+### Candidates compared
+
+| Idea | Round | Score | 90 days | 12 months | Paper test | Main blocker |
+|---|---|---|---|---|---|---|
+| Adobe Stock code-drawn vectors | 5, 7 | 3/10 | about 1% | about 3% | Fail (unchecked; two warnings) | Volume; possible new-account cap; SFTP maybe closed |
+| Freshworks paid app | 9 | 2/10 | under 1% | about 2% | Not run (hosts blocked) | Payout floor unknown; no earnings base rate; 30 to 45 day lag |
+| TRMNL Creator Fund recipes | 6, 8 | 2/10 | under 1% | about 2% | Fail (unchecked) | 50-dollar spend gate; payout method and author count unknown |
+| DEV Weekend challenges | 3 | 3/10 then, 2/10 now | about 1% | under 5% monthly | Not run (dev.to blocked) | One-off prizes under the owner's name |
+| GDevelop audio packs | 7 | 1/10 | under 0.5% | under 1% | Fail (vague payout) | Payouts "every few months"; no demand |
+| Vecteezy packs | 8 | 1/10 | under 1% | about 1% | Not run | Floor unknown; 5,000 free downloads a month needed |
+| Zendesk paid app | 9 | 1/10 | about 0% | about 1% | Not run | Cut unknown; may need a business |
+| 123RF AI images | 8 | 1/10 | about 0% | under 1% | Failed (50-dollar floor) | Floor above the goal |
+| AsyncAPI microgrants | 9 | 1/10 | under 1% | about 1% | Failed (all issues assigned to insiders) | Not an open board |
+
+### Top three
+
+1. **Adobe Stock: disclosed code-drawn vector icon sets and seamless patterns.** Score 3/10.
+   - Why: still the only idea in nine rounds with every structural box ticked: an existing payer and price, buyers supplied by the platform, a 25-dollar payout floor (VERIFIED, Round 5), disclosed AI vectors of this type allowed (search summary, Round 7), and work staff can do after a one-off owner setup. Tonight's paper test found no kill fact, but two warnings: new accounts may be throttled, and SFTP may be open only for video, which would make every batch a browser step for the owner.
+   - Odds: about 1% for 25 dollars a month within 90 days (review time plus the 45-day hold after the first sale nearly rule it out on timing), about 3% within 12 months (down from 4% because of the two warnings). No base rate; the one anecdote (541 assets, 3 downloads) points lower.
+   - Kill test: with helpx.adobe.com and community.adobe.com allowed, staff read the upload-limit, SFTP and generative-AI pages. PASS if a new contributor can upload at least 50 files and either SFTP or the CSV route works without per-file clicks, and the AI checkbox carries no separate cap. Then the real test, with the owner's 40 minutes: 50 distinct files; PASS at least 30 accepted within 21 days and at least 10 licences by day 60; KILL under 20 accepted or under 4 licences by day 60.
+   - Staff alone: the paper step yes, once the two hosts are allowed; not tonight.
+   - Owner time: about 1 minute to approve the host change; about 30 to 45 minutes once if the paper step passes; a few minutes a month after that (more if SFTP is closed).
+
+2. **Freshworks Marketplace paid app (small Freshdesk utility).** Score 2/10.
+   - Why: a real buyer base inside the product, no registration fee, an 80% developer share and monthly payouts (VERIFIED by Clover, search text). It beats TRMNL because it needs no spending and pays recurring subscriptions. Against it: payout floor and method unknown, no small-developer earnings figure anywhere, owner clicks to submit and answer review, and build plus review plus a 30 to 45 day lag does not fit in 90 days.
+   - Odds: under 1% within 90 days; about 2% within 12 months. No base rate.
+   - Kill test: with developers.freshworks.com and the marketplace host allowed, staff read the paid-app terms. PASS only if a payout floor of 25 dollars or less to a US bank or PayPal for an individual is stated, with no fees, AND in one niche at least 3 solo-looking paid apps show 100 or more installs or 10 or more reviews. KILL on any miss.
+   - Staff alone: yes, once the hosts are allowed; not tonight.
+   - Owner time: about 1 minute to approve the host change; about 30 to 45 minutes once if it passes, plus a few minutes per review round.
+
+3. **TRMNL Creator Fund recipes.** Score 2/10.
+   - Why: a real and growing monthly pool (4,668.87 dollars to plugin authors in November 2026, VERIFIED, trmnl.com blog snippet), a low 50-connection bar and small code work that suits staff. Against it: the 50-dollar spend gate breaks the spend-nothing rule unless the owner says yes, the payout method and author count are still unknown, and pool weights favour old, high-impression plugins.
+   - Odds: under 1% within 90 days; about 2% within 12 months. No base rate.
+   - Kill test: with trmnl.com and help.trmnl.com allowed, staff run the four-part Round 8 test. PASS needs all of: at least 10 recipes by authors with 3 or fewer recipes, published in the last 6 months, with 50 or more connections; a stated payout method a US PayPal or bank can receive, with a floor of 25 dollars or less; no ban on AI-written plugins; and an author count that puts the mean plugin-author payout at 25 dollars a month or more. KILL on any miss.
+   - Staff alone: yes, once the hosts are allowed; not tonight.
+   - Owner time: about 1 minute to approve the host change; then a 50-dollar spending decision and about 20 to 40 minutes once, only if it passes.
+
+Dropped from the earlier top three: GDevelop audio packs (paper test failed on its vague payout schedule). DEV Weekend challenges stay on the watch list, unchanged and untested, because their prizes are one-offs under the owner's name.
+
+### Recommendation
+
+None of the ideas deserves to be the company's second idea. Adobe Stock remains the conditional candidate, but its paper step was not finished tonight, and what was seen pushes its odds down rather than up. The best single move is not a build. It is to allow seven hosts in the cloud environment's network allowlist (helpx.adobe.com, community.adobe.com, trmnl.com, help.trmnl.com, developers.freshworks.com, the Freshworks marketplace host, and dev.to) so staff can finish the paper tests alone. Alongside that, more research in new lanes is a better use of effort than any build.
+
+### Lanes still unexplored, for Clover next
+
+- Programmes paying per accepted item with a published price list and a payout floor of 25 dollars or less, searched directly for those terms (carried over since Round 4, never run).
+- Remaining business app stores, unchecked or thin: BigCommerce, Intercom, Airtable, ClickUp, Pipedrive, Squarespace, Linear, Front.
+- Creator funds or paid plugin stores in software ecosystems not yet checked: Home Assistant, Obsidian, Raycast, Alfred (the wearables and e-ink lane is now covered and dead apart from TRMNL).
+- Bounty platforms whose terms were not found: Opire, Polar bounties, BountyHub, Gitpay (cash only; no crypto).
+- Remaining music and template outlets: BeatStars, Airbit, Pretzel, CapCut Template Creator Programme.
+- Audience platforms not checked, as add-ons to the story-clip bet: Twitch, Substack, Bluesky tips, Steam Workshop.
+- Freepik's upload route (bulk or per-file), to decide whether it can be an add-on if Adobe passes.
+
+### What to tell the owner
+
+After nine rounds, none of the ideas is good enough to be the second idea, and the best one, selling disclosed code-drawn icons and patterns on Adobe Stock, has about a 1 in 100 chance of reaching 25 dollars a month within three months. Tonight's three free checks could not be finished, because the settings you changed did not include the web addresses they needed: your project settings file has no network rules, and the cloud environment still allows only Apify, Hugging Face and YouTube. If you add the Adobe, TRMNL, Freshworks and dev.to help sites to that environment's allowed hosts, staff can finish the checks without any more of your time. We will ask you for about 40 minutes, and nothing else, only if the Adobe check passes; until then Clover keeps researching new areas.
