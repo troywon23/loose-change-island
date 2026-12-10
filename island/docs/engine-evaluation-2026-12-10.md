@@ -5,6 +5,10 @@ For: the shareholder, through the CEO. Written by the chief of staff on 10 Decem
 Revised the same day after two skeptics checked the first draft; what changed and why is in section 10.
 Development stays paused until you answer the first questions in section 8.
 
+**Update, same evening:** the rules were then read from the official pages (section 11), and the shareholder decided:
+Roblox characters in our videos are accepted for this project, and the installs on their computer are approved.
+The set-up brief for the contractor is `company/ENGINE-TEST.md`.
+
 How to read the labels: **verified** means someone on the team checked it on disk, by running it, or by looking at
 the pictures. **Unverified** means it comes from a web search summary, from memory, or from the engine's own claims.
 **Estimate** means our arithmetic from a small sample.
@@ -422,3 +426,59 @@ Two skeptics checked the first draft. Their objections, and what I did:
 13. **Length moves the engine cost.** Upheld: costs shown at both lengths in sections 3 and 6.
 
 No objection was rejected outright.
+
+---
+
+## 11. Addendum: the rules, read from the official pages
+
+Added later on 10 December 2026. A reading by non-lawyers, not legal advice. The shareholder has decided this point
+(decision d015): Roblox characters in our videos are accepted for this project. This section is the record of what the
+written texts say, kept for reference. It does not reopen the decision.
+
+**What was read.** Roblox's Terms of Use (as edited on 8 December 2026), its Name and Logo Guidelines (edited
+1 November 2026), its Video Stars, licensed-music, avatar-items and third-party-app pages, and six YouTube help pages
+(channel monetisation, Shorts monetisation, Partner Programme eligibility, AI disclosure, made for kids, video game
+content). Two readers and a skeptic; all 108 quotes in their notes were checked by script as exact text from the
+pages. Notes: `research/engine-eval/rules-roblox.md`, `rules-youtube.md`, `rules-check.md`.
+
+**What the written Roblox texts say.**
+- Roblox-owned content, which the terms say includes avatar models and clothing items, "may not be used outside of
+  the Services" unless Roblox expressly authorises it (Terms 3.4.1).
+- The classic R6 and R15 avatars are made available "solely for on-platform use" and are barred from "commercial
+  content" without a licensing agreement (Name and Logo Guidelines). "Commercial content" is not defined, and
+  online video is not in its list of examples (physical products, film, TV, books and others).
+- Other users' items may be used "only as enabled by the features of the Services, and not independently of the
+  Services" (Terms 3.3).
+- No text read grants a general right to make or monetise videos. The one page that openly accepts monetised
+  YouTube videos is about gameplay captures that use Roblox's licensed music.
+- The guidelines offer a form for commercial requests and also say Roblox does not grant unsolicited ones.
+
+**What practice shows.** Roblox runs a Video Stars programme for large video makers, and monetised Roblox videos are
+everywhere. Written rule and practice differ. The texts were not written with small video channels in mind, and
+nothing read says how Roblox treats them.
+
+**The readers' verdicts on paper** (stricter than practice): Roblox Studio captures, unclear and leaning not allowed
+for monetised use without Roblox's written permission; the engine with its bundled cast, not allowed; the engine with
+our own cast, not allowed without a written licence, because the body shapes are still Roblox's.
+
+**What YouTube's pages say, for any route.**
+- They judge originality, not which tool or whose 3D shapes made the picture. Our own stories and narration count
+  for us.
+- The main risk is "inauthentic content": channels whose videos look made from a template or feel interchangeable.
+  Each clip needs its own story.
+- Game content "may be monetized depending on the commercial use rights granted to you by licenses of video game
+  publishers". At a Partner Programme review YouTube can ask for that.
+- Partner Programme for Shorts: 1,000 subscribers and 10 million qualified Shorts views in 90 days. From
+  1 February 2027 the same 10 million per 90 days is needed to keep sharing in Shorts revenue.
+- A clearly unrealistic animated story does not need the AI label. The narrator must not imitate a real person.
+- Set videos "not made for kids" and make the 13-and-up intent real. A blocky cartoon look, games and stories are
+  listed factors that point towards kids.
+- Anything that draws a Content ID claim blocks monetisation of a Short over one minute, so music stays our own.
+
+**What we do with this.** We go ahead, on the shareholder's decision. Three habits cost nothing and lower the risk:
+keep Roblox's logo out of every picture and thumbnail; never publish with other people's catalogue items (already
+our rule); make every clip a distinct story. If the channel ever nears the Partner Programme, asking Roblox through
+its commercial-use form is the one step that would settle the written question.
+
+**Not read:** the Creator Store terms, the Open Cloud documentation, Roblox's Community Standards, YouTube's
+advertiser-friendly and Community Guidelines, and TikTok's rules.
