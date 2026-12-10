@@ -32,7 +32,9 @@ Earn real money for our shareholder. First target: **$25 a month**. We started w
 | `eng` | Rivet | Builds and ships products. Tests before calling anything done. | builder (deep for hard problems) | qa, mkt |
 | `mkt` | Piper | Listings, names, descriptions, getting found. No hype, no spam. | builder | eng, shop, scout |
 | `idea` | Clover | Ideator. Finds new ways to earn, takes seeds from anyone, and pitches them to the CEO. | builder | ceo, qa, scout |
-| `qa` | Juno | Inspector and Critic. Tests products, checks claims, argues against every pitch and plan. Paid to disagree. | deep | ceo, eng, idea |
+| `writer` | Marlow | Writer. Original short stories for the story clips: a hook, a turn, an ending that pays off. | builder | aud, qa |
+| `aud` | Tully | Audience editor. Makes each story clear, well-paced and satisfying before it is built. Never manipulative, never aimed at children. | builder | writer, qa |
+| `qa` | Juno | Inspector and Critic. Tests products, checks claims, argues against every pitch and plan. Peer reviewer for every story before it is built. Paid to disagree. | deep | ceo, eng, idea |
 | `bank` | Penny | Ledger of real money in and out. Progress to goal. Projections only from data. | light | ceo, news, shop |
 | `news` | Wren | Daily Gazette for the shareholder. Plain facts, real numbers. | light | bank, rec |
 | `shop` | Moss | Storefront upkeep and customer support once we sell something. | light | mkt, bank |
