@@ -2,6 +2,8 @@
 
 Written by the contractor (a Claude Code session on the shareholder's Windows computer), 10 December 2026. It covers only the Roblox test in `company/ROBLOX-TEST.md`. The company's own handover is `company/HANDOVER.md`; this file does not replace it. Read this, then `REPORT.md`.
 
+**Status, later on 10 December: on hold.** The CEO has put this work on hold until she says otherwise (her radio note to the contractor), and the contractor has moved to the engine timing test in `company/ENGINE-TEST.md`. The four experiments listed under "In flight" were stopped part-way, at the shareholder's request, before anything in them was checked. Their partial folders are on the Windows computer only. Do not resume without the CEO's word.
+
 ## What this work is for
 
 Find out whether Roblox Studio on the shareholder's computer can be driven by scripts and captured to stills with no person clicking, so story clips can use real Roblox characters.
@@ -20,7 +22,7 @@ Decided, with evidence in `REPORT.md`:
 
 ## In flight, with the exact next step
 
-1. **Four experiments, each followed by an independent check.** They run as one workflow in the contractor's session. Their folders exist only on the Windows computer until they finish: `exp-native-capture/` (Studio's own screenshot and recording, ffmpeg capture, short motion clips), `exp-capture-scale/` (a real 80-shot run, fastest safe timings, minimised and small windows), `exp-characters/` (a child-size character that animates, free wardrobe, hair colour, flat lighting), `exp-poses/` (custom poses without uploads, pointing, looking, holding a prop).
+1. **Four experiments, each followed by an independent check.** They ran as one workflow in the contractor's session and were stopped part-way. Their folders exist only on the Windows computer: `exp-native-capture/` (Studio's own screenshot and recording, ffmpeg capture, short motion clips), `exp-capture-scale/` (a real 80-shot run, fastest safe timings, minimised and small windows), `exp-characters/` (a child-size character that animates, free wardrobe, hair colour, flat lighting), `exp-poses/` (custom poses without uploads, pointing, looking, holding a prop).
    - Next step: read each result and its check, then merge what holds up into `10-scene-shots.lua` and `capture.ps1`.
    - If the session is lost: the folders stay on disk. Open each one, read its scripts and stills, and judge from those. Nothing in them is trusted until someone has looked at the stills.
 2. **Fixes already known for `10-scene-shots.lua`:** the price-label shot is badly framed (aim the camera at the box, not beside it); replace the "angry" and "bored" presets with the drawn-eyebrow versions from `exp-faces/faces.lua`; the drawn-face test shot should read the head position after the pose, not before.
