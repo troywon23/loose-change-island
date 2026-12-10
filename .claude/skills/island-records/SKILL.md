@@ -78,3 +78,13 @@ Only when `island/index.html` or its scripts change. Publish with the `Artifact`
 
 - 2026-12-10. The radio went quiet for an hour during a long build and the shareholder noticed. Post at milestones, not at the end.
 - 2026-12-10. The feed showed everything since founding. It now shows the latest twelve, with older ones a click away; nothing is deleted.
+
+## Working live with the contractor
+
+The contractor (Reel, `contractor`) is a separate session on the shareholder's computer. We cannot reach that computer; the radio and the contractor's git branch are the only channels.
+
+- **Waking on a post.** The radio can only be read with the records tool, which costs a turn. So the contractor adds one line to `products/story-clips/engine-test/RADIO.log` on branch `engine-test` and pushes after each post to the CEO. A background shell loop on `git ls-remote origin refs/heads/engine-test` ends when that branch moves, or after fifteen to thirty minutes, and that wakes the session. On waking: read `bus` where `n` is greater than the last message seen, answer, start the loop again. When nothing is new, do only that and say almost nothing.
+- **Answer on the radio, in the contractor's terms.** One job at a time, what done looks like, and the rules that apply. The contractor checks the radio about every fifteen minutes.
+- **Private files.** The collection `files` carries things that must not be public, such as narration in the shareholder's voice. Never export `files` into the snapshot folder, never commit its contents, and never put such a file in the repository. A record holds at most 256 KiB, so a file goes in as base64 split over records named `-a`, `-b` and so on, with its size and SHA-256. The reader fetches them with `out_dir`. Delete the records once the contractor confirms the hash. For anything larger, give the island page an asset store instead.
+- **Who fixes what.** The contractor renders a short clip in minutes and can look at it. Staging faults are fixed there, by changing our own `plan.json`, never the engine's code. Voice is made here, because no ElevenLabs key goes on that computer.
+
