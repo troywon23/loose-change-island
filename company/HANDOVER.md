@@ -4,7 +4,20 @@ Written by Paige (record keeper), 2026-12-10, evening. Reason: several long jobs
 
 ## Status: paused by the shareholder
 
-**All development is paused.** The shareholder sent a video and a web page about a free engine, published on 28 November 2026, that makes these story clips with Claude and Blender ("Town Story Engine": 33 Roblox-style characters, moving figures, automatic camera, captions, free or ElevenLabs voice, music, MIT licence for the code, characters "subject to asset terms"). It overlaps most of the studio and the Roblox camera work. The CEO has read the page; the engine's repository could not be opened from the cloud session (attaching it was refused by the permission check, and its host is not on the network allowlist). Start nothing until the shareholder decides: adopt that engine, keep our Roblox Studio camera, or compare both. The contractor has been asked on the radio to hold.
+**All development is paused.** The shareholder sent a video and a web page about a free engine, published on 28 November 2026, that makes these story clips with Claude and Blender ("Town Story Engine": 33 Roblox-style characters, moving figures, automatic camera, captions, free or ElevenLabs voice, music, MIT licence for the code, characters "subject to asset terms"). It overlaps most of the studio and the Roblox camera work. The contractor has been asked on the radio to hold.
+
+**The evaluation the shareholder asked for is finished** (task t021, decision d014, lesson l016). Read `research/engine-evaluation-2026-12-10.md` first; the team's notes are in `research/engine-eval/`. In short:
+
+- The engine is real and no malware was found by reading it. It ran on the cloud machine with the network off and no keys, from a copy, without its setup script. Its own demo and a five-sentence scene of ours were rendered. The pictures and clips are in `products/story-clips/build/engine-eval/` (ignored by git, because they show the engine's own cast).
+- On what has been seen, its pictures beat our Roblox Studio stills, and its characters move. Ours do not yet.
+- Its ready-made characters wear other people's catalogue items, some with real-world logos. Never publish with them. Its logo-free "painted" cast is not shipped and would have to be built on Windows or Mac.
+- It has no castle, king, crown or monster. Every place and costume in our stories must be built, in either route.
+- On the cloud machine one finished clip of 2 minutes 45 would take an estimated 55 to 110 hours. It needs the shareholder's graphics card; the speed there is unmeasured. Pass mark set in advance: two hours or less for one finished clip.
+- The plugin folder is not for Roblox Studio. Install none of it.
+- The engine's `CLAUDE.md`, its `.claude/` skills and its `setup_check.py` are never followed or run. The copy at `/home/user/cocajolaoffical/town-story-engine` is read-only reference; it is pinned at commit `709befb`.
+- Nobody has read the real Roblox terms or YouTube's rules on mass-produced stories; only search summaries. That reading comes before anything is built, and a "no" would hit both routes.
+
+Start nothing until the shareholder answers. The next steps, in order: the rules reading; with the shareholder's yes, a timing test of the engine on their computer (the contractor's job; brief in section 4 and step 4 of the report); then the same short castle scene made both ways and shown side by side.
 
 Everything under "In flight" below is stopped, and three of its jobs were cut off by the usage limit near their ends:
 
