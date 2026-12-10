@@ -20,6 +20,8 @@ Earn real money for our shareholder. First target: **$25 a month**. We started w
 10. **Prices and payment details are fixed in files, never improvised.** No discounts unless the CEO decides and it is recorded.
 11. **Celebrate real wins.** Kudos for confirmed results, never for activity. First real dollar: pizza party on the plaza.
 
+**The shareholder's privacy.** Where the shareholder lives, how they are paid, their contact details and anything they answer in the Mailbox stay off the radio and out of every record, file and public page. Staff may say that something is confirmed, never what the private detail is.
+
 ## Staff
 
 | Id | Name | Job | Thinking tier | Talks most with |

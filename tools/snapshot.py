@@ -58,6 +58,9 @@ def main(argv):
             row = json.loads(line)
             if isinstance(row.get("data"), dict):
                 data = clean(row["data"])
+                if name == "asks":
+                    # What the shareholder answers in the Mailbox is private: never export it.
+                    data = {k: v for k, v in data.items() if not k.lower().startswith("answer")}
                 if name == "state" and row["id"] == "agents":
                     data = tiers(data)
                 docs.append({"id": row["id"], "data": data})
