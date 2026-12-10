@@ -5,7 +5,7 @@ description: How Loose Change Island writes, screens and judges its narrated Rob
 
 # The story room's playbook
 
-Kept by Marlow, writer. Rule of the house: one lesson in, one stale line out. A newer shareholder verdict beats any line here, and this file is fixed the same day. Study notes behind it: `research/story-craft/` (what-performs.md, why-we-watch.md, classics-shelf.md, log.md).
+Kept by Marlow, writer. Rule of the house: one lesson in, one stale line out. A newer shareholder verdict beats any line here, and this file is fixed the same day. Study notes behind it: `research/story-craft/` (what-performs.md, why-we-watch.md, classics-shelf.md, log.md, review.md). The three notes were written before the fifth verdict: their villain, cheat, showdown and "The [Thing]" advice belongs to the drawer, not to the one-rule form.
 
 ## What the shareholder has said, word for word (newest first)
 
@@ -26,6 +26,8 @@ Kept by Marlow, writer. Rule of the house: one lesson in, one stale line out. A 
 
 What we got wrong: we heard "high stakes" and built machinery (villains, rigged props, five-step plots). The stakes live inside the rule.
 
+- **Measured pace, 10 December:** the shareholder's voice read Good Boy (523 words) in 2:22 and Dad's Real Score (524 words) in 2:15, which is 3.7 to 3.9 words a second. For 2:30 to 2:45 write 595 to 620 words; never more than 630. Record, measure, and only then stage.
+
 ## Who we write for, and the order of work
 
 The shareholder judges first, in seconds. Then strangers aged 13 and up on YouTube Shorts and TikTok: write so a young teen gets it on one hearing, and never shape a story for small children. Our own judges are not the audience.
@@ -45,10 +47,10 @@ Three parts, in this order:
 **The last line re-reads the first.** Close on the rule or its picture, now meaning something new because of what the one who is different did. Warm or sharp, never an explanation.
 
 Hard limits:
-- A ten-year-old can repeat the rule and the answer after one hearing. If you need "but also", it is two rules. Cut one.
+- A young teen can repeat the rule and the answer after one hearing. If you need "but also", it is two rules. Cut one.
 - At most three named characters. No scheming villain, no rigged prop, no five-step plot. The rule is the pressure; people only carry it out.
 - Ordinary modern places we can stage: school, home, park, playground, the stone maze. No castles, kings or swords.
-- **500 to 550 words, never over 560.** Measure the real narration: it must land between 2:30 and 2:45 and never reach 2:59. Longer means more moments, not more machinery.
+- **500 to 550 words, never over 560.** Measure the real narration: it must land between 2:30 and 2:45 and never reach 2:59. At 3.4 words a second, 500 words is only 2:27, so aim at 525 to 550; if the voice runs fast, stay near 550 and let pauses carry it, never past 560. Longer means more moments, not more machinery.
 - Clean: no gore, no romance, no real brands or people, nothing that makes a dangerous stunt look fun. Peril is fine. Young teens, never small children.
 
 ## How to fill 2:45 without getting complicated
@@ -61,10 +63,10 @@ Target about 525 words. Seconds assume about 3.4 words a second; re-time on the 
 | 2. What it means | 45 | to 0:18 | Let the question hang for a line or two, then the simple answer with the sting. |
 | 3. The rule at work, three quick pictures | 75 | to 0:40 | Three people living under it. Two set the pattern; the third breaks it or gets the laugh. |
 | 4. Meet the one who is different | 60 | to 0:58 | Name, one tag the picture can show, the way the rule treats them differently. Make us like them by something they do. |
-| 5. What the rule costs them | 110 | to 1:30 | Someone they love, a public moment, the crowd watching. Unfair, not their fault. Short, not lingering. |
+| 5. What the rule costs them | 110 | to 1:30 | The sting lands on them or someone they love. Unfair, not their fault. Short, not lingering. No villain needed: the rule does it. |
 | 6. A choice | 60 | to 1:48 | Said plainly. They could hide or go along. They act for someone else. |
-| 7. The turn | 120 | to 2:23 | The one peak, in public, visible. The rule is seen in a new way. Fear right before the win, effort not luck. |
-| 8. Repair and the last line | 40 | to 2:34 | The hurt person put right in one line. Then the last line that re-reads the first. Stop. |
+| 7. The turn | 120 | to 2:23 | The one peak, and we can see it. The rule is seen in a new way because of what they did. Effort, not luck. It need not be a public showdown or a win. |
+| 8. Answer the cost, then the last line | 40 | to 2:34 | Whoever the rule hurt, put right or the cost owned, in one line. Then the last line that re-reads the first. Stop. |
 
 Checks after drafting: a new fact, picture or joke every 10 to 15 seconds; median sentence about 7 words, shortest in the turn; every question the opening raised is answered in the clip.
 
@@ -72,16 +74,16 @@ Checks after drafting: a new fact, picture or joke every 10 to 15 seconds; media
 
 Ten moves for this form. Labels as in the notes; never upgrade one.
 
-1. **Sentence one is the rule, and it delivers what the title promises.** FIRST-PARTY: a strong intro "could mean" the first 30 seconds matched the title (support.google.com/youtube/answer/9314415); payment counts only viewers who stayed past the first seconds (answer/12220281). [what-performs §5]
-2. **Open a gap with a clear edge, then answer it by about 0:18.** RESEARCH (recalled): Loewenstein 1994, information gap. RESEARCH (read today): Leavitt and Christenfeld 2011, a short story's twist told early did not spoil it. The pull is "what happens to them", not "what is the rule". [why-we-watch #1, #17]
-3. **Sell a person and a feeling, not a power.** MEASURED: feeling-word titles got about 1.95 times their age-expected views (79 Shorts, 23 searches, p=0.03); power, hero, king and sword titles about 0.47 times (99 Shorts, p=0.004). Correlation only. [what-performs §4]
-4. **Make the rule fresh; the opener alone does nothing.** MEASURED: "In this town / world" openers showed no lift after age (x1.08, p=0.77); 46 of 74 were under a week old. [what-performs §4]
-5. **Make us like the one who is different within 15 seconds, by what they do.** RESEARCH (read today): Zillmann and Cantor 1977, disposition theory; weaker for grey characters. Here the side to dislike is the rule's unfairness, not a schemer. [why-we-watch #2]
+1. **Sentence one is the rule, and it delivers what the title promises.** FIRST-PARTY: a high intro figure "could mean" the first 30 seconds matched the title (support.google.com/youtube/answer/9314415); Shorts pay on "Engaged Shorts views" (answer/10059070), which count only viewers who "stayed to watch past the initial seconds" (answer/12220281). [what-performs §5]
+2. **Open a gap with a clear edge, then answer it early (we aim for about 0:18; the timing is CRAFT LORE).** RESEARCH (recalled): Loewenstein 1994, information gap. RESEARCH (read today, page "Spoiler (media)"): mixed. Leavitt and Christenfeld 2011 found a twist told early raised enjoyment; Levine, Betzner and Autry 2016 found spoilers lowered it for short stories, and a third study found no effect. So answering the rule early is a bet, not a proven gain. The pull is "what happens to them", not "what is the rule". [why-we-watch #1, #17]
+3. **Sell a person and a feeling, not a power.** MEASURED, titles only: Shorts with feeling words in the title had a median about 1.95 times that of titles without them, after allowing for age (79 Shorts, 23 searches, p about 0.03); power, hero, king and sword titles about 0.47 times (78 to 99 Shorts by how the words are matched, p about 0.01). One of about 20 features tested, so the feeling result could be chance; channel size not controlled. Correlation, not cause. [what-performs §4]
+4. **Make the rule fresh; the opener alone showed no lift.** MEASURED: titles opening "In this town / world" showed no reliable lift after age (48 Shorts, x1.24, p about 0.47); 46 of the 74 with that opener were under a week old. No lift found is not proof of none. [what-performs §4]
+5. **Make us like the one who is different early, by what they do.** RESEARCH (read today): Zillmann and Cantor 1977, disposition theory; weaker for grey characters. The "within 15 seconds" target is CRAFT LORE. Our inference, untested: the side to dislike can be the rule's unfairness, not a schemer. [why-we-watch #2]
 6. **The cost is unfair and the win is earned by effort.** RESEARCH (recalled): Vandello, Goldschmied and Richards 2007, underdog appeal drops when the underdog seems not to try. [why-we-watch #5]
 7. **Put right the person the rule hurt, on screen.** RESEARCH (read today): Lerner, just-world studies from 1966; Fehr and Fischbacher 2004; Lotz and colleagues 2011, bystanders prefer to compensate the victim over punishing. [why-we-watch #6]
-8. **One clear peak, and an end that calls back.** RESEARCH (read today): peak-end rule, Kahneman and colleagues 1993, challenged by Kemp, Burt and Furneaux 2008, and about pain, not stories. MEASURED (our coding of 18 classic endings): 2 come full circle to the first image. [why-we-watch #7, classics-shelf Part 1]
+8. **One clear peak, and an end that calls back.** RESEARCH (read today): peak-end rule, Kahneman and colleagues 1993, challenged by Kemp, Burt and Furneaux 2008, and about pain, not stories. The callback ending is CRAFT LORE and house taste: only 2 of 18 classic endings we coded do it. [why-we-watch #7, classics-shelf Part 1]
 9. **Clear, not clever.** FIRST-PARTY: a rewatch spike can mean "your content isn't clear" (answer/9314415). The shareholder said twists were "difficult to understand". Something to see in every sentence, one new name at a time: RESEARCH (read today), Sweller's cognitive load and Green and Brock 2000 on transportation, neither tested on clips. [what-performs §5, why-we-watch #3, #14]
-10. **Three pictures, the third breaks the pattern; a small joke right after a tense line.** RESEARCH (read today): Booker 2004 and the rule-of-three page (maps of stories, not enjoyment studies); McGraw and Warren, benign violation. A picture change every 3 to 4 seconds is CRAFT LORE. [classics-shelf Part 2, why-we-watch #9]
+10. **Three pictures, the third breaks the pattern; a small joke right after a tense line.** CRAFT LORE: the rule of three (Booker 2004 and the rule-of-three page describe it; neither tests enjoyment). RESEARCH (read today): McGraw and Warren, benign violation, a theory of what is funny, not of where to put jokes. A picture change every 3 to 4 seconds is CRAFT LORE. [classics-shelf Part 2, why-we-watch #9]
 
 Rejected, because they cheat the viewer: "wait for the end" bait the story does not pay; a "part 2" in place of an ending; cutting the last line to force a loop; "true story" on fiction; rage bait about real people or groups; fake social proof; anything built to be "addictive". [why-we-watch Part 2]
 
@@ -101,7 +103,7 @@ These old stories are one-rule worlds already. Borrow the engine, never the stor
 | Rumpelstiltskin | Say the hidden name and the power breaks. |
 | The Boy Who Cried Wolf | Use the alarm falsely and no one answers when it is real. |
 | Odyssey IX, "Noman" | What you call yourself changes what others hear. |
-| The Pied Piper | A promise not paid is collected another way. |
+| The Pied Piper | A promise not paid is collected another way (never by taking children). |
 | Stone Soup | The pot is empty until everyone believes it needs one more thing. |
 | The Sword in the Stone | Only the worthy can; the test rewarded a kindness. Done to death and named by the shareholder: study it, never use it. |
 
@@ -120,7 +122,7 @@ Score 0, 1 or 2 on each line. Pass at 8 of 10 with no zero.
 
 | | 0 | 1 | 2 |
 |---|---|---|---|
-| **Simple** | Needs two readings, or more than three names | One extra moving part | A ten-year-old repeats rule and answer after one hearing |
+| **Simple** | Needs two readings, or more than three names | One extra moving part | A young teen repeats rule and answer after one hearing |
 | **Pull** | Sentence one is not the rule | The rule is there but raises no question | You need to know what it means, and who it will cost |
 | **Sting** | The answer costs nobody | Costs something abstract | Costs one person we like something they would cry over |
 | **Fresh** | Found on YouTube, or a retold classic or film | Familiar rule, new place | Search done, nothing like it found |
