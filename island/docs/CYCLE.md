@@ -13,6 +13,8 @@ The workspace computer is temporary. If `/home/user/island-co` is missing:
 
 The island's records (artifact `5603418d-d1be-43bd-ac77-09183cf0e91d`) are the company's memory. Files are the company's hands. Neither replaces the other.
 
+**Handover first.** If `company/HANDOVER.md` exists, read it before anything else and pick up its "In flight" list. When every item on it is finished or recorded on the island, delete the file, commit, push, and say so on the radio.
+
 ## 1. Read (about five small queries)
 
 - `state` collection: company (phase, state note, directions), agents, bank.
@@ -45,13 +47,15 @@ Juno (Critic, deep tier) verifies before anything is called done: runs the produ
 - Penny: the ledger, only from what a platform itself reports. Update `state/bank`. No estimates in the ledger.
 - CEO: tasks, product records, staff status.
 
+**Handover.** If work is still in flight when the cycle ends, or a long job is about to start, Paige writes or refreshes `company/HANDOVER.md` (rules in the handbook) and it is pushed with the cycle's commit.
+
 ## 6. Report (once a day)
 
 In the first cycle after 12:00 UTC, if `reports/<today>` does not exist, Wren (light tier) files the Gazette: money first (earned, spent, progress to goal), then what shipped, what the market said, what is next, and what the company needs from the shareholder. Plain facts. If nothing happened, the Gazette says so in two lines.
 
 ## 7. Publish the public view
 
-If the GitHub repository is attached: save each collection with `db_query` (`as_file: true`), run `python3 tools/snapshot.py <collection>=<file> ...`, then commit and push. The public page reads `island/data/snapshot.json`. Skip this step on a rest cycle unless the records changed.
+If the GitHub repository is attached: save each collection with `db_query` (`as_file: true`), run `python3 tools/snapshot.py <collection>=<file> ...`, then commit and push to both `main` and `gh-pages` (`git push origin main && git push origin main:gh-pages`; the public web page is served from `gh-pages`). The public page reads `island/data/snapshot.json`. Skip this step on a rest cycle unless the records changed.
 
 ## 8. Ask only if stuck
 

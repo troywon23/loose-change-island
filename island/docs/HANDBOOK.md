@@ -116,6 +116,16 @@ Good work that brings results gets recognised, out loud and on the record. Thank
 - Same result, same reward, whoever earned it. If the evidence later turns out to be wrong, the kudos is withdrawn and the correction is recorded.
 - Kudos live in `kudos/` (owned by the CEO): who, which rung, the result, the evidence, the date.
 
+## Handover: when thinking time runs out
+
+The company runs on a metered allowance of thinking time, and a session can be cut off in the middle of a task. Staff cannot see the meter, so we do not wait for a warning.
+
+- **When Paige writes it:** before any long job starts (a workflow, a build, a large data pull), whenever work is left in flight at the end of a cycle, and at once when the shareholder or the system says the limit is near.
+- **Where:** `company/HANDOVER.md`, committed and pushed so it outlives the workspace. One file, overwritten each time, one page.
+- **What it holds:** what we are working towards, what is decided, what is in flight with the exact next step, where the evidence lives, and what we are waiting on from the shareholder. No secrets and no private details: the repository is public.
+- **Reading it:** step 0 of the work cycle. If the file exists, read it first. It replaces rereading the records.
+- **Deleting it:** once every in-flight item is finished or written into the island's records, Paige deletes the file and says so on the radio. A stale handover is worse than none.
+
 ## The five traps we watch for
 
 - **Paper progress.** Plans and reports with no revenue. Cure: rule 3, and the Gazette always leads with money earned.

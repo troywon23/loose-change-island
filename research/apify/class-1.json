@@ -1,0 +1,890 @@
+[
+ {
+  "id": "aYG0l9s7dbB7j3gbS",
+  "niche": "website to markdown",
+  "kind": "generic_crawler",
+  "rule_clean": "unclear",
+  "paid_upstream": false,
+  "note": ""
+ },
+ {
+  "id": "YJCnS9qogi9XxDgLB",
+  "niche": "headless browser crawler",
+  "kind": "generic_crawler",
+  "rule_clean": "unclear",
+  "paid_upstream": false,
+  "note": "Runs user-supplied Node code in headless Chrome"
+ },
+ {
+  "id": "eDlqVN04IqlJpom0Z",
+  "niche": "keyword search volume",
+  "kind": "site_scraper",
+  "rule_clean": "no",
+  "paid_upstream": false,
+  "note": "Scrapes Google Keyword Planner without an Ads account"
+ },
+ {
+  "id": "5QcLc4BHaLMBUKYs3",
+  "niche": "marketplace listing scraper",
+  "kind": "site_scraper",
+  "rule_clean": "no",
+  "paid_upstream": false,
+  "note": "Scrapes Goofish (Xianyu) marketplace listings"
+ },
+ {
+  "id": "dMRHnB0XHbnV9Cifh",
+  "niche": "stealth browser crawler",
+  "kind": "generic_crawler",
+  "rule_clean": "unclear",
+  "paid_upstream": false,
+  "note": ""
+ },
+ {
+  "id": "paOtbjvyUiNsr1Qms",
+  "niche": "ai web data extraction",
+  "kind": "ai_wrapper",
+  "rule_clean": "unclear",
+  "paid_upstream": true,
+  "note": "Calls a paid LLM per page for prompt-based extraction"
+ },
+ {
+  "id": "YOq90GHMVnTe8qtHO",
+  "niche": "community q&a scraper",
+  "kind": "site_scraper",
+  "rule_clean": "no",
+  "paid_upstream": false,
+  "note": "Scrapes Zhihu community content"
+ },
+ {
+  "id": "4AmgQeem8dEgMEiRF",
+  "niche": "fantasy sports props scraper",
+  "kind": "site_scraper",
+  "rule_clean": "no",
+  "paid_upstream": false,
+  "note": "Scrapes PrizePicks props"
+ },
+ {
+  "id": "Z7nfd7WcpMxhdkNo6",
+  "niche": "url html download",
+  "kind": "utility",
+  "rule_clean": "yes",
+  "paid_upstream": false,
+  "note": "Downloads HTML from user-supplied URLs"
+ },
+ {
+  "id": "0wi38CtP5zEKifljx",
+  "niche": "fuel price data",
+  "kind": "other",
+  "rule_clean": "unclear",
+  "paid_upstream": false,
+  "note": "Data source not stated; verify before use"
+ },
+ {
+  "id": "z4v4lnrbobs8Nnf3N",
+  "niche": "real estate listing scraper",
+  "kind": "site_scraper",
+  "rule_clean": "no",
+  "paid_upstream": false,
+  "note": "Scrapes sahibinden.com including seller phone numbers"
+ },
+ {
+  "id": "xUZKQ16dDFL9qSS5t",
+  "niche": "company registry lookup",
+  "kind": "open_api",
+  "rule_clean": "yes",
+  "paid_upstream": false,
+  "note": "Public Secretary of State registries; terms vary by state"
+ },
+ {
+  "id": "xxCgm38ifv9HcLl9z",
+  "niche": "congress stock disclosures",
+  "kind": "open_api",
+  "rule_clean": "yes",
+  "paid_upstream": false,
+  "note": "Official US congressional financial disclosure data"
+ },
+ {
+  "id": "jUaA3ZUjFvx5NnFEb",
+  "niche": "business for sale scraper",
+  "kind": "site_scraper",
+  "rule_clean": "no",
+  "paid_upstream": false,
+  "note": "Scrapes bizbuysell.com listings"
+ },
+ {
+  "id": "qt4rCkNegFVRVWugm",
+  "niche": "keyword search volume",
+  "kind": "site_scraper",
+  "rule_clean": "no",
+  "paid_upstream": false,
+  "note": "Scrapes Google autocomplete and keyword data"
+ },
+ {
+  "id": "sYOuEVFukYSEzFRwu",
+  "niche": "website url extraction",
+  "kind": "generic_crawler",
+  "rule_clean": "unclear",
+  "paid_upstream": false,
+  "note": ""
+ },
+ {
+  "id": "5ULcMIRoMTxXZodor",
+  "niche": "business for sale scraper",
+  "kind": "site_scraper",
+  "rule_clean": "no",
+  "paid_upstream": false,
+  "note": "Scrapes businessesforsale.com listings"
+ },
+ {
+  "id": "9WKjU5fxRBHDl4PKu",
+  "niche": "video transcription",
+  "kind": "ai_wrapper",
+  "rule_clean": "unclear",
+  "paid_upstream": true,
+  "note": "Per-minute transcription via a paid model provider"
+ },
+ {
+  "id": "4hGfRCihgwdC4fEI2",
+  "niche": "dataset filter transform",
+  "kind": "utility",
+  "rule_clean": "yes",
+  "paid_upstream": false,
+  "note": ""
+ },
+ {
+  "id": "ir34sMIv8mrbL0ojO",
+  "niche": "real estate listing scraper",
+  "kind": "site_scraper",
+  "rule_clean": "no",
+  "paid_upstream": false,
+  "note": "Scrapes otodom.pl listings"
+ },
+ {
+  "id": "JthTGcZd3ZHLrKOl6",
+  "niche": "backlink data lookup",
+  "kind": "other",
+  "rule_clean": "unclear",
+  "paid_upstream": false,
+  "note": "Backlink index source not stated"
+ },
+ {
+  "id": "UFSUQD7pWNwN3jExC",
+  "niche": "seo site audit",
+  "kind": "generic_crawler",
+  "rule_clean": "unclear",
+  "paid_upstream": false,
+  "note": ""
+ },
+ {
+  "id": "SEQBnEA5oe2R9Hgdj",
+  "niche": "bulk image download",
+  "kind": "utility",
+  "rule_clean": "yes",
+  "paid_upstream": false,
+  "note": "Downloads images from supplied dataset URLs"
+ },
+ {
+  "id": "l6JP3yaLczAdUaiSf",
+  "niche": "betting odds scraper",
+  "kind": "site_scraper",
+  "rule_clean": "no",
+  "paid_upstream": false,
+  "note": "Scrapes Bet365 odds"
+ },
+ {
+  "id": "skwBe7Mc7GVDzSFJB",
+  "niche": "ai image generation",
+  "kind": "ai_wrapper",
+  "rule_clean": "unclear",
+  "paid_upstream": true,
+  "note": "Resells hosted AI image generation"
+ },
+ {
+  "id": "maq3ovzX1DmVTRzVA",
+  "niche": "cloudflare site scraper",
+  "kind": "generic_crawler",
+  "rule_clean": "unclear",
+  "paid_upstream": false,
+  "note": "Advertises CAPTCHA bypass on protected sites"
+ },
+ {
+  "id": "6B2YGVbCEmqJVLbOH",
+  "niche": "html dom parsing",
+  "kind": "generic_crawler",
+  "rule_clean": "unclear",
+  "paid_upstream": false,
+  "note": "Server-side JSDOM scraping of any site"
+ },
+ {
+  "id": "egalTdiO6NBRkgWPU",
+  "niche": "book review scraper",
+  "kind": "site_scraper",
+  "rule_clean": "no",
+  "paid_upstream": false,
+  "note": "Scrapes Goodreads"
+ },
+ {
+  "id": "369lCizjubzE0ZE6s",
+  "niche": "business for sale scraper",
+  "kind": "site_scraper",
+  "rule_clean": "no",
+  "paid_upstream": false,
+  "note": "Scrapes Flippa listings"
+ },
+ {
+  "id": "ejUdwzgGVbS472awS",
+  "niche": "package tracking scraper",
+  "kind": "site_scraper",
+  "rule_clean": "no",
+  "paid_upstream": false,
+  "note": "Scrapes USPS site; official USPS Web Tools API exists"
+ },
+ {
+  "id": "LWUgN7mZDLuqgsZvV",
+  "niche": "short drama video download",
+  "kind": "site_scraper",
+  "rule_clean": "no",
+  "paid_upstream": false,
+  "note": "Decrypts episodes from a streaming app"
+ },
+ {
+  "id": "5qtGKXVTess3Ydcv5",
+  "niche": "grocery price scraper",
+  "kind": "site_scraper",
+  "rule_clean": "no",
+  "paid_upstream": false,
+  "note": "Scrapes Blinkit prices"
+ },
+ {
+  "id": "CZrfm3zouQb65tJ76",
+  "niche": "startup listing scraper",
+  "kind": "site_scraper",
+  "rule_clean": "no",
+  "paid_upstream": false,
+  "note": "Scrapes Acquire.com listings"
+ },
+ {
+  "id": "qXk703Eo2kBGmx5Bp",
+  "niche": "company registry lookup",
+  "kind": "open_api",
+  "rule_clean": "yes",
+  "paid_upstream": false,
+  "note": "Public Secretary of State registries; terms vary by state"
+ },
+ {
+  "id": "9EezIhXgxEUIGgPN7",
+  "niche": "property records lookup",
+  "kind": "open_api",
+  "rule_clean": "yes",
+  "paid_upstream": false,
+  "note": "Public county assessor records; access varies by county"
+ },
+ {
+  "id": "iUWm9bLqFzMMAnXDg",
+  "niche": "dataset merge dedupe",
+  "kind": "utility",
+  "rule_clean": "yes",
+  "paid_upstream": false,
+  "note": ""
+ },
+ {
+  "id": "Btlp3yEmZ5ZRKhZml",
+  "niche": "job board scraper",
+  "kind": "site_scraper",
+  "rule_clean": "no",
+  "paid_upstream": false,
+  "note": "Scrapes totaljobs.com"
+ },
+ {
+  "id": "QWeGgRgwfkcOoKrcO",
+  "niche": "sports stats scraper",
+  "kind": "site_scraper",
+  "rule_clean": "no",
+  "paid_upstream": false,
+  "note": "NBA stats and odds from specific sites"
+ },
+ {
+  "id": "7Fs85gfq1XtijG7IC",
+  "niche": "seo domain keyword stats",
+  "kind": "site_scraper",
+  "rule_clean": "no",
+  "paid_upstream": false,
+  "note": "Scrapes SpyFu"
+ },
+ {
+  "id": "GopabUiu7wAuvdK5X",
+  "niche": "dataset merge dedupe",
+  "kind": "utility",
+  "rule_clean": "yes",
+  "paid_upstream": false,
+  "note": ""
+ },
+ {
+  "id": "BTYaFuyFbMB3UIE28",
+  "niche": "government auction scraper",
+  "kind": "site_scraper",
+  "rule_clean": "no",
+  "paid_upstream": false,
+  "note": "Scrapes GovDeals auction site"
+ },
+ {
+  "id": "hPoDPuM4tQIRqkAj0",
+  "niche": "dataset merge dedupe",
+  "kind": "utility",
+  "rule_clean": "yes",
+  "paid_upstream": false,
+  "note": ""
+ },
+ {
+  "id": "I8OU0bg6CIVnxTz9G",
+  "niche": "trademark registry lookup",
+  "kind": "open_api",
+  "rule_clean": "yes",
+  "paid_upstream": false,
+  "note": "Federal USPTO trademark data, no key needed"
+ },
+ {
+  "id": "i5oeG5dLIfNja0yWt",
+  "niche": "traffic incident data",
+  "kind": "site_scraper",
+  "rule_clean": "no",
+  "paid_upstream": false,
+  "note": "Reads Waze live map data; no official public API"
+ },
+ {
+  "id": "hDVd9ZQQHglV5LZ1A",
+  "niche": "search engine results scraper",
+  "kind": "site_scraper",
+  "rule_clean": "no",
+  "paid_upstream": false,
+  "note": "Scrapes Baidu search results"
+ },
+ {
+  "id": "vK6fdUZXRyjtLcPOI",
+  "niche": "stock photo scraper",
+  "kind": "site_scraper",
+  "rule_clean": "no",
+  "paid_upstream": false,
+  "note": "Scrapes Pexels site; official Pexels API exists"
+ },
+ {
+  "id": "SQF5jNsJdUbFafMSv",
+  "niche": "real estate listing scraper",
+  "kind": "site_scraper",
+  "rule_clean": "no",
+  "paid_upstream": false,
+  "note": "Scrapes yad2.co.il listings"
+ },
+ {
+  "id": "pfZg6cAdIOfE7oYis",
+  "niche": "job board scraper",
+  "kind": "site_scraper",
+  "rule_clean": "no",
+  "paid_upstream": false,
+  "note": "Scrapes OnlineJobs.ph"
+ },
+ {
+  "id": "SZ9RmtaKHRn8R0z75",
+  "niche": "ai image generation",
+  "kind": "ai_wrapper",
+  "rule_clean": "unclear",
+  "paid_upstream": true,
+  "note": "Resells FLUX.2 hosted image generation"
+ },
+ {
+  "id": "9Yy2qkVB4G49ayWXq",
+  "niche": "ats job board scraper",
+  "kind": "generic_crawler",
+  "rule_clean": "unclear",
+  "paid_upstream": false,
+  "note": "Works on any Workday careers site"
+ },
+ {
+  "id": "LIA507VpabqTVmGbI",
+  "niche": "community q&a scraper",
+  "kind": "site_scraper",
+  "rule_clean": "no",
+  "paid_upstream": false,
+  "note": "Scrapes gutefrage.net"
+ },
+ {
+  "id": "rhu5rnZ4Gt89XD185",
+  "niche": "job board scraper",
+  "kind": "site_scraper",
+  "rule_clean": "no",
+  "paid_upstream": false,
+  "note": "Scrapes GulfTalent"
+ },
+ {
+  "id": "pP89MLYlHpenyYt5Y",
+  "niche": "domain whois dns lookup",
+  "kind": "open_api",
+  "rule_clean": "yes",
+  "paid_upstream": false,
+  "note": "Uses RDAP, WHOIS and DNS lookups"
+ },
+ {
+  "id": "wIMORXDkxcJjOvkV3",
+  "niche": "food delivery menu scraper",
+  "kind": "site_scraper",
+  "rule_clean": "no",
+  "paid_upstream": false,
+  "note": "Scrapes GrabFood"
+ },
+ {
+  "id": "Nh8NxQ52hnAEdyCL8",
+  "niche": "community q&a scraper",
+  "kind": "site_scraper",
+  "rule_clean": "no",
+  "paid_upstream": false,
+  "note": "Zhihu data via third-party wrapper"
+ },
+ {
+  "id": "eX2444CIbUMWQ9emC",
+  "niche": "keyword search volume",
+  "kind": "ai_wrapper",
+  "rule_clean": "unclear",
+  "paid_upstream": true,
+  "note": "Wraps DataForSEO paid keyword data API"
+ },
+ {
+  "id": "yLH9HFNd8bpZjF2At",
+  "niche": "pdf text extraction",
+  "kind": "utility",
+  "rule_clean": "yes",
+  "paid_upstream": false,
+  "note": ""
+ },
+ {
+  "id": "cvFmIR8jDbhnJOvKz",
+  "niche": "ai image captioning",
+  "kind": "ai_wrapper",
+  "rule_clean": "unclear",
+  "paid_upstream": true,
+  "note": "Hosted AI model captions images"
+ },
+ {
+  "id": "MEjBeFCDdMmelnn38",
+  "niche": "company registry lookup",
+  "kind": "open_api",
+  "rule_clean": "yes",
+  "paid_upstream": false,
+  "note": "UK Companies House official data"
+ },
+ {
+  "id": "e643gqfZae2TfQEbA",
+  "niche": "email sender",
+  "kind": "utility",
+  "rule_clean": "yes",
+  "paid_upstream": false,
+  "note": ""
+ },
+ {
+  "id": "B9o2Xps4FDUNlfGbe",
+  "niche": "company registry lookup",
+  "kind": "site_scraper",
+  "rule_clean": "no",
+  "paid_upstream": false,
+  "note": "Scrapes allabolag.se, not an official registry"
+ },
+ {
+  "id": "1Ec2BGWwrOtXPcque",
+  "niche": "ai image generation",
+  "kind": "ai_wrapper",
+  "rule_clean": "unclear",
+  "paid_upstream": true,
+  "note": "Resells GPT Image and Nano Banana models"
+ },
+ {
+  "id": "VHU8FUyEga22BNETx",
+  "niche": "web search api",
+  "kind": "ai_wrapper",
+  "rule_clean": "unclear",
+  "paid_upstream": true,
+  "note": "Wraps paid Brave Search API"
+ },
+ {
+  "id": "CIHbQb2sgYrumBIIJ",
+  "niche": "job board scraper",
+  "kind": "site_scraper",
+  "rule_clean": "no",
+  "paid_upstream": false,
+  "note": "Scrapes Y Combinator jobs board"
+ },
+ {
+  "id": "Bqbbwpv7i1cCNnybc",
+  "niche": "pagespeed audit",
+  "kind": "open_api",
+  "rule_clean": "yes",
+  "paid_upstream": false,
+  "note": "Google's official PageSpeed Insights API"
+ },
+ {
+  "id": "a2yeVoO8SdJgVEgbK",
+  "niche": "url status checker",
+  "kind": "utility",
+  "rule_clean": "yes",
+  "paid_upstream": false,
+  "note": "Checks links from supplied crawls, lists or sitemaps"
+ },
+ {
+  "id": "lBfQ4FQAj9x1wllx6",
+  "niche": "food delivery menu scraper",
+  "kind": "site_scraper",
+  "rule_clean": "no",
+  "paid_upstream": false,
+  "note": "Scrapes GrabFood restaurants"
+ },
+ {
+  "id": "WXmNdFcSSC8v9kMt5",
+  "niche": "article text extraction",
+  "kind": "utility",
+  "rule_clean": "yes",
+  "paid_upstream": false,
+  "note": "Extracts article text from supplied URLs"
+ },
+ {
+  "id": "41vC7dKw7SAlt36ol",
+  "niche": "ecommerce price scraper",
+  "kind": "site_scraper",
+  "rule_clean": "no",
+  "paid_upstream": false,
+  "note": "Scrapes Magazine Luiza"
+ },
+ {
+  "id": "XdmhliX4pINUagGlf",
+  "niche": "job board scraper",
+  "kind": "open_api",
+  "rule_clean": "yes",
+  "paid_upstream": false,
+  "note": "Uses Himalayas public API; check its terms"
+ },
+ {
+  "id": "kkCvihfaNzbFBeWjM",
+  "niche": "website to markdown",
+  "kind": "generic_crawler",
+  "rule_clean": "unclear",
+  "paid_upstream": false,
+  "note": ""
+ },
+ {
+  "id": "Dd5SpXWfkz2yqNAuf",
+  "niche": "food delivery menu scraper",
+  "kind": "site_scraper",
+  "rule_clean": "no",
+  "paid_upstream": false,
+  "note": "Scrapes iFood"
+ },
+ {
+  "id": "Gj6IVh2ym5ocVqoxR",
+  "niche": "job board scraper",
+  "kind": "site_scraper",
+  "rule_clean": "no",
+  "paid_upstream": false,
+  "note": "Scrapes eFinancialCareers"
+ },
+ {
+  "id": "xjz2ZcOvEmZPuVXOT",
+  "niche": "app store review scraper",
+  "kind": "site_scraper",
+  "rule_clean": "no",
+  "paid_upstream": false,
+  "note": "Scrapes Chrome Web Store reviews"
+ },
+ {
+  "id": "B2SqyLbS7gRhVhyJf",
+  "niche": "fantasy sports props scraper",
+  "kind": "site_scraper",
+  "rule_clean": "no",
+  "paid_upstream": false,
+  "note": "Scrapes PrizePicks and Underdog"
+ },
+ {
+  "id": "0Pl2RMg4pcdJtDENv",
+  "niche": "video transcription",
+  "kind": "ai_wrapper",
+  "rule_clean": "unclear",
+  "paid_upstream": true,
+  "note": "Whisper transcription; paid model compute"
+ },
+ {
+  "id": "VacRwuhlgOgkrtyns",
+  "niche": "sports scores scraper",
+  "kind": "site_scraper",
+  "rule_clean": "no",
+  "paid_upstream": false,
+  "note": "Uses FotMob's unofficial app API"
+ },
+ {
+  "id": "35cWzvNp92PvBimCY",
+  "niche": "news article scraper",
+  "kind": "site_scraper",
+  "rule_clean": "no",
+  "paid_upstream": false,
+  "note": "Scrapes Toutiao"
+ },
+ {
+  "id": "8MRM7VypsdT5ujejY",
+  "niche": "website tech stack lookup",
+  "kind": "generic_crawler",
+  "rule_clean": "unclear",
+  "paid_upstream": false,
+  "note": "Inspects any user-supplied website"
+ },
+ {
+  "id": "3cDmHFTGfSqUzI4Y6",
+  "niche": "dropshipping product scraper",
+  "kind": "site_scraper",
+  "rule_clean": "no",
+  "paid_upstream": false,
+  "note": "Scrapes CJ Dropshipping"
+ },
+ {
+  "id": "f4DM1wGmMQdnTLbrE",
+  "niche": "airtable dataset sync",
+  "kind": "utility",
+  "rule_clean": "yes",
+  "paid_upstream": false,
+  "note": "Pushes user's own Apify datasets to Airtable"
+ },
+ {
+  "id": "U52GYVG9SOseNUaPP",
+  "niche": "seo domain keyword stats",
+  "kind": "site_scraper",
+  "rule_clean": "no",
+  "paid_upstream": false,
+  "note": "Scrapes Spyfu website"
+ },
+ {
+  "id": "oswTfkC2bDo3rWgOi",
+  "niche": "pdf text extraction",
+  "kind": "utility",
+  "rule_clean": "yes",
+  "paid_upstream": false,
+  "note": ""
+ },
+ {
+  "id": "5ylQCrmemlwHpSCwO",
+  "niche": "website traffic generator",
+  "kind": "other",
+  "rule_clean": "unclear",
+  "paid_upstream": false,
+  "note": "Simulated visits; check analytics and site terms"
+ },
+ {
+  "id": "TtyMcBQsSh3wzxbl9",
+  "niche": "job board scraper",
+  "kind": "site_scraper",
+  "rule_clean": "no",
+  "paid_upstream": false,
+  "note": "Scrapes Welcome to the Jungle"
+ },
+ {
+  "id": "a56zaOSNjqyNtBEVd",
+  "niche": "grocery price scraper",
+  "kind": "site_scraper",
+  "rule_clean": "no",
+  "paid_upstream": false,
+  "note": "Scrapes Woolworths Australia"
+ },
+ {
+  "id": "NTN6zwtRQbN9rsIS1",
+  "niche": "job board scraper",
+  "kind": "site_scraper",
+  "rule_clean": "no",
+  "paid_upstream": false,
+  "note": "Scrapes welcometothejungle.com"
+ },
+ {
+  "id": "1IMxvNt7pl0oasDEs",
+  "niche": "url status checker",
+  "kind": "utility",
+  "rule_clean": "yes",
+  "paid_upstream": false,
+  "note": ""
+ },
+ {
+  "id": "hlp87huuyH6YLO5TX",
+  "niche": "government contract search",
+  "kind": "open_api",
+  "rule_clean": "yes",
+  "paid_upstream": false,
+  "note": "Public SAM.gov federal opportunities data"
+ },
+ {
+  "id": "qpjZ5Xslo6pNp4vMU",
+  "niche": "bulk image download",
+  "kind": "generic_crawler",
+  "rule_clean": "unclear",
+  "paid_upstream": false,
+  "note": "Crawls from a seed URL across pages"
+ },
+ {
+  "id": "tRudtpPqjIMIhWs1L",
+  "niche": "prediction market data",
+  "kind": "open_api",
+  "rule_clean": "yes",
+  "paid_upstream": false,
+  "note": "Kalshi public market data; verify endpoint terms"
+ },
+ {
+  "id": "KRyguh0t4MhZMUGTQ",
+  "niche": "job board scraper",
+  "kind": "site_scraper",
+  "rule_clean": "no",
+  "paid_upstream": false,
+  "note": "Scrapes tecnoempleo.com"
+ },
+ {
+  "id": "ugHHXHs8UrhZSyCRZ",
+  "niche": "flight price scraper",
+  "kind": "site_scraper",
+  "rule_clean": "no",
+  "paid_upstream": false,
+  "note": "Scrapes Kiwi.com"
+ },
+ {
+  "id": "sviYkC8LecqIBeb9N",
+  "niche": "wine rating lookup",
+  "kind": "site_scraper",
+  "rule_clean": "no",
+  "paid_upstream": false,
+  "note": "Scrapes Vivino data via MCP wrapper"
+ },
+ {
+  "id": "53oG4dh0fUNAddyfn",
+  "niche": "marketplace price scraper",
+  "kind": "site_scraper",
+  "rule_clean": "no",
+  "paid_upstream": false,
+  "note": "Scrapes Yandex Market"
+ },
+ {
+  "id": "aNMgKoTCaelg51MsY",
+  "niche": "website traffic generator",
+  "kind": "other",
+  "rule_clean": "unclear",
+  "paid_upstream": false,
+  "note": "Simulated visits for analytics; terms risk"
+ },
+ {
+  "id": "9mxOViMYmR3PJ2VNt",
+  "niche": "stock photo scraper",
+  "kind": "site_scraper",
+  "rule_clean": "no",
+  "paid_upstream": false,
+  "note": "Scrapes Adobe Stock"
+ },
+ {
+  "id": "8rWPFnRPVFIXLCLwv",
+  "niche": "grocery price scraper",
+  "kind": "site_scraper",
+  "rule_clean": "no",
+  "paid_upstream": false,
+  "note": "Scrapes Coles"
+ },
+ {
+  "id": "O3urKLrOfcFMlcs52",
+  "niche": "ats job board scraper",
+  "kind": "site_scraper",
+  "rule_clean": "no",
+  "paid_upstream": false,
+  "note": "Scrapes Greenhouse, Lever, Ashby, Workday boards"
+ },
+ {
+  "id": "9vHRf4e3JmQsmYegI",
+  "niche": "video caption extraction",
+  "kind": "site_scraper",
+  "rule_clean": "no",
+  "paid_upstream": false,
+  "note": "Pulls Vimeo captions; no ASR"
+ },
+ {
+  "id": "h4e9dJmhZHYfLcryD",
+  "niche": "base64 file conversion",
+  "kind": "utility",
+  "rule_clean": "yes",
+  "paid_upstream": false,
+  "note": ""
+ },
+ {
+  "id": "2dNFljSs8OwqFZJgq",
+  "niche": "document text extraction",
+  "kind": "utility",
+  "rule_clean": "yes",
+  "paid_upstream": false,
+  "note": ""
+ },
+ {
+  "id": "lQzYuPGAS0hkQXNVh",
+  "niche": "job board scraper",
+  "kind": "site_scraper",
+  "rule_clean": "no",
+  "paid_upstream": false,
+  "note": "Scrapes getonbrd.com"
+ },
+ {
+  "id": "uDAIDLefGfyDY5X9y",
+  "niche": "file bulk download",
+  "kind": "utility",
+  "rule_clean": "yes",
+  "paid_upstream": false,
+  "note": "Downloads files from supplied URLs"
+ },
+ {
+  "id": "94IAdoWZXpv3cHXzD",
+  "niche": "ad transparency scraper",
+  "kind": "site_scraper",
+  "rule_clean": "no",
+  "paid_upstream": false,
+  "note": "Scrapes Google Ads Transparency Center"
+ },
+ {
+  "id": "iBHYdgXNIt5vobu0w",
+  "niche": "video frame extraction",
+  "kind": "utility",
+  "rule_clean": "yes",
+  "paid_upstream": false,
+  "note": "FFmpeg on supplied video URLs"
+ },
+ {
+  "id": "XoXblDMUu2g8mBeWZ",
+  "niche": "url status checker",
+  "kind": "utility",
+  "rule_clean": "yes",
+  "paid_upstream": false,
+  "note": ""
+ },
+ {
+  "id": "bgExMtMhPdRxYniMZ",
+  "niche": "price comparison scraper",
+  "kind": "site_scraper",
+  "rule_clean": "no",
+  "paid_upstream": false,
+  "note": "Scrapes Geizhals shop offers"
+ },
+ {
+  "id": "ur7Ea2VqWxpVZKMwV",
+  "niche": "academic paper search",
+  "kind": "open_api",
+  "rule_clean": "yes",
+  "paid_upstream": false,
+  "note": "Official arXiv API, no key"
+ },
+ {
+  "id": "myH22HYHrWh52AUg6",
+  "niche": "cloud file downloader",
+  "kind": "site_scraper",
+  "rule_clean": "no",
+  "paid_upstream": false,
+  "note": "Bypasses MEGA download limits"
+ },
+ {
+  "id": "rRRmNpeKwNxYVhIbm",
+  "niche": "defi protocol stats",
+  "kind": "other",
+  "rule_clean": "unclear",
+  "paid_upstream": false,
+  "note": "Data source not stated"
+ }
+]

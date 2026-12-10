@@ -1,0 +1,563 @@
+[
+ {
+  "type": "result",
+  "key": "v2:5a9f69d0843885768efee13ddf94e2bd99fc98ba5b22fc59875f7795f2fbf003",
+  "agentId": "a8e2c7cb969547f0b",
+  "result": {
+   "method": "Merged class-0..3 labels into scored.json (443 Actors; 93 rule_clean=yes, 96 unclear, 254 no; 32 flagged paid upstream) and found the labels noisy (several niche names were wrong, e.g. a screenshot tool labelled keyword volume), so I re-searched store.jsonl (135,101 Actors) by title/name regex for 25 niches to count all competitors, the share with 0-1 users, and the leaders. For leaders I pulled live API detail (created/modified dates, 30-day run stats, per-event prices). Newcomer = created 90 days or less before 2026-12-10, with 20 or more 30-day users. Organic check = runs per user and 7-day/30-day users. Money = runs30 x per-run event price x 80%, minus compute (about $0.30 per GB-hour). Limits: store.jsonl has no age field (age only from scored.json or API); runs are not emails or pages, so per-run revenue is a floor when a run holds many items; public numbers cannot separate paid-plan from free-plan users, so every dollar figure is an upper bound on payable usage; maxPrice in scored.json is the largest single event and overstates typical revenue per run, so I rebuilt prices from the event lists. I made no web searches; terms were judged from each Actor's own description. I added one rule to the pass mark: even a technically passing niche is marked false if its whole monthly gross pool is too small to reach $25 net at a plausible share.",
+   "market_facts": [
+    "The Store has 135,101 Actors, and in every utility niche I measured 72 to 95 percent of competitors have 0 or 1 users in 30 days. Only 5 to 40 Actors per niche have 5 or more users.",
+    "Email verification is the one large utility niche with real volume: 406 competitors, 6,113 total 30-day users, 38 with 5 or more users. The top 12 ran about 930,000 runs in 30 days; bounceverify alone ran 606,902 at $0.00089 per email.",
+    "Newcomers win in email verification: pnda/email-verifier (76 days old, 298 users, 10,936 runs), mu0i/email-verifier (54 days, 111 users, 8,334 runs) and bulkleads (37 days, 51 users) all got users within 90 days. Rivals charge $0.0005 to $0.001 per email.",
+    "PDF and OCR text extraction has 968 competitors and 2,210 users. memo23/pdf-text-extractor (152 days old) ran 14,972 runs in 30 days at about $0.01 per run (start $0.005 plus $0.005 per PDF). That is 105 runs per user, so a few heavy users probably drive it. The other 6 Actors run 0.2k to 1.8k runs each, so the niche gross pool is only about $175 a month.",
+    "Small-utility niches are tiny in money: dataset merge/dedupe has about $10 to 30 of monthly gross across 5 Actors; pagespeed/lighthouse about $28 across 9; URL status checkers under $10; base64 and file converters under $5; prediction-market APIs about $4 (one creator, lergassy, runs the cluster).",
+    "Newcomer wins exist but with weak repeat use: steadydata/image-ocr-text got 257 users in 84 days but only 527 runs (2 runs per user), and josh99smith/pagespeed-insights-audit got 193 users in 82 days with 869 runs. Search surfaces new Actors, but those users mostly try once.",
+    "Screenshot tools lose money on compute: cheapapi/website-screenshot-api charges $0.00083 per shot (10,769 runs). One 10-second, 1 GB browser run costs about $0.00083 of compute, so the margin is about zero. The official apify/screenshot-url is free, with 2,415 users and 121,258 runs.",
+    "Transcription has 1,855 competitors and 35,516 users, but it needs paid speech APIs (tidytools names Deepgram) or heavy Whisper compute: about 1 GB-minute per audio minute costs about $0.01 against $0.006 per minute charged. The big YouTube and Instagram transcript Actors scrape commercial sites."
+   ],
+   "candidates": [
+    {
+     "niche": "Bulk email verifier (syntax, MX, SMTP RCPT TO, catch-all, disposable and role detection) on lists the user supplies",
+     "what_we_would_build": "A Node or Python Actor that takes a list of emails and returns valid, invalid, catch-all, risky or unknown. It would run syntax, DNS MX, a live SMTP RCPT TO handshake with a small per-domain rate limit, catch-all detection, and disposable and role lists from open sources. Pricing: $0.0008 per decisive result, with unknown and risky results free (the pattern that wins in the niche). Include a clear input schema, a free Store listing page, and an API example.",
+     "why_rule_clean": "It works only on data the user supplies and probes mail servers by the standard SMTP protocol without sending any message. It does not scrape any website, and the disposable-domain lists are open source. It needs no paid upstream, no proxy and no API key. One risk: whether Apify allows outbound port 25 and how well its IPs are trusted. Rivals (pnda, mu0i, bounceverify) do live SMTP on the platform, so it should work, but I have not tested it.",
+     "incumbents": [
+      {
+       "slug": "bounceverify/bounceverify-email-verifier",
+       "users30": 3478,
+       "runs30": 606902,
+       "fail_pct": 0.3,
+       "age_days": 231,
+       "days_since_build": 66,
+       "price": "$0.00089 per email (free tier), $0.00065 at gold",
+       "rating": "4.8 (5 reviews)"
+      },
+      {
+       "slug": "michael.g/email-verifier-validator",
+       "users30": 387,
+       "runs30": 240008,
+       "fail_pct": 0.2,
+       "age_days": 269,
+       "days_since_build": 2,
+       "price": "$0.1 per result on the free plan, $0.001 bronze and $0.0006 gold",
+       "rating": "4.7 (37 reviews)"
+      },
+      {
+       "slug": "blessiticus/email-verifier-pro",
+       "users30": 447,
+       "runs30": 7828,
+       "fail_pct": 0,
+       "age_days": 179,
+       "price": "$0.00085 per result",
+       "rating": "5 (25 reviews)"
+      },
+      {
+       "slug": "pnda/email-verifier",
+       "users30": 298,
+       "runs30": 10936,
+       "fail_pct": 0.1,
+       "age_days": 76,
+       "price": "$0.00095 per email, catch-all half price",
+       "rating": "4.5 (5 reviews)"
+      },
+      {
+       "slug": "cold_email_master/bulk-email-verifier-validator",
+       "users30": 237,
+       "runs30": 47380,
+       "fail_pct": 7,
+       "age_days": 106,
+       "price": "$0.0007 per email",
+       "rating": "none"
+      },
+      {
+       "slug": "mu0i/email-verifier",
+       "users30": 111,
+       "runs30": 8334,
+       "fail_pct": 0,
+       "age_days": 54,
+       "price": "$0.001 per decisive result",
+       "rating": "none"
+      }
+     ],
+     "total_users30_in_niche": 6113,
+     "competitor_count": 406,
+     "newcomer_evidence": "Yes, strong. Under 90 days old: pnda/email-verifier (76 days, 298 users, 10,936 runs, 4.5 stars), mu0i/email-verifier (54 days, 111 users, 8,334 runs) and bulkleads/bulk-email-verifier (37 days, 51 users, 926 runs). Just over 90 days: cold_email_master (106 days, 237 users). They look organic: 87 runs per user for pnda, 75 for mu0i, and a 7-day/30-day user ratio of 0.41 to 0.45, which means still growing and not a one-off burst. Also, 81 percent of the 406 competitors have 0 or 1 users, so Store search lets new entries through, but only a handful take real share.",
+     "incumbent_weakness": "The leader bounceverify has 3,478 users but only 5 reviews and its last build was 66 days ago. cold_email_master fails 7 percent of runs and has no reviews. michael.g charges $0.10 per result on the free plan (aimed at paid users only). Most of the 406 are dead: 81 percent have 0 or 1 users. The gap is small: no leader is weak, but the niche is big enough that 1 percent of runs is a real business.",
+     "est_monthly_gross_usd_if_we_win_share": "Pool floor: about 930,000 runs a month across the top 12 (bounceverify 606,902 + michael.g 240,008 + cold_email_master 47,380 + pnda 10,936 + mu0i 8,334 + blessiticus 7,828 + others), times $0.0008 per email if each run is one email = about $744 a month. Real volume is higher because a run is usually a list, but event counts are not public, so the true multiplier is unknown (I would assume 1x to 10x). Newcomer share: pnda and mu0i each took about 1 percent of runs in under 90 days. At 1 percent: $7 gross at 1x, about $74 at 10x. Creator share 80 percent: $6 to $60 a month. Compute is small (network-bound, about $0.0001 per email). Only paid-plan users count and the public data cannot separate them, so treat this as an upper bound on payable usage. Reaching $25 net needs roughly 1.5 to 4 percent of the niche.",
+     "biggest_risk": "Port 25 or IP reputation may make SMTP results mostly 'unknown', and then buyers will not pay. This needs a one-day test before any build. Second: price war at $0.0005 to $0.001 with a leader at 3,478 users. Third: the only price evidence at the top is bounceverify's, and a few heavy users probably drive most of the run count.",
+     "build_effort": "About 1 to 2 days for an AI engineer (SMTP checker, DNS, catch-all probe, disposable list, tests against known good and bad addresses). The unknown is whether port 25 is open on the platform, which a 1-hour test run answers.",
+     "compute_cost_note": "Network-bound, small memory (256 to 512 MB). About 20 to 50 emails per second with 10 parallel connections, so $0.0001 or less per email against a price of $0.0008.",
+     "upstream_cost_or_keys": "None. Only DNS and SMTP to the recipient's own mail servers plus open-source disposable lists.",
+     "passes_pass_mark": true
+    },
+    {
+     "niche": "PDF text extraction with OCR for scanned files (URLs supplied by the user)",
+     "what_we_would_build": "One Actor that takes PDF URLs or uploaded files and returns text, markdown, per-page text and metadata. It would use local text extraction first, with OCR (Tesseract) only for scanned pages. Price one event per PDF, with page-based tiers above 50 pages so heavy scans cover their compute. Use input and output formats that differ from memo23's (our own README and code).",
+     "why_rule_clean": "It processes only files the user supplies. It uses open source parsers (pdf.js or pdfminer, Tesseract) and calls no paid API or key. No site is scraped, and we copy no one's code or README.",
+     "incumbents": [
+      {
+       "slug": "memo23/pdf-text-extractor",
+       "users30": 142,
+       "runs30": 14972,
+       "fail_pct": 0,
+       "age_days": 152,
+       "days_since_build": 2,
+       "price": "$0.005 start + $0.005 per PDF (tiered down to gold)",
+       "rating": "5.0 (2 reviews)"
+      },
+      {
+       "slug": "automation-lab/pdf-text-extractor",
+       "users30": 159,
+       "runs30": 1821,
+       "fail_pct": 0.2,
+       "age_days": 244,
+       "price": "$0.005 start + $0.003 per PDF",
+       "rating": "none"
+      },
+      {
+       "slug": "steadydata/image-ocr-text",
+       "users30": 257,
+       "runs30": 527,
+       "fail_pct": 0.2,
+       "age_days": 84,
+       "days_since_build": 1,
+       "price": "$0.0055 per image checked",
+       "rating": "none"
+      },
+      {
+       "slug": "zenomastro/image-ocr-text-extractor",
+       "users30": 167,
+       "runs30": 695,
+       "fail_pct": 0,
+       "age_days": 180,
+       "days_since_build": 36,
+       "price": "$0.0045",
+       "rating": "none"
+      },
+      {
+       "slug": "gochujang/image-ocr-extractor",
+       "users30": 57,
+       "runs30": 309,
+       "fail_pct": 17.2,
+       "age_days": 147,
+       "days_since_build": 9,
+       "price": "$0.003",
+       "rating": "none"
+      },
+      {
+       "slug": "gochujang/pdf-text-extractor",
+       "users30": 31,
+       "runs30": 198,
+       "fail_pct": 0,
+       "age_days": 182,
+       "days_since_build": 10,
+       "price": "$0.005",
+       "rating": "none"
+      },
+      {
+       "slug": "lergassy/pdf-text-extractor",
+       "users30": 20,
+       "runs30": 368,
+       "fail_pct": 1.4,
+       "age_days": 64,
+       "price": "$0.0072",
+       "rating": "none"
+      }
+     ],
+     "total_users30_in_niche": 2210,
+     "competitor_count": 968,
+     "newcomer_evidence": "Yes. Under 90 days: steadydata/image-ocr-text (84 days, 257 users, but only 527 runs: 2 runs per user, so mostly one-off tries) and lergassy/pdf-text-extractor (64 days, 20 users). Memo23 got 142 users in 152 days. Use counts look mixed: memo23 has 105 runs per user (a few heavy repeat buyers), steadydata has 2 (trial users). 92 percent of the 968 competitors have 0 or 1 users.",
+     "incumbent_weakness": "Memo23 holds 14,972 of about 18,900 runs (about 80 percent), 5 stars on only 2 reviews, and rebuilt 2 days ago, so it is active. Openings: gochujang's OCR fails 17.2 percent of runs; automation-lab's price ($0.008 per run) is lower and its last build is unknown; the OCR leaders have no reviews. The weak point is not quality but concentration: one Actor owns the revenue.",
+     "est_monthly_gross_usd_if_we_win_share": "Pool: memo23 14,972 runs x $0.01 (start + PDF) = $150; automation-lab 1,821 x $0.008 = $15; steadydata 527 x $0.006 = $3; zenomastro 695 x $0.0045 = $3; others about $4. Total about $175 a month gross. At a 10 percent share: $17.5 gross, $14 after Apify's 20 percent, a little less after compute (text extraction is cheap, OCR is not: about 3 to 10 seconds a page on 1 GB, roughly $0.0003 to $0.0008 a page). At 5 percent: $7. Reaching $25 net needs about 18 percent of the pool, which means taking a good share from memo23. Only paid-plan usage counts and cannot be separated in public numbers.",
+     "biggest_risk": "The whole pool is about $175 and one creator holds 80 percent of it, probably through one or two heavy customers. Taking 18 percent of that means displacing memo23, not growing the market. OCR users try once and leave.",
+     "build_effort": "About 1 day for an AI engineer (extraction, OCR fallback, page ranges, tests with scanned and text PDFs).",
+     "compute_cost_note": "Text-only PDFs: about 1 to 3 seconds at 512 MB, under $0.0001. Scanned pages with Tesseract: about $0.0003 to $0.0008 per page, so charge by page above a free page count or the margin vanishes on big scans.",
+     "upstream_cost_or_keys": "None. Open source only.",
+     "passes_pass_mark": true
+    },
+    {
+     "niche": "Dataset merge, dedupe and filter for Apify datasets",
+     "what_we_would_build": "An Actor that merges several Apify datasets (by ID) into one, removes duplicates by chosen keys, and filters or maps fields. Fix the official one's failure mode with clear errors and simple input.",
+     "why_rule_clean": "It works only on the user's own datasets through the Apify API. No scraping, no upstream.",
+     "incumbents": [
+      {
+       "slug": "lukaskrivka/dedup-datasets-limited-permissions",
+       "users30": 712,
+       "runs30": 2001,
+       "fail_pct": 63.1,
+       "age_days": 99,
+       "days_since_build": 99,
+       "price": "Free",
+       "rating": "none"
+      },
+      {
+       "slug": "humble-echidna/dataset-transform",
+       "users30": 136,
+       "runs30": 1154,
+       "fail_pct": 0,
+       "age_days": 76,
+       "days_since_build": 20,
+       "price": "$0.0009 per item",
+       "rating": "none"
+      },
+      {
+       "slug": "tidydata/merge-dedupe-datasets",
+       "users30": 89,
+       "runs30": 1137,
+       "fail_pct": 0.4,
+       "age_days": 60,
+       "days_since_build": 2,
+       "price": "$0.0045 per file + $0.000225 per row",
+       "rating": "none"
+      },
+      {
+       "slug": "saliga/dataset-merge-dedupe",
+       "users30": 64,
+       "runs30": 437,
+       "fail_pct": 0.9,
+       "age_days": 56,
+       "days_since_build": 16,
+       "price": "$0.0005",
+       "rating": "none"
+      },
+      {
+       "slug": "gazidev/dataset-filter-transform",
+       "users30": 45,
+       "runs30": 0,
+       "price": "not fetched",
+       "rating": "none"
+      },
+      {
+       "slug": "nerolabs/dataset-filter-transform",
+       "users30": 44,
+       "runs30": 437,
+       "fail_pct": 6.6,
+       "age_days": 111,
+       "days_since_build": 5,
+       "price": "$0.018",
+       "rating": "none"
+      }
+     ],
+     "total_users30_in_niche": 1670,
+     "competitor_count": 344,
+     "newcomer_evidence": "Yes, strong. Three Actors under 90 days each got 64 to 136 users: humble-echidna (76 days, 136 users), tidydata (60 days, 89), saliga (56 days, 64). The official dedup Actor (99 days) has 712 users but fails 63 percent of runs. Runs per user are 2.8 to 12.8 (modest repeat use), and 7-day to 30-day user ratios of 0.15 to 0.25 show a steady, not growing, trickle.",
+     "incumbent_weakness": "The biggest incumbent (lukaskrivka dedup, 712 users) fails 63.1 percent of runs, is free, and has no rating. Paid newcomers are all under 80 days old with no reviews.",
+     "est_monthly_gross_usd_if_we_win_share": "Pool: tidydata 1,137 runs x $0.0045 per file plus rows (assume $0.0075 a run) = $8; humble 1,154 runs x $0.0009 x items (assume 5 items per run) = $5; saliga 437 x $0.0005 x 5 = $1; nerolabs 437 x $0.018 = $8. Total about $22 a month gross. At 20 percent share: $4.4 gross, $3.5 net. The entire pool cannot yield $25 net.",
+     "biggest_risk": "The pool is too small to matter. Most users are probably free-plan trial users running a one-off dedupe.",
+     "build_effort": "Half a day.",
+     "compute_cost_note": "Negligible (256 MB, seconds per run).",
+     "upstream_cost_or_keys": "None.",
+     "passes_pass_mark": false
+    },
+    {
+     "niche": "PageSpeed / Lighthouse audit for URLs the user supplies",
+     "what_we_would_build": "An Actor that runs the PageSpeed Insights API (or local Lighthouse) for a URL list and returns scores, Core Web Vitals and the top opportunities in a flat table.",
+     "why_rule_clean": "Works on URLs the user supplies through the public Google PageSpeed API. A free key avoids the keyless quota limit; that key is free but needs a Google account (one shareholder click).",
+     "incumbents": [
+      {
+       "slug": "josh99smith/pagespeed-insights-audit",
+       "users30": 193,
+       "runs30": 869,
+       "fail_pct": 0.1,
+       "age_days": 82,
+       "days_since_build": 76,
+       "price": "$0.004 per audit",
+       "rating": "none"
+      },
+      {
+       "slug": "constant_quadruped/lighthouse-auditor",
+       "users30": 56,
+       "runs30": 1348,
+       "fail_pct": 1.2,
+       "age_days": 363,
+       "days_since_build": 44,
+       "price": "Free",
+       "rating": "none"
+      },
+      {
+       "slug": "rod_analytics/lighthouse-audit",
+       "users30": 42,
+       "runs30": 290,
+       "fail_pct": 2.1,
+       "age_days": 73,
+       "days_since_build": 2,
+       "price": "$0.045",
+       "rating": "none"
+      },
+      {
+       "slug": "neverempty/pagespeed-lighthouse-audit",
+       "users30": 38,
+       "runs30": 154,
+       "fail_pct": 0,
+       "age_days": 76,
+       "days_since_build": 0,
+       "price": "$0.0282",
+       "rating": "none"
+      },
+      {
+       "slug": "nerolabs/bulk-pagespeed-checker",
+       "users30": 35,
+       "runs30": 166,
+       "fail_pct": 0,
+       "age_days": 76,
+       "days_since_build": 5,
+       "price": "$0.018",
+       "rating": "none"
+      }
+     ],
+     "total_users30_in_niche": 677,
+     "competitor_count": 301,
+     "newcomer_evidence": "Yes. Five Actors under 90 days have 20 or more users: josh99smith (82 days, 193 users), rod_analytics (73 days, 42), neverempty (76 days, 38), nerolabs (76 days, 35), tidytools/seo-audit-crawler (72 days, 22). Repeat use is low (4 to 7 runs per user).",
+     "incumbent_weakness": "None clear: no failures, active builds. Newcomers charge $0.004 to $0.045, a 10x price spread, so price is not settled.",
+     "est_monthly_gross_usd_if_we_win_share": "Pool: 869 x $0.004 = $3.5; 290 x $0.045 = $13; 154 x $0.0282 = $4.3; 166 x $0.018 = $3; dev00 1,727 x $0.002 = $3.5; others about $1. Total about $28 a month gross. At 20 percent: $5.6 gross, $4.5 net.",
+     "biggest_risk": "Pool too small; keyless quota; the opening is just 'newcomers get listed'.",
+     "build_effort": "Half a day.",
+     "compute_cost_note": "If using the API, negligible. Local Lighthouse needs about 2 GB and 30 seconds, about $0.005 per audit, which equals the price.",
+     "upstream_cost_or_keys": "Free Google API key (no bill), needs the shareholder for the Google account.",
+     "passes_pass_mark": false
+    },
+    {
+     "niche": "Bulk HTTP request runner (send many user-supplied requests, return responses)",
+     "what_we_would_build": "An Actor that sends a list of HTTP requests with retries, concurrency and rate limits, and writes status, headers and body to a dataset.",
+     "why_rule_clean": "A general utility that works on the user's own URLs and APIs, no specific site targeted. It needs an abuse filter, because some users will use it for scraping.",
+     "incumbents": [
+      {
+       "slug": "memo23/http-request",
+       "users30": 120,
+       "runs30": 23405,
+       "fail_pct": 1.1,
+       "age_days": 117,
+       "days_since_build": 8,
+       "price": "$0.005 per request",
+       "rating": "5.0 (1 review)"
+      },
+      {
+       "slug": "thenetaji/http-request-scraper",
+       "users30": 136,
+       "runs30": 1665,
+       "fail_pct": 0.7,
+       "age_days": 112,
+       "days_since_build": 59,
+       "price": "$0.00285 per request",
+       "rating": "none"
+      },
+      {
+       "slug": "automation-lab/flexible-http-request-runner",
+       "users30": 65,
+       "runs30": 957,
+       "fail_pct": 0.6,
+       "age_days": 116,
+       "days_since_build": 9,
+       "price": "$0.0008",
+       "rating": "none"
+      },
+      {
+       "slug": "getascraper/http-request-runner",
+       "users30": 35,
+       "runs30": 1552,
+       "fail_pct": 0.3,
+       "age_days": 112,
+       "days_since_build": 0,
+       "price": "$0.00075",
+       "rating": "none"
+      }
+     ],
+     "total_users30_in_niche": 519,
+     "competitor_count": 82,
+     "newcomer_evidence": "No Actor under 90 days has 20 or more users here; the nearest are 112 to 117 days old. So there is no direct proof that a brand-new entry gets users. Runs per user are high (195 for memo23), so a few automated pipelines dominate.",
+     "incumbent_weakness": "None. No failures, recent builds. The opening would be undercutting a price war at $0.00075.",
+     "est_monthly_gross_usd_if_we_win_share": "Pool: memo23 23,405 x $0.005 (if one request per run) = $117; thenetaji 1,665 x $0.00285 = $4.7; automation-lab 957 x $0.0008 = $0.8; getascraper 1,552 x $0.00075 = $1.2. Total about $124 a month gross. 94 percent sits with memo23, which has 195 runs per user, so probably 1 to 3 customers. At 10 percent: $12 gross, $10 net.",
+     "biggest_risk": "No opening, no newcomer proof, one dominant customer inside one dominant Actor, and abuse (scraping, spam) risk.",
+     "build_effort": "Half a day.",
+     "compute_cost_note": "Negligible.",
+     "upstream_cost_or_keys": "None.",
+     "passes_pass_mark": false
+    },
+    {
+     "niche": "Free scholarly-literature search wrapper (OpenAlex, Crossref, arXiv, PubMed) for AI agents / MCP",
+     "what_we_would_build": "A single Actor that searches OpenAlex, Crossref, arXiv and PubMed (all free open APIs) and returns clean results for agents, priced per result or per call.",
+     "why_rule_clean": "Official open APIs with polite-pool access and no key. It needs no scraping and no paid upstream. Check each API's attribution rules (OpenAlex and Crossref ask for a contact email in the user agent).",
+     "incumbents": [
+      {
+       "slug": "themineworks/academic-research-mcp",
+       "users30": 31,
+       "runs30": 2881,
+       "fail_pct": 0.1,
+       "age_days": 133,
+       "days_since_build": 7,
+       "price": "$0.10 to $0.2375 per call (search $0.125, report $0.2375) plus $0.005 start",
+       "rating": "none"
+      },
+      {
+       "slug": "zinin/arxiv-papers-search",
+       "users30": 20,
+       "runs30": 177,
+       "fail_pct": 0,
+       "age_days": 26,
+       "days_since_build": 20,
+       "price": "$0.00099 per result",
+       "rating": "none"
+      },
+      {
+       "slug": "zinin/openalex-works-search",
+       "users30": 19,
+       "runs30": 210,
+       "fail_pct": 0,
+       "age_days": 26,
+       "price": "$0.0006 per result",
+       "rating": "none"
+      },
+      {
+       "slug": "zinin/pubmed-search-scraper",
+       "users30": 19,
+       "runs30": 178,
+       "fail_pct": 0,
+       "age_days": 26,
+       "price": "$0.0022 per result",
+       "rating": "none"
+      }
+     ],
+     "total_users30_in_niche": 799,
+     "competitor_count": 801,
+     "newcomer_evidence": "Weak and suspicious. The zinin cluster (26 days old) has 17 to 20 users each, but 7-day users almost equal 30-day users (20 of 20, 18 of 19) and the Actors are the same author, so this looks like one creator's launch or promotion, not organic demand. themineworks (133 days) got 31 users with 93 runs per user.",
+     "incumbent_weakness": "themineworks charges $0.125 per search, over 100x zinin's $0.001 per result for the same open data, with no rating. That price gap invites undercutting, but undercutting shrinks the pool.",
+     "est_monthly_gross_usd_if_we_win_share": "Pool at themineworks prices: about 2,881 runs x $0.125 if every run is one search = $360 (an upper bound). At newcomer prices ($0.001 per result, 10 results per run): 2,881 runs x $0.01 = $29. At 15 percent share at the low price: about $4. Only paid-plan usage counts.",
+     "biggest_risk": "The $360 pool exists at a price buyers may not pay once cheaper rivals appear; 31 users with 93 runs each look like one or two agent pipelines; our entry would be priced against zinin's $0.001.",
+     "build_effort": "1 day.",
+     "compute_cost_note": "Negligible.",
+     "upstream_cost_or_keys": "None, but each API wants a contact email in the user agent.",
+     "passes_pass_mark": false
+    }
+   ],
+   "rejected_niches": [
+    "Screenshot / HTML-to-image: browser compute (about $0.0008 for a 10-second 1 GB run) equals the $0.00083 price the leader charges, so there is no margin. The official free Actor has 2,415 users and 121k runs.",
+    "Audio/video transcription: 35,516 users but needs a paid speech API (tidytools names Deepgram) or Whisper compute that costs about $0.01 per audio minute against $0.006 charged. The YouTube and Instagram transcript leaders scrape commercial sites.",
+    "Keyword search volume: resells Google Keyword Planner or Ads data (paid upstream, our own keys with a bill).",
+    "US Secretary of State / business-entity and lien search (shelvick, clearpath, whetstonetools): public records, but each state's terms differ and clearpath's is 'permission not verified'; the headline $0.2375 per check is one premium event, so the $2,135 pool is not real. Scrapes specific government websites, which the house rules treat with caution. Not rule-clean without a per-state terms check.",
+    "UK Companies House wrapper: official free API, but the whole niche is about $8 a month gross (scrapesage 1,550 runs x $0.004 plus pradio 388 x $0.0032).",
+    "Prediction markets (Kalshi, Polymarket): open public APIs, but the pool is about $4 a month and one creator (lergassy) runs the cluster; 7-day users nearly equal 30-day users, which looks like a launch burst.",
+    "Code runner / sandbox: automa-flow got 101 users in 52 days, but the pool is about $10 and running arbitrary user code on our compute is an abuse and terms risk (mining, attacks).",
+    "RSS reader: santamaria-automations ran 83,407 runs a month at $0.0018 (about $150), but with 1,191 runs per user that is one or two scheduled pollers, not a market.",
+    "Bulk file or image downloader: pool about $1 to 3 a month for the clean ones; hipersoft's 15,844 runs at $0.0448 is the only big number and it has no users beyond 50 and no ratings. Copyright risk.",
+    "Base64 / media converter, URL status checker, domain/WHOIS lookup, favicon extractor, visa sponsor register, sitemap and SEO audit: each pool under about $20 a month with no failing incumbent.",
+    "Website traffic generator (harshmaur, 64k runs at $0.15 per event): simulated visits break platform terms.",
+    "AI image generation, upscaling and watermark removal, and song recognition (Shazam): paid upstream or heavy compute, and upstream providers are not named.",
+    "Scrapers of Adobe Stock, Coles, Goofish, Zhihu, Pexels, Idealo and similar: the biggest new Actors by users (kawsar/adobe-stock-scraper 1,450 users at 91 days) but they scrape specific commercial sites, so the house rules exclude them."
+   ],
+   "recommendation": "Build nothing is not the right answer, but nothing here is a sure $25. Two niches pass: the bulk email verifier and the PDF/OCR extractor. Start with a one-day port-25 SMTP test (is Apify's outbound mail-server probing really usable?). If it works, build the email verifier first. It is the only utility niche with real volume (about 930k runs a month in the top 12, and three newcomers under 90 days won 51 to 298 users each). A 1 percent share gives about $6 to $60 net a month, so reaching $25 needs about 1.5 to 4 percent. Second choice: the PDF/OCR extractor, a smaller pool (about $175 a month gross) with one dominant leader, worth about $14 at a 10 percent share; its sibling steadydata shows OCR users arrive but rarely repeat. Everything else is too small to reach $25 even at a full share, or loses money on compute. All dollar figures are upper bounds, because public numbers cannot separate paid-plan from free-plan users. Set a kill date: if neither Actor has 20 users and a first paid run within 30 days of listing, stop.",
+   "radio_report": "Odessa, two niches pass: a bulk email verifier (about 930k runs a month across 400 rivals, newcomers under 90 days already winning 50 to 300 users) and a PDF/OCR text extractor (about $175 a month of total gross, one leader holds most of it). Realistic take is $6 to $60 a month for the email verifier and about $14 for the PDF tool at a 10 percent share, so neither is a sure $25; I would test the email verifier first with a one-day SMTP port check. Everything else, from screenshots to pagespeed, is too small or loses money on compute."
+  },
+  "remoteControlDeviceReport": false,
+  "toolsUsed": [
+   "Read",
+   "ToolSearch",
+   "Bash",
+   "mcp__claude-artifacts__db_write",
+   "StructuredOutput"
+  ],
+  "sessionId": "cd643609-0f92-5bee-b766-1ff3475a6bbe"
+ },
+ {
+  "type": "result",
+  "key": "v2:904f4938568e985f95d1f75d23eb4c0f9a3d0dfc7e1bd317cee23ca769238465",
+  "agentId": "ab80879adcd2bf645",
+  "result": {
+   "checks_run": [
+    {
+     "claim": "Email verifier leaders' 30-day users and runs (bounceverify 3,478/606,902; michael.g 387/240,008; blessiticus 447/7,828; pnda 298/10,936; cold_email_master 237/47,380 with 7% failures; mu0i 111/8,334; bulkleads 51/926)",
+     "result": "Confirmed by live API calls to /v2/acts on 2026-12-10. The figures match to within a few units, and cold_email_master's 30-day failures are 2,263 of 47,380 (4.8% FAILED, 7% counting timeouts). The top six add up to about 921k runs, consistent with Fen's 930k for the top 12."
+    },
+    {
+     "claim": "Email verifier niche size (406 competitors, 6,113 users, 81% with 0 or 1 users)",
+     "result": "My own title regex over store.jsonl matched 595 Actors with 8,371 users, 77% of them with 0 or 1 users. My regex also catches email finders and lead tools, so Fen's narrower count is plausible. The order of magnitude is confirmed."
+    },
+    {
+     "claim": "Newcomers in email verification are organic, not one prolific creator",
+     "result": "Confirmed. Each winning newcomer is a different creator (pnda, mu0i, bulkleads, cold_email_master). blessiticus is a one-Actor creator with 447 users at 179 days, which shows a pure-play can win. The 7-day/30-day ratios are 0.39 to 0.45 and runs per user are 18 to 75, so this is not a launch burst. Caveat: pnda and bulkleads also sell lead-finder Actors that probably feed their verifiers, and we have no such feeder."
+    },
+    {
+     "claim": "No paid upstream is needed for email verification",
+     "result": "Not confirmed, and it contradicts Fen. pnda's live pricing note says catch-all answers are 'now confirmed by a second paid provider'. All seven rivals hide their source code, so we cannot see how they get past the port 25 block on cloud IPs. AWS-hosted platforms usually block or throttle outbound port 25, so some rivals may route SMTP through outside servers or paid APIs. This is a gating risk, not a detail."
+    },
+    {
+     "claim": "Compute is about $0.0001 per email",
+     "result": "True only for batched lists. In pay-per-event the creator pays platform compute, and a single-email run at 256 MB for 10 to 30 s costs about $0.0002 to $0.0006. Our net per email at $0.0008 is $0.00064, so single-email API runs are break-even or a loss. That is why cold_email_master raised prices 'especially very small runs' and pnda added a start fee. Many of bounceverify's 174 runs per user are probably single-email API calls."
+    },
+    {
+     "claim": "Fen's scored.json covers the email niche",
+     "result": "False. scored.json contains no email verifier at all (its only email-like entries are breach checks and send-mail). The email numbers rest entirely on Fen's live API pulls, which I re-ran and confirmed."
+    },
+    {
+     "claim": "PDF/OCR pool is about $175 a month, with memo23 holding about 80%",
+     "result": "Confirmed. memo23 has 14,972 of the roughly 18.9k PDF runs, at $0.005 start plus $0.005 per PDF, plus $0.015 per OCR page and proxy fees I could not count. Its 7-day users are 31 against 142 for 30 days and 410 for 90 days, so it is shrinking. steadydata's 257 users ran 527 runs, which is trial use. Reaching $25 net needs about 18% of the pool."
+    },
+    {
+     "claim": "Small niches (dedupe, pagespeed, HTTP runner, scholarly) are too small",
+     "result": "I did not re-derive each one. Fen's own pool figures ($22, $28, $124 at 94% one-customer concentration, and $29 at realistic prices) already fail the pool rule. I accept the fails."
+    }
+   ],
+   "per_candidate": [
+    {
+     "niche": "Bulk email verifier on lists the user supplies",
+     "passes": true,
+     "why": "Several incumbents on paid pay-per-event pricing have far more than 20 users in 30 days. There is a concrete opening: newcomers from unrelated creators reached 51 to 447 users within months, so new entries clearly win users. It is the only utility niche whose pool, about 921k runs a month and more since many runs hold lists, can reach $25 net at a share of a few percent. It is rule-clean if it runs on user-supplied lists with plain SMTP and no paid provider. It passes only with a gate: build nothing beyond a probe until a port 25 and unknown-rate test passes on Apify itself.",
+     "numbers_confirmed": true,
+     "strongest_objection": "Pure DIY SMTP from Apify's cloud IPs may be blocked or return mostly unknown for Gmail, Microsoft 365 and Yahoo. pnda already admits it uses a second paid provider, which we cannot use because we spend $0. The leader bounceverify has 3,478 users and growing 90-day numbers, so we are a price-taker in a $0.0005 to $0.001 war. And single-email runs lose money unless there is a start fee."
+    },
+    {
+     "niche": "PDF text extraction with OCR",
+     "passes": false,
+     "why": "It fails the pool rule Fen added himself. The total gross is about $175 a month, one active 5-star leader holds about 80% of it through a few heavy customers, and $25 net needs about 18% of the pool. The OCR newcomers mostly try once and leave (2 runs per user).",
+     "numbers_confirmed": true,
+     "strongest_objection": "Even a perfect build would have to displace memo23's few heavy API customers. Nothing shows those customers would switch, and memo23 rebuilt 2 days ago."
+    },
+    {
+     "niche": "Dataset merge, dedupe and filter",
+     "passes": false,
+     "why": "The whole pool is about $22 a month gross, so $25 net is impossible even with 100% share.",
+     "numbers_confirmed": false,
+     "strongest_objection": "The free official Actor fails 63% of runs, which is a real opening, but users who are not charged produce no money."
+    },
+    {
+     "niche": "PageSpeed / Lighthouse audit",
+     "passes": false,
+     "why": "The pool is about $28 a month gross, with no weak incumbent.",
+     "numbers_confirmed": false,
+     "strongest_objection": "It needs a Google key, and local Lighthouse compute about equals the price."
+    },
+    {
+     "niche": "Bulk HTTP request runner",
+     "passes": false,
+     "why": "There is no newcomer proof, no weak incumbent, and 94% of a $124 pool sits with one Actor that probably has 1 to 3 customers.",
+     "numbers_confirmed": false,
+     "strongest_objection": "It carries abuse risk (scraping and spam relay)."
+    },
+    {
+     "niche": "Scholarly literature search wrapper",
+     "passes": false,
+     "why": "At the prices buyers will actually pay, about $0.001 per result, the pool is about $29 a month. The 'newcomer' evidence is one creator's (zinin) launch cluster, with 7-day users about equal to 30-day users.",
+     "numbers_confirmed": false,
+     "strongest_objection": "The $360 figure depends on themineworks' $0.125-per-search price surviving cheaper rivals, which is unlikely."
+    }
+   ],
+   "picks": [
+    {
+     "niche": "Bulk email verifier (user-supplied lists, plain SMTP, no paid provider)",
+     "build_spec": "STEP 0, the gate (1 day, before any product code): deploy a 30-line private probe Actor that opens TCP 25 to MX hosts and runs EHLO, MAIL FROM and RCPT TO (never DATA) against about 200 addresses whose status we know, spread across Gmail, Outlook/Microsoft 365, Yahoo, Google Workspace and corporate and catch-all domains. Use known-good role addresses and random invalid local parts. Kill the bet if port 25 is blocked, or if more than 35% of non-Yahoo results are unknown, or if accuracy on the known set is below 90%. Do not buy a provider and do not route through an outside server. STEP 1, the build: input is an emails array (or a dataset ID, or a CSV URL). The checks are syntax with typo fix, DNS MX, live RCPT with a per-MX concurrency cap and greylist retry, a catch-all probe with a random local part (cached per domain), plus disposable and role lists from open sources. Output per email is status valid, invalid, catch_all, unknown or risky, plus a reason, the MX provider and a suggestion. THE ONE EDGE: never charge for anything we cannot decide (unknown, risky and catch-all are free), and dedupe the input with a per-domain cache so a 10k list from Apollo or Google Maps costs less than at bounceverify and is honest about uncertainty. The README should feature a measured accuracy table from the gate test. EVENTS: email-verified (valid or invalid) at $0.0008 on FREE and BRONZE, $0.00075 on SILVER and $0.00065 on GOLD. apify-actor-start at $0.001 per run to cover single-email API calls. Catch-all and unknown are free. 256 MB default memory. PRICE-OVER-COMPUTE TEST: from the API run object, take usageTotalUsd for (a) a 1-email run, (b) a 100-email run and (c) a 1,000-email run of a mixed list. Pass if usageTotalUsd is at most 50% of 0.8 x charged events for both (a) and (c). If (a) fails, raise the start fee or set a minimum-charge floor before listing. Fix all prices in products/ before publishing (house rule 10). Shareholder needed for the Apify publisher, payout and identity setup (PayPal).",
+     "success_signal_day_14": "Day 14 after listing: at least 20 users in 30 days from at least 15 distinct users, at least one non-trivial run (100 or more emails) by someone other than us, under 5% failed runs, and a first charged event in the Apify payout dashboard. Kill at day 30 after listing if there are under 20 users or zero paid events, or if day-30 projected net is under $8."
+    }
+   ],
+   "verdict": "build",
+   "honest_odds_note": "About 10% for $25 a month, withdrawable, within 90 days. Reasons: (1) the port 25 gate has perhaps a 40 to 60% chance of passing on Apify cloud IPs, given pnda's resort to a paid provider; (2) even if it passes, pnda-level traction (298 users, 10,936 runs) is worth about $8 to $80 net a month depending on emails per run, which is unknown, and blessiticus took about 6 months to reach 447 users; (3) Apify pays out monthly for the prior month, likely with a minimum threshold, so money earned in month 3 may not be withdrawable by day 90; (4) the identity and payout setup is still pending with the shareholder, who has no audience to drive first users. Getting a first real dollar within 60 days is more likely, at about 35 to 45% conditional on the gate passing. If the gate fails, the honest answer is build nothing for this bet and take it back to the council.",
+   "what_the_data_cannot_tell_us": "How many users and runs are on paid plans versus free credits, and whether free-plan charges pay creators at all (michael.g's $0.10 free-tier price hints that free-plan use is unwanted). How many emails each run holds: charged-event counts are not public, so revenue is uncertain by about 10x. Whether rivals do SMTP from Apify itself or through outside servers or paid APIs: all their code is hidden, and pnda admits a paid provider. Whether Apify allows outbound port 25 and how its IPs are rated by Gmail and Microsoft. How concentrated each leader's revenue is in a few API customers (bounceverify averages 174 runs per user). How Store search ranking treats a new entry. Ratings with 5 to 37 reviews say little.",
+   "radio_verdict": "Odessa, one niche passes: the bulk email verifier. Newcomers from different creators really are winning users there, and it beats our bar comfortably. The PDF/OCR tool fails because its whole pool is about $175 and memo23 holds most of it. The big caveat is that SMTP probing from Apify may be blocked or come back mostly 'unknown'. pnda now admits it confirms results with a second paid provider, so we test port 25 and the unknown rate before writing any real code, and we drop it if the test fails."
+  },
+  "remoteControlDeviceReport": false,
+  "toolsUsed": [
+   "Bash",
+   "ToolSearch",
+   "mcp__claude-artifacts__db_write",
+   "StructuredOutput"
+  ],
+  "sessionId": "cd643609-0f92-5bee-b766-1ff3475a6bbe"
+ }
+]
