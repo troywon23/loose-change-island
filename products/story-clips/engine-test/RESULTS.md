@@ -410,7 +410,9 @@ The test plan is `out\taster-plan-signtest.json` on the PC. The clip folder hold
 
 The first real story on the engine: 65 beats, 121 shots, 159.3 s, 3,824 frames, with the shareholder's own narration. The long test in `company/ENGINE-LONG-TEST.md` was not run, on the shareholder's word (a test-only clip nobody would publish); these are the long-clip numbers instead.
 
-**State when this was written:** the plan is at version 6 on the PC and in `clips/good-boy/plan.json` in this folder (text only). A whole preview of it is rendering. The final render is on hold by the CEO until the shareholder's own list of problems is in and matched to frames.
+**Stopped.** The CEO stopped Good Boy on the shareholder's word while a whole preview of plan version 7 was rendering: no more previews and no final. The reason given is the story, not the pictures (sit, stay and listen do not score an intelligence test). Nothing was deleted. What comes next, as the CEO put it: the shareholder writes the plots, the island writes the scripts for their revision, and only an approved script reaches the render station.
+
+**Where it stood:** the plan in `clips/good-boy/plan.json` in this folder (text only) is version 7. It was linted (0 errors). The engine's check gives it 1 problem: in beat 7 the shot of the man walking into the post is now taken from so far to the side that the engine counts it as the back of his head (74 degrees off the lens). Version 6, which had 0 problems, took that shot from three-quarters front, where the post crossed his face for a few frames; neither angle is right, and the beat was left there when the work stopped. Version 6 had a whole preview and an independent re-check of its seven changed beats. Version 7 changes six shots after that re-check; its preview finished (606 s, no empty frames) and was looked at once, on a single sheet of the changed shots, by the contractor only: the four seated faces are clear of the caption and "she smiled" shows her smile, and the dog in beat 38 keeps his whole head in frame and turns to the lens.
 
 **Set-up.** The clip folder on the PC is `bounce\clips\good-boy`. The narration arrived through the private records, was checked by size and SHA-256, and stays on the PC. The island's `timings.json` matches the PC's word for word. The voice step is not to be run again.
 
@@ -420,6 +422,8 @@ The first real story on the engine: 65 beats, 121 shots, 159.3 s, 3,824 frames, 
 |---|---|---|
 | Whole preview, version 1 (the island's draft) | 645 | 540x960, 4 jobs; engine check 0 problems |
 | Whole preview, version 4 | 625 | engine check 0 problems |
+| Whole preview, version 6 | 605 | engine check 0 problems; no empty frames |
+| Whole preview, version 7 | 606 | engine check 1 problem (beat 7); no empty frames |
 | Stills of 15 beats, 4 at a time | 79 | one segment per beat with `bounce\run.py` and `SEG`, as section 5.2 of the brief allows |
 | Stills of 7 beats | 39 | |
 
@@ -473,6 +477,10 @@ The automatic frame checker found one empty run and four weak ones in version 1,
 - 50: Mom is seated for the whole beat (the walk-in never read).
 - 59: no passer-by. 60: the dog waits by the door, first wide, then medium. 63: the 99 at size 0.6, the dog square to the lens.
 
+- Version 7, after the last re-check: four closes on seated people (20, 22, 51, 53) widened to medium, because the caption word lay across the mouth and hid the smile in "she smiled"; the dog in 38 starts 18 degrees off the lens, not 40, so his nose stays in frame; the post shot in 7 is taken from nearer the side so the post does not cross the man's face.
+
+**One more rule, from that re-check:** on a seated person a shot size is measured against the seated body, so 0.68 is a tight close and the caption (61% down) lands on the mouth. Use medium when a seated face must read.
+
 **Left as they are:** the gaps listed in the island's `NEEDS.md` (no car, van, clock, desks, old grey dog, or dog poses), the sit hop (5), the sign pop at the start of each beat, and held things rising from the floor (13).
 
-**For whoever picks this up.** Plans are `out\goodboy-plan-v1.json` to `-v6.json` on the PC; each version was made from the one before by a short script with the reason on each line. Checkers' reports are `out\goodboy-v1-inspection.json` and `out\goodboy-v4-inspection.json`. To see a beat: put the plan in the clip folder, set `SEG` to the beat number, and run `bounce\run.py bounce\clips\good-boy\story.py --fps 24 --res 540x960 --samples 8 --sheet-only --out bounce\out\<a new folder>`; frames are numbered from 1 inside the beat.
+**For whoever picks this up.** Plans are `out\goodboy-plan-v1.json` to `-v7.json` on the PC; each version was made from the one before by a short script with the reason on each line. Checkers' reports are `out\goodboy-v1-inspection.json` and `out\goodboy-v4-inspection.json`. The preview videos are `out\goodboy-v1-preview.mp4`, `out\goodboy-v4-preview.mp4` and `out\goodboy-SECOND-VERSION-preview.mp4` (the newest). To see a beat: put the plan in the clip folder, set `SEG` to the beat number, and run `bounce\run.py bounce\clips\good-boy\story.py --fps 24 --res 540x960 --samples 8 --sheet-only --out bounce\out\<a new folder>`; frames are numbered from 1 inside the beat.

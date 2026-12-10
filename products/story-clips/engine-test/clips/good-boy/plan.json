@@ -641,7 +641,7 @@
      "on": "boss",
      "size": "medium",
      "height": "chest",
-     "az": 45,
+     "az": 75,
      "move": "hold",
      "follow": true
     },
@@ -1496,7 +1496,7 @@
     {
      "at": "w9",
      "on": "sam",
-     "size": 0.68,
+     "size": "medium",
      "height": "chest",
      "az": 10,
      "move": "hold"
@@ -1652,7 +1652,7 @@
     {
      "at": "w12",
      "on": "sam",
-     "size": 0.68,
+     "size": "medium",
      "height": "chest",
      "az": 10,
      "move": "hold"
@@ -2833,7 +2833,7 @@
     "biscuit": [
      -6.5,
      1.5,
-     40,
+     18,
      2.0
     ]
    },
@@ -3937,7 +3937,7 @@
     {
      "at": "w4",
      "on": "mom",
-     "size": 0.68,
+     "size": "medium",
      "height": "chest",
      "az": 0,
      "move": "hold"
@@ -4135,7 +4135,7 @@
     {
      "at": "w7",
      "on": "mom",
-     "size": 0.68,
+     "size": "medium",
      "height": "chest",
      "az": 0,
      "move": "hold"
