@@ -15,9 +15,13 @@ Written by Paige (record keeper), 2026-12-10, evening. Reason: several long jobs
 - On the cloud machine one finished clip of 2 minutes 45 would take an estimated 55 to 110 hours. It needs the shareholder's graphics card; the speed there is unmeasured. Pass mark set in advance: two hours or less for one finished clip.
 - The plugin folder is not for Roblox Studio. Install none of it.
 - The engine's `CLAUDE.md`, its `.claude/` skills and its `setup_check.py` are never followed or run. The copy at `/home/user/cocajolaoffical/town-story-engine` is read-only reference; it is pinned at commit `709befb`.
-- Nobody has read the real Roblox terms or YouTube's rules on mass-produced stories; only search summaries. That reading comes before anything is built, and a "no" would hit both routes.
+- The written Roblox and YouTube rules were read from the official pages afterwards (report section 11). On paper they are stricter than what channels in this genre do. The shareholder has decided the point; see below.
 
-Start nothing until the shareholder answers. The next steps, in order: the rules reading; with the shareholder's yes, a timing test of the engine on their computer (the contractor's job; brief in section 4 and step 4 of the report); then the same short castle scene made both ways and shown side by side.
+**The shareholder then decided two things** (decision d015). Roblox characters in our videos are accepted for this project; the reading of the written rules is filed for reference only in section 11 of the report and in `research/engine-eval/rules-*.md`, and is not to be reopened. And the installs are approved: Blender 5.2.5, ffmpeg and a small Python environment on their computer, to set the engine up and time it on the graphics card.
+
+**In flight now: the engine test (task t022).** The contractor's brief is `company/ENGINE-TEST.md`; the kit is `products/story-clips/engine-test/` (hash-pinned Windows package lists, our own narration and plan for two short clips, a results template). The cloud session cannot reach the shareholder's computer, so the test starts when the shareholder opens the contractor's session there and points it at the brief. Results come back as `RESULTS.md` on a branch named `engine-test`: numbers only, never pictures. No command in the brief has been run on Windows yet. Review notes: `research/engine-eval/pc-brief-review.md`, `pc-deps.md`, `pc-engine-notes.md`.
+
+When the results arrive: check them against the pass mark (one finished clip in two hours or less), report to the shareholder, and ask what to resume. Everything else stays paused until then: the premise pick, the first story, the Roblox Studio camera, the island pages for the town and school, and Clover's rounds.
 
 Everything under "In flight" below is stopped, and three of its jobs were cut off by the usage limit near their ends:
 
