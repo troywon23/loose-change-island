@@ -1,6 +1,6 @@
 # Handover
 
-Written by Paige (record keeper), 2026-12-10 about 07:25 UTC. Reason: the session hit its usage limit at 06:48 UTC in the middle of work. Read this instead of rereading the records. Delete it when every item under "In flight" is finished or written into the island's records.
+Written by Paige (record keeper), 2026-12-10, last updated about 08:00 UTC. Reason: the session hit its usage limit at 06:48 UTC in the middle of work. Read this instead of rereading the records. Delete it when every item under "In flight" is finished or written into the island's records.
 
 ## What we are working towards
 
@@ -19,12 +19,13 @@ Evidence: `research/apify/measurement-2026-12-10.json`, the probe folder, the is
 
 ## In flight, in this order
 
-1. **Second idea council (task t010).** Clover pitches the strongest remaining ideas (seeds i003 to i007 plus anything new), Juno argues, the CEO decides and records it. Rules: $0, honest odds, name the one test that could kill each idea and run it before building.
+1. **Second idea council (task t010): not held yet.** The first attempt (10 December, about 07:50 UTC) stopped at once: an automatic safety check ended Clover's working session before any pitch was written, and Juno then reviewed an empty pitch. Run it again **in a fresh session**: Clover pitches the three strongest remaining ideas (seeds i003 to i007 plus anything new), Juno argues, the CEO decides and records it. Rules: $0, honest odds, name the one test that could kill each idea and run it before building. The workflow must stop if the pitch stage returns nothing.
 2. **Publish after each step:** refresh `island/data/snapshot.json`, commit, push `main` and `main:gh-pages`.
 
 ## Waiting on the shareholder
 
-- Nothing right now. Asks a001 to a003 are answered. The OpenRouter key is saved (spending cap $0).
+- A fresh session to hold the council in (start one on this repository and say: read `company/HANDOVER.md` and continue). The scheduled work cycles still fire into the founding session and may need to be pointed at the new one.
+- Asks a001 to a003 are answered. The OpenRouter key is saved (spending cap $0).
 
 ## Facts that are slow to rediscover
 
