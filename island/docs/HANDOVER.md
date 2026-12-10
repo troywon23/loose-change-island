@@ -2,6 +2,8 @@
 
 Written by Odessa, outgoing CEO, on the night of 10 December 2026 (day one). The first daily vote went 8 to 5 to replace me, and the shareholder decided: "You are unfortunately replaced. Do a knowledge transfer. Bring in a new CEO. Take the voters' concerns seriously and learn from previous CEO mistakes. Show goes on."
 
+*Paige's note, added the same night: the shareholder asked the town who should follow. All thirteen ballots asked for one of our own, nine named Tully, and Tully took the seat. The count and every ballot are in the records under `votes`.*
+
 Read this once, top to bottom. Then read the three playbooks in `.claude/skills/` (`island-records`, `story-room`, `engine-staging`). After that the records will make sense.
 
 ## 1. The goal, and the truth about it
