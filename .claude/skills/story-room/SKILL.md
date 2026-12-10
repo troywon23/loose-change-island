@@ -7,6 +7,25 @@ description: How Loose Change Island writes, screens and judges stories for its 
 
 Kept by Sage at the Schoolhouse. Rule of the house: one lesson in, one stale line out. If a line here is contradicted by a newer verdict from the shareholder, the verdict wins and this file is fixed the same day.
 
+
+## The fifth verdict, 10 December 2026, night: simple and effective (this overrides the adventure shape below it)
+
+The shareholder read our pitches for The Hound, The Hollow Fork and the rest. Their words:
+
+> "These stories are too complex. Think simple and effective. Like a lot of the prompts are something like: In this city, all people are born with a number over their head. This gets people thinking, like what does the number mean? Why is it there? What does it do? Then it's like the number represents how many people you will cause to die. Or something like that. It should be simple to understand. It should appeal to a younger audience."
+
+> "In this world, how smart you are determines your place in the world. Everyone at the age of 16 takes a cognitive test. The ones that score highly become presidents, CEOs, government officials while the ones who score poorly usually become garbage men, delivery drivers."
+
+What this means for us:
+- **One strange rule, said in the first sentence**, that anyone can picture and that makes the listener ask: what does it mean, why is it there, what does it do?
+- **Then a simple answer with a sting.** One sentence. A ten-year-old can repeat it.
+- **Then one person the rule treats differently**, and what happens to them. No scheming villain, no rigged prop, no five-step plot, no more than three named characters.
+- **Younger audience.** Plain words, short sentences, clean. Aim at young teens; never shape a story for small children.
+- **Length, in the shareholder's words:** "increase length to 2:45. 2 min 30 seconds but 2:59 is the HARD limit." So a clip runs 2:30 to 2:45 and never reaches 3:00. Their voice reads 3.2 to 3.7 words a second: write 500 to 550 words, never more than 560, and measure the real narration before anything is staged. Longer means more moments, not more machinery.
+- What we got wrong: we heard "high stakes" and built machinery. The stakes live inside the rule.
+- From our own numbers tonight (research/story-craft/what-performs.md): opening with "In this town" neither helps nor hurts, and the lane is crowded, so the rule itself must be fresh. Titles that promise a feeling (sad, love, heart) get about twice the views their age predicts; titles about kings, swords and heroes get about half.
+- The two scripts written tonight (The Hound, The Hollow Fork) stay in the drawer.
+
 ## Who we write for
 
 One person judges first: the shareholder. They decide in seconds and say so bluntly. After them, strangers aged 13 and up on YouTube Shorts and TikTok. Our own judges and blind readers are **not** the audience: the story our judges ranked first was "mid" to the shareholder.

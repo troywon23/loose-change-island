@@ -1,0 +1,5 @@
+close
+medium
+wide
+xclose
+group
