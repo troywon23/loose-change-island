@@ -1,6 +1,6 @@
 ---
 name: story-room
-description: How Loose Change Island writes, screens and judges its narrated Roblox-style story clips in the one-rule form (one strange rule, a simple answer with a sting, one person the rule treats differently, 595 to 620 words, 2:30 to 2:45, never 2:59). Load before pitching premises, writing or editing a story script, judging one, briefing writers, or running Marlow's study routine. Holds the shareholder's five verdicts word for word, the beat plan, the evidence-labelled moves, the classics shelf of one-rule engines, the judging sheet, the originality checks and the drawer of old forms.
+description: How Loose Change Island turns the shareholder's own plots into full scripts for narrated story clips. Since 10 December 2026 the shareholder does the ideating: they give a brief plot, we expand it into a full script for their revision, and nothing is recorded or staged before they say go. Load before expanding a plot, writing or editing a script, running the sense check, judging a script, or briefing a writer. Holds the shareholder's six verdicts word for word, the order of work, the sense check, the length rule (595 to 620 words for 2:30 to 2:45, never 2:59), craft notes for one-rule stories, the judging sheet and the drawer of old forms.
 ---
 
 # The story room's playbook
@@ -8,6 +8,14 @@ description: How Loose Change Island writes, screens and judges its narrated Rob
 Kept by Marlow, writer. Rule of the house: one lesson in, one stale line out. A newer shareholder verdict beats any line here, and this file is fixed the same day. Study notes behind it: `research/story-craft/` (what-performs.md, why-we-watch.md, classics-shelf.md, log.md, review.md). The three notes were written before the fifth verdict: their villain, cheat, showdown and "The [Thing]" advice belongs to the drawer, not to the one-rule form.
 
 ## What the shareholder has said, word for word (newest first)
+
+**Sixth verdict, 10 December 2026, late night.** After watching the first Good Boy preview ("I honestly loved it. BUT THERE ARE TONS OF PROBLEMS."):
+
+> "Alright, Let's stop with the good boy and other stories. I feel like the stories are poor quality. Like the dog thing is funny but like... it doesn't actually make sense. How does sit, stay, listen score a intelligence test."
+
+> "Let me do the ideating from now and you can expand it. I give you the brief plot and you give me a full script for my revision"
+
+What we got wrong: Good Boy's whole engine was a dog scoring 99 on an intelligence test by sitting, staying and listening. That is obedience, not intelligence, so the number meant nothing. Three writers, a judge, a reviewer and the CEO all passed it, because we judged charm and never asked the plain question: does this make sense? Good Boy, Dad's Real Score and every other story of ours are stopped.
 
 **Fifth verdict, 10 December 2026, night.** About our pitches for The Hound, The Hollow Fork and the rest:
 
@@ -32,11 +40,16 @@ What we got wrong: we heard "high stakes" and built machinery (villains, rigged 
 
 The shareholder judges first, in seconds. Then strangers aged 13 and up on YouTube Shorts and TikTok: write so a young teen gets it on one hearing, and never shape a story for small children. Our own judges are not the audience.
 
-1. **Premises first.** Pitch short cards: the rule, the answer, the one it treats differently, the title. The shareholder picks. Nobody writes a full script before the pick.
-2. One writer drafts the pick. The shareholder reads it on the page.
-3. Then narration in the shareholder's voice, measured, then staging (load `engine-staging`).
+1. **The shareholder gives the plot**, in a few lines. We do not pitch premises or ideas unless they ask.
+2. **We expand it into a full script.** Keep every event in the plot, in its order, and keep its ending. We add what a script needs: names, scenes, spoken lines, the turns between the events, a closing line. We do not swap the plot for one we like better.
+3. **The sense check, before it leaves the island.** For the central idea and for every turn, write one plain sentence answering "how does this actually cause that?" If the honest answer is "it does not", fix it inside the plot, or say so in one line under the script. Never cover a hole with a joke. Good Boy failed exactly here.
+4. **Hand it over on the page**, with four things under it: the word count and the length it should run; a list of what we added that was not in the plot; the sense check's answers; and at most three questions.
+5. **The shareholder revises.** Their lines are final. We touch them again only for length, or when asked.
+6. **Only after their go:** narration in the shareholder's voice, measured, then staging (load `engine-staging`). No characters of narration are spent on a script they have not approved.
 
-## The form: a one-rule world
+## Craft notes for one-rule stories
+
+The shareholder's plot sets the form. These notes are craft for a plot of the one-rule kind. They are not a mould to force a plot into.
 
 Three parts, in this order:
 
@@ -118,17 +131,18 @@ How to use it: take an engine, put it in an ordinary place, give it to one perso
 
 ## The judging sheet (two minutes)
 
-Score 0, 1 or 2 on each line. Pass at 8 of 10 with no zero.
+Score 0, 1 or 2 on each line. Pass at 10 of 12 with no zero. The first line is the one Good Boy failed.
 
 | | 0 | 1 | 2 |
 |---|---|---|---|
+| **Sense** | Asked "how does this cause that?", the central idea has no honest answer | It holds with one stretch, and the note under the script names it | A young teen could explain why it works |
 | **Simple** | Needs two readings, or more than three names | One extra moving part | A young teen repeats rule and answer after one hearing |
 | **Pull** | Sentence one is not the rule | The rule is there but raises no question | You need to know what it means, and who it will cost |
 | **Sting** | The answer costs nobody | Costs something abstract | Costs one person we like something they would cry over |
 | **Fresh** | Found on YouTube, or a retold classic or film | Familiar rule, new place | Search done, nothing like it found |
 | **Showable** | Needs castles, climbing or crowds we lack | Needs one workaround | First picture shows the rule in a set we have |
 
-Automatic fail: over 560 words or over 2:59; a scheming villain or rigged prop; bait the story does not pay; shaped for small children; any line from the reference script.
+Automatic fail: over 630 words or over 2:59; a central idea that does not make sense; a change to the shareholder's plot that they did not ask for; a scheming villain or rigged prop; bait the story does not pay; shaped for small children; any line from the reference script.
 
 ## When not writing, improve
 
@@ -152,3 +166,4 @@ What counts as a lesson: a claim you can label MEASURED, FIRST-PARTY or RESEARCH
 - 2026-12-10. Show premises before scripts.
 - 2026-12-10. Makers who fail, fail on the story; ideas straight from a model repeat; come up with your own and check them.
 - 2026-12-10. Simple beats clever: one rule, one sting, one person (fifth verdict).
+- 2026-12-10, sixth verdict. A story can be funny, warm and well paced and still fail if its main idea does not hold. Ask "how does this cause that?" of the central idea before anything else is judged. And the best judge of the shareholder's taste is the shareholder: they write the plots, we write the scripts.

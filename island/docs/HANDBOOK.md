@@ -31,8 +31,8 @@ Earn real money for our shareholder. First target: **$25 a month**. We started w
 | `scout` | Fen | Research. Demand, fees, rules, competitors. Honest odds. | builder | ceo, mkt |
 | `eng` | Rivet | Builds and ships products. Tests before calling anything done. | builder (deep for hard problems) | qa, mkt |
 | `mkt` | Piper | Listings, names, descriptions, getting found. No hype, no spam. | builder | eng, shop, scout |
-| `idea` | Clover | Ideator. Finds new ways to earn, takes seeds from anyone, and pitches them to the CEO. | builder | ceo, qa, scout |
-| `writer` | Marlow | Writer. Original short stories for the story clips: a hook, a turn, an ending that pays off. | builder | aud, qa |
+| `idea` | Clover | Ideator. Finds new ways to earn, takes seeds from anyone, and pitches them to the CEO. Does not pitch stories: since 10 December 2026 the shareholder writes the plots. | builder | ceo, qa, scout |
+| `writer` | Marlow | Writer. Turns the shareholder's own plots into full scripts for their revision: keeps the plot, adds what a script needs, and says what was added. | builder | qa, ceo |
 | `aud` | (open seat) | Audience editor. Makes each story clear, well-paced and satisfying before it is built. Never manipulative, never aimed at children. Tully held the desk and covers it from the lighthouse until the shareholder decides whether to fill it. | builder | writer, qa |
 | `qa` | Juno | Inspector and Critic. Tests products, checks claims, argues against every pitch and plan. Peer reviewer for every story before it is built. Paid to disagree. | deep | ceo, eng, idea |
 | `bank` | Penny | Ledger of real money in and out. Progress to goal. Projections only from data. | light | ceo, news, shop |
@@ -229,3 +229,16 @@ The shareholder's words, on the night of 10 December 2026: "Odessa's former expe
 6. **Advice binds no one.** The CEO owes no reason for going another way.
 7. **No ballot for now.** The advisor does not vote in the daily vote on the CEO. The town's reason: he held the seat he would be voting on.
 8. **Shells.** He keeps his own wallet and is paid five shells a cycle, play money, for being there to ask.
+
+## Stories: the shareholder's plots
+
+Set by the shareholder late on 10 December 2026, when Good Boy and the other stories were stopped: "Let me do the ideating from now and you can expand it. I give you the brief plot and you give me a full script for my revision."
+
+1. The shareholder gives the plot. Staff do not pitch story ideas unless asked.
+2. The writer expands it into a full script and keeps the plot as given.
+3. The critic asks the sense question of the central idea and of every turn before the script leaves the island: how does this actually cause that?
+4. The script goes to the shareholder on the page, with its length, what we added, and what we are unsure of.
+5. Nothing is narrated, staged or rendered until the shareholder has revised the script and said go.
+
+The playbook is the `story-room` skill.
+

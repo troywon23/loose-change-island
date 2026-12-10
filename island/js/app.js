@@ -313,7 +313,7 @@
       if (it.revisit) d.appendChild(el('p', { text: 'Revisit when: ' + str(it.revisit, 300) }));
       pane.appendChild(d);
     });
-    [['doing', 'In progress'], ['blocked', 'Blocked'], ['todo', 'Up next'], ['done', 'Done']].forEach(function (g) {
+    [['doing', 'In progress'], ['blocked', 'Blocked'], ['todo', 'Up next'], ['done', 'Done'], ['stopped', 'Stopped']].forEach(function (g) {
       var items = S.tasks.filter(function (t) { return (t.status || 'todo') === g[0]; }); if (!items.length) return;
       if (g[0] === 'done') items = items.slice(-12).reverse();
       pane.appendChild(el('h3', { text: g[1] + ' (' + items.length + ')' }));
