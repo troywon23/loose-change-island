@@ -16,10 +16,11 @@ start of the sentence audio, in order, never overlapping:
     python3 -m studio.align --verify         build a 450-word text, align it every way, compare, print JSON
     python3 -m studio.align FILE --text ...  align any audio file to a text (recogniser based), print JSON
 """
-import json, re, sys
+import json, os, re, sys
 import numpy as np
 
 from . import episode as E
+from . import build_dir
 from . import ears
 
 PUNCT_PH = set(";:,.!?—…\"'()-– ")
@@ -388,13 +389,50 @@ def acoustic_onset_check(audio, sr, flat, min_sil=0.12, thr_db=-38):
     return {"words_after_silence": len(d), "mean_ms": round(float(d.mean()), 1), "p90_ms": round(float(np.percentile(d, 90)), 1), "max_ms": round(float(d.max()), 1)}
 
 
+def compare_to_asr(episode_path, folder, margin=0.3):
+    """An independent check of words.json: the recogniser hears each sentence on its own (cut from narration.wav with
+    `margin` seconds around it) and its word starts are compared with ours. The recogniser smears a word that follows a
+    silence back into the silence (it puts the first word of a sentence at the start of the clip), so the numbers are
+    given twice: for words inside a phrase (no pause before them: the fair comparison) and for words after a pause.
+    -> dict with both, in milliseconds (asr start minus our start; negative = the recogniser is earlier)."""
+    import soundfile as sf
+    ep = E.load(episode_path)
+    x, sr = sf.read(os.path.join(folder, "narration.wav"), dtype="float32")
+    words = json.load(open(os.path.join(folder, "words.json"), encoding="utf-8"))["words"]
+    k16 = 16000; rows = []
+    for s in ep["narration"]:
+        mine = [w for w in words if w["sentence"] == s["index"]]
+        a = max(0.0, mine[0]["start"] - margin); b = min(len(x) / sr, mine[-1]["end"] + margin)
+        seg = x[int(a * sr):int(b * sr)]
+        n = int(len(seg) * k16 / sr); x16 = np.interp(np.linspace(0, len(seg) - 1, n), np.arange(len(seg)), seg).astype(np.float32)
+        t, _ = from_asr(x16, E.spoken_words(ep, s), s["words"])
+        if t is None: continue
+        for k, (w, (ta, _)) in enumerate(zip(mine, t)):
+            prev_end = words[w["index"] - 1]["end"] if w["index"] else 0.0
+            rows.append({"sid": s["id"], "word": w["word"], "ours": w["start"], "diff": ta + a - w["start"],
+                         "after_pause": k == 0 or w["start"] - prev_end >= 0.12})
+    def stats(sel):
+        d = np.array([r["diff"] for r in sel])
+        if not len(d): return None
+        return {"words": len(d), "signed_median_ms": round(float(np.median(d)) * 1000), "median_ms": round(float(np.median(abs(d))) * 1000),
+                "mean_ms": round(float(np.mean(abs(d))) * 1000), "p90_ms": round(float(np.percentile(abs(d), 90)) * 1000),
+                "max_ms": round(float(abs(d).max()) * 1000), "over_150_ms": int((abs(d) > 0.15).sum())}
+    over = sorted((r for r in rows if not r["after_pause"] and abs(r["diff"]) > 0.15), key=lambda r: -abs(r["diff"]))
+    return {"method": "faster-whisper on each sentence alone, then word alignment (align.from_asr)", "all": stats(rows),
+            "inside_phrase": stats([r for r in rows if not r["after_pause"]]), "after_pause": stats([r for r in rows if r["after_pause"]]),
+            "inside_phrase_over_150_ms": [{"sid": r["sid"], "word": r["word"], "at": round(r["ours"], 2), "diff_ms": round(r["diff"] * 1000)} for r in over]}
+
+
 def main(argv=None):
     import argparse
     ap = argparse.ArgumentParser(prog="python3 -m studio.align")
     ap.add_argument("file", nargs="?"); ap.add_argument("--text"); ap.add_argument("--verify", action="store_true")
     ap.add_argument("--voice"); ap.add_argument("--out")
+    ap.add_argument("--compare", metavar="EPISODE", help="compare build/<id>/words.json with a per-sentence recogniser pass")
     a = ap.parse_args(argv)
-    if a.verify:
+    if a.compare:
+        ep = E.load(a.compare); rep = compare_to_asr(a.compare, build_dir(ep["id"]))
+    elif a.verify:
         rep = verify(voice=a.voice)
     elif a.file and a.text:
         txt = open(a.text[1:]).read() if a.text.startswith("@") else a.text

@@ -389,8 +389,9 @@ def _resolve(R, raw, path, strict_id):
     # ---------------- voice
     v = raw.get("voice", {})
     if not isinstance(v, dict): R.err(("voice",), "must be a { ... } block."); v = {}
-    R.keys(v, ("voice",), ("engine", "voice", "speed", "say", "lead", "tail", "gap"))
-    voice = {"engine": "house", "voice": "house", "speed": 1.0, "say": {}, "lead": LIM["lead_s"], "tail": LIM["tail_s"], "gap": None}
+    R.keys(v, ("voice",), ("engine", "voice", "speed", "say", "lead", "tail", "gap", "model", "settings", "sent_text"))
+    voice = {"engine": "house", "voice": "house", "speed": 1.0, "say": {}, "lead": LIM["lead_s"], "tail": LIM["tail_s"], "gap": None,
+             "model": "eleven_v4", "settings": {}, "sent_text": None}
     for k in ("engine", "voice"):
         if k in v:
             if isinstance(v[k], str) and re.match(r"^[A-Za-z0-9_.\-]+$", v[k]): voice[k] = v[k]
@@ -400,6 +401,7 @@ def _resolve(R, raw, path, strict_id):
             x = R.number(v[k], ("voice", k), lo, hi, "voice." + k)
             if x is not None: voice[k] = float(x)
     voice["say"] = _say(R, v.get("say", {}), ("voice", "say"))
+    _eleven_voice(R, v, voice)
     ep["voice"] = voice
 
     # ---------------- narration
@@ -410,7 +412,7 @@ def _resolve(R, raw, path, strict_id):
         p = ("narration", i)
         if isinstance(s, str): s = {"text": s}
         if not isinstance(s, dict): R.err(p, 'must be text or a block like {"id": "S%d", "text": "..."}.' % (i + 1)); continue
-        R.keys(s, p, ("id", "text", "pause_after", "emphasis", "say", "speed"), ("text",))
+        R.keys(s, p, ("id", "text", "pause_after", "emphasis", "say", "speed", "direction", "after", "paragraph_after"), ("text",))
         sid = s.get("id", "S%d" % (i + 1))
         if not isinstance(sid, str) or not SID_RE.match(sid): R.err(p + ("id",), 'a sentence id is S and a number, optionally one letter: "S7" or "S7a".'); sid = "S%d" % (i + 1)
         if sid in R.sent_index: R.err(p + ("id",), 'the id %s is used twice (also sentence %d). A sentence without an "id" gets S + its position.' % (sid, R.sent_index[sid] + 1)); continue
@@ -437,6 +439,7 @@ def _resolve(R, raw, path, strict_id):
         if s.get("speed") is not None:
             x = R.number(s["speed"], p + ("speed",), 0.7, 1.4, "speed")
             if x is not None: sent["speed"] = float(x)
+        _eleven_sentence(R, s, sent, p, voice)
         if len(words) > 30: R.warn(p + ("text",), "%d words in one sentence. One sentence is one breath for the voice: split it." % len(words))
         R.sent_index[sid] = sent["index"]; R.sent_words[sid] = words
         sentences.append(sent)
@@ -708,7 +711,9 @@ def _say_key(word):
 
 def spoken_words(ep, sentence):
     """What the voice should SAY for each written word of a sentence (same length as sentence['words']).
-    A "say" entry replaces the word but keeps the punctuation around it. The sentence's own "say" wins over voice.say."""
+    A "say" entry replaces the word but keeps the punctuation around it. The sentence's own "say" wins over voice.say.
+    The elevenlabs engine reads the written words (say is ignored there)."""
+    if ep["voice"].get("engine") == "elevenlabs": return list(sentence["words"])
     out = []
     for w in sentence["words"]:
         core = _say_key(w); rep = None
@@ -718,6 +723,70 @@ def spoken_words(ep, sentence):
             if rep: break
         out.append(w.replace(core, rep, 1) if rep and core else (rep or w))
     return out
+
+
+ELEVEN_TAG_RE = re.compile(r"^[A-Za-z](?:[A-Za-z ,'\-]{0,38}[A-Za-z])?$")
+ELEVEN_SETTINGS = {"stability": (0.0, 1.0), "similarity_boost": (0.0, 1.0), "style": (0.0, 1.0), "speed": (0.7, 1.2)}
+
+
+def eleven_tag(value):
+    """'excited' or '[excited]' -> 'excited' (None when it is not a plain tag). The text sent has the brackets."""
+    if not isinstance(value, str): return None
+    t = value.strip()
+    if t.startswith("[") and t.endswith("]"): t = t[1:-1].strip()
+    t = re.sub(r"\s+", " ", t)
+    return t if ELEVEN_TAG_RE.match(t) else None
+
+
+def _eleven_voice(R, v, voice):
+    """The ElevenLabs fields of the voice block: model, settings, sent_text (STUDIO_SPEC.md 5.3)."""
+    if "model" in v:
+        if isinstance(v["model"], str) and re.match(r"^[A-Za-z0-9_.\-]+$", v["model"]): voice["model"] = v["model"]
+        else: R.err(("voice", "model"), 'voice.model must be a model name like "eleven_v4".')
+    st = v.get("settings", {})
+    if not isinstance(st, dict): R.err(("voice", "settings"), "voice.settings must be a { ... } block like {\"stability\": 0.5}."); st = {}
+    for k, x in st.items():
+        if k == "use_speaker_boost":
+            if isinstance(x, bool): voice["settings"][k] = x
+            else: R.err(("voice", "settings", k), "voice.settings.use_speaker_boost must be true or false.")
+        elif k in ELEVEN_SETTINGS:
+            y = R.number(x, ("voice", "settings", k), ELEVEN_SETTINGS[k][0], ELEVEN_SETTINGS[k][1], "voice.settings." + k)
+            if y is not None: voice["settings"][k] = float(y)
+        else: R.err(("voice", "settings", k), 'unknown voice setting "%s". Allowed: %s, use_speaker_boost.' % (k, ", ".join(ELEVEN_SETTINGS)))
+    if v.get("sent_text") is not None:
+        if isinstance(v["sent_text"], str) and v["sent_text"].strip(): voice["sent_text"] = v["sent_text"]
+        else: R.err(("voice", "sent_text"), "voice.sent_text must be the path of a text file (relative to the product folder).")
+    if voice["engine"] == "elevenlabs":
+        if voice["voice"] in ("house", "") or not re.match(r"^[A-Za-z0-9]{10,40}$", voice["voice"]):
+            R.err(("voice", "voice"), 'with engine "elevenlabs", voice.voice must be the ElevenLabs voice id (about 20 letters and digits), not "%s".' % voice["voice"])
+        if voice.get("gap") is not None: R.warn(("voice", "gap"), "voice.gap is ignored by the elevenlabs engine: the whole narration is one request and the pauses are the voice's own (use tags such as [pause]).")
+    else:
+        for k in ("model", "settings", "sent_text"):
+            if k in v: R.warn(("voice", k), 'voice.%s is only used by the "elevenlabs" engine.' % k)
+
+
+def _eleven_sentence(R, s, sent, p, voice):
+    """direction / after / paragraph_after of one narration entry. Every message names the sentence."""
+    sent["direction"] = sent["after"] = None; sent["paragraph_after"] = False
+    label = 'sentence %s ("%s")' % (sent["id"], sent["text"][:28] + ("..." if len(sent["text"]) > 28 else ""))
+    for k in ("direction", "after"):
+        if s.get(k) is None: continue
+        t = eleven_tag(s[k])
+        if t is None:
+            R.err(p + (k,), '%s: %s %s is not a plain tag. Write it as words like "excited" or "quiet, hollow" (letters, spaces, comma, hyphen, at most 40 characters); the square brackets are added for you.' % (label, k, json.dumps(s[k])))
+        else: sent[k] = t
+    if s.get("paragraph_after") is not None:
+        if isinstance(s["paragraph_after"], bool): sent["paragraph_after"] = s["paragraph_after"]
+        else: R.err(p + ("paragraph_after",), "%s: paragraph_after must be true or false." % label)
+    if voice["engine"] == "elevenlabs":
+        if re.search(r"[\[\]]", sent["text"]):
+            R.err(p + ("text",), "%s: the text has square brackets. With the elevenlabs engine brackets mean a direction: put it in the sentence's direction or after field." % label)
+        for k in ("pause_after", "speed"):
+            if s.get(k) is not None: R.warn(p + (k,), "%s: %s is ignored by the elevenlabs engine (one request for the whole narration). Use after: \"pause\" or paragraph_after instead." % (label, k))
+        if s.get("say"): R.warn(p + ("say",), "%s: say is ignored by the elevenlabs engine: it reads the written words." % label)
+    else:
+        for k in ("direction", "after", "paragraph_after"):
+            if s.get(k): R.warn(p + (k,), '%s: %s is only used by the "elevenlabs" engine.' % (label, k))
 
 
 def _say(R, raw, path):

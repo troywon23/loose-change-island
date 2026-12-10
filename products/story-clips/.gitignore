@@ -4,6 +4,7 @@ voices/
 .venvs/
 
 # Scratch: everything a build writes before the finished file
+# (build/ includes build/_elevenlabs_cache/: paid narration audio and alignments, never tracked)
 build/
 __pycache__/
 *.pyc
@@ -17,3 +18,10 @@ node_modules/
 *.pcm
 *.npz
 *.part
+
+# Clips narrated in the shareholder's paid voice stay private until the shareholder says publish
+out/the-tag.audio.mp3
+out/the-tag.draft.mp4
+out/the-tag.draft.qa.json
+out/the-tag.draft.qa.txt
+out/the-tag.draft.qa/

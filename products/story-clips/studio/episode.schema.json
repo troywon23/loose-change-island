@@ -32,7 +32,11 @@
         "say": {"$ref": "#/$defs/say"},
         "lead": {"type": "number", "minimum": 0, "maximum": 1, "default": 0.2, "description": "Silence before the first word, seconds."},
         "tail": {"type": "number", "minimum": 0.3, "maximum": 3, "default": 1.2, "description": "Time after the last word, seconds."},
-        "gap": {"type": ["number", "null"], "minimum": 0, "maximum": 2, "default": null, "description": "Fixed pause between sentences. Leave out for natural pauses."}
+        "gap": {"type": ["number", "null"], "minimum": 0, "maximum": 2, "default": null, "description": "Fixed pause between sentences. Leave out for natural pauses."},
+        "model": {"type": "string", "pattern": "^[A-Za-z0-9_.-]+$", "default": "eleven_v4", "description": "elevenlabs engine only: the model id."},
+        "settings": {"type": "object", "additionalProperties": false, "patternProperties": {"^_": {}}, "description": "elevenlabs engine only: voice_settings sent with the request. Leave out to send none.",
+          "properties": {"stability": {"type": "number", "minimum": 0, "maximum": 1}, "similarity_boost": {"type": "number", "minimum": 0, "maximum": 1}, "style": {"type": "number", "minimum": 0, "maximum": 1}, "speed": {"type": "number", "minimum": 0.7, "maximum": 1.2}, "use_speaker_boost": {"type": "boolean"}}},
+        "sent_text": {"type": "string", "minLength": 1, "description": "elevenlabs engine only: path of a text file that is sent instead of the text built from the narration (every sentence must still occur in it, in order)."}
       }
     },
     "narration": {
@@ -123,7 +127,10 @@
             "pause_after": {"type": ["number", "null"], "minimum": 0, "maximum": 3},
             "emphasis": {"type": "array", "items": {"oneOf": [{"type": "integer", "minimum": 1}, {"type": "string"}]}},
             "say": {"$ref": "#/$defs/say"},
-            "speed": {"type": "number", "minimum": 0.7, "maximum": 1.4}
+            "speed": {"type": "number", "minimum": 0.7, "maximum": 1.4},
+            "direction": {"type": "string", "minLength": 1, "maxLength": 42, "description": "elevenlabs engine only: an emotion or delivery tag placed before the sentence: \"excited\" is sent as [excited]."},
+            "after": {"type": "string", "minLength": 1, "maxLength": 42, "description": "elevenlabs engine only: a tag placed after the sentence, such as \"pause\" or \"long pause\"."},
+            "paragraph_after": {"type": "boolean", "description": "elevenlabs engine only: a blank line (paragraph break) after this sentence."}
           }
         }
       ]

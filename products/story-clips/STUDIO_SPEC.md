@@ -257,9 +257,21 @@ keys are names. Most blocks also accept a `"note"` for humans.
 | `lead` | number | silence before the first word, 0 to 1 s | 0.2 |
 | `tail` | number | time after the last word, 0.3 to 3 s | 1.2 |
 | `gap` | number | one fixed pause between sentences, 0 to 2 s | natural pauses |
+| `model` | text | `elevenlabs` engine only: the model id | `eleven_v4` |
+| `settings` | block | `elevenlabs` engine only: `voice_settings` sent with the request (`stability`, `similarity_boost`, `style`, `speed`, `use_speaker_boost`) | none sent |
+| `sent_text` | text | `elevenlabs` engine only: a text file sent instead of the text built from the narration | built from the narration |
 
 `house` means "the narrator the studio chose after the auditions". The voice track sets it in one place in
 `studio/voice.py`. Episodes should not name a voice unless they need a different one.
+
+**The `elevenlabs` engine** (`studio/tts_elevenlabs.py`) is the shareholder's chosen narrator: `"voice": {"engine": "elevenlabs",
+"voice": "<voice id>", "model": "eleven_v4"}`. Here `voice.voice` is the ElevenLabs voice id. The whole narration is ONE request
+(`/v1/text-to-speech/<id>/with-timestamps`), so `speed`, `gap`, `say`, and a sentence's `pause_after` and `speed` are ignored (the
+validator warns); the delivery comes from directions in square brackets, set per sentence (5.4). Every request costs the
+shareholder's characters, so the module keeps a cache (`build/_elevenlabs_cache/`, key = hash of voice id, model, settings, output
+format and exact text: the same text is never requested twice), prints the characters it will spend and the account's allowance
+before a real request, refuses over 6,000 characters per build unless the command line says `--max-chars N`, and prints the
+characters actually spent afterwards. `python3 -m studio.tts_elevenlabs plan episodes/<id>.json` shows hit or miss and spends nothing.
 
 The left side of `say` is **one word exactly as written in the narration**, punctuation left off. Captions always
 show the written word; the voice says the right side.
@@ -276,6 +288,9 @@ An ordered list. One entry is one sentence: one call to the voice, one breath. E
 | `emphasis` | list | words of this sentence, by text or by number: `["never"]` or `[2]` | the starred words |
 | `say` | block | like `voice.say`, for this sentence only | `{}` |
 | `speed` | number | 0.7 to 1.4, multiplies `voice.speed` | 1.0 |
+| `direction` | text | `elevenlabs` engine only: a delivery tag placed before the sentence. `"excited"` is sent as `[excited] ` (letters, spaces, comma, hyphen; the brackets are added) | none |
+| `after` | text | `elevenlabs` engine only: a tag placed after the sentence, such as `"pause"` or `"long pause"`, sent as ` [pause]` | none |
+| `paragraph_after` | true/false | `elevenlabs` engine only: a blank line between this sentence and the next | false |
 
 - Give sentences ids (`S1`, `S2` ...). Shots point at them. To add a sentence later without renumbering, use a
   letter: `S7a` goes between `S7` and `S8`. An id is a name, not a position.
@@ -748,6 +763,12 @@ What the voice step must do:
    final clip: measured against the recogniser it is off by 97 ms on average and 246 ms at the 90th percentile.
    Target: median within 50 ms and 90th percentile within 120 ms of an independent recogniser (9.1). Record the
    method in `source`.
+   **`elevenlabs`** is a whole-narration engine: it has `synthesize_episode(ep, vcfg, max_chars, verbose)` instead of per-sentence
+   `synth`, and `voice.py` calls that when it exists. The alignment gives a time for every sent character; a written word starts at
+   its first letter or digit and ends at its last, bracketed text is skipped. The module then (a) moves every time 110 ms earlier
+   (measured: the alignment's clock is late), (b) gives a word that the model squeezed into a few ms after a direction the time of
+   the space after it, (c) puts word edges on the real silences of the audio next to them. Decoded to 48 kHz mono, first word at
+   `voice.lead`, one fixed gain to -20 LUFS (peak at or below -3 dBFS), exactly `frames * 1600` samples.
 7. **Write the two timing files only through** `studio.episode.write_timeline(ep, sentence_times, word_times,
    folder, timing="real", source="...", voice={...})`. It checks the order and the counts and produces exactly:
 

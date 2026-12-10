@@ -137,12 +137,35 @@ Only software and models whose licence allows public, monetised videos. Nothing 
 | ffmpeg 6.1.1 with libx264 | encoding, measuring | GPL (we run it and publish only its output) |
 | Playwright and Chromium | draw the frames | Apache-2.0 |
 | numpy, soundfile, mido, pillow, onnxruntime, jsonschema | libraries | BSD-3, BSD-3, MIT, MIT-CMU, MIT, MIT |
+| ElevenLabs (shareholder's own voice `Wr8yiIbcbo8AudNTJeJm`, model `eleven_v4`), through its web API | narration | the shareholder's paid ElevenLabs plan (commercial use); not run locally |
 | Piper voices and `piper-tts` | the retired first voice, fallback only | voice data public domain; `piper-tts` GPL-3.0-or-later |
 
 Sound effects are synthesised in numpy; the music is composed in code; every picture is drawn in code. No third-party
 art, music or samples. Never clone or imitate a real person's voice.
 
-## 8. What git tracks
+## 8. The narrator (voice engines)
+
+`voice.engine` in an episode picks the engine. The studio's own default (`house`) is the free Kokoro voice. The shareholder's
+chosen narrator is their own ElevenLabs voice, used by `episodes/the-tag.json`:
+
+    "voice": { "engine": "elevenlabs", "voice": "Wr8yiIbcbo8AudNTJeJm", "model": "eleven_v4" }
+
+and, per narration sentence, `"direction": "excited"` (sent as `[excited]` before the sentence), `"after": "pause"` (sent as
+`[pause]` after it) and `"paragraph_after": true` (a blank line). Run `python3 -m studio.tts_elevenlabs plan episodes/<id>.json`
+to see the exact text, its size and whether it is already in the cache. `say`, `speed`, `gap` and `pause_after` do nothing here.
+
+**Every ElevenLabs request spends the shareholder's monthly characters.** One request per episode, the whole narration. Everything
+that comes back is kept in `build/_elevenlabs_cache/` (not tracked by git) under a hash of voice, model, settings and the exact
+text, so the same text is never paid for twice; changing one word of one sentence changes the text, and the next build is a new
+request. Before a request the build prints how many characters it will spend and what the account has left; it refuses more than
+6,000 in one build unless you run the voice step yourself with `python3 -m studio.voice episodes/<id>.json --max-chars N` first (the
+full build then finds it in the cache), and it
+prints what was really spent afterwards. Nothing in the tools reads or stores an API key: the network proxy adds it.
+`python3 -m studio.tts_elevenlabs seed ...` puts audio that was already paid for into the cache.
+
+Check word timing against an independent recogniser: `python3 -m studio.align --compare episodes/<id>.json`.
+
+## 9. What git tracks
 
 Tracked: `build.py`, `studio/` (code), `episodes/*.json` and `*.assets.js`, `STUDIO_SPEC.md`, this README, `out/*.mp4`,
 `out/*.mp3` (auditions), the style sheets and reports in `out/`, `legacy/`.

@@ -278,6 +278,28 @@ def cached_asr_times(key, audio16, spoken, written):
 
 
 # ----------------------------------------------------------------------------- the core
+def normalise(out):
+    """One fixed gain to -20 LUFS; peak at or below -3 dBFS (a soft limiter takes what is left, at most 0.4 LU given up).
+    -> (audio, gain_db, lufs after, limited)."""
+    L = lufs(out)
+    gain_db = TARGET_LUFS - L
+    peak = float(np.max(np.abs(out)) + 1e-12)
+    peak_db_after = 20 * np.log10(peak) + gain_db
+    limited = False
+    if peak_db_after > PEAK_LIMIT_DB:
+        gain_db = max(gain_db - (peak_db_after - PEAK_LIMIT_DB), TARGET_LUFS - L - 0.4)      # give up at most 0.4 LU
+        out = out * 10 ** (gain_db / 20)
+        if np.max(np.abs(out)) > 10 ** (PEAK_LIMIT_DB / 20):                                    # soft-limit what is left
+            ceil = 10 ** (PEAK_LIMIT_DB / 20); knee = ceil * 0.8
+            a = np.abs(out); over = a > knee
+            out[over] = np.sign(out[over]) * (knee + (ceil - knee) * np.tanh((a[over] - knee) / (ceil - knee)))
+            limited = True
+    else:
+        out = out * 10 ** (gain_db / 20)
+    L2 = lufs(out)
+    return out, gain_db, L2, limited
+
+
 def synthesize(sents, vcfg, lead=0.2, tail=1.2, gap=None, want_asr_alignment=False, verbose=False):
     """Speak every sentence and join them. vcfg: {'engine','voice','speed'} (concrete). Returns a dict:
     audio (float32, 48 kHz, exactly frames*1600 samples, at -20 LUFS), sentence_times, word_times (per sentence, clip
@@ -357,23 +379,7 @@ def synthesize(sents, vcfg, lead=0.2, tail=1.2, gap=None, want_asr_alignment=Fal
         out[pos:pos + len(p["audio"])] += p["audio"]
         join_points += [pos, pos + len(p["audio"])]
     out = out[:total]
-    # one fixed gain to -20 LUFS; peak at or below -3 dBFS
-    L = lufs(out)
-    gain_db = TARGET_LUFS - L
-    peak = float(np.max(np.abs(out)) + 1e-12)
-    peak_db_after = 20 * np.log10(peak) + gain_db
-    limited = False
-    if peak_db_after > PEAK_LIMIT_DB:
-        gain_db = max(gain_db - (peak_db_after - PEAK_LIMIT_DB), TARGET_LUFS - L - 0.4)      # give up at most 0.4 LU
-        out = out * 10 ** (gain_db / 20)
-        if np.max(np.abs(out)) > 10 ** (PEAK_LIMIT_DB / 20):                                    # soft-limit what is left
-            ceil = 10 ** (PEAK_LIMIT_DB / 20); knee = ceil * 0.8
-            a = np.abs(out); over = a > knee
-            out[over] = np.sign(out[over]) * (knee + (ceil - knee) * np.tanh((a[over] - knee) / (ceil - knee)))
-            limited = True
-    else:
-        out = out * 10 ** (gain_db / 20)
-    L2 = lufs(out)
+    out, gain_db, L2, limited = normalise(out)
     flat_spoken = [sp for s in sents for sp in s["spoken"]]
     flat_written = [w for s in sents for w in s["words"]]
     return {"audio": out.astype(np.float32), "sentence_times": sent_times, "word_times": word_times, "frames": frames,
@@ -389,12 +395,12 @@ def synthesize(sents, vcfg, lead=0.2, tail=1.2, gap=None, want_asr_alignment=Fal
 # ----------------------------------------------------------------------------- episodes
 def _sources_hash():
     h = hashlib.sha1()
-    for f in ("voice.py", "align.py", "episode.py"):
-        h.update(open(os.path.join(ROOT, "studio", f), "rb").read())
+    for f in ("voice.py", "align.py", "episode.py", "tts_elevenlabs.py"):
+        if os.path.exists(os.path.join(ROOT, "studio", f)): h.update(open(os.path.join(ROOT, "studio", f), "rb").read())
     return h.hexdigest()
 
 
-def run_episode(path, force=False):
+def run_episode(path, force=False, max_chars=None):
     t0 = time.time()
     ep = E.load(path)
     d = build_dir(ep["id"])
@@ -402,22 +408,30 @@ def run_episode(path, force=False):
     sents = sentences_from_episode(ep)
     eng = get_engine(vcfg["engine"])
     stamp = hashlib.sha1(json.dumps([vcfg, ep["voice"]["lead"], ep["voice"]["tail"], ep["voice"]["gap"], sents,
-                                      eng.version() if hasattr(eng, "version") else "", _sources_hash()], sort_keys=True).encode()).hexdigest()
+                                      eng.version() if hasattr(eng, "version") else "", _sources_hash(),
+                                      eng.stamp_extra(ep, vcfg) if hasattr(eng, "stamp_extra") else None], sort_keys=True).encode()).hexdigest()
     outs = [os.path.join(d, f) for f in ("narration.wav", "sentences.json", "words.json", "voice.json")]
     sp = os.path.join(d, "voice.stamp")
     if not force and all(os.path.exists(o) for o in outs) and os.path.exists(sp) and open(sp).read() == stamp:
         print("voice: up to date (build/%s/)" % ep["id"]); return 0
-    res = synthesize(sents, vcfg, lead=ep["voice"]["lead"], tail=ep["voice"]["tail"], gap=ep["voice"]["gap"], verbose=True)
+    if hasattr(eng, "synthesize_episode"):                  # engines that speak the whole narration in one request
+        res = eng.synthesize_episode(ep, vcfg, max_chars=max_chars or eng.DEFAULT_CAP, verbose=True)
+    else:
+        res = synthesize(sents, vcfg, lead=ep["voice"]["lead"], tail=ep["voice"]["tail"], gap=ep["voice"]["gap"], verbose=True)
     sd, wd = E.write_timeline(ep, res["sentence_times"], res["word_times"], d, timing="real", source=res["source"], voice=vcfg)
     assert sd["samples"] == len(res["audio"]), (sd["samples"], len(res["audio"]))
     sf.write(os.path.join(d, "narration.wav"), res["audio"], SAMPLE_RATE, subtype="PCM_16")
     speech = sum(b - a for a, b in res["sentence_times"])
     rep = {"engine": vcfg["engine"], "voice": vcfg["voice"], "speed": vcfg["speed"], "licence": getattr(eng, "LICENCE", "?"),
-           "licence_line": "Kokoro-82M model card: 'license: apache-2.0'" if vcfg["engine"] == "kokoro" else "",
+           "licence_line": "Kokoro-82M model card: 'license: apache-2.0'" if vcfg["engine"] == "kokoro" else getattr(eng, "LICENCE", ""),
            "timing_source": res["source"], "timeline_id": sd["timeline_id"], "seconds_of_speech": round(speech, 2),
            "duration": sd["duration"], "frames": sd["frames"], "lufs": round(res["lufs"], 2), "peak_db": round(res["peak_db"], 2),
            "soft_limited": res["limited"], "join_step_ratio_max": round(res["join_step_ratio_max"], 2), "sentences": res["report"],
            "emphasis_note": "Kokoro takes plain text: stars and emphasis lists reach the captions only; the voice is not told which word to stress."}
+    if "request" in res:
+        rep["request"] = res["request"]
+        rep["emphasis_note"] = "ElevenLabs: stars and emphasis lists reach the captions only; the delivery comes from the directions in square brackets."
+        open(os.path.join(d, "sent_text.txt"), "w", encoding="utf-8", newline="").write(res["sent_text"])
     json.dump(rep, open(os.path.join(d, "voice.json"), "w"), indent=1)
     open(sp, "w").write(stamp)
     nw = len(wd["words"])
@@ -469,6 +483,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(prog="python3 -m studio.voice")
     ap.add_argument("episode", nargs="?"); ap.add_argument("--force", action="store_true")
     ap.add_argument("--auditions", action="store_true"); ap.add_argument("--voices"); ap.add_argument("--engines"); ap.add_argument("--text")
+    ap.add_argument("--max-chars", type=int, default=None, help="elevenlabs: raise the per-build cap on characters spent (default 6000)")
     a = ap.parse_args(argv)
     try:
         if a.auditions:
@@ -476,7 +491,7 @@ def main(argv=None):
             txt = open(a.text).read() if a.text else None
             run_auditions(voices, txt); return 0
         if not a.episode: ap.error("give an episode file, or --auditions")
-        return run_episode(a.episode, a.force)
+        return run_episode(a.episode, a.force, a.max_chars)
     except E.EpisodeError as e:
         print("voice: %s" % e, file=sys.stderr); return 1
     except Exception as e:
