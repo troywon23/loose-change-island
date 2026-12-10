@@ -18,6 +18,10 @@ node_modules/
 *.pcm
 *.npz
 *.part
+# Exception: the engine test kit's own narration (free Kokoro voice), which the contractor pulls on the PC.
+# Only vo_raw.wav and the fallback vo.wav. Never mixed audio or anything rendered by the engine.
+!engine-test/clips/*/audio/vo_raw.wav
+!engine-test/clips/*/fallback-if-pocketsphinx-fails/audio/vo.wav
 
 # Clips narrated in the shareholder's paid voice stay private until the shareholder says publish
 out/the-tag.audio.mp3
