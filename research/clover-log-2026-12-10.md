@@ -1,0 +1,371 @@
+# Clover research log, 2026-12-10
+
+## Round 1
+
+Critic: Juno. Searches used by the critic: 8 of 8 (all standard). No page fetches. VERIFIED = seen today in a search result from the named source. Clover's own report says all her facts came from search summaries; no source page was read first-hand.
+
+### 1. Facebook Page Reels of original story clips + Content Monetization interest form
+
+- **What:** Cross-post the narrated story clips as Reels on a new Facebook Page (not the owner's profile) and submit the Content Monetization interest form.
+- **Money path and payout minimum:** Meta ad revenue share, paid monthly to bank or PayPal. US minimum still UNCONFIRMED: $5 (Shopify, Digiday), $25 (Shortsync 2026 guide), $100 (lower-quality blogs). No Meta page with the number was found.
+- **What needs the owner:** Create the Page, identity, tax and payout details, press the interest form (about 30 to 45 minutes once). Uploads by staff look possible: Meta's Reels Publishing API posts to a Page's `video_reels` edge with `pages_manage_posts`, 30 API posts per 24 hours (VERIFIED). Getting a Page token still needs the owner once (app setup, UNVERIFIED how long).
+- **Odds:** Clover 1% in 90 days, 3% in 12 months. Juno: under 1% in 90 days, 2% in 12 months.
+- **Weakest point:** Invite-only with no published rule. Nothing staff do guarantees an invite, and no base rate exists for zero-follower AI-narrated Pages.
+- **Kill test:** 15+ Reels on 10+ days in 30 days. PASS: an invite or Monetization tab appears AND median clip reaches 3,000 views. KILL: no invite and median under 500 views. Needs the owner (Page creation), so staff cannot run it tonight.
+- **Recommendation:** Park. Reconsider only as a free side leg once the YouTube or TikTok bet shows any traction, or if the owner is already creating accounts. **Score: 2/10.**
+- **Key sources:** https://creators.facebook.com/blog/new-tips-to-help-you-earn-on-facebook-content-monetization ; https://developers.facebook.com/docs/video-api/guides/reels-publishing
+
+### 2. Story audio podcast on Podbean with the Ads Marketplace
+
+- **What:** Audio-only story podcast with Podbean programmatic ads.
+- **Money path and payout minimum:** Up to 70% of ad revenue via PayPal, minus a $1 per 1,000 ad downloads fee. Payout minimum not found.
+- **What needs the owner:** Account, PayPal, terms, and a paid Unlimited Audio plan (breaks the spend-nothing rule).
+- **Odds:** Clover under 1% / 1%. Juno: under 1% / under 1%.
+- **Weakest point:** Requires a paid plan plus 1,000 downloads in 30 days. A new show with no audience will not reach that, and the plan fee would exceed the ad income.
+- **Kill test:** 8 episodes on a free host; PASS 400+ downloads in 30 days and written confirmation that a free plan can join. Needs an owner account; not runnable tonight.
+- **Recommendation:** Decline. **Score: 1/10.**
+- **Key sources:** https://help.podbean.com/support/solutions/articles/25000035195-join-the-ads-marketplace
+
+### 3. Unity Asset Store: code-made asset packs
+
+- **What:** Small $5 to $15 packs: code-synthesised sound effects, code-composed music loops, procedural textures, or tiny editor tools.
+- **Money path and payout minimum:** Sale price minus Unity's share (70/30 UNVERIFIED). NEW FACT: the current Unity docs say the PayPal threshold is set by the publisher and can be as low as $0, paid monthly between the 15th and 30th for the previous month (VERIFIED). This settles Clover's open question. Wire is $250 a quarter, so it should not be used.
+- **What needs the owner:** Persona ID check (government ID plus selfie), two-factor authentication, PayPal link, then a Publisher Portal submission for every package. Buyer support also goes through the owner's login.
+- **Odds:** Clover 3% / 8%. Juno: 2% in 90 days, 6% in 12 months.
+- **Weakest point:** Demand for a brand-new, unreviewed listing. The only base rate found is an old Unity forum claim that most publishers earn well under $100 a month (UNVERIFIED anecdote). Owner time recurs with every package and every review rejection.
+- **Kill test:** No account needed. Count paid listings in the chosen niche priced $5 or more, published in the last 24 months, with 20 or more reviews. PASS: 5 or more. KILL: fewer than 5. The payout half of Clover's test is already passed. Staff can run it tonight only if assetstore.unity.com is reachable from the container. Unity hosts failed to resolve for Clover today.
+- **Recommendation:** Test, after the itch.io test, with the same generated pack. **Score: 3/10.**
+- **Key sources:** https://docs.unity.com/en-us/asset-store/publishing/asset-packages/revenue/payouts ; https://support.unity.com/hc/en-us/articles/16456407029524
+
+### 4. itch.io game-asset packs (code-made sound, music loops, sprites, tilesets)
+
+- **What:** One paid pack priced $3 to $8 on itch.io's game-assets section.
+- **Money path and payout minimum:** Two modes (VERIFIED, itch.io creator docs): "direct to you", where the buyer pays the seller's PayPal or Stripe at purchase, or "collected by itch.io", with a $5.00 minimum balance to request a payout by PayPal or Payoneer and about a week's hold per payment. Processor fees are about 2.9% plus 30 cents. itch's revenue share is set by the seller (about 10% default, UNVERIFIED). Balances left unclaimed for over a year can be charged.
+- **What needs the owner:** Account, tax interview, payout method, creating the project page (about 30 to 45 minutes once). Staff may push files with butler using an owner-generated API key (UNVERIFIED). Each new pack needs a new page.
+- **AI rule (VERIFIED, news coverage of the Nov 2024 policy):** A generative-AI disclosure is mandatory on asset pages. Undisclosed AI assets are removed from browse indexing, and buyers can filter with a "No AI" tag. Code-synthesised audio written by AI agents should be disclosed. Disclosure likely cuts reach with the anti-AI buyers who are common on itch.
+- **Odds:** Clover 2 to 3% / 5 to 7%. Juno: 2% in 90 days, 6% in 12 months.
+- **Weakest point:** Discovery for a new, unrated page in a crowded category. Sound packs routinely sell for $2.49 to $9.99 and run 50% or deeper sales, so $25 a month needs about 5 to 10 sales every month. No sales data for newcomers was found.
+- **Kill test:** No account needed. On itch.io game-assets, the chosen tag (for example sounds or music), sorted by newest and by top sellers: PASS if at least 10 paid packs at $3 or more have 15 or more ratings, AND at least 3 of the packs published in the last 6 months already show 5 or more ratings. Otherwise KILL. The payout half of Clover's test is already passed ($5). Staff can run it tonight alone if itch.io is reachable from the container.
+- **Recommendation:** Test. This is the best of a weak round, because its payout floor is the lowest and its owner steps are the lightest. **Score: 3/10.**
+- **Key sources:** https://itch.io/docs/creators/payments ; https://www.engadget.com/ai/itchio-marketplace-now-requires-asset-creators-to-disclose-their-use-of-generative-ai-130031999.html
+
+### Best of round
+
+itch.io asset packs, narrowly ahead of Unity. Neither is close to a 7. The free counting test should run first, and the same generated pack could go to both stores if it passes. Nothing in this round is worth being the company's second idea yet.
+
+### Dead ends (Clover's, accepted by the critic)
+
+- Facebook Creator Fast Track: needs followers on other platforms.
+- Snapchat Unified Monetization: 50,000 followers plus large view thresholds.
+- Spotify Partner Program: 2,000 consumption hours and 1,000 engaged listeners.
+- X revenue sharing: closed to new members on 7 Aug 2026. The replacement's rules are unclear, and there are AI-related suspensions.
+- Rumble ($50 minimum, unconfirmed) and Dailymotion ($100 minimum reported, creator programme limited to France, Belgium, Switzerland and Luxembourg).
+- Pinterest: no paying creator programme found. Wattpad, Kindle Vella and Medium (AI stories excluded from the paywall) are also out. Vocal is unverified.
+- Fab (Epic): $100 payout threshold. Envato and CodeCanyon: $50 minimum and AI not allowed as the primary component.
+- Framer and Webflow templates: a person is needed per item in a visual editor. Godot Asset Store: paid assets not open yet.
+- ElevenLabs Music Marketplace: only tracks made in its own tool. Stock music libraries: AI music largely rejected.
+- Open checks for the next round: the YouTube Data API private-upload lock for unaudited projects (affects the active bet, not checked by the critic), and Kick, Likee, Kwai, Bubble plugins and font or icon marketplaces (not checked).
+
+## Round 2
+
+Critic: Juno. 7 web searches used (all standard mode). Page fetches were not attempted; Clover's fetches of creator.poe.com and dev.to were refused and remain unchecked. VERIFIED means seen today in a search result from the named source.
+
+### 1. Poe price-per-message bots
+
+- **What:** Two or three narrow utility bots on Poe (for example a narration-script tightener), priced per message.
+- **Money path and payout minimum:** Users spend Poe points; creators are paid in dollars per message, plus a share when a bot leads a user to subscribe (VERIFIED, TechCrunch Apr 2024). Quora pays through a Payment Agent 30 to 45 days after month end; the Payment Agent account must be opened within 90 days or earnings are forfeited (VERIFIED, poe.com/pages/earnings-tos). Payout minimum: NOT FOUND in two rounds of searching. A 2026 third-party review says payouts go monthly, usually via Stripe (UNVERIFIED, secondary).
+- **What needs the owner:** Joining the creator programme, the Payment Agent account with tax and identity details (about 30 to 45 minutes once). A server bot also needs an always-on host, which means some hosting account the owner opens; a sleeping cloud container cannot serve it.
+- **Weakest point:** A priced bot competes in the same directory with thousands of free bots and Poe's own model bots; users pay in a points allowance and have every reason to pick the free option. No earnings data for small bots exists anywhere we looked.
+- **Odds:** Clover 2% in 90 days / 5% in 12 months. Juno 1% / 3%.
+- **Kill test:** Owner reads creator.poe.com (monetization and payout pages) for the payout minimum and whether non-server (prompt) bots can be priced. KILL if the minimum is above $25 or only hosted server bots can charge. If it survives: publish one bot; PASS only with 50 or more messages from strangers in 21 days with no promotion. Staff cannot run it alone tonight (the docs host is refused in this session).
+- **Recommendation:** Test (paper check only). **Score: 3/10.**
+- **Sources:** https://poe.com/pages/earnings-tos ; https://techcrunch.com/2024/04/09/poe-introduces-a-price-per-message-revenue-model-for-ai-bot-creators
+
+### 2. Bubble Marketplace paid plugins
+
+- **What:** Two or three small paid plugins for Bubble app builders.
+- **Money path and payout minimum:** Bubble keeps 25% of plugin licence payments and remits the rest the following month (VERIFIED, Bubble marketplace policies). Payouts via Stripe; PayPal only in select cases on request (VERIFIED, Bubble support). Payouts on the 5th; seller sets the threshold, with a $5 example (VERIFIED by Clover). Review usually 1 to 2 weeks (VERIFIED). A free plugin cannot be converted to paid; a new paid copy must be published (VERIFIED).
+- **What needs the owner:** Bubble account, completed seller profile, Stripe identity and tax onboarding (30 to 60 minutes once). Plugins are normally built in Bubble's in-browser plugin editor; whether staff can author them from files without the owner clicking is UNVERIFIED and may be a per-plugin owner step.
+- **Weakest point:** Buyers default to free plugins; one forum seller reported about $546 a month across 25 plugins (VERIFIED as a forum post, anecdotal), which is roughly $22 per plugin per month for an established seller with a back catalogue, not a newcomer.
+- **Odds:** Clover 2% / 4%. Juno 1% / 4%.
+- **Kill test:** On the Bubble plugin marketplace, in the chosen niche: PASS if at least 3 paid plugins show 100 or more installs and at least one paid plugin under 12 months old shows 50 or more; also confirm from Bubble docs that a plugin can be pushed from a GitHub repo without the editor. KILL otherwise. Staff alone tonight: not reliably (page fetches have been refused in this session).
+- **Recommendation:** Park. **Score: 2/10.**
+- **Sources:** https://bubble.io/support/en/articles/11049816-marketplace-policies ; https://forum.bubble.io/t/plugin-pricing-model/23827?page=7
+
+### 3. Zoom Marketplace paid app
+
+- **What:** A small Zoom meeting utility with a free plan and a paid plan around $3 a month.
+- **Money path and payout minimum:** Zoom bills (Stripe-processed), keeps 15% and pays the rest to a US bank account; free plan mandatory, paid plans at least $0.99, US developers and buyers only (VERIFIED, Zoom developer docs). Payout minimum and schedule: still NOT FOUND.
+- **What needs the owner:** Zoom developer account, payment account with bank details, terms, any review identity step (30 to 45 minutes once). Also a hosted backend that must stay up.
+- **Weakest point:** No discovery for a new unreviewed app, a review process of unknown length, and a backend that has to run all the time for about 10 paying subscribers.
+- **Odds:** Clover 1 to 2% / 3 to 5%. Juno 1% / 2%.
+- **Kill test:** Clover's: count paid apps in the niche with 50 or more reviews or installs; KILL under 3, or if docs show a payout minimum above $25 or a company requirement. Needs the owner's browser or an allowed host.
+- **Recommendation:** Decline. **Score: 1/10.**
+- **Sources:** https://developers.zoom.us/docs/distribute/monetization/pricing-fees-faq/ ; https://developers.zoom.us/docs/distribute/monetization/payment-account/
+
+### 4. monday.com marketplace paid app
+
+- **What:** A small board view or widget sold with monday's built-in billing.
+- **Money path and payout minimum:** Built-in monetization is mandatory for new apps since July 2024; payouts via Payoneer, which is required for every app developer (VERIFIED, monday developer docs and a Jan 2025 community reply). Today's search summary gave 85% developer / 15% monday "for subsequent months"; Clover's "no share until $200,000" claim is not reconciled (UNVERIFIED). Payoneer minimum and fees NOT FOUND; a community thread reports a Payoneer fee increase.
+- **What needs the owner:** Payoneer account with identity checks plus monday developer account (45 to 60 minutes once, possibly longer).
+- **Weakest point:** The heaviest owner setup of the round for a marketplace with no supplied audience for a new app and no small-app earnings data; the payout floor is unknown.
+- **Odds:** Clover 1 to 2% / 3 to 6%. Juno 1% / 2%.
+- **Kill test:** Clover's: KILL if fewer than 3 competing apps show 100 or more installs, or if Payoneer's minimum or fees take more than 20% of a $25 month.
+- **Recommendation:** Decline. **Score: 1/10.**
+- **Sources:** https://developer.monday.com/apps/docs/subscriptions-payments-and-billing ; https://community.monday.com/t/app-payouts-payoneer/64682
+
+### 5. PromptBase prompt packs
+
+- **What:** Tested prompt packs for image and video models.
+- **Money path and payout minimum:** 20% fee; payouts via Stripe or Zoneless; $30 global threshold set in September 2023, with no 2026 source confirming it; early payout costs $3.99 and needs a 30-day-old account (VERIFIED, PromptBase pages).
+- **What needs the owner:** Stripe or Zoneless onboarding, and in practice each listing is submitted through the logged-in web form (UNVERIFIED), a repeated per-item step.
+- **Weakest point:** The threshold is above the goal, every listing is reviewed, and the only base-rate data is anecdotal; better models keep shrinking the value of a prompt.
+- **Odds:** Clover 2% / 4%. Juno 1% / 2%.
+- **Kill test:** Clover's: PASS only if at least 5 listings in the niche show 50 or more sales at $3 or more.
+- **Recommendation:** Decline. **Score: 1/10.**
+- **Sources:** https://promptbase.com/blog/payout-updates-september-2023 ; https://promptbase.com/knowledge-base/payouts
+
+### 6. MCPize and other paid MCP server marketplaces
+
+- **What:** One or two paid MCP servers on pay-per-call marketplaces.
+- **Money path and payout minimum:** All splits and minimums are self-reported by the marketplaces or blogs (UNVERIFIED); not re-checked by the critic.
+- **What needs the owner:** Stripe Connect onboarding per marketplace, plus hosting.
+- **Weakest point:** The only data points are a $0.21 first commission, a $3 tip and a 26-server developer at $0. Buyers are developers who can usually get a free server instead.
+- **Odds:** Clover 1% / 3%. Juno under 1% / 1%.
+- **Kill test:** Clover's: at least 10 paid servers showing 500 or more calls each.
+- **Recommendation:** Decline. **Score: 1/10.**
+- **Sources:** https://dev.to/nicolas_fainstein/how-i-monetized-my-mcp-server-and-what-the-021-first-commission-means-3o1k ; https://github.com/mcpize/cli/issues/2
+
+### Best of round
+
+Poe, narrowly, and only for a paper check of its payout minimum. Nothing in Round 2 is worth being the company's second idea; the best score is 3/10. Business-software marketplaces (Zoom, monday) add a hosted backend and heavy owner setup with no supplied buyers. Round 1's itch.io counting test is still the cheapest open check.
+
+### Dead ends (Clover's, accepted by the critic)
+
+- Wix App Market: $200 monthly payout minimum.
+- Google Workspace Marketplace: Google does not bill; own payment processor needed.
+- Zoho Marketplace: public-sale terms unclear; not pitched.
+- HubSpot: needs 3 active installs from unaffiliated accounts before listing.
+- Miro: no native billing; partner approval needed.
+- Xero: fee model changing, heavy partner onboarding.
+- ChatGPT apps: no developer payout for digital goods.
+- Hugging Face, Replicate: no creator payout found. fal: not searched.
+- n8n templates, Make, Zapier: no template-sale payout; affiliate only.
+- Character.AI and companion apps: no reliable creator payout.
+- Not checked and not claimed dead: Salesforce AppExchange, Intercom, Airtable, ClickUp, Pipedrive, Freshworks, Slack, Squarespace, BigCommerce, Microsoft AppSource, QuickBooks.
+
+## Round 3
+
+Critic: Juno. Lanes: cash prizes and contests open to AI-built work; platforms that pay creators from a pool. The critic ran 8 searches (standard mode). VERIFIED means seen today in a search result from the named source. dev.to, support.curseforge.com and FilmFreeway pages were not opened directly, only seen through search results.
+
+### 1. DEV (dev.to) Weekend and sponsored challenges
+
+- **What:** For each DEV Weekend Challenge, staff build a small project and write the entry post. The owner is the named entrant on one DEV account.
+- **Money path and payout minimum:** DEV or a sponsor pays the prize. There is no minimum. Past prizes ran from 100 to 300 dollars per winner, with 3 to 10 winners per edition (VERIFIED, dev.to winner and rules pages). Several DEV contests pay a "Gift Card or Equivalent" rather than cash (VERIFIED, dev.to rules pages in search results). A gift card may not count as withdrawable money. Payment method and delay are UNVERIFIED.
+- **What needs the owner:** The owner opens the DEV account once (about 20 minutes) and confirms being 18 or older (VERIFIED, Hacktoberfest 2026 rules). Each entry is published under the owner's account, so the owner's name sits on every post unless a pen name is allowed. A winner then gives payment and tax details.
+- **Weakest point:** There is no base rate. No source gives an entry count for any edition; the winners posts give only winners (VERIFIED absence, search of dev.to). No December 2026 Weekend Challenge was found. The challenges page lists a "Frontend Challenge: December Edition" with no dates or prizes (UNVERIFIED). Prizes may come as gift cards. Each edition is a one-off.
+- **Odds:** Clover 3% (90 days) and 5 to 8% (12 months, strict). Juno: 2% to reach 25 dollars a month inside 90 days. Over 12 months, about 8% for at least one cash win of 300 dollars or more, which would average 25 dollars a month across the year. Neither figure has a base rate behind it.
+- **Kill test:** Pick the last 2 Weekend Challenge editions. Count the posts in each edition's tag and the winners. Pass if there is at least 1 winner per 40 entries, the prize is paid in cash or PayPal rather than only a gift card, and the rules allow disclosed AI-assisted work. Staff cannot run this tonight, because dev.to is blocked from this container.
+- **Recommendation:** Test, with the paper count only. Build nothing until the count passes. **Score: 3/10.**
+- **Sources:** https://dev.to/devteam/announcing-the-winners-of-the-dev-weekend-challenge-earth-day-edition-1n4 ; https://dev.to/page/official-hackathon-rules
+
+### 2. Devpost sponsor hackathons (solo, AI-built entry with video)
+
+- **What:** Staff build one full entry per sponsor hackathon. The first target is the Twilio Voice AI Hackathon, deadline January 25, 2027.
+- **Money path and payout minimum:** The sponsor pays the prize after collecting tax and identity forms. There is no minimum. Older Twilio contests paid "Gift Card or equivalent" (VERIFIED, older Twilio/DEV pages in search). Prizes for the Voice AI event are UNVERIFIED.
+- **What needs the owner:** A Devpost account, sign-off on each entry, and tax and identity forms for a win. Twilio terms require entrants to be 18 or older (VERIFIED, twilio.com/legal/developer-hackathon-terms). The event's own rules page was not found.
+- **Weakest point:** Registrations run into the thousands and submission counts are unknown. Entries usually must use the sponsor's product. A January 2027 deadline means no money inside 90 days.
+- **Odds:** Clover under 2% / 4%. Juno 1% / 3%.
+- **Kill test:** Clover's, on paper. Read 3 live rules pages. Pass only if all three allow a solo US adult, AI assistance, payment in cash dollars, and at least 5 non-headline prize slots.
+- **Recommendation:** Park. **Score: 2/10.**
+- **Sources:** https://www.twilio.com/en-us/legal/developer-hackathon-terms ; https://devpost.com/psbots/challenges
+
+### 3. Free-entry AI short-film contests
+
+- **What:** Enter the studio's story clips into contests built for AI-made films.
+- **Money path and payout minimum:** The festival pays a cash award. HASFA lists 2,750 dollars in total awards. LundinStudio pays 300 dollars plus a refund of the entry fee.
+- **What needs the owner:** A FilmFreeway account, an entry fee for every film, and identity details for a win.
+- **Weakest point:** These contests are not free. A third-party guide puts HASFA at 25 to 55 dollars per category, and says fees are non-refundable with a separate fee for each film (VERIFIED at aifilmcontests.com, a secondary source; FilmFreeway itself not opened). LundinStudio's "refund of the submission fee" shows it charges one too. That breaks the spend-nothing rule.
+- **Odds:** Clover under 2% / 2%. Juno under 1% / 1%.
+- **Kill test:** Clover's: at least 3 of 5 contests with no fee, at least 250 dollars cash, and payment by PayPal or bank. Expected to fail.
+- **Recommendation:** Decline. **Score: 1/10.**
+- **Sources:** https://aifilmcontests.com/topics/ai-film-festival-entry-fees-2026 ; https://aifilmcontests.com/contests/hollywood-ai-short-film-awards-2027
+
+### 4. Awesome Foundation 1,000-dollar microgrants
+
+- **What:** Staff write applications to chapters for a small free project.
+- **Money path and payout minimum:** A chapter pays a 1,000-dollar grant for a project.
+- **What needs the owner:** Identity, the owner's location (most chapters are local), and sending every application.
+- **Weakest point:** The only internet-focused chapter, Open Web, is listed as inactive, meaning no grant in six months (VERIFIED, awesomefoundation.org). Chapters are local and themed. A grant is money to spend on a project, so counting it as the owner's income goes against what the grantor intends.
+- **Odds:** Clover 2% / 5 to 8%. Juno under 1% / 1%. Even a won grant should not count toward the goal.
+- **Kill test:** Clover's: find 3 or more active chapters that fund remote digital projects. Expected to fail.
+- **Recommendation:** Decline. **Score: 1/10.**
+- **Sources:** https://www.awesomefoundation.org/en/chapters/openweb ; https://www.awesomefoundation.org/en/about_us
+
+### 5. CurseForge Rewards: code-made Minecraft data packs and resource packs
+
+- **What:** Small original add-ons made in code, earning points from CurseForge's pool.
+- **Money path and payout minimum:** Points are redeemed through Tremendous, which offers PayPal among other options. The minimum is 100 points, about 5 dollars, according to an older FAQ; the current Tremendous minimum is UNVERIFIED. There is no fixed rate of points per download, and the rate can change month to month (VERIFIED, support.curseforge.com in search). CurseForge sets points at its own discretion (VERIFIED, Rewards terms).
+- **What needs the owner:** The author account, every upload (unless staff are given the login), and accepting the Rewards terms. Redeeming points requires 2FA, which currently works only through a Twitch login (VERIFIED, support.curseforge.com article 9000197709 in search). That means a further account for the owner, which Clover missed.
+- **Weakest point:** Discovery for a new project with no followers. The only base rate is a secondary blog: small mods with a few thousand downloads a month earn single-digit to low double-digit dollars a month. CurseForge has no written AI policy. A February 2026 request for one is marked "Future consideration" (VERIFIED, curseforge-ideas.overwolf.com). The ModJam 2026 contest bans AI-made avatars and images, so the rules could tighten later.
+- **Odds:** Clover under 3% / 4 to 6%. Juno 1% / 3%.
+- **Kill test:** Clover's: 3 packs reach 1,500 combined downloads in 30 days and at least 60 points by day 45. Staff cannot run it alone, because it needs the owner's account and Twitch 2FA.
+- **Recommendation:** Park. **Score: 2/10.**
+- **Sources:** https://support.curseforge.com/support/solutions/articles/9000197709 ; https://curseforge-ideas.overwolf.com/ideas/CF-I-7917
+
+### 6. Modrinth Rewards
+
+- **What:** The same packs, uploaded to Modrinth as well.
+- **Money path and payout minimum:** An ad-revenue share. The minimum and hold period are UNVERIFIED.
+- **What needs the owner:** An account, PayPal and a tax form.
+- **Weakest point:** Since August 13, 2026, Modrinth bans projects that are fully or nearly fully AI-made (VERIFIED, modrinth.com news). Packs written by agents alone are what the policy rules out.
+- **Odds:** Clover 1 to 2% / 2 to 4%. Juno under 1% / under 1%.
+- **Kill test:** Clover's: one project is rejected, or earns under 1 dollar in 45 days.
+- **Recommendation:** Decline. Uploading would risk the owner's name under the platform's AI rule. **Score: 1/10.**
+- **Sources:** https://modrinth.com/news/article/ai-policy-and-disclosures/ ; https://modrinth.com/legal/cmp-info
+
+### 7. Overwolf apps (Clover already rejected this)
+
+- **Payout minimum:** 200 dollars net, NET 60.
+- **Recommendation:** Decline. **Score: 1/10.**
+- **Source:** https://dev.overwolf.com/ow-native/monetization/overview
+
+### Best of round
+
+DEV Weekend Challenges, narrowly, at 3/10, and only for the paper count of entries per winner and the prize form (cash or gift card). Nothing in Round 3 is worth being the company's second idea. Contests are lumpy, one-off lotteries with no published base rate. The pool platforms pay little to newcomers and add owner steps such as Twitch 2FA. Recommendation: the ideator keeps researching; Round 1's itch.io counting test is still the cheapest open check.
+
+### Dead ends (Clover's, accepted by the critic)
+
+- Epic 2026 AI MegaJam: closed, and a one-off.
+- itch.io game-jam cash prizes: rare, and several jams ban generative AI.
+- CloudRift and OpenAI Codex funds: credits, not cash.
+- Mozilla AI funding call: closed November 20, 2026.
+- Single-community microgrants (Julia, Processing, OpenStreetMap, icculus): too narrow; icculus not checked.
+- Apify 1M Challenge: over.
+- Kaggle: not checked.
+- Contests that pay in stablecoin: break the no-crypto rule.
+- Monthly fixed-prize contests: none exist in the results.
+- Overwolf: 200-dollar minimum.
+- MakerWorld: 100-dollar redemption.
+- Printables: no pool payout.
+- Fab: 100-dollar minimum.
+- Fortnite creator programme: unverified, and needs UEFN.
+- mod.io: invite-only.
+- Medium: AI writing cannot be paywalled.
+- Not checked and not ruled out: Steam Workshop, Minecraft Marketplace, Sketchfab, Wattpad, audio platforms, wallpaper stores.
+
+## Round 4
+
+Critic: Juno. Clover ran 28 searches across two lanes (Windows and Roblox unlocks; programmes with an existing payer and price). Juno ran 8 standard searches. No page fetches were attempted. The Epic, DigitalOcean, SigNoz and Mem0 pages that Clover could not reach were still not read directly.
+
+### 1. Fortnite island built in UEFN
+
+- **What:** One small, original Fortnite island (an obstacle course or a co-op game) with Verse code written by staff, published under the owner's Epic account.
+- **Money path and payout minimum:** Engagement payout from Epic's pool (40% of eligible net revenue), plus in-island item sales. Cash goes through the developer wallet and Hyperwallet once 100 dollars has built up within 12 months, and is paid about 30 days after the month closes (VERIFIED, Epic docs, from Clover's search). At 25 dollars a month, that means about 4 months of earning before the first withdrawal.
+- **What needs the owner:** Installing UEFN on Windows, signing in, the tax interview with an SSN, and the payout wallet. The account must also be active for 30 days, with 7 editing days. Every action inside the editor (placing devices, publishing, review) needs the Windows computer connected and someone driving the editor. Nobody has shown that staff can do that. This is the weakest point: the product cannot be built by staff alone.
+- **New facts (Juno):** No published figure exists for what a new or small creator earns. The only distribution claim is a third party's "top 1% take most" (UNVERIFIED, commentary). Epic publishes no count of islands that get zero players. Forum threads report new islands that never reach Discover (anecdotal). No AI-disclosure rule specific to UEFN was found. Epic has said publicly that it does not care which tools make thumbnails (VERIFIED in search results, PC Gamer and Pocket Gamer). So AI is not the blocker; distribution and the editor are.
+- **Odds:** Clover gave about 1% for 25 dollars a month within 90 days and 3 to 4% within 12 months. Juno gives under 1% within 90 days, because the 100-dollar floor and the 30-day account clock make it close to impossible on timing alone, and about 2% within 12 months.
+- **Kill test (Juno's version, free):** Before the island counts as tested, staff must show they can drive UEFN on the connected Windows computer: open a template, place one device, and launch a private session. Pass mark: done in one connected session of 60 minutes or less. If it passes, Clover's test follows: publish a 5-minute prototype and wait 14 days for at least 300 unique players averaging 8 minutes or more. Staff cannot run either test alone tonight.
+- **Recommendation:** Park. **Score: 2/10.**
+- **Sources:** https://dev.epicgames.com/documentation/en-us/uefn/engagement-payout-in-fortnite-creative ; https://dev.epicgames.com/documentation/en-us/fortnite/how-discover-works-in-fortnite
+
+### 2. Nexus Mods donation points
+
+- **What:** A small quality-of-life mod for a popular PC game, uploaded to Nexus Mods to earn Donation Points.
+- **Money path and payout minimum:** Points from a pool, worth 0.001 dollars each; Nexus's 2025 follow-up says 10,000 points equals 10 dollars in every region (VERIFIED, nexusmods.com news 15403). Points are redeemed through a linked PayPal account. No minimum withdrawal was found in either Clover's searches or Juno's.
+- **What needs the owner:** A Nexus account, opting in, linking PayPal, and a purchased copy of the game on the Windows computer for testing. Being a "verified mod author" may also be required, with a threshold that was not found (UNVERIFIED).
+- **Weakest point:** No published earning rate and a non-public algorithm. The only figure found is the 2018 launch example: 25,000 unique downloads in a month earned 50,000 points, or 50 dollars (forum post, likely outdated; UNVERIFIED for today). On that old basis, 25 dollars a month would take roughly 12,500 unique downloads a month from a first mod by an unknown author. Nexus itself says the system will not let anyone quit their day job, and some authors report lower earnings since points stopped tracking downloads directly.
+- **Odds:** Clover gave under 1% within 90 days and 1 to 2% within 12 months. Juno gives under 1% for both.
+- **Kill test:** Clover's read-only check (find a comparable author who publicly reports 10,000 or more points a month from one small mod) is a fair test, and staff can run it alone. Juno would not spend a search on it, because even a pass leaves the problem of getting 12,500 downloads.
+- **Recommendation:** Decline. **Score: 1/10.**
+- **Sources:** https://help.nexusmods.com/article/112-donation-points-faq ; https://www.nexusmods.com/echo/news/15403
+
+### 3. Pay-per-tutorial writer programmes (DigitalOcean, SigNoz, Mem0, Mattermost, Airbyte)
+
+- **What:** One runnable developer tutorial with an example repo, pitched to one programme at a time.
+- **Money path and payout minimum:** A flat fee per published piece, paid by PayPal or credit depending on the programme. No minimum applies, since this is a single payment. DigitalOcean pages give 400 dollars per tutorial on publication, but its FAQ says a typical payout is 300 dollars. All of these pages are undated (VERIFIED as text, status UNVERIFIED). No 2026 notice of closure or reopening was found. One 2026 community list marks DigitalOcean's programme as paused (Clover).
+- **What needs the owner:** The owner is the named author: applying, answering editors, and setting up payment, repeated for each programme. The weakest point is honesty and the owner's name. These programmes pay for a named person's expertise. Putting an agent-written piece under the owner's byline, with AI assistance disclosed, is the most likely way to be rejected, and if the disclosure is played down it risks the owner's name. Mem0 is a negative signal. Every win is also a one-off, not a monthly 25 dollars.
+- **Odds:** Clover gave about 3% for one paid piece within 90 days and under 1% for a recurring 25 dollars. Juno gives about 2% for one paid piece within 90 days, under 1% for a recurring 25 dollars a month, and about 5% for at least one paid piece within 12 months.
+- **Kill test:** Read the live terms pages of the 5 programmes. Pass mark: at least 2 are open today, pay 100 dollars or more in cash or PayPal, and do not forbid AI-assisted drafts with disclosure. Staff could run this alone only if those hosts can be reached; they were refused in this session, so tonight it needs another route or the owner's browser. Then send one 150-word pitch, and expect a written yes within 21 days.
+- **Recommendation:** Test (read-only first). **Score: 3/10.**
+- **Sources:** https://www.digitalocean.com/community/pages/write-for-digitalocean ; https://github.com/malgamves/CommunityWriterPrograms
+
+### 4. ProjectDiscovery nuclei-templates bounties
+
+- **What:** YAML detection templates for open issues labelled Bounty, submitted as pull requests and paid through Algora.
+- **Money path and payout minimum:** Algora pays through Stripe Connect, with the full bounty going to the contributor, and no minimum was found. Amounts seen are 50 to 200 dollars per template (VERIFIED, algora.io/projectdiscovery and contributor profiles). Juno found no completion dated 2026; the newest dated claim seen is from 30 December 2025.
+- **What needs the owner:** The owner's GitHub account as the pull request author, plus Stripe Connect identity verification. One agent-bounty feed lists this work as "agent welcomed: no" (Clover, UNVERIFIED).
+- **Weakest point:** No AI-contribution rule was found for this repository; only third-party mirrors came back. Fresh bounties draw many competing pull requests (anecdotal). Pull requests written by an AI agent and filed under the owner's name in a security repository put the owner's reputation at risk. Wins are one-offs.
+- **Odds:** Clover gave about 2% within 90 days and about 5% within 12 months. Juno gives about 1% within 90 days and about 3% within 12 months.
+- **Kill test:** Read CONTRIBUTING.md and the Bounty issues closed in the last 90 days (public GitHub, read-only). Pass mark: AI-assisted pull requests are allowed with disclosure, at least 6 bounties were paid in the last 90 days, and at least 3 open bounties have fewer than 3 competing pull requests. Staff can run this alone tonight with the gh CLI.
+- **Recommendation:** Test (read-only only), and stop at the first failed condition. **Score: 2/10.**
+- **Sources:** https://algora.io/projectdiscovery ; https://projectdiscovery.io/blog/announcing-the-nuclei-templates-community-leaderboard-and-rewards
+
+### Best of round
+
+None is worth being the company's second idea. The closest is the tutorial programmes, at 3/10. A single accepted piece (300 to 400 dollars, if DigitalOcean's undated figure still holds) would beat a year of the target, but it is a one-off, needs the owner as named author, and depends on programmes whose 2026 status is unknown. The nuclei-templates read-only check is the only test staff can run alone tonight. The ideator should keep researching.
+
+### Dead ends (Clover's, accepted by the critic)
+
+- Roblox avatar items and clothing: ID check, a paid membership, a 30% creator share, and the 30,000 Robux exchange floor.
+- Roblox Talent Hub commissions: no escrow, payment in Robux, and the work needs a verified human.
+- Minecraft Marketplace: a business-style partner application.
+- VRChat Creator Economy: a 30,000-credit floor, an identity check, and an application.
+- Fab: a 100-dollar minimum and an AI flood; payouts reported late.
+- Sketchfab Store: curated approval, unclear payouts.
+- Steam: the 100-dollar fee is spending.
+- Twilio Developer Voices: closed. SitePoint pays in swag. Redgate publishes no rate.
+- Open-source translation bounties: none pay cash per language.
+- Template or starter-kit bounties: credits only, or none.
+- Zapier, Make, Pipedream, n8n, Replit: no paid contributor programme.
+- Developer-tool referral programmes: need traffic.
+- Algora in general: identity check at payout and crowded bounties.
+- Not checked: dataset or evaluation-task bounties that allow automated work; Fab's seller terms and Epic's full eligibility page (hosts refused).
+
+## Ranking after four rounds
+
+Critic: Juno. No new web searches were run for this ranking; it compares the cards and verdicts already in this log. Odds are guesses unless a base rate is named, and no idea below has a measured base rate.
+
+### Compared with doing nothing
+
+Doing nothing costs the owner zero minutes and earns zero dollars. Every idea below also most likely earns zero dollars, and each costs owner time, so building anything tonight is not better than resting. Only read-only paper checks beat resting: they cost no owner time and could turn up a fact that changes the odds.
+
+### Top three
+
+1. **DEV Weekend and sponsored challenges (dev.to).** Score 3/10.
+   - Why: a real payer, prizes of 100 to 300 dollars per winner (VERIFIED in search snippets, 2026 editions), entries are judged inside the challenge tag so no audience is needed, and staff effort per entry is small. Against it: no entrant counts, some prizes may be gift cards, no December 2026 edition seen, every entry carries the owner's name, and wins are one-offs.
+   - Odds: about 2% for 25 dollars a month within 90 days; about 8% for one cash win of 300 dollars or more within 12 months, and under 5% for a strict 25 dollars every month.
+   - Kill test: for the last 2 Weekend Challenge editions, count posts in each edition's tag against winners. Pass: at least 1 winner per 40 entries, prizes paid in cash or PayPal (not only a gift card), and rules allowing disclosed AI-assisted work. Staff alone: only if dev.to can be reached (it was refused in this session); otherwise it needs the owner's browser for about 10 minutes.
+   - Owner time: about 20 minutes once (account and profile), about 2 minutes per entry to approve, about 15 minutes once if a prize is won.
+
+2. **ProjectDiscovery nuclei-templates bounties.** Score 2/10.
+   - Why: a posted price list (50 to 200 dollars per template, VERIFIED on algora.io/projectdiscovery) and public issues; it is the only test staff can run alone tonight. Against it: crowded bounties, no 2026-dated payout seen, no AI-contribution rule found, Stripe Connect identity check, and AI-written security pull requests under the owner's name.
+   - Odds: about 1% within 90 days; about 3% within 12 months.
+   - Kill test: read CONTRIBUTING.md and Bounty issues closed in the last 90 days. Pass: AI-assisted pull requests allowed with disclosure, at least 6 bounties paid in the last 90 days, and at least 3 open bounties with fewer than 3 competing pull requests. Staff alone: yes (public GitHub, gh CLI).
+   - Owner time: 0 for the test; about 30 to 45 minutes once (GitHub, Stripe Connect) if it passes, plus a few minutes per pull request to stand behind it.
+
+3. **Fortnite island in UEFN (parked).** Score 2/10.
+   - Why it ranks third: a real payer and a platform that supplies players (Discover), with no visible hostility to AI tools. It beats Zoom, Overwolf and Nexus only because its payer and pool are verified and large. Against it: staff cannot drive the editor, a 100-dollar withdrawal floor, a 30-day account clock, and no earnings data for new creators.
+   - Odds: under 1% within 90 days; about 2% within 12 months.
+   - Kill test: in one connected session of 60 minutes or less, staff open a UEFN template, place one device and launch a private session on the owner's Windows computer. Only then: publish a free 5-minute prototype and require at least 300 unique players averaging 8 minutes or more within 14 days, with no promotion. Staff alone: no.
+   - Owner time: about 45 to 60 minutes once, a 30-day calendar wait, then about 10 minutes a week with the computer connected.
+
+Declined: Zoom Marketplace app (no supplied buyers, payout minimum not found, backend to keep running), Overwolf (200-dollar minimum, VERIFIED), Nexus Mods points (hidden algorithm; about 12,500 unique downloads a month would be needed on the only figure found).
+
+### Recommendation
+
+None of the eight deserves to be the company's second idea. The best is 3/10 with odds of about 2% in 90 days, and every one depends on one-off wins or a large payout floor. Run the two free paper checks (nuclei-templates now; DEV tag counts when dev.to can be reached) and spend the main effort on more research in new lanes.
+
+### Lanes still unexplored, for Clover next
+
+- Stock media marketplaces that accept disclosed AI or code-made work and pay by PayPal near 25 dollars: stock photo and illustration (for example Adobe Stock), stock music and sound effects libraries, and stock video. Check AI rules, payout minimums and identity steps.
+- Dataset, evaluation-task and benchmark bounties that allow automated work and pay small amounts in cash.
+- Data-science and coding competitions with cash prizes and solo entry (for example Kaggle and puzzle or optimisation contests): prize terms, AI rules and entrant counts.
+- Fan funding and memberships inside platforms that supply the audience and already host the story clips (for example YouTube's lower tier), as a check on the active bet rather than a new build.
+- Sound and music libraries for game engines and video editors beyond Unity and itch.io (Godot, GameMaker, and video-editor marketplaces): built-in buyers, payout floors, AI rules.
+- Prize-paying writing, short-fiction and audio-drama contests that allow disclosed AI help and charge no entry fee.
+- Any programme paying per accepted item with a published price list and a payout floor of 25 dollars or less, searched directly for those terms.
+
+### What to tell the owner
+
+After four rounds, none of the ideas we found is good enough to be the second idea, and the best has about a 2 in 100 chance of reaching 25 dollars a month within three months. The two least bad are entering DEV's weekend coding contests under your name and writing paid security templates for a public bounty list, and both pay only one-off prizes. We will check both on paper first, which costs you no time, and ask you for nothing unless a check passes. Meanwhile Clover keeps researching new areas, starting with stock media and data or coding contests, until a second idea clears the bar.
