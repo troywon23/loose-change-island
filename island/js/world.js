@@ -9,7 +9,8 @@
   var CAPE = { x: 18.4, y: 7.6, r: 1.5 };
 
   var STAFF = {
-    ceo:   { name: 'Odessa', role: 'CEO', place: 'Lighthouse', color: '#E2533A', x: 4.5, y: 4.5, home: [6.5, 6.3], top: 160, sign: [4.5, 4.5, 204], skin: '#F2C9A0', hair: '#3B2A20', hat: 'captain' },
+    /* since/before: the seat changed hands at that radio stamp; older messages keep the earlier name. */
+    ceo:   { name: 'Tully', role: 'CEO', place: 'Lighthouse', color: '#A8466B', x: 4.5, y: 4.5, home: [6.5, 6.3], top: 160, sign: [4.5, 4.5, 204], skin: '#C98F62', hair: '#D9A441', hat: 'captain', since: 1796936340000, before: 'Odessa' },
     rec:   { name: 'Paige', role: 'Record keeper', place: 'Archive', color: '#5D7285', x: 7.2, y: 3.4, home: [7.7, 5.3], top: 62, sign: [7.2, 3.4, 76], skin: '#E0AC7E', hair: '#C2552D', hat: 'beret' },
     scout: { name: 'Fen', role: 'Research', place: 'Observatory', color: '#1F9E8F', x: 4, y: 10, home: [5.9, 10.5], top: 78, sign: [4, 10, 86], skin: '#C98F62', hair: '#1F1A17', hat: 'explorer' },
     news:  { name: 'Wren', role: 'Reporter', place: 'Gazette office', color: '#8A5BD6', x: 10, y: 4, home: [10.5, 5.9], top: 66, sign: [10, 4, 78], skin: '#F6D7B8', hair: '#7A3E1D', hat: 'fedora' },
@@ -21,7 +22,7 @@
     idea:  { name: 'Clover', role: 'Ideator', place: 'Greenhouse', color: '#7BA714', x: 18.4, y: 7.6, home: [17.0, 8.6], top: 62, sign: [19.0, 8.2, 14, 1], skin: '#F2C9A0', hair: '#6B3F22', hat: 'sprout' },
     owner: { name: 'You', role: 'Shareholder', place: 'Dock', color: '#1D3F63', x: 15.1, y: 17.6, home: [15.1, 16.75], top: 40, sign: [14.5, 17.15, 30, 2], skin: '#EBC09A', hair: '#4A3426', hat: 'crown' },
     writer: { name: 'Marlow', role: 'Writer', place: 'Writer\u2019s cottage', color: '#2F7FA8', x: 2.2, y: 11.8, home: [3.35, 11.95], top: 44, sign: [1.75, 11.55, 44, 2], skin: '#F6D7B8', hair: '#2B1D14', hat: 'quill' },
-    aud:   { name: 'Tully', role: 'Audience editor', place: 'Reading cottage', color: '#A8466B', x: 7.9, y: 16.6, home: [8.55, 15.45], top: 50, sign: [7.9, 16.6, 60], skin: '#C98F62', hair: '#D9A441', hat: 'beanie' },
+    aud:   { name: 'Open seat', role: 'Audience editor', place: 'Reading cottage', color: '#8E97A3', x: 7.9, y: 16.6, home: [8.55, 15.45], top: 50, sign: [7.9, 16.6, 60], skin: '#C98F62', hair: '#D9A441', hat: 'beanie', since: 1796936340000, before: 'Tully', vacant: true },
     teach: { name: 'Sage', role: 'Teacher', place: 'Schoolhouse', home_place: 'Sage\u2019s cottage', color: '#5E8C6A', x: 13.55, y: 6.1, home: [13.05, 7.3], work: [12.35, 7.75], top: 46, sign: [14.0, 6.55, 14, 1], skin: '#E0AC7E', hair: '#9A9590', hat: 'bun' },
     contractor: { name: 'Reel', role: 'Camera crew', place: 'Jetty', color: '#46505C', x: 17.7, y: 14.6, home: [16.45, 14.35], work: [18.55, 14.6], top: 30, sign: [20.3, 15.15, 6, 3], skin: '#8D5B3A', hair: '#15110F', hat: 'cap', offIsland: true }
   };
@@ -678,6 +679,7 @@
   }
   function headPos(id) { var ch = chars[id], k = charK(), p = P(ch.x, ch.y, ch.z + ch.hop); return [p[0], p[1] - 31 * k]; }
   function drawResident(c, ch) {
+    if (STAFF[ch.id].vacant) return; /* an open seat: the building stays, nobody walks */
     var cfg = STAFF[ch.id], k = charK(), p = P(ch.x, ch.y, ch.z + ch.hop), talking = tNow < ch.talkUntil;
     if (selected === ch.id) { c.strokeStyle = cfg.color; c.lineWidth = 2.5 * cam.s; c.beginPath(); var pr = reduce ? 1 : 1 + Math.sin(tAmb * 4) * 0.12; c.ellipse(p[0], p[1] + ch.hop * cam.s, 15 * k * pr, 6.5 * k * pr, 0, 0, Math.PI * 2); c.stroke(); }
     var hy = drawChar(c, p[0], p[1], k, cfg, { t: tAmb, walk: ch.path.length > 0, talk: talking, dir: ch.dir, ph: ch.ph });
@@ -972,6 +974,7 @@
   function portrait(id, size) {
     var c = document.createElement('canvas'), px = (size || 34) * 2; c.width = px; c.height = px;
     var x = c.getContext('2d'), cfg = STAFF[id]; if (!cfg) return c;
+    if (cfg.vacant) { x.globalAlpha = 0.28; } /* an open seat is shown as a faint outline */
     drawChar(x, px / 2, px * 1.42, px / 30, cfg, { noShadow: true, t: 1 });
     c.setAttribute('aria-hidden', 'true'); return c;
   }

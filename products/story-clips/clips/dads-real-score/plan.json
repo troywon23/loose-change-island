@@ -1,0 +1,4509 @@
+{
+ "cast": {
+  "nora": "nora",
+  "dad": "dad_rain",
+  "hale": "principal",
+  "big": "mayor",
+  "driver": "pizza_guy",
+  "teacher": "teacher",
+  "kid": "ben",
+  "kai": "kai",
+  "mia": "mia",
+  "lunch": "lunchlady",
+  "jax": "jax",
+  "milo": "milo",
+  "ivy": "ivy"
+ },
+ "beats": [
+  {
+   "text": "In my country, you take one test the day you turn sixteen.",
+   "set": "school_hall",
+   "place": {
+    "nora": [
+     -9,
+     0,
+     -90
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "nora",
+     "do": "run",
+     "at": 0,
+     "to": [
+      0,
+      0.5
+     ]
+    },
+    {
+     "who": "nora",
+     "do": "hold",
+     "at": "w6",
+     "item": "homework",
+     "arm": "down"
+    },
+    {
+     "who": "nora",
+     "do": "turn",
+     "at": "w6",
+     "yaw": 0
+    },
+    {
+     "who": "nora",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "nora",
+     "size": "medium",
+     "height": "chest",
+     "az": 20,
+     "move": "push",
+     "amount": 0.3,
+     "follow": true
+    },
+    {
+     "at": "w8",
+     "on": "nora",
+     "size": "close",
+     "height": "chest",
+     "az": 15,
+     "move": "hold"
+    }
+   ]
+  },
+  {
+   "text": "They pin your score to your chest.",
+   "set": "school_hall",
+   "place": {
+    "nora": [
+     0,
+     0,
+     0
+    ],
+    "teacher": [
+     3.9,
+     1.4,
+     70
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "teacher",
+     "do": "pose",
+     "at": "w1",
+     "pose": "hold_forward",
+     "face": "neutral",
+     "keep": true
+    },
+    {
+     "who": "nora",
+     "do": "pose",
+     "at": "w6",
+     "pose": "cover",
+     "face": "worried",
+     "keep": true
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "teacher",
+     "size": "medium",
+     "height": "chest",
+     "az": -40,
+     "move": "hold"
+    },
+    {
+     "at": "w6",
+     "on": "nora",
+     "size": "close",
+     "height": "chest",
+     "az": 10,
+     "move": "hold"
+    }
+   ]
+  },
+  {
+   "text": "For the rest of your life.",
+   "set": "school_hall",
+   "place": {
+    "nora": [
+     0,
+     0,
+     0
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "nora",
+     "do": "pose",
+     "at": 0,
+     "pose": "cover",
+     "face": "blank",
+     "keep": true
+    },
+    {
+     "who": "nora",
+     "do": "pose",
+     "at": "w5",
+     "pose": "neutral",
+     "face": "sad"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "nora",
+     "size": "medium",
+     "height": "chest",
+     "az": -15,
+     "move": "hold"
+    }
+   ]
+  },
+  {
+   "text": "High numbers run the world.",
+   "set": "school_front",
+   "place": {
+    "big": [
+     -8,
+     0.5,
+     -90
+    ],
+    "teacher": [
+     -12,
+     -1.5,
+     -90
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "big",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      2,
+      0.5
+     ]
+    },
+    {
+     "who": "big",
+     "do": "face",
+     "at": 0,
+     "face": "smug"
+    },
+    {
+     "who": "teacher",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      -2,
+      -1.5
+     ]
+    },
+    {
+     "who": "teacher",
+     "do": "face",
+     "at": 0,
+     "face": "smug"
+    }
+   ],
+   "not_shown": {
+    "run": "here 'run' means 'are in charge': the mayor strides along, chin up"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "big",
+     "size": "medium",
+     "height": "chest",
+     "az": 25,
+     "move": "hold",
+     "follow": true
+    }
+   ]
+  },
+  {
+   "text": "Low numbers carry it.",
+   "set": "school_front",
+   "place": {
+    "driver": [
+     8,
+     0.5,
+     90
+    ],
+    "lunch": [
+     12,
+     -1.5,
+     90
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "driver",
+     "do": "carry",
+     "at": 0,
+     "to": [
+      -2,
+      0.5
+     ]
+    },
+    {
+     "who": "driver",
+     "do": "hold",
+     "at": 0,
+     "item": "pizza_box"
+    },
+    {
+     "who": "driver",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    },
+    {
+     "who": "lunch",
+     "do": "carry",
+     "at": 0,
+     "to": [
+      2,
+      -1.5
+     ]
+    },
+    {
+     "who": "lunch",
+     "do": "hold",
+     "at": 0,
+     "item": "tray"
+    },
+    {
+     "who": "lunch",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "driver",
+     "size": "medium",
+     "height": "chest",
+     "az": -25,
+     "move": "hold",
+     "follow": true
+    }
+   ]
+  },
+  {
+   "text": "On the street, people step aside for a man wearing a 190.",
+   "set": "school_front",
+   "place": {
+    "big": [
+     -10,
+     0.5,
+     -90
+    ],
+    "kai": [
+     -1,
+     1.4,
+     90
+    ],
+    "mia": [
+     0.5,
+     -0.6,
+     90
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "big",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      1,
+      0.5
+     ]
+    },
+    {
+     "who": "big",
+     "do": "face",
+     "at": 0,
+     "face": "smug"
+    },
+    {
+     "who": "kai",
+     "do": "walk",
+     "at": 0.2,
+     "to": [
+      -1.5,
+      4.2
+     ]
+    },
+    {
+     "who": "mia",
+     "do": "walk",
+     "at": 0.2,
+     "to": [
+      0.5,
+      -3.9
+     ]
+    },
+    {
+     "who": "kai",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "mia",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    }
+   ],
+   "signs": [
+    {
+     "text": "190",
+     "over": "big",
+     "show": "w11",
+     "size": 1.2
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "big",
+     "size": "medium",
+     "height": "chest",
+     "az": 20,
+     "move": "hold",
+     "follow": true
+    },
+    {
+     "at": "w8",
+     "on": "big",
+     "size": "medium",
+     "height": "chest",
+     "az": -15,
+     "move": "hold"
+    }
+   ]
+  },
+  {
+   "text": "When a delivery driver wearing a 38 drops a box, everybody walks right past him.",
+   "set": "school_front",
+   "place": {
+    "driver": [
+     0,
+     0.5,
+     0
+    ],
+    "kai": [
+     -9,
+     -3.2,
+     -90
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "driver",
+     "do": "hold",
+     "at": 0,
+     "item": "pizza_box",
+     "until": "w7"
+    },
+    {
+     "who": "driver",
+     "do": "face",
+     "at": "w7",
+     "face": "shock"
+    },
+    {
+     "who": "driver",
+     "do": "face",
+     "at": "w13",
+     "face": "sad"
+    },
+    {
+     "who": "kai",
+     "do": "walk",
+     "at": "w10",
+     "to": [
+      9,
+      -3.2
+     ]
+    },
+    {
+     "who": "kai",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    }
+   ],
+   "props": [
+    {
+     "prop": "pizza_box",
+     "name": "box",
+     "pos": [
+      1.2,
+      1.8,
+      0
+     ],
+     "show": "w7"
+    }
+   ],
+   "signs": [
+    {
+     "text": "38",
+     "over": "driver",
+     "show": "w6",
+     "size": 1.2
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "driver",
+     "size": "medium",
+     "height": "chest",
+     "az": 20,
+     "move": "hold"
+    },
+    {
+     "at": "w10",
+     "on": "driver",
+     "size": "medium",
+     "height": "chest",
+     "az": -35,
+     "move": "hold"
+    }
+   ]
+  },
+  {
+   "text": "My dad's badge says 41.",
+   "set": "school_front",
+   "place": {
+    "dad": [
+     0,
+     0.5,
+     0
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "dad",
+     "do": "pose",
+     "at": 0,
+     "pose": "hips",
+     "face": "happy",
+     "keep": true
+    }
+   ],
+   "signs": [
+    {
+     "text": "41",
+     "over": "dad",
+     "show": "w4",
+     "size": 1.2
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "dad",
+     "size": "medium",
+     "height": "chest",
+     "az": 15,
+     "move": "hold"
+    }
+   ]
+  },
+  {
+   "text": "He drives the garbage truck on our street.",
+   "set": "school_front",
+   "place": {
+    "dad": [
+     -6,
+     1.0,
+     -90
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "bus": "w3",
+   "do": [
+    {
+     "who": "dad",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      0,
+      1.0
+     ]
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "dad",
+     "do": "turn",
+     "at": "w3",
+     "yaw": 0
+    },
+    {
+     "who": "dad",
+     "do": "wave",
+     "at": "w7",
+     "face": "happy"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "dad",
+     "size": "medium",
+     "height": "chest",
+     "az": 35,
+     "move": "hold",
+     "follow": true
+    },
+    {
+     "at": "w4",
+     "on": "dad",
+     "size": "medium",
+     "height": "chest",
+     "az": 10,
+     "move": "hold"
+    }
+   ]
+  },
+  {
+   "text": "He knows every dog by name, and every dog runs out to meet him.",
+   "set": "driveway",
+   "place": {
+    "dad": [
+     0,
+     8,
+     0
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "dad",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "dad",
+     "do": "pose",
+     "at": "w9",
+     "pose": "both_arms_up",
+     "face": "grin"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "d1",
+     "style": "dog",
+     "at": [
+      -14,
+      12,
+      -90
+     ],
+     "scale": 0.8,
+     "speed": 9.0,
+     "walk": [
+      [
+       "w7",
+       -2.3,
+       9.6
+      ]
+     ]
+    },
+    {
+     "id": "d2",
+     "style": "dog",
+     "at": [
+      14,
+      13,
+      90
+     ],
+     "scale": 0.8,
+     "speed": 9.0,
+     "walk": [
+      [
+       "w7",
+       2.4,
+       9.8
+      ]
+     ]
+    },
+    {
+     "id": "d3",
+     "style": "dog",
+     "at": [
+      -10,
+      20,
+      -120
+     ],
+     "scale": 0.8,
+     "speed": 9.0,
+     "walk": [
+      [
+       "w9",
+       1.0,
+       11.0
+      ]
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "dad",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "hold"
+    },
+    {
+     "at": "w7",
+     "on": "dad",
+     "size": "medium",
+     "height": "chest",
+     "az": 25,
+     "move": "hold"
+    }
+   ]
+  },
+  {
+   "text": "He's the one who stopped to help that driver with his box.",
+   "set": "school_front",
+   "place": {
+    "dad": [
+     -1.7,
+     0.5,
+     -20
+    ],
+    "driver": [
+     1.9,
+     0.2,
+     20
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "dad",
+     "do": "hold",
+     "at": "w6",
+     "item": "pizza_box"
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "driver",
+     "do": "face",
+     "at": "w8",
+     "face": "blushing"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "dad",
+     "size": "medium",
+     "height": "chest",
+     "az": 15,
+     "move": "hold"
+    },
+    {
+     "at": "w8",
+     "on": "driver",
+     "size": "medium",
+     "height": "chest",
+     "az": -15,
+     "move": "hold"
+    }
+   ]
+  },
+  {
+   "text": "Nobody else even looked.",
+   "set": "school_front",
+   "place": {
+    "dad": [
+     -1.6,
+     0.5,
+     -60
+    ],
+    "driver": [
+     1.6,
+     0.5,
+     60
+    ],
+    "kai": [
+     -10,
+     -4.2,
+     -90
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "kai",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      10,
+      -4.2
+     ]
+    },
+    {
+     "who": "kai",
+     "do": "face",
+     "at": 0,
+     "face": "blank"
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "driver",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "driver",
+     "do": "hold",
+     "at": 0,
+     "item": "pizza_box"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "dad",
+     "size": "medium",
+     "height": "chest",
+     "az": 40,
+     "move": "hold"
+    }
+   ]
+  },
+  {
+   "text": "He fixes every kid's bike on our driveway, and he never asks for a thing.",
+   "set": "driveway",
+   "place": {
+    "dad": [
+     -1.8,
+     6,
+     30
+    ],
+    "kid": [
+     2.5,
+     7,
+     -30
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "props": [
+    {
+     "prop": "bike",
+     "name": "bike",
+     "pos": [
+      0.2,
+      8.5,
+      0
+     ],
+     "yaw": 90,
+     "hide": "w10"
+    }
+   ],
+   "do": [
+    {
+     "who": "dad",
+     "do": "loop",
+     "at": "w1",
+     "kind": "scrub",
+     "until": "w8"
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "kid",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "kid",
+     "do": "ride",
+     "at": "w10",
+     "to": [
+      9,
+      26
+     ]
+    },
+    {
+     "who": "dad",
+     "do": "wave",
+     "at": "w14",
+     "face": "grin"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "dad",
+     "size": "medium",
+     "height": "chest",
+     "az": -10,
+     "move": "hold"
+    },
+    {
+     "at": "w10",
+     "on": "kid",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "hold",
+     "follow": true
+    },
+    {
+     "at": "w14",
+     "on": "dad",
+     "size": "medium",
+     "height": "chest",
+     "az": 10,
+     "move": "hold"
+    }
+   ]
+  },
+  {
+   "text": "He does the whole newspaper puzzle in pen before the sun comes up.",
+   "set": "dining_room",
+   "place": {
+    "dad": [
+     6.0,
+     -10.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "dad",
+     "do": "draw",
+     "at": "w5",
+     "until": "w10"
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "at": 0,
+     "face": "smug"
+    }
+   ],
+   "props": [
+    {
+     "prop": "homework",
+     "name": "newspaper",
+     "on": "dining_table",
+     "x": 4.2,
+     "y": -4.8
+    },
+    {
+     "prop": "mug",
+     "name": "tea",
+     "on": "dining_table",
+     "x": 7.6,
+     "y": -5.0
+    }
+   ],
+   "look": "dusk",
+   "shots": [
+    {
+     "at": 0,
+     "on": "dad",
+     "size": 0.85,
+     "height": "shoulder",
+     "az": -10,
+     "move": "hold"
+    },
+    {
+     "at": "w8",
+     "on": "dad",
+     "size": "close",
+     "height": "shoulder",
+     "az": 15,
+     "move": "hold"
+    }
+   ]
+  },
+  {
+   "text": "Every night he comes home smelling like the truck.",
+   "set": "driveway",
+   "look": "dusk",
+   "place": {
+    "dad": [
+     0,
+     14,
+     180
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "dad",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      0,
+      4
+     ]
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "at": "w5",
+     "face": "grin"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "dad",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "hold",
+     "follow": true
+    },
+    {
+     "at": "w5",
+     "on": "dad",
+     "size": "close",
+     "height": "chest",
+     "az": 15,
+     "move": "hold"
+    }
+   ]
+  },
+  {
+   "text": "He kisses my head anyway, and I pretend to hate it.",
+   "set": "bedroom",
+   "place": {
+    "nora": [
+     0.8,
+     0,
+     -20
+    ],
+    "dad": [
+     -1.6,
+     -0.4,
+     -70
+    ]
+   },
+   "do": [
+    {
+     "who": "dad",
+     "do": "hug",
+     "at": "w1",
+     "to": "nora",
+     "until": "w5",
+     "face": "happy"
+    },
+    {
+     "who": "dad",
+     "do": "walk",
+     "at": "w5",
+     "to": [
+      -5,
+      -3
+     ]
+    },
+    {
+     "who": "nora",
+     "do": "pose",
+     "at": "w7",
+     "pose": "arms_crossed",
+     "face": "sus",
+     "keep": true
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "dad",
+     "size": "medium",
+     "height": "chest",
+     "az": 30,
+     "move": "hold"
+    },
+    {
+     "at": "w7",
+     "on": "nora",
+     "size": "medium",
+     "height": "chest",
+     "az": 30,
+     "move": "hold"
+    }
+   ]
+  },
+  {
+   "text": "And every Tuesday, a long black car stops at the corner to let Dad's truck go first.",
+   "set": "school_front",
+   "place": {
+    "hale": [
+     0,
+     1.5,
+     0
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "bus": "w14",
+   "signs": [
+    {
+     "text": "TUESDAY",
+     "over": "hale",
+     "show": "w2",
+     "hide": "w6",
+     "size": 0.9
+    }
+   ],
+   "do": [
+    {
+     "who": "hale",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    },
+    {
+     "who": "hale",
+     "do": "nod",
+     "at": "w14"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "hale",
+     "size": "medium",
+     "height": "chest",
+     "az": 20,
+     "move": "hold"
+    },
+    {
+     "at": "w10",
+     "on": "hale",
+     "size": "medium",
+     "height": "chest",
+     "az": -30,
+     "move": "hold"
+    }
+   ]
+  },
+  {
+   "text": "The man inside is Mr.",
+   "set": "school_front",
+   "place": {
+    "hale": [
+     0,
+     1.5,
+     0
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "hale",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "hale",
+     "size": "medium",
+     "height": "chest",
+     "az": 10,
+     "move": "hold"
+    }
+   ]
+  },
+  {
+   "text": "Hale.",
+   "set": "school_front",
+   "place": {
+    "hale": [
+     0,
+     1.5,
+     0
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "hale",
+     "do": "face",
+     "at": 0,
+     "face": "smug"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "hale",
+     "size": "close",
+     "height": "chest",
+     "az": 5,
+     "move": "hold"
+    }
+   ]
+  },
+  {
+   "text": "His badge says 200, the only perfect score in the country.",
+   "set": "school_front",
+   "place": {
+    "hale": [
+     0,
+     1.5,
+     0
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "hale",
+     "do": "pose",
+     "at": 0,
+     "pose": "hips",
+     "face": "smug",
+     "keep": true
+    }
+   ],
+   "signs": [
+    {
+     "text": "200",
+     "over": "hale",
+     "show": "w3",
+     "size": 1.2
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "hale",
+     "size": "medium",
+     "height": "chest",
+     "az": 15,
+     "move": "hold"
+    },
+    {
+     "at": "w6",
+     "on": "hale",
+     "size": "medium",
+     "height": "chest",
+     "az": -20,
+     "move": "hold"
+    }
+   ]
+  },
+  {
+   "text": "He waves at my dad.",
+   "set": "school_front",
+   "place": {
+    "hale": [
+     0,
+     1.5,
+     0
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "hale",
+     "do": "wave",
+     "at": "w1",
+     "face": "happy"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "hale",
+     "size": "medium",
+     "height": "chest",
+     "az": 20,
+     "move": "hold"
+    }
+   ]
+  },
+  {
+   "text": "Dad waves back.",
+   "set": "school_front",
+   "place": {
+    "dad": [
+     0,
+     0.5,
+     0
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "dad",
+     "do": "wave",
+     "at": "w1",
+     "face": "grin"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "dad",
+     "size": "medium",
+     "height": "chest",
+     "az": -20,
+     "move": "hold"
+    }
+   ]
+  },
+  {
+   "text": "I never knew why.",
+   "set": "driveway",
+   "place": {
+    "nora": [
+     0,
+     10,
+     20
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "nora",
+     "do": "pose",
+     "at": 0,
+     "pose": "think",
+     "face": "sus",
+     "keep": true
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "nora",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "hold"
+    }
+   ]
+  },
+  {
+   "text": "All year, Dad and I practised at the dining table.",
+   "set": "dining_room",
+   "place": {
+    "nora": [
+     -6.0,
+     -10.0,
+     0
+    ],
+    "dad": [
+     6.0,
+     -10.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nora",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "dad",
+     "do": "point",
+     "at": "w5",
+     "xy": [
+      0,
+      -5
+     ]
+    }
+   ],
+   "props": [
+    {
+     "prop": "homework",
+     "name": "book",
+     "on": "dining_table",
+     "x": 0,
+     "y": -5.0
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "nora",
+     "size": 0.85,
+     "height": "shoulder",
+     "az": -20,
+     "move": "hold"
+    },
+    {
+     "at": "w5",
+     "on": "dad",
+     "size": 0.85,
+     "height": "shoulder",
+     "az": 20,
+     "move": "hold"
+    }
+   ]
+  },
+  {
+   "text": "One question for every bite of dinner.",
+   "set": "dining_room",
+   "place": {
+    "nora": [
+     -6.0,
+     -10.0,
+     0
+    ],
+    "dad": [
+     6.0,
+     -10.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "dad",
+     "do": "point",
+     "at": 0,
+     "xy": [
+      0,
+      -5
+     ],
+     "face": "happy"
+    },
+    {
+     "who": "nora",
+     "do": "eat",
+     "at": "w4",
+     "item": "pizza_slice"
+    },
+    {
+     "who": "nora",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    }
+   ],
+   "props": [
+    {
+     "prop": "cereal_bowl",
+     "name": "plate",
+     "on": "dining_table",
+     "x": -6.0,
+     "y": -5.0
+    },
+    {
+     "prop": "cereal_bowl",
+     "name": "plate",
+     "on": "dining_table",
+     "x": 6.0,
+     "y": -5.0
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "dad",
+     "size": 0.85,
+     "height": "shoulder",
+     "az": 20,
+     "move": "hold"
+    },
+    {
+     "at": "w4",
+     "on": "nora",
+     "size": 0.85,
+     "height": "shoulder",
+     "az": -20,
+     "move": "hold"
+    }
+   ]
+  },
+  {
+   "text": "I had to look at the answers in the back of the book.",
+   "set": "dining_room",
+   "place": {
+    "nora": [
+     -6.0,
+     -10.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nora",
+     "do": "hold",
+     "at": "w3",
+     "item": "homework"
+    },
+    {
+     "who": "nora",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    }
+   ],
+   "props": [],
+   "shots": [
+    {
+     "at": 0,
+     "on": "nora",
+     "size": 0.85,
+     "height": "shoulder",
+     "az": -15,
+     "move": "hold"
+    },
+    {
+     "at": "w9",
+     "on": "nora",
+     "size": "close",
+     "height": "shoulder",
+     "az": 10,
+     "move": "hold"
+    }
+   ]
+  },
+  {
+   "text": "Dad never did.",
+   "set": "dining_room",
+   "place": {
+    "dad": [
+     6.0,
+     -10.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "dad",
+     "do": "face",
+     "at": 0,
+     "face": "smug"
+    },
+    {
+     "who": "dad",
+     "do": "nod",
+     "at": "w2"
+    }
+   ],
+   "props": [],
+   "shots": [
+    {
+     "at": 0,
+     "on": "dad",
+     "size": 0.85,
+     "height": "shoulder",
+     "az": 10,
+     "move": "hold"
+    }
+   ]
+  },
+  {
+   "text": "When I asked how he knew, he just laughed and said, \"Lucky guess.\"",
+   "set": "dining_room",
+   "place": {
+    "nora": [
+     -6.0,
+     -10.0,
+     0
+    ],
+    "dad": [
+     6.0,
+     -10.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nora",
+     "do": "face",
+     "at": 0,
+     "face": "sus"
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    },
+    {
+     "who": "dad",
+     "do": "pose",
+     "at": "w8",
+     "pose": "shrug",
+     "face": "grin"
+    }
+   ],
+   "props": [],
+   "shots": [
+    {
+     "at": 0,
+     "on": "nora",
+     "size": 0.85,
+     "height": "shoulder",
+     "az": -20,
+     "move": "hold"
+    },
+    {
+     "at": "w6",
+     "on": "dad",
+     "size": 0.85,
+     "height": "shoulder",
+     "az": 15,
+     "move": "hold"
+    },
+    {
+     "at": "w11",
+     "on": "dad",
+     "size": "close",
+     "height": "shoulder",
+     "az": 5,
+     "move": "hold"
+    }
+   ]
+  },
+  {
+   "text": "Some nights we did so many questions that dinner went cold.",
+   "set": "dining_room",
+   "place": {
+    "nora": [
+     -6.0,
+     -10.0,
+     0
+    ],
+    "dad": [
+     6.0,
+     -10.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nora",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "dad",
+     "do": "point",
+     "at": 0,
+     "xy": [
+      0,
+      -5
+     ],
+     "face": "neutral"
+    },
+    {
+     "who": "nora",
+     "do": "pose",
+     "at": "w8",
+     "pose": "think",
+     "face": "blank"
+    }
+   ],
+   "props": [
+    {
+     "prop": "cereal_bowl",
+     "name": "plate",
+     "on": "dining_table",
+     "x": -6.0,
+     "y": -5.0
+    },
+    {
+     "prop": "cereal_bowl",
+     "name": "plate",
+     "on": "dining_table",
+     "x": 6.0,
+     "y": -5.0
+    },
+    {
+     "prop": "homework",
+     "name": "book",
+     "on": "dining_table",
+     "x": 0,
+     "y": -5.0
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "nora",
+     "size": 0.85,
+     "height": "shoulder",
+     "az": -25,
+     "move": "hold"
+    },
+    {
+     "at": "w8",
+     "on": "dad",
+     "size": 0.85,
+     "height": "shoulder",
+     "az": 20,
+     "move": "hold"
+    }
+   ]
+  },
+  {
+   "text": "Dad ate his cold peas anyway and called them delicious.",
+   "set": "dining_room",
+   "place": {
+    "nora": [
+     -6.0,
+     -10.0,
+     0
+    ],
+    "dad": [
+     6.0,
+     -10.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "dad",
+     "do": "eat",
+     "at": "w1",
+     "until": "w6",
+     "item": "pizza_slice"
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    },
+    {
+     "who": "dad",
+     "do": "pose",
+     "at": "w7",
+     "pose": "flex_r",
+     "face": "grin"
+    },
+    {
+     "who": "nora",
+     "do": "face",
+     "at": "w9",
+     "face": "happy"
+    }
+   ],
+   "props": [
+    {
+     "prop": "cereal_bowl",
+     "name": "plate",
+     "on": "dining_table",
+     "x": -6.0,
+     "y": -5.0
+    },
+    {
+     "prop": "cereal_bowl",
+     "name": "plate",
+     "on": "dining_table",
+     "x": 6.0,
+     "y": -5.0
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "dad",
+     "size": 0.85,
+     "height": "shoulder",
+     "az": 10,
+     "move": "hold"
+    },
+    {
+     "at": "w9",
+     "on": "nora",
+     "size": 0.85,
+     "height": "shoulder",
+     "az": -20,
+     "move": "hold"
+    }
+   ]
+  },
+  {
+   "text": "On my sixteenth birthday, I sat in the school hall with a pencil and two hundred questions.",
+   "set": "school_hall",
+   "place": {
+    "nora": [
+     0,
+     0,
+     0
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "props": [
+    {
+     "prop": "homework",
+     "name": "questions",
+     "pos": [
+      0,
+      2.8,
+      0
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "nora",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "nora",
+     "do": "sit",
+     "at": "w5",
+     "on": "floor"
+    },
+    {
+     "who": "nora",
+     "do": "draw",
+     "at": "w12"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "nora",
+     "size": "medium",
+     "height": "chest",
+     "az": 15,
+     "move": "hold"
+    },
+    {
+     "at": "w8",
+     "on": "nora",
+     "size": "medium",
+     "height": "high",
+     "az": -25,
+     "move": "hold"
+    },
+    {
+     "at": "w14",
+     "on": "nora",
+     "size": "medium",
+     "height": "shoulder",
+     "az": 0,
+     "move": "hold"
+    }
+   ]
+  },
+  {
+   "text": "My hands were shaking.",
+   "set": "school_hall",
+   "place": {
+    "nora": [
+     0,
+     0,
+     0
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "props": [
+    {
+     "prop": "homework",
+     "name": "questions",
+     "pos": [
+      0,
+      2.8,
+      0
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "nora",
+     "do": "sit",
+     "at": 0,
+     "on": "floor"
+    },
+    {
+     "who": "nora",
+     "do": "face",
+     "at": 0,
+     "face": "terror"
+    },
+    {
+     "who": "nora",
+     "do": "loop",
+     "at": "w1",
+     "kind": "scrub"
+    }
+   ],
+   "not_shown": {
+    "hands": "her hands shake: a fast arm loop and a frightened face (the engine has no hand close-up)"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "nora",
+     "size": "close",
+     "height": "high",
+     "az": 10,
+     "move": "hold"
+    }
+   ]
+  },
+  {
+   "text": "Then I heard Dad's voice from all those dinners, and the answers came.",
+   "set": "school_hall",
+   "place": {
+    "nora": [
+     0,
+     0,
+     0
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "props": [
+    {
+     "prop": "homework",
+     "name": "answers",
+     "pos": [
+      0,
+      2.8,
+      0
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "nora",
+     "do": "sit",
+     "at": 0,
+     "on": "floor"
+    },
+    {
+     "who": "nora",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "nora",
+     "do": "face",
+     "at": "w2",
+     "face": "blank"
+    },
+    {
+     "who": "nora",
+     "do": "draw",
+     "at": "w11",
+     "face": "grin"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "nora",
+     "size": "close",
+     "height": "chest",
+     "az": -10,
+     "move": "hold"
+    },
+    {
+     "at": "w8",
+     "on": "nora",
+     "size": "medium",
+     "height": "high",
+     "az": 20,
+     "move": "hold"
+    }
+   ]
+  },
+  {
+   "text": "Three days later, they called my name in front of the whole school.",
+   "set": "school_hall",
+   "place": {
+    "teacher": [
+     6,
+     1.5,
+     60
+    ],
+    "nora": [
+     0,
+     0,
+     0
+    ],
+    "kai": [
+     -3.5,
+     -3,
+     10
+    ],
+    "mia": [
+     3.5,
+     -3,
+     -10
+    ],
+    "jax": [
+     0,
+     -5.5,
+     0
+    ],
+    "milo": [
+     -6,
+     -5.3,
+     15
+    ],
+    "ivy": [
+     6,
+     -5.3,
+     -15
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "3 DAYS LATER",
+     "over": "teacher",
+     "show": 0,
+     "size": 0.7
+    }
+   ],
+   "do": [
+    {
+     "who": "kai",
+     "do": "face",
+     "at": 0,
+     "face": "blank"
+    },
+    {
+     "who": "mia",
+     "do": "face",
+     "at": 0,
+     "face": "blank"
+    },
+    {
+     "who": "jax",
+     "do": "face",
+     "at": 0,
+     "face": "blank"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "blank"
+    },
+    {
+     "who": "ivy",
+     "do": "face",
+     "at": 0,
+     "face": "blank"
+    },
+    {
+     "who": "teacher",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    },
+    {
+     "who": "nora",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "teacher",
+     "do": "pose",
+     "at": "w4",
+     "pose": "point",
+     "face": "talk"
+    },
+    {
+     "who": "nora",
+     "do": "face",
+     "at": "w6",
+     "face": "shock"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "teacher",
+     "size": "medium",
+     "height": "chest",
+     "az": -50,
+     "move": "hold"
+    },
+    {
+     "at": "w6",
+     "on": "nora",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "hold"
+    }
+   ]
+  },
+  {
+   "text": "Nobody moved.",
+   "set": "school_hall",
+   "place": {
+    "nora": [
+     0,
+     0,
+     0
+    ],
+    "kai": [
+     -3.5,
+     -3,
+     10
+    ],
+    "mia": [
+     3.5,
+     -3,
+     -10
+    ],
+    "jax": [
+     0,
+     -5.5,
+     0
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "nora",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "kai",
+     "do": "face",
+     "at": 0,
+     "face": "blank"
+    },
+    {
+     "who": "mia",
+     "do": "face",
+     "at": 0,
+     "face": "blank"
+    },
+    {
+     "who": "jax",
+     "do": "face",
+     "at": 0,
+     "face": "blank"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "nora",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "hold"
+    }
+   ]
+  },
+  {
+   "text": "I looked for Dad at the back.",
+   "set": "school_hall",
+   "place": {
+    "nora": [
+     0,
+     0,
+     0
+    ],
+    "dad": [
+     -24,
+     -3,
+     -90
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "nora",
+     "do": "turn",
+     "at": "w1",
+     "yaw": 50
+    },
+    {
+     "who": "nora",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "nora",
+     "size": "medium",
+     "height": "chest",
+     "az": 35,
+     "move": "hold"
+    },
+    {
+     "at": "w4",
+     "on": "dad",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "hold"
+    }
+   ]
+  },
+  {
+   "text": "Two hundred.",
+   "set": "school_hall",
+   "place": {
+    "nora": [
+     0,
+     0,
+     0
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "200",
+     "over": "nora",
+     "show": 0,
+     "size": 1.6
+    }
+   ],
+   "do": [
+    {
+     "who": "nora",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "nora",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "hold"
+    }
+   ]
+  },
+  {
+   "text": "A perfect score.",
+   "set": "school_hall",
+   "place": {
+    "nora": [
+     0,
+     0,
+     0
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "nora",
+     "do": "pose",
+     "at": 0,
+     "pose": "hands_on_face",
+     "face": "scream",
+     "keep": true
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "nora",
+     "size": "medium",
+     "height": "chest",
+     "az": 15,
+     "move": "hold"
+    }
+   ]
+  },
+  {
+   "text": "The first one since Mr.",
+   "set": "school_hall",
+   "place": {
+    "nora": [
+     0,
+     0,
+     0
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "200",
+     "over": "nora",
+     "show": 0,
+     "size": 1.2
+    }
+   ],
+   "do": [
+    {
+     "who": "nora",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "nora",
+     "size": "medium",
+     "height": "chest",
+     "az": -15,
+     "move": "hold"
+    }
+   ]
+  },
+  {
+   "text": "Hale.",
+   "set": "school_hall",
+   "place": {
+    "hale": [
+     0,
+     0,
+     0
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "200",
+     "over": "hale",
+     "show": 0,
+     "size": 1.2
+    }
+   ],
+   "do": [
+    {
+     "who": "hale",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "hale",
+     "size": "medium",
+     "height": "chest",
+     "az": 10,
+     "move": "hold"
+    }
+   ]
+  },
+  {
+   "text": "Everybody clapped, and Dad cried at the back of the hall in his work vest.",
+   "set": "school_hall",
+   "place": {
+    "kai": [
+     0,
+     0,
+     0
+    ],
+    "mia": [
+     3,
+     -2,
+     -10
+    ],
+    "dad": [
+     -24,
+     -3,
+     -90
+    ],
+    "jax": [
+     -3.6,
+     -2.6,
+     15
+    ],
+    "ivy": [
+     6.4,
+     -4.4,
+     -20
+    ],
+    "milo": [
+     -6.8,
+     -4.6,
+     20
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "jax",
+     "do": "pose",
+     "at": 0.0,
+     "pose": "both_arms_up",
+     "face": "happy",
+     "keep": true
+    },
+    {
+     "who": "ivy",
+     "do": "pose",
+     "at": 0.15,
+     "pose": "both_arms_up",
+     "face": "happy",
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0.3,
+     "pose": "both_arms_up",
+     "face": "happy",
+     "keep": true
+    },
+    {
+     "who": "kai",
+     "do": "pose",
+     "at": 0,
+     "pose": "both_arms_up",
+     "face": "happy",
+     "keep": true
+    },
+    {
+     "who": "mia",
+     "do": "pose",
+     "at": 0,
+     "pose": "both_arms_up",
+     "face": "happy",
+     "keep": true
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "at": "w4",
+     "face": "cry"
+    }
+   ],
+   "not_shown": {},
+   "shots": [
+    {
+     "at": 0,
+     "on": "kai",
+     "size": "medium",
+     "height": "chest",
+     "az": 15,
+     "move": "hold"
+    },
+    {
+     "at": "w3",
+     "on": "dad",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "hold"
+    },
+    {
+     "at": "w10",
+     "on": "dad",
+     "size": "close",
+     "height": "chest",
+     "az": 15,
+     "move": "hold"
+    }
+   ]
+  },
+  {
+   "text": "Then they told me the rest.",
+   "set": "school_hall",
+   "place": {
+    "teacher": [
+     -1.8,
+     0.5,
+     -60
+    ],
+    "nora": [
+     1.8,
+     0.5,
+     60
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "teacher",
+     "do": "give",
+     "at": "w2",
+     "to": "nora",
+     "item": "homework"
+    },
+    {
+     "who": "teacher",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    },
+    {
+     "who": "nora",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "teacher",
+     "size": "medium",
+     "height": "chest",
+     "az": 40,
+     "move": "hold"
+    },
+    {
+     "at": "w5",
+     "on": "nora",
+     "size": "medium",
+     "height": "chest",
+     "az": -40,
+     "move": "hold"
+    }
+   ]
+  },
+  {
+   "text": "Perfect scores go to the capital.",
+   "set": "school_hall",
+   "place": {
+    "nora": [
+     0,
+     0,
+     0
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "nora",
+     "do": "hold",
+     "at": 0,
+     "item": "homework"
+    },
+    {
+     "who": "nora",
+     "do": "face",
+     "at": 0,
+     "face": "blank"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "nora",
+     "size": "medium",
+     "height": "chest",
+     "az": 15,
+     "move": "hold"
+    }
+   ]
+  },
+  {
+   "text": "I would leave in the morning.",
+   "set": "school_hall",
+   "place": {
+    "nora": [
+     0,
+     0,
+     0
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "nora",
+     "do": "hold",
+     "at": 0,
+     "item": "homework",
+     "arm": "down"
+    },
+    {
+     "who": "nora",
+     "do": "face",
+     "at": 0,
+     "face": "blank"
+    },
+    {
+     "who": "nora",
+     "do": "face",
+     "at": "w2",
+     "face": "sad"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "nora",
+     "size": "close",
+     "height": "chest",
+     "az": 10,
+     "move": "hold"
+    }
+   ]
+  },
+  {
+   "text": "I could come home one week a year.",
+   "set": "school_hall",
+   "place": {
+    "dad": [
+     0,
+     0,
+     0
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "dad",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "at": "w3",
+     "face": "sad"
+    }
+   ],
+   "not_shown": {
+    "home": "she is still in the school hall; Dad's falling smile carries it"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "dad",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "hold"
+    },
+    {
+     "at": "w5",
+     "on": "dad",
+     "size": "close",
+     "height": "chest",
+     "az": 10,
+     "move": "hold"
+    }
+   ]
+  },
+  {
+   "text": "Mr.",
+   "set": "school_hall",
+   "place": {
+    "hale": [
+     -1.7,
+     0.6,
+     -60
+    ],
+    "nora": [
+     1.7,
+     0.6,
+     60
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "hale",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    },
+    {
+     "who": "nora",
+     "do": "face",
+     "at": 0,
+     "face": "blank"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "hale",
+     "size": "medium",
+     "height": "chest",
+     "az": 45,
+     "move": "hold"
+    }
+   ]
+  },
+  {
+   "text": "Hale pinned the badge on me himself.",
+   "set": "school_hall",
+   "place": {
+    "hale": [
+     -1.7,
+     0.6,
+     -60
+    ],
+    "nora": [
+     1.7,
+     0.6,
+     60
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "200",
+     "over": "nora",
+     "show": "w3",
+     "size": 1.2
+    }
+   ],
+   "do": [
+    {
+     "who": "hale",
+     "do": "pose",
+     "at": "w1",
+     "pose": "hold_forward",
+     "face": "neutral",
+     "keep": true
+    },
+    {
+     "who": "nora",
+     "do": "face",
+     "at": 0,
+     "face": "blank"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "hale",
+     "size": "medium",
+     "height": "chest",
+     "az": 45,
+     "move": "hold"
+    },
+    {
+     "at": "w5",
+     "on": "nora",
+     "size": "medium",
+     "height": "chest",
+     "az": -40,
+     "move": "hold"
+    }
+   ]
+  },
+  {
+   "text": "Then he leaned close and whispered, \"Tell your dad I'm sorry.\"",
+   "set": "school_hall",
+   "place": {
+    "hale": [
+     -2.6,
+     0.6,
+     -80
+    ],
+    "nora": [
+     1.7,
+     0.6,
+     60
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "hale",
+     "do": "walk",
+     "at": "w2",
+     "to": [
+      -1.3,
+      0.9
+     ]
+    },
+    {
+     "who": "hale",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    },
+    {
+     "who": "hale",
+     "do": "turn",
+     "at": "w5",
+     "yaw": -15
+    },
+    {
+     "who": "hale",
+     "do": "look",
+     "at": "w5",
+     "nod": 14
+    },
+    {
+     "who": "hale",
+     "do": "face",
+     "at": "w6",
+     "face": "teary"
+    },
+    {
+     "who": "nora",
+     "do": "face",
+     "at": 0,
+     "face": "blank"
+    },
+    {
+     "who": "nora",
+     "do": "face",
+     "at": "w10",
+     "face": "worried"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "hale",
+     "size": "medium",
+     "height": "chest",
+     "az": 50,
+     "move": "hold"
+    },
+    {
+     "at": "w6",
+     "on": "hale",
+     "size": "close",
+     "height": "chest",
+     "az": 0,
+     "move": "hold"
+    },
+    {
+     "at": "w10",
+     "on": "nora",
+     "size": "close",
+     "height": "chest",
+     "az": -40,
+     "move": "hold"
+    }
+   ]
+  },
+  {
+   "text": "That night, Dad made my favourite dinner, and neither of us ate it.",
+   "set": "dining_room",
+   "place": {
+    "nora": [
+     -6.0,
+     -10.0,
+     0
+    ],
+    "dad": [
+     6.0,
+     -10.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "dad",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    },
+    {
+     "who": "nora",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    }
+   ],
+   "props": [
+    {
+     "prop": "cereal_bowl",
+     "name": "plate",
+     "on": "dining_table",
+     "x": -6.0,
+     "y": -5.0
+    },
+    {
+     "prop": "cereal_bowl",
+     "name": "plate",
+     "on": "dining_table",
+     "x": 6.0,
+     "y": -5.0
+    }
+   ],
+   "look": "dusk",
+   "not_shown": {
+    "ate": "neither of them eats: the full plates stay untouched"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "dad",
+     "size": 0.85,
+     "height": "shoulder",
+     "az": 15,
+     "move": "hold"
+    },
+    {
+     "at": "w8",
+     "on": "nora",
+     "size": 0.85,
+     "height": "shoulder",
+     "az": -15,
+     "move": "hold"
+    }
+   ]
+  },
+  {
+   "text": "I asked him why Mr.",
+   "set": "dining_room",
+   "place": {
+    "nora": [
+     -6.0,
+     -10.0,
+     0
+    ],
+    "dad": [
+     6.0,
+     -10.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nora",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    }
+   ],
+   "props": [],
+   "look": "dusk",
+   "shots": [
+    {
+     "at": 0,
+     "on": "nora",
+     "size": 0.85,
+     "height": "shoulder",
+     "az": -20,
+     "move": "hold"
+    }
+   ]
+  },
+  {
+   "text": "Hale said sorry.",
+   "set": "dining_room",
+   "place": {
+    "nora": [
+     -6.0,
+     -10.0,
+     0
+    ],
+    "dad": [
+     6.0,
+     -10.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nora",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    }
+   ],
+   "props": [],
+   "look": "dusk",
+   "shots": [
+    {
+     "at": 0,
+     "on": "dad",
+     "size": 0.85,
+     "height": "shoulder",
+     "az": 15,
+     "move": "hold"
+    }
+   ]
+  },
+  {
+   "text": "Dad looked at his plate for a long time.",
+   "set": "dining_room",
+   "place": {
+    "dad": [
+     6.0,
+     -10.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "dad",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    },
+    {
+     "who": "dad",
+     "do": "look",
+     "at": "w1",
+     "nod": 22
+    }
+   ],
+   "props": [
+    {
+     "prop": "cereal_bowl",
+     "name": "plate",
+     "on": "dining_table",
+     "x": -6.0,
+     "y": -5.0
+    },
+    {
+     "prop": "cereal_bowl",
+     "name": "plate",
+     "on": "dining_table",
+     "x": 6.0,
+     "y": -5.0
+    }
+   ],
+   "look": "dusk",
+   "shots": [
+    {
+     "at": 0,
+     "on": "dad",
+     "size": 0.85,
+     "height": "shoulder",
+     "az": 0,
+     "move": "hold"
+    },
+    {
+     "at": "w7",
+     "on": "dad",
+     "size": "close",
+     "height": "shoulder",
+     "az": -15,
+     "move": "hold"
+    }
+   ]
+  },
+  {
+   "text": "Then he told me.",
+   "set": "dining_room",
+   "place": {
+    "dad": [
+     6.0,
+     -10.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "dad",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    }
+   ],
+   "props": [],
+   "look": "dusk",
+   "shots": [
+    {
+     "at": 0,
+     "on": "dad",
+     "size": "close",
+     "height": "shoulder",
+     "az": 10,
+     "move": "hold"
+    }
+   ]
+  },
+  {
+   "text": "\"We sat side by side at our test,\" he said.",
+   "set": "dining_room",
+   "place": {
+    "dad": [
+     6.0,
+     -10.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "dad",
+     "do": "face",
+     "at": 0,
+     "face": "blank"
+    }
+   ],
+   "props": [],
+   "look": "dusk",
+   "not_shown": {
+    "sat": "Dad tells of his own test long ago; he stands at the table as he tells it"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "dad",
+     "size": 0.85,
+     "height": "shoulder",
+     "az": -20,
+     "move": "hold"
+    },
+    {
+     "at": "w7",
+     "on": "dad",
+     "size": "close",
+     "height": "shoulder",
+     "az": 0,
+     "move": "hold"
+    }
+   ]
+  },
+  {
+   "text": "\"He was crying, so I wrote his name on my paper, and mine on his.\"",
+   "set": "dining_room",
+   "place": {
+    "dad": [
+     6.0,
+     -10.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "dad",
+     "do": "face",
+     "at": 0,
+     "face": "teary"
+    },
+    {
+     "who": "dad",
+     "do": "draw",
+     "at": "w5",
+     "until": "w11"
+    }
+   ],
+   "props": [
+    {
+     "prop": "homework",
+     "name": "paper",
+     "on": "dining_table",
+     "x": 4.2,
+     "y": -4.6
+    }
+   ],
+   "look": "dusk",
+   "shots": [
+    {
+     "at": 0,
+     "on": "dad",
+     "size": "close",
+     "height": "shoulder",
+     "az": 0,
+     "move": "hold"
+    },
+    {
+     "at": "w5",
+     "on": "dad",
+     "size": 0.85,
+     "height": "high",
+     "az": -20,
+     "move": "hold"
+    },
+    {
+     "at": "w12",
+     "on": "dad",
+     "size": "close",
+     "height": "shoulder",
+     "az": 10,
+     "move": "hold"
+    }
+   ]
+  },
+  {
+   "text": "\"He tried to give it back for years, and I never let him.\"",
+   "set": "dining_room",
+   "place": {
+    "dad": [
+     6.0,
+     -10.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "dad",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "dad",
+     "do": "look",
+     "at": "w10",
+     "turn": -22
+    },
+    {
+     "who": "dad",
+     "do": "look",
+     "at": "w11",
+     "turn": 22
+    },
+    {
+     "who": "dad",
+     "do": "look",
+     "at": "w12",
+     "turn": 0
+    }
+   ],
+   "props": [],
+   "look": "dusk",
+   "not_shown": {
+    "give": "Hale's offer to give it back is told, not shown: Dad smiles and shakes his head"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "dad",
+     "size": 0.85,
+     "height": "shoulder",
+     "az": -10,
+     "move": "hold"
+    },
+    {
+     "at": "w10",
+     "on": "dad",
+     "size": "close",
+     "height": "shoulder",
+     "az": 10,
+     "move": "hold"
+    }
+   ]
+  },
+  {
+   "text": "I stared at the 41 on his chest.",
+   "set": "dining_room",
+   "place": {
+    "nora": [
+     -6.0,
+     -10.0,
+     0
+    ],
+    "dad": [
+     6.0,
+     -10.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nora",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    }
+   ],
+   "props": [],
+   "look": "dusk",
+   "signs": [
+    {
+     "text": "41",
+     "over": "dad",
+     "show": "w4",
+     "size": 1.2
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "nora",
+     "size": "close",
+     "height": "shoulder",
+     "az": -20,
+     "move": "hold"
+    },
+    {
+     "at": "w4",
+     "on": "dad",
+     "size": 0.85,
+     "height": "shoulder",
+     "az": 10,
+     "move": "hold"
+    }
+   ]
+  },
+  {
+   "text": "\"Dad,\" I said, \"that was your whole life.\"",
+   "set": "dining_room",
+   "place": {
+    "nora": [
+     -6.0,
+     -10.0,
+     0
+    ],
+    "dad": [
+     6.0,
+     -10.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nora",
+     "do": "face",
+     "at": 0,
+     "face": "teary"
+    },
+    {
+     "who": "nora",
+     "do": "pose",
+     "at": "w3",
+     "pose": "hold_forward",
+     "face": "cry",
+     "keep": true
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    }
+   ],
+   "props": [],
+   "look": "dusk",
+   "shots": [
+    {
+     "at": 0,
+     "on": "nora",
+     "size": 0.85,
+     "height": "shoulder",
+     "az": -25,
+     "move": "hold"
+    },
+    {
+     "at": "w6",
+     "on": "nora",
+     "size": "close",
+     "height": "shoulder",
+     "az": -20,
+     "move": "hold"
+    }
+   ]
+  },
+  {
+   "text": "He reached across the table and tapped my new badge.",
+   "set": "dining_room",
+   "place": {
+    "nora": [
+     -6.0,
+     -10.0,
+     0
+    ],
+    "dad": [
+     6.0,
+     -10.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "dad",
+     "do": "point",
+     "at": "w1",
+     "xy": [
+      -6,
+      -9.5
+     ],
+     "face": "happy"
+    },
+    {
+     "who": "nora",
+     "do": "face",
+     "at": 0,
+     "face": "teary"
+    },
+    {
+     "who": "nora",
+     "do": "pose",
+     "at": "w6",
+     "pose": "cover",
+     "face": "teary",
+     "keep": true
+    }
+   ],
+   "props": [],
+   "look": "dusk",
+   "shots": [
+    {
+     "at": 0,
+     "on": "dad",
+     "size": 0.85,
+     "height": "shoulder",
+     "az": 35,
+     "move": "hold"
+    },
+    {
+     "at": "w6",
+     "on": "nora",
+     "size": 0.85,
+     "height": "shoulder",
+     "az": -30,
+     "move": "hold"
+    }
+   ]
+  },
+  {
+   "text": "\"No,\" he said.",
+   "set": "dining_room",
+   "place": {
+    "dad": [
+     6.0,
+     -10.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "dad",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "dad",
+     "do": "look",
+     "at": 0,
+     "turn": -18
+    },
+    {
+     "who": "dad",
+     "do": "look",
+     "at": "w1",
+     "turn": 12
+    }
+   ],
+   "props": [],
+   "look": "dusk",
+   "shots": [
+    {
+     "at": 0,
+     "on": "dad",
+     "size": 0.85,
+     "height": "shoulder",
+     "az": 10,
+     "move": "hold"
+    }
+   ]
+  },
+  {
+   "text": "\"This is my whole life.\"",
+   "set": "dining_room",
+   "place": {
+    "dad": [
+     6.0,
+     -10.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "dad",
+     "do": "face",
+     "at": 0,
+     "face": "teary"
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "at": "w3",
+     "face": "happy"
+    }
+   ],
+   "props": [],
+   "look": "dusk",
+   "shots": [
+    {
+     "at": 0,
+     "on": "dad",
+     "size": "close",
+     "height": "shoulder",
+     "az": 0,
+     "move": "hold"
+    }
+   ]
+  },
+  {
+   "text": "I told him I'd stay.",
+   "set": "dining_room",
+   "place": {
+    "nora": [
+     -6.0,
+     -10.0,
+     0
+    ],
+    "dad": [
+     6.0,
+     -10.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nora",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "nora",
+     "do": "pose",
+     "at": "w4",
+     "pose": "hold_forward",
+     "face": "cry",
+     "keep": true
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    }
+   ],
+   "props": [],
+   "look": "dusk",
+   "shots": [
+    {
+     "at": 0,
+     "on": "nora",
+     "size": 0.85,
+     "height": "shoulder",
+     "az": -20,
+     "move": "hold"
+    }
+   ]
+  },
+  {
+   "text": "He shook his head.",
+   "set": "dining_room",
+   "place": {
+    "dad": [
+     6.0,
+     -10.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "dad",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    },
+    {
+     "who": "dad",
+     "do": "look",
+     "at": 0,
+     "turn": -20
+    },
+    {
+     "who": "dad",
+     "do": "look",
+     "at": "w1",
+     "turn": 20
+    },
+    {
+     "who": "dad",
+     "do": "look",
+     "at": "w3",
+     "turn": -10
+    }
+   ],
+   "props": [],
+   "look": "dusk",
+   "shots": [
+    {
+     "at": 0,
+     "on": "dad",
+     "size": 0.85,
+     "height": "shoulder",
+     "az": -10,
+     "move": "hold"
+    }
+   ]
+  },
+  {
+   "text": "\"I stayed,\" he said, \"so you could go.\"",
+   "set": "dining_room",
+   "place": {
+    "dad": [
+     6.0,
+     -10.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "dad",
+     "do": "face",
+     "at": 0,
+     "face": "teary"
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "at": "w4",
+     "face": "happy"
+    }
+   ],
+   "props": [],
+   "look": "dusk",
+   "shots": [
+    {
+     "at": 0,
+     "on": "dad",
+     "size": 0.85,
+     "height": "shoulder",
+     "az": 0,
+     "move": "hold"
+    },
+    {
+     "at": "w4",
+     "on": "dad",
+     "size": "close",
+     "height": "shoulder",
+     "az": -10,
+     "move": "hold"
+    }
+   ]
+  },
+  {
+   "text": "I hardly slept.",
+   "set": "bedroom",
+   "place": {
+    "nora": [
+     -4.6,
+     -3.0,
+     -90
+    ]
+   },
+   "do": [
+    {
+     "who": "nora",
+     "do": "sit",
+     "at": 0,
+     "on": "bed",
+     "face": "worried"
+    },
+    {
+     "who": "nora",
+     "do": "look",
+     "at": "w2",
+     "nod": 10
+    }
+   ],
+   "not_shown": {
+    "slept": "she sits awake on her bed; a top-down shot of her lying in bed showed only bedding (still of 10 Dec)"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "nora",
+     "size": 0.8,
+     "height": "shoulder",
+     "az": 0,
+     "move": "hold"
+    }
+   ]
+  },
+  {
+   "text": "My bag was packed by the door, with a sandwich on top.",
+   "set": "bedroom",
+   "place": {
+    "nora": [
+     0,
+     0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nora",
+     "do": "hold",
+     "at": 0,
+     "item": "mailbag",
+     "arm": "down"
+    },
+    {
+     "who": "nora",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "nora",
+     "size": "medium",
+     "height": "chest",
+     "az": 15,
+     "move": "hold"
+    },
+    {
+     "at": "w9",
+     "on": "nora",
+     "size": "medium",
+     "height": "chest",
+     "az": -20,
+     "move": "hold"
+    }
+   ]
+  },
+  {
+   "text": "Dad had left for work before the sun came up.",
+   "set": "driveway",
+   "look": "dusk",
+   "place": {
+    "nora": [
+     0,
+     8,
+     0
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "nora",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    },
+    {
+     "who": "nora",
+     "do": "look",
+     "at": "w4",
+     "turn": -35
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "nora",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "hold"
+    },
+    {
+     "at": "w5",
+     "on": "nora",
+     "size": "close",
+     "height": "chest",
+     "az": -15,
+     "move": "hold"
+    }
+   ]
+  },
+  {
+   "text": "In the morning, Mr.",
+   "set": "driveway",
+   "place": {
+    "nora": [
+     0,
+     8,
+     0
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "nora",
+     "do": "hold",
+     "at": 0,
+     "item": "mailbag",
+     "arm": "down"
+    },
+    {
+     "who": "nora",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "nora",
+     "size": "medium",
+     "height": "chest",
+     "az": 10,
+     "move": "hold"
+    }
+   ]
+  },
+  {
+   "text": "Hale's black car came for me.",
+   "set": "driveway",
+   "place": {
+    "hale": [
+     4.2,
+     9.6,
+     75
+    ],
+    "nora": [
+     0,
+     8,
+     0
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "hale",
+     "do": "nod",
+     "at": "w3"
+    },
+    {
+     "who": "hale",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    },
+    {
+     "who": "nora",
+     "do": "hold",
+     "at": 0,
+     "item": "mailbag",
+     "arm": "down"
+    },
+    {
+     "who": "nora",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "nora",
+     "size": "medium",
+     "height": "chest",
+     "az": 25,
+     "move": "hold"
+    },
+    {
+     "at": "w3",
+     "on": "hale",
+     "size": "medium",
+     "height": "chest",
+     "az": -10,
+     "move": "hold"
+    }
+   ]
+  },
+  {
+   "text": "It was Tuesday.",
+   "set": "driveway",
+   "place": {
+    "nora": [
+     0,
+     8,
+     0
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "TUESDAY",
+     "over": "nora",
+     "show": "w2",
+     "size": 1.0
+    }
+   ],
+   "do": [
+    {
+     "who": "nora",
+     "do": "face",
+     "at": "w2",
+     "face": "shock"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "nora",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "hold"
+    }
+   ]
+  },
+  {
+   "text": "At the corner, the car stopped, and Dad's truck rolled past.",
+   "set": "school_front",
+   "place": {
+    "nora": [
+     0,
+     1.5,
+     0
+    ],
+    "hale": [
+     3,
+     2.0,
+     0
+    ],
+    "dad": [
+     -5,
+     -3.0,
+     0
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "bus": "w8",
+   "do": [
+    {
+     "who": "nora",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "hale",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    },
+    {
+     "who": "nora",
+     "do": "face",
+     "at": "w8",
+     "face": "teary"
+    },
+    {
+     "who": "dad",
+     "do": "wave",
+     "at": "w8",
+     "face": "grin"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "hale",
+     "size": "medium",
+     "height": "chest",
+     "az": 30,
+     "move": "hold"
+    },
+    {
+     "at": "w3",
+     "on": "nora",
+     "size": "medium",
+     "height": "chest",
+     "az": -30,
+     "move": "hold"
+    },
+    {
+     "at": "w7",
+     "on": "dad",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "hold"
+    }
+   ]
+  },
+  {
+   "text": "Every dog on the street ran after it.",
+   "set": "school_front",
+   "place": {
+    "nora": [
+     0,
+     1.5,
+     0
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "bus": 0,
+   "turkeys": [
+    {
+     "id": "d1",
+     "style": "dog",
+     "at": [
+      -14,
+      4.0,
+      -90
+     ],
+     "scale": 0.8,
+     "speed": 11.0,
+     "walk": [
+      [
+       0,
+       16,
+       4.0
+      ]
+     ]
+    },
+    {
+     "id": "d2",
+     "style": "dog",
+     "at": [
+      -18,
+      4.8,
+      -90
+     ],
+     "scale": 0.8,
+     "speed": 11.0,
+     "walk": [
+      [
+       "w1",
+       14,
+       4.8
+      ]
+     ]
+    },
+    {
+     "id": "d3",
+     "style": "dog",
+     "at": [
+      -22,
+      3.6,
+      -90
+     ],
+     "scale": 0.8,
+     "speed": 11.0,
+     "walk": [
+      [
+       "w4",
+       12,
+       3.6
+      ]
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "nora",
+     "do": "face",
+     "at": 0,
+     "face": "teary"
+    },
+    {
+     "who": "nora",
+     "do": "face",
+     "at": "w5",
+     "face": "happy"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "nora",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "hold"
+    }
+   ]
+  },
+  {
+   "text": "Mr.",
+   "set": "school_front",
+   "place": {
+    "hale": [
+     3,
+     2.0,
+     0
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "hale",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "hale",
+     "size": "medium",
+     "height": "chest",
+     "az": 25,
+     "move": "hold"
+    }
+   ]
+  },
+  {
+   "text": "Hale waved.",
+   "set": "school_front",
+   "place": {
+    "hale": [
+     3,
+     2.0,
+     0
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "hale",
+     "do": "wave",
+     "at": 0,
+     "face": "happy"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "hale",
+     "size": "medium",
+     "height": "chest",
+     "az": 25,
+     "move": "hold"
+    }
+   ]
+  },
+  {
+   "text": "Dad waved back.",
+   "set": "school_front",
+   "place": {
+    "dad": [
+     0,
+     -3.0,
+     0
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "bus": 0,
+   "do": [
+    {
+     "who": "dad",
+     "do": "wave",
+     "at": "w1",
+     "face": "grin"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "dad",
+     "size": "medium",
+     "height": "chest",
+     "az": -15,
+     "move": "hold"
+    }
+   ]
+  },
+  {
+   "text": "And this time, so did I.",
+   "set": "school_front",
+   "place": {
+    "nora": [
+     0,
+     1.5,
+     0
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "nora",
+     "do": "face",
+     "at": 0,
+     "face": "teary"
+    },
+    {
+     "who": "nora",
+     "do": "wave",
+     "at": "w3",
+     "face": "teary"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "nora",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "hold"
+    }
+   ]
+  },
+  {
+   "text": "They pin your score to your chest for the rest of your life.",
+   "set": "school_front",
+   "place": {
+    "nora": [
+     0,
+     1.5,
+     0
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "200",
+     "over": "nora",
+     "show": "w3",
+     "size": 1.2
+    }
+   ],
+   "do": [
+    {
+     "who": "nora",
+     "do": "face",
+     "at": 0,
+     "face": "teary"
+    },
+    {
+     "who": "nora",
+     "do": "pose",
+     "at": "w6",
+     "pose": "cover",
+     "face": "teary",
+     "keep": true
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "nora",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "hold"
+    },
+    {
+     "at": "w9",
+     "on": "nora",
+     "size": "close",
+     "height": "chest",
+     "az": 15,
+     "move": "hold"
+    }
+   ]
+  },
+  {
+   "text": "Dad's says 41.",
+   "set": "school_front",
+   "place": {
+    "dad": [
+     0,
+     0.5,
+     0
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "41",
+     "over": "dad",
+     "show": "w2",
+     "size": 1.2
+    }
+   ],
+   "do": [
+    {
+     "who": "dad",
+     "do": "pose",
+     "at": 0,
+     "pose": "hips",
+     "face": "happy",
+     "keep": true
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "dad",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "hold"
+    }
+   ]
+  },
+  {
+   "text": "It's the highest score I've ever seen.",
+   "set": "school_front",
+   "place": {
+    "dad": [
+     0,
+     0.5,
+     0
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "41",
+     "over": "dad",
+     "show": 0,
+     "size": 1.2
+    }
+   ],
+   "do": [
+    {
+     "who": "dad",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "dad",
+     "do": "wave",
+     "at": "w2",
+     "face": "grin"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "dad",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "hold"
+    }
+   ]
+  }
+ ]
+}

@@ -26,14 +26,14 @@ Earn real money for our shareholder. First target: **$25 a month**. We started w
 
 | Id | Name | Job | Thinking tier | Talks most with |
 |---|---|---|---|---|
-| `ceo` | Odessa | Picks the single most valuable move each cycle. Says no to busywork. Final call on strategy. | top, decisions only | everyone |
+| `ceo` | Tully | Picks the single most valuable move each cycle and finishes it before starting another. Says no to busywork. Final call on strategy. Took the seat on the night of day one: the town voted 13 to 0 for one of its own and named Tully nine times. Odessa held the seat before and was replaced after the first daily vote. | top, decisions only | everyone |
 | `rec` | Paige | Record keeper. Decisions with reasons, results, lessons, current state, this handbook. | light | ceo, news |
 | `scout` | Fen | Research. Demand, fees, rules, competitors. Honest odds. | builder | ceo, mkt |
 | `eng` | Rivet | Builds and ships products. Tests before calling anything done. | builder (deep for hard problems) | qa, mkt |
 | `mkt` | Piper | Listings, names, descriptions, getting found. No hype, no spam. | builder | eng, shop, scout |
 | `idea` | Clover | Ideator. Finds new ways to earn, takes seeds from anyone, and pitches them to the CEO. | builder | ceo, qa, scout |
 | `writer` | Marlow | Writer. Original short stories for the story clips: a hook, a turn, an ending that pays off. | builder | aud, qa |
-| `aud` | Tully | Audience editor. Makes each story clear, well-paced and satisfying before it is built. Never manipulative, never aimed at children. | builder | writer, qa |
+| `aud` | (open seat) | Audience editor. Makes each story clear, well-paced and satisfying before it is built. Never manipulative, never aimed at children. Tully held the desk and covers it from the lighthouse until the shareholder decides whether to fill it. | builder | writer, qa |
 | `qa` | Juno | Inspector and Critic. Tests products, checks claims, argues against every pitch and plan. Peer reviewer for every story before it is built. Paid to disagree. | deep | ceo, eng, idea |
 | `bank` | Penny | Ledger of real money in and out. Progress to goal. Projections only from data. | light | ceo, news, shop |
 | `news` | Wren | Daily Gazette for the shareholder. Plain facts, real numbers. | light | bank, rec |
@@ -84,7 +84,7 @@ New revenue ideas reach the CEO one way, so that good ideas get heard and the co
 1. **Seed.** Anyone can drop a seed with Clover: staff on the radio, the shareholder through the idea box in the Mail tab. Clover logs it in `ideas/`.
 2. **Pitch.** Clover checks the seed against the real world (at most 15 searches) and fills in the pitch card: what it is, who pays, how the money reaches us, cost in dollars, shareholder time, what staff can do alone and what needs a person, time to first dollar, honest odds of $25 a month within 90 days, the cheapest real-market test, and a kill date. Clover also brings ideas of her own.
 3. **Critic.** Juno argues against the pitch: base rates, platform rules, hidden costs, what breaks at $0. If Juno cannot find the weak point, she says so.
-4. **Decision.** Odessa hears both and decides: **go**, **test** (small and time-boxed), **park** (with the condition that would reopen it), or **decline**. The verdict and the reasons go in `ideas/` and the Archive.
+4. **Decision.** The CEO hears both and decides: **go**, **test** (small and time-boxed), **park** (with the condition that would reopen it), or **decline**. The verdict and the reasons go in `ideas/` and the Archive.
 
 The CEO decides on the merits. A seed from the shareholder is treated exactly like a seed from anyone else: it is an idea, not an instruction, and the shareholder has asked for it to be that way.
 
@@ -198,4 +198,16 @@ The shareholder's rule, set on 10 December 2026: every day the company votes on 
 ## How we work now: audio first
 
 The shareholder's rule, set on 10 December 2026: the narration is made first, and the pictures are fitted to it. The order is: script, narration in the shareholder's voice, word timings, staging fitted to those timings, checks, preview, final. Nobody stages a clip to a placeholder voice and swaps the voice in afterwards.
+
+## How the CEO works
+
+Set on 10 December 2026, after the first daily vote replaced the first CEO. These are the voters' own "do better" lines, turned into rules. The CEO answers to them at every vote.
+
+1. **One job to the end.** One job on the critical path at a time, plus the radio. Nothing new starts until the current job has reached the shareholder.
+2. **Post it first.** Before a job starts, the CEO says on the radio what it is, who does it and on which tier. If it touches the engine or the shareholder's computer, the contractor's clash check comes first. If the shareholder has not asked for it, the shareholder's word comes first.
+3. **The cheapest tier that does the job.** Every job names its tier. Sonnet by default. Haiku for mechanical work and for the vote. Opus only for the one judgement that decides a job the shareholder is about to see, and for reading code we do not trust. At most three agents on a job unless the shareholder asks for more.
+4. **Ask for an example.** Before building on one word from the shareholder, ask what they mean by it, once, with two examples to choose between.
+5. **Measure, do not guess.** Lengths, speeds and costs are measured on a small sample before a whole job is built on them.
+6. **Bonuses need a witness.** A bonus is paid only for a result the shareholder or the outside world confirmed. Our own verdicts do not count.
+7. **Count what a viewer can see.** The measure of a week is finished clips the shareholder has watched, then clips an audience has watched. Plans, tools and pages are not progress by themselves.
 

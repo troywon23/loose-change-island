@@ -101,6 +101,7 @@
     row('Thinks with', id === 'owner' ? '' : (MODELS[str(a.model, 20)] || str(a.model, 40)));
     var ks = S.kudos.filter(function (k) { return who(k.to) === id; }), gifts = ks.filter(function (k) { return k.gift; }).map(function (k) { return str(k.gift, 40); });
     row('Title', str(a.title, 60));
+    if (s.before) row(s.vacant ? 'Last held by' : 'Held before by', s.before);
     row('Kudos', ks.length ? ks.length + (gifts.length ? ' · ' + gifts.slice(0, 4).join(', ') : '') : '');
     row('Last 24 hours', sent + ' sent, ' + got + ' received');
     row('Talks most with', top && STAFF[top] ? STAFF[top].name + ' (' + STAFF[top].role + ')' : '');
@@ -121,7 +122,8 @@
       box.appendChild(b);
     });
   }
-  function nameOf(id, raw) { return id === 'all' ? 'Everyone' : id ? STAFF[id].name : (str(raw, 30) || 'Someone'); }
+  function nameAt(id, n) { var s = STAFF[id]; return s && s.since && s.before && n && Number(n) < s.since ? s.before : s.name; }
+  function nameOf(id, raw, n) { return id === 'all' ? 'Everyone' : id ? nameAt(id, n) : (str(raw, 30) || 'Someone'); }
   function renderFeed() {
     var feed = $('#feed'), pane = $('#pane-radio'), atEnd = pane.scrollHeight - pane.scrollTop - pane.clientHeight < 80, lastDay = '';
     feed.textContent = ''; rowById = {};
@@ -139,9 +141,9 @@
     shown.forEach(function (m) {
       var dk = dayKey(m.n); if (dk !== lastDay) { lastDay = dk; feed.appendChild(el('li', { class: 'day', text: dayLabel(m.n) })); }
       var f = who(m.from), t = who(m.to), head = el('div', { class: 'msg-head' });
-      var fb = el('b', { text: nameOf(f, m.from) }); if (f && STAFF[f]) fb.style.color = 'color-mix(in srgb, ' + STAFF[f].color + ' 70%, var(--ink))';
+      var fb = el('b', { text: nameOf(f, m.from, m.n) }); if (f && STAFF[f]) fb.style.color = 'color-mix(in srgb, ' + STAFF[f].color + ' 70%, var(--ink))';
       head.appendChild(fb);
-      if (t || m.to) { head.appendChild(el('span', { class: 'arrow', text: '→' })); head.appendChild(el('b', { text: nameOf(t, m.to) })); }
+      if (t || m.to) { head.appendChild(el('span', { class: 'arrow', text: '→' })); head.appendChild(el('b', { text: nameOf(t, m.to, m.n) })); }
       head.appendChild(el('span', { class: 'kind', 'data-k': m.kind, text: KIND[m.kind] || str(m.kind, 14) }));
       head.appendChild(el('time', { datetime: new Date(m.n).toISOString(), title: new Date(m.n).toLocaleString(), text: clock(m.n) }));
       var li = el('li', { class: 'msg', tabIndex: 0, role: 'button', 'aria-label': 'Replay this message on the island' }, f && STAFF[f] ? World.portrait(f, 34) : el('canvas'), el('div', { class: 'msg-body' }, head, el('p', { text: m.text })));
@@ -192,7 +194,7 @@
   async function play(m) {
     var from = who(m.from), to = who(m.to), sp = S.speed * (queue.length > 10 ? 2 : 1);
     if (!from || from === 'all') { await wait(250); return; }
-    var read = clamp(1700 + m.text.length * 24, 2300, 5200), label = to === 'all' ? 'To everyone' : to && to !== from ? 'To ' + STAFF[to].name : '';
+    var read = clamp(1700 + m.text.length * 24, 2300, 5200), label = to === 'all' ? 'To everyone' : to && to !== from ? 'To ' + nameAt(to, m.n) : '';
     if (m.kind === 'party') { World.say(from, m.text, 'To everyone', 5200); World.party(); await wait(3200); return; }
     if (m.kind === 'money') {
       World.say(from, m.text, 'To the bank', read / sp + 500);
@@ -296,13 +298,13 @@
       pane.appendChild(d);
     });
     pane.appendChild(el('h3', { text: 'Idea pipeline' }));
-    pane.appendChild(el('p', { class: 'empty', text: 'Clover pitches, Juno criticises, Odessa decides. Your ideas get the same treatment as anyone’s.' }));
+    pane.appendChild(el('p', { class: 'empty', text: 'Clover pitches, Juno criticises, the CEO decides. Your ideas get the same treatment as anyone’s.' }));
     var ILAB = { seed: ['Seed', ''], pitched: ['Pitched', 'waiting'], debating: ['In council', 'waiting'], testing: ['Testing', 'working'], accepted: ['Accepted', 'working'], parked: ['Parked', ''], declined: ['Declined', 'blocked'] };
     S.ideas.forEach(function (it) {
       var lab = ILAB[it.status] || ILAB.seed, src = who(it.source), d = el('div', { class: 'prod idea' }, el('b', { text: str(it.title, 120) }), ' ', el('span', { class: 'status', 'data-s': lab[1], text: lab[0] }));
       d.appendChild(el('p', { text: 'From ' + (src === 'owner' ? 'the shareholder' : src && STAFF[src] ? STAFF[src].name : str(it.source, 30) || 'Clover') + (it.odds ? ' · odds of $25 a month in 90 days: ' + str(it.odds, 40) : '') + (it.cost ? ' · cost: ' + str(it.cost, 60) : '') }));
       [['Pitch', it.pitch, 'idea'], ['Critic', it.critic, 'qa'], ['CEO', it.verdict, 'ceo']].forEach(function (r) {
-        if (!r[1]) return; var row = el('div', { class: 'task' }, el('i'), el('div', null, el('b', { text: r[0] + ' (' + STAFF[r[2]].name + ')' }), el('span', { text: str(r[1], 900) }))); row.style.setProperty('--c', STAFF[r[2]].color); d.appendChild(row);
+        if (!r[1]) return; var row = el('div', { class: 'task' }, el('i'), el('div', null, el('b', { text: r[0] + ' (' + nameAt(r[2], it.decidedAt || it.n) + ')' }), el('span', { text: str(r[1], 900) }))); row.style.setProperty('--c', STAFF[r[2]].color); d.appendChild(row);
       });
       if (it.revisit) d.appendChild(el('p', { text: 'Revisit when: ' + str(it.revisit, 300) }));
       pane.appendChild(d);
@@ -312,7 +314,7 @@
       if (g[0] === 'done') items = items.slice(-12).reverse();
       pane.appendChild(el('h3', { text: g[1] + ' (' + items.length + ')' }));
       items.forEach(function (t) {
-        var o = who(t.owner), row = el('div', { class: 'task', 'data-s': g[0] }, el('i'), el('div', null, el('b', { text: str(t.title, 200) }), el('span', { text: (o && STAFF[o] ? STAFF[o].name : str(t.owner, 30) || 'Unassigned') + (t.note ? ' · ' + str(t.note, 300) : '') })));
+        var o = who(t.owner), row = el('div', { class: 'task', 'data-s': g[0] }, el('i'), el('div', null, el('b', { text: str(t.title, 200) }), el('span', { text: (o && STAFF[o] ? (t.status === 'done' ? nameAt(o, t.n) : STAFF[o].name) : str(t.owner, 30) || 'Unassigned') + (t.note ? ' · ' + str(t.note, 300) : '') })));
         if (o && STAFF[o]) row.style.setProperty('--c', STAFF[o].color);
         pane.appendChild(row);
       });
@@ -343,7 +345,7 @@
     if (!S.decisions.length) pane.appendChild(el('p', { class: 'empty', text: 'No decisions recorded yet.' }));
     S.decisions.forEach(function (d) {
       var st = str(d.status, 20) || 'open', box = el('div', { class: 'prod' }, el('b', { text: str(d.title, 160) }), ' ', el('span', { class: 'status', 'data-s': st === 'worked' ? 'working' : st === 'failed' ? 'blocked' : st === 'open' ? 'waiting' : '', text: st }));
-      box.appendChild(el('p', { text: dayLabel(d.n) + (d.by ? ' · decided by ' + (STAFF[who(d.by)] ? STAFF[who(d.by)].name : str(d.by, 30)) : '') }));
+      box.appendChild(el('p', { text: dayLabel(d.n) + (d.by ? ' · decided by ' + (STAFF[who(d.by)] ? nameAt(who(d.by), d.n) : str(d.by, 30)) : '') }));
       [['Why', d.why], ['Instead of', d.alternatives], ['We expect', d.expected], ['We will check', d.review], ['What happened', d.result]].forEach(function (r) { if (r[1]) { var p = el('p', { class: 'kv' }); p.appendChild(el('b', { text: r[0] + ': ' })); p.appendChild(document.createTextNode(str(r[1], 900))); box.appendChild(p); } });
       pane.appendChild(box);
     });
@@ -369,7 +371,7 @@
     open.concat(old.slice(0, 12)).forEach(function (a, idx) {
       if (idx === open.length) pane.appendChild(el('h3', { text: 'Answered' }));
       var f = who(a.from), box = el('div', { class: 'ask', 'data-s': a.status });
-      box.appendChild(el('div', { class: 'meta', text: 'From ' + (f && STAFF[f] ? STAFF[f].name + ', ' + STAFF[f].role : 'the company') + ' · ' + dayLabel(a.n) + ' ' + clock(a.n) }));
+      box.appendChild(el('div', { class: 'meta', text: 'From ' + (f && STAFF[f] ? nameAt(f, a.n) + ', ' + STAFF[f].role : 'the company') + ' · ' + dayLabel(a.n) + ' ' + clock(a.n) }));
       box.appendChild(el('h4', { text: str(a.title, 160) || 'A question for you' }));
       if (a.text) box.appendChild(el('p', { text: str(a.text, 3000) }));
       var steps = list(a.steps); if (steps.length) { var ol = el('ol'); steps.forEach(function (s) { ol.appendChild(el('li', { text: s })); }); box.appendChild(ol); }
@@ -391,7 +393,7 @@
     });
     pane.appendChild(el('h3', { text: 'Leave a note for the CEO' }));
     if (locked) { pane.appendChild(el('p', { class: 'empty', text: 'Notes can be sent by the owner once the records are connected.' })); return; }
-    var note = el('textarea', { id: 'ownerNote', placeholder: 'Ideas, feedback, a change of direction… Odessa reads this at the start of the next work cycle.', 'aria-label': 'Note for the CEO' }), nmsg = el('span', { class: 'formmsg', role: 'status' }), nbtn = el('button', { type: 'button', class: 'btn', text: 'Send to the lighthouse' });
+    var note = el('textarea', { id: 'ownerNote', placeholder: 'Ideas, feedback, a change of direction… The CEO reads this at the start of the next work cycle.', 'aria-label': 'Note for the CEO' }), nmsg = el('span', { class: 'formmsg', role: 'status' }), nbtn = el('button', { type: 'button', class: 'btn', text: 'Send to the lighthouse' });
     if (keep.ownerNote) note.value = keep.ownerNote;
     nbtn.addEventListener('click', function () {
       var text = note.value.trim(); if (!text) { nmsg.dataset.t = 'bad'; nmsg.textContent = 'Write a note first.'; return; }
@@ -417,19 +419,19 @@
   /* ---------- shared helpers for the town panels ---------- */
   // Shells are play money. Every shell figure goes through this, so it always says so, and it never touches money().
   function shells(v) { v = Math.round(Number(v) || 0); return v + ' shell' + (Math.abs(v) === 1 ? '' : 's') + ' (play money)'; }
-  function nameOnly(raw) { var id = who(raw); return id === 'owner' ? 'You' : id && STAFF[id] ? STAFF[id].name : str(raw, 30) || 'Someone'; }
+  function nameOnly(raw, n) { var id = who(raw); return id === 'owner' ? 'You' : id && STAFF[id] ? nameAt(id, n) : str(raw, 30) || 'Someone'; }
   function tint(node, id) { if (id && STAFF[id]) node.style.setProperty('--c', STAFF[id].color); return node; }
   function sortByName(ids) { return ids.slice().sort(function (a, b) { return nameOnly(a).localeCompare(nameOnly(b)); }); }
   function shortDate(s) { var t = Date.parse(String(s || '') + 'T12:00:00'); return t ? new Date(t).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' }) : str(s, 20); }
 
   /* ---------- town hall: the daily vote on the CEO ---------- */
   function voteList() {
-    return S.votes.map(function (v) {
+    return S.votes.filter(function (v) { return !v || v.kind !== 'succession'; }).map(function (v) {
       var bal = Array.isArray(v.ballots) ? v.ballots.filter(function (b) { return b && typeof b === 'object'; }) : [];
       var keep = Number(v.keep), rep = Number(v.replace);
       if (!isFinite(keep) || v.keep == null) keep = bal.filter(function (b) { return b.vote === 'keep'; }).length;
       if (!isFinite(rep) || v.replace == null) rep = bal.filter(function (b) { return b.vote === 'replace'; }).length;
-      return { id: str(v.id, 40), date: str(v.date, 20) || str(v.id, 40).replace(/^v-/, ''), day: Number(v.day) || 0, keep: keep, replace: rep, result: str(v.result, 20), by: v.counted_by, ballots: bal };
+      return { id: str(v.id, 40), date: str(v.date, 20) || str(v.id, 40).replace(/^v-/, ''), day: Number(v.day) || 0, n: Number(v.n) || 0, keep: keep, replace: rep, result: str(v.result, 20), by: v.counted_by, ballots: bal };
     }).sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : b.day - a.day; });
   }
   function resultText(r) { return r === 'kept' ? 'CEO kept' : r === 'replace' ? 'Vote to replace the CEO' : str(r, 20) || 'Not counted yet'; }
@@ -440,10 +442,10 @@
     else p.appendChild(document.createTextNode(t));
     return p;
   }
-  function ballotsEl(bal) {
+  function ballotsEl(bal, n) {
     var ul = el('ul', { class: 'ballots' });
     bal.forEach(function (b) {
-      var id = who(b.who), li = tint(el('li', { class: 'ballot' }), id), head = el('div', { class: 'ballot-head' }, el('b', { text: nameOnly(b.who) + (id && STAFF[id] && id !== 'owner' ? ', ' + STAFF[id].role : '') }), el('span', { class: 'vote', 'data-v': b.vote === 'keep' ? 'keep' : b.vote === 'replace' ? 'replace' : '', text: b.vote === 'keep' ? 'Keep' : b.vote === 'replace' ? 'Replace' : str(b.vote, 20) || 'No vote' }));
+      var id = who(b.who), li = tint(el('li', { class: 'ballot' }), id), head = el('div', { class: 'ballot-head' }, el('b', { text: nameOnly(b.who, n) + (id && STAFF[id] && id !== 'owner' ? ', ' + STAFF[id].role : '') }), el('span', { class: 'vote', 'data-v': b.vote === 'keep' ? 'keep' : b.vote === 'replace' ? 'replace' : '', text: b.vote === 'keep' ? 'Keep' : b.vote === 'replace' ? 'Replace' : str(b.vote, 20) || 'No vote' }));
       li.appendChild(head);
       if (b.reason) li.appendChild(asWritten('Why: ', b.reason));
       if (b.do_better) li.appendChild(asWritten('Do better: ', b.do_better));
@@ -451,10 +453,47 @@
     });
     return ul;
   }
+  // A vote on who takes the CEO's seat after a replacement. Kept apart from the nightly keep-or-replace votes.
+  function successionList() {
+    return S.votes.filter(function (v) { return v && v.kind === 'succession'; }).map(function (v) {
+      var bal = Array.isArray(v.ballots) ? v.ballots.filter(function (b) { return b && typeof b === 'object'; }) : [], noms = {};
+      bal.forEach(function (b) { var id = who(b.nominee); if (id) noms[id] = (noms[id] || 0) + 1; });
+      var top = Object.keys(noms).sort(function (x, y) { return noms[y] - noms[x] || nameOnly(x).localeCompare(nameOnly(y)); });
+      return { date: str(v.date, 20), day: Number(v.day) || 0, n: Number(v.n) || 0, by: v.counted_by, outcome: str(v.outcome, 600), ballots: bal, noms: noms, top: top,
+        inside: bal.filter(function (b) { return b.prefer === 'inside'; }).length, outside: bal.filter(function (b) { return b.prefer === 'outside'; }).length };
+    }).sort(function (a, b) { return b.n - a.n; });
+  }
+  function successionEl(v) {
+    var box = el('div', { class: 'succession' });
+    box.appendChild(el('p', { class: 'meta-line', text: (v.day ? 'Day ' + v.day + ' · ' : '') + shortDate(v.date) + (v.by ? ' · counted by ' + nameOnly(v.by, v.n) : '') + ' · ' + v.ballots.length + ' ballots' }));
+    var figs = el('div', { class: 'figs' }), lead = v.top[0];
+    [[String(v.inside), 'One of our own'], [String(v.outside), 'Outside hire'], [lead ? nameOnly(lead, v.n) + ' (' + v.noms[lead] + ')' : '–', 'Named most']].forEach(function (f) { figs.appendChild(el('div', { class: 'fig' }, el('b', { text: f[0] }), el('span', { text: f[1] }))); });
+    box.appendChild(figs);
+    if (v.top.length) box.appendChild(el('p', { class: 'prose', text: 'Names put forward: ' + v.top.map(function (id) { return nameOnly(id, v.n) + ' ' + v.noms[id]; }).join(', ') + '.' }));
+    if (v.outcome) box.appendChild(el('p', { class: 'prose', text: v.outcome }));
+    var ul = el('ul', { class: 'ballots' });
+    v.ballots.forEach(function (b) {
+      var id = who(b.who), li = tint(el('li', { class: 'ballot' }), id);
+      li.appendChild(el('div', { class: 'ballot-head' }, el('b', { text: nameOnly(b.who, v.n) + (id && STAFF[id] && id !== 'owner' && id !== 'ceo' ? ', ' + STAFF[id].role : '') }), el('span', { class: 'vote', text: b.prefer === 'inside' ? 'One of our own' : b.prefer === 'outside' ? 'Outside hire' : 'No vote' })));
+      if (b.nominee) li.appendChild(asWritten('Would seat: ', nameOnly(b.nominee, v.n)));
+      if (b.reason) li.appendChild(asWritten('Why: ', b.reason));
+      if (b.first_job) li.appendChild(asWritten('First job: ', b.first_job));
+      ul.appendChild(li);
+    });
+    box.appendChild(ul);
+    return box;
+  }
   function renderHall() {
     var pane = $('#pane-hall'), ceo = STAFF.ceo.name; pane.textContent = '';
     pane.appendChild(el('h2', { text: 'Town hall' }));
     pane.appendChild(el('p', { class: 'note', text: 'Every night the residents vote on one question: keep the CEO, or replace the CEO. Paige counts the ballots. Each reason and each “do better” line is shown exactly as written. Nobody is ranked or rewarded for how they vote.' }));
+    var ss = successionList();
+    if (ss.length) {
+      pane.appendChild(el('h3', { text: 'Who takes the seat' }));
+      pane.appendChild(el('p', { class: 'note', text: 'When a CEO is replaced, the town is asked who should follow: one of its own, or an outside hire. Each voter also names the one resident they would seat. The shareholder has the last word.' }));
+      pane.appendChild(successionEl(ss[0]));
+      ss.slice(1).forEach(function (o) { var det = el('details', { class: 'prod day-vote' }, el('summary', null, el('b', { text: 'Earlier: ' + shortDate(o.date) }))); det.appendChild(successionEl(o)); pane.appendChild(det); });
+    }
     var vs = voteList();
     if (!vs.length) { pane.appendChild(el('p', { class: 'empty', text: 'The first vote is tonight.' })); return; }
     var v = vs[0], streak = 0;
@@ -470,12 +509,12 @@
     pane.appendChild(figs);
     pane.appendChild(el('p', { class: 'prose', text: streak ? ceo + ' has been kept ' + streak + (streak === 1 ? ' day' : ' days') + ' in a row.' : 'The latest vote was to replace the CEO. The run of days kept is at zero.' }));
     pane.appendChild(el('h3', { text: 'Ballots (' + v.ballots.length + ')' }));
-    if (v.ballots.length) pane.appendChild(ballotsEl(v.ballots)); else pane.appendChild(el('p', { class: 'empty', text: 'The ballots for this day are not in the record.' }));
+    if (v.ballots.length) pane.appendChild(ballotsEl(v.ballots, v.n)); else pane.appendChild(el('p', { class: 'empty', text: 'The ballots for this day are not in the record.' }));
     pane.appendChild(el('h3', { text: 'Earlier days (' + (vs.length - 1) + ')' }));
     if (vs.length < 2) { pane.appendChild(el('p', { class: 'empty', text: 'This was the first vote.' })); return; }
     vs.slice(1).forEach(function (o) {
       var det = el('details', { class: 'prod day-vote' }, el('summary', null, el('b', { text: (o.day ? 'Day ' + o.day + ' · ' : '') + shortDate(o.date) }), ' ', el('span', { class: 'status', 'data-s': o.result === 'kept' ? 'working' : o.result === 'replace' ? 'blocked' : '', text: resultText(o.result) }), el('span', { class: 'note', text: ' ' + o.keep + ' keep, ' + o.replace + ' replace' })));
-      det.appendChild(ballotsEl(o.ballots)); pane.appendChild(det);
+      det.appendChild(ballotsEl(o.ballots, o.n)); pane.appendChild(det);
     });
   }
 
@@ -597,7 +636,7 @@
     rows.forEach(function (r) {
       var t = r.t, o = who(t.owner), box = tint(el('div', { class: 'task honest' }, el('i')), o), body = el('div');
       body.appendChild(el('b', { text: str(t.title, 200) }));
-      body.appendChild(el('span', { text: (o && STAFF[o] ? STAFF[o].name : str(t.owner, 30) || 'Unassigned') + (t.note ? ' · ' + str(t.note, 400) : '') }));
+      body.appendChild(el('span', { text: (o && STAFF[o] ? (t.status === 'done' ? nameAt(o, t.n) : STAFF[o].name) : str(t.owner, 30) || 'Unassigned') + (t.note ? ' · ' + str(t.note, 400) : '') }));
       var pr = el('div', { class: 'proofs' });
       if (r.ps.length) { var hasL = r.ps.some(isLink), hasF = r.ps.some(function (p) { return !isLink(p); }); pr.appendChild(el('span', { class: 'ptag', text: hasL && hasF ? 'Names a file and a link' : hasL ? 'Names a link' : 'Names a file' })); r.ps.forEach(function (p) { pr.appendChild(proofEl(p)); }); }
       else pr.appendChild(el('span', { class: 'ptag none', text: 'no proof yet' }));
@@ -611,7 +650,7 @@
     var items = [], t = S.town && typeof S.town === 'object' ? S.town : {}, names = {};
     (Array.isArray(t.catalogue) ? t.catalogue : []).forEach(function (x) { if (x && x.id) names[str(x.id, 60)] = str(x.name, 80); });
     // At most two radio posts, so the other records get a line too.
-    S.msgs.slice(-2).forEach(function (m) { items.push({ n: m.n, k: 'Radio', tab: 'radio', text: nameOf(who(m.from), m.from) + ': ' + m.text }); });
+    S.msgs.slice(-2).forEach(function (m) { items.push({ n: m.n, k: 'Radio', tab: 'radio', text: nameOf(who(m.from), m.from, m.n) + ': ' + m.text }); });
     S.tasks.forEach(function (x) { var n = Number(x.doneAt) || Date.parse(x.doneAt) || Number(x.n) || 0; if (x.status === 'done' && n > 1e12) items.push({ n: n, k: 'Done', tab: 'honesty', text: nameOnly(x.owner) + ' finished: ' + str(x.title, 160) }); });
     S.decisions.forEach(function (d) { if (d.n > 1e12) items.push({ n: d.n, k: 'Decision', tab: 'archive', text: str(d.title, 160) }); });
     (Array.isArray(t.log) ? t.log : []).forEach(function (x) { if (x && x.kind === 'buy' && Number(x.n) > 1e12) items.push({ n: Number(x.n), k: 'Shop, play money', tab: 'town', text: nameOnly(x.who) + ' bought ' + (names[str(x.item, 60)] || str(x.item, 60) || 'something') + ' for ' + shells(Math.abs(Number(x.amount) || 0)) }); });

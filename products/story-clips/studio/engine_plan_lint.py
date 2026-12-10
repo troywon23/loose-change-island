@@ -22,6 +22,9 @@ ERRORS
   unknown-face / unknown-verb / unknown-size / unknown-height / unknown-move
   bad-action          an action with no "do", or no "who"
   action-unknown-actor  give / hug / high_five / help_up / scoop aimed at someone who is not in the beat
+  eat-with-item       eat or drink with an item (its own, or one held at that time). The item is drawn beside the hand and
+                      never reaches the mouth, so it floats. House ruling, 10 Dec 2026: nobody eats or drinks on camera
+                      with a thing in the hand
 
 WARNINGS
   closed-eyes-face    a face that draws closed eyes (joy, pain, sob, sleep), crosses (dizzy) or hearts (love)
@@ -35,6 +38,14 @@ WARNINGS
   long-beat-one-shot  a beat longer than 2.2 s with one shot (needs timings)
   eat-wrong-prop      eat or drink while holding something that is not food or a drink the engine has
                       (cookie, pizza_slice, mug, soda; spoon, fork and cup are listed but the engine has none)
+  eat-bare-hand       eat or drink with nothing in the hand: a bare hand rises beside the head (stage the plate or cup
+                      on the table, the face, and the narration instead)
+  no-start-face       someone who is the subject of a shot has no face set at the start of the beat (faces do not carry
+                      over from an earlier beat, and the default face of some characters, tess for one, hides the eyes)
+  follow-crowded      a shot with "follow" in a beat where other people are placed or move: one of them may block the
+                      lens and the engine then turns the shot (to the back of the head). A look-in-the-preview flag
+  fall-angle          a shot on someone who falls in the beat with an "az" over 25 degrees either way: the body goes to
+                      the frame edge and the table prop is lost. 0 to 25 keeps both
   named-not-on-screen a cast member named in the beat's text who is in no shot of that beat
   timing-mismatch     a word of the plan text that the timings do not have (the engine falls back silently)
   at-after-beat-end   a number "at" later than the beat's end (needs timings)
@@ -70,6 +81,11 @@ ACTOR_REF = {"give": "to", "hug": "to", "high_five": "to", "help_up": "target", 
 AT_KEYS = ("at", "until", "pose_at", "kick", "punch", "show", "hide", "leave", "appear")
 EAT_DRINK = ("eat", "drink")
 FALL_DEFAULT_LOVE = ("fall", "drop")
+FALL_VERBS = ("fall", "fall_back")
+FACE_AT_START = 0.06          # a face keyed at or before this many seconds counts as set at the start of the beat
+FALL_FACE_LEAD = 0.2          # plan_story fall_now() keys the face 6 frames before the fall
+DEFAULT_FACE_VERBS = {"wave": "happy", "selfie": "smug", "photo": "happy", "sleep": "sleep"}   # default faces, plan_story
+MAX_FALL_AZ = 25
 
 ERROR, WARNING = "error", "warning"
 
@@ -206,6 +222,7 @@ class Lint:
         # actions
         held = []        # (who, item, from, until)
         eats = []        # (who, time, item, index)
+        faced = {}       # who -> earliest second a face is keyed (faces do not carry over between beats)
         for j, d in enumerate(acts):
             verb, who = d.get("do"), d.get("who")
             tag = "action %d (%s%s)" % (j + 1, verb, " by " + str(who) if who else "")
@@ -229,22 +246,35 @@ class Lint:
                 tag += " with no face, so the engine uses 'love'"
             if f is not None:
                 self.face(i, tag, f)
+            fwho = [who] + ([d.get("to")] if verb in ("hug", "high_five") else [])
+            if f is not None or verb in DEFAULT_FACE_VERBS or verb in ("hug", "high_five"):
+                ft = (t0 if t0 is not None else 0.0) - (FALL_FACE_LEAD if verb in FALL_DEFAULT_LOVE else 0.0)
+                for w_ in fwho:
+                    if w_ is not None:
+                        faced[w_] = min(faced.get(w_, ft), ft)
             if verb == "hold":
                 held.append((who, d.get("item", "phone"), t0, t1))
             if verb in EAT_DRINK:
-                eats.append((who, t0, d.get("item"), tag, t1))
-        for (who, t, item, tag, t1) in eats:
+                eats.append((who, t0, d.get("item"), tag, t1, verb))
+        for (who, t, item, tag, t1, verb) in eats:
             cands = [h for h in held if h[0] == who and (t is None or h[2] is None or (h[2] <= t + 0.01 and (h[3] is None or t <= h[3] + 0.01)))]
             items = ([item] if item else []) + [h[1] for h in cands]
             for it in items:
                 if it not in self.eat_ok:
-                    A(WARNING, "eat-wrong-prop", i, "beat %d, %s: '%s' holds a %s while eating or drinking. Give eat its own item (cookie, pizza_slice, mug "
-                      "or soda) and hold nothing else: the engine draws the item beside the hand, not at the mouth." % (i, tag, who, it))
+                    A(WARNING, "eat-wrong-prop", i, "beat %d, %s: '%s' holds a %s while eating or drinking. The engine draws the item beside the hand, "
+                      "not at the mouth. Better still, hold nothing: show the plate or cup on the table." % (i, tag, who, it))
+            if items:
+                A(ERROR, "eat-with-item", i, "beat %d, %s: '%s' %ss with %s in the hand. The engine draws the item beside the hand and it never reaches "
+                  "the mouth, so it floats. Show the plate or cup on the table, the face, and let the narration do the eating." % (i, tag, who, verb, " and ".join("a " + x for x in items)))
+            else:
+                A(WARNING, "eat-bare-hand", i, "beat %d, %s: '%s' %ss with nothing in the hand, so a bare hand rises beside the head. Show the plate or cup "
+                  "on the table, the face, and let the narration do the eating." % (i, tag, who, verb))
 
         # shots
         if not shots:
             A(ERROR, "no-shots", i, "beat %d has no shots. The engine would pick its own, with a wide shot at floor level on every fall. Write at least one shot." % i)
         subj_all = sorted(actors)
+        fallers = {d["who"] for d in acts if d.get("do") in FALL_VERBS and d.get("who")}
         times, infos = [], []
         for j, s in enumerate(shots):
             n = j + 1
@@ -283,8 +313,23 @@ class Lint:
             if on is None:
                 subs = subj_all
             self.shown |= set(subs)
+            others = set(actors) - set(subs)
+            if s.get("follow") and subs and others:
+                A(WARNING, "follow-crowded", i, "beat %d, %s follows someone while %s %s also in the beat. Another body can block the lens, and the engine then turns "
+                  "the shot, often to the back of the head. Look at this in the preview." % (i, tag, ", ".join("'%s'" % o for o in sorted(others)), "is" if len(others) == 1 else "are"), j)
+            az = s.get("az", 0)
+            if _is_num(az) and not s.get("world_az") and set(subs) & fallers:
+                a_ = (az + 180) % 360 - 180
+                if abs(a_) > MAX_FALL_AZ:
+                    A(WARNING, "fall-angle", i, "beat %d, %s is on someone who falls, turned %g degrees. Past %d degrees the body goes to the frame edge and the "
+                      "table prop is lost. 0 to %d keeps both in frame." % (i, tag, az, MAX_FALL_AZ, MAX_FALL_AZ), j)
             infos.append(dict(subs=subs, spot=spot, size=size, height=height, tag=tag, on=on))
             self.framing(i, j, tag, s, size, subs, spot, place)
+        # a shot's subject with no face at the start of the beat
+        for n in sorted({n for inf in infos for n in inf["subs"]}):
+            if faced.get(n, 99.0) > FACE_AT_START:
+                A(WARNING, "no-start-face", i, "beat %d: '%s' is in a shot but has no face set at the start of the beat (word 0). Faces do not carry over from an "
+                  "earlier beat, and the default face of some characters (tess is the known one) hides the eyes. Set an open-eyed face at \"at\": 0." % (i, n))
         # time order and lengths
         known = [t for t in times if t is not None]
         for j in range(1, len(times)):

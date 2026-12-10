@@ -1,0 +1,354 @@
+Dad's Real Score: checks on the draft plan, second pass (10 Dec 2026, engine clip name "dadscore")
+The plan in this folder and the engine copy (bounce/clips/dadscore/plan.json) are the same file.
+
+1. THE VOICE STEP (not re-run in this pass)
+Command: make_video.py voice dadscore --target 175 (the shareholder's own recording was in place as audio/vo_raw.mp3 first)
+The line it printed:
+raw 156.9s  tidy 155.3s  speed 1.000  final 155.3s  words 607  unaligned 3
+Raw and final differ by 1.6 s (under 4 s). The engine trimmed pauses and did not speed the voice up.
+Final length 155.3 s = 2:35, inside the 2:30 to 2:45 the shareholder asked for.
+"unaligned 3": 3 of 607 words got no exact time from the aligner. The engine fills them in.
+Do not re-run the voice step now: the plan is fitted to these timings.
+
+2. THE ENGINE'S CHECK (make_video.py check dadscore): exit 0, 3 problems, each explained
+- beat 6 "box", beat 13 "newspaper", beat 54 "paper": the check asks for a shot aimed at the prop.
+  House rule 1 says never aim a shot at a prop. Each prop sits in front of the person, inside their shot, but low
+  in the frame or small, so the check does not count it. Leave as is.
+  (Beat 51 "plate" is no longer a problem: with Dad standing, the plate is in his shot.)
+- There are 7 picture waivers. Each is deliberate and says why:
+  beat 3 "run" means "are in charge"; beat 31 "hands" (no hand close-up); beat 44 "home" (she is still in the hall);
+  beat 48 "ate" (neither of them eats); beat 53 "sat" (Dad tells of his own test long ago, standing at the table;
+  new in this pass); beat 55 "give" (told, not shown); beat 64 "slept" (she sits awake on her bed, because a top-down
+  shot of her lying down showed only bedding).
+
+beat  3 picture waiver 'run': here 'run' means 'are in charge': the mayor strides along, chin up   <- show the user
+beat 31 picture waiver 'hands': her hands shake: a fast arm loop and a frightened face (the engine has no hand close-up)   <- show the user
+beat 44 picture waiver 'home': she is still in the school hall; Dad's falling smile carries it   <- show the user
+beat 48 picture waiver 'ate': neither of them eats: the full plates stay untouched   <- show the user
+beat 53 picture waiver 'sat': Dad tells of his own test long ago; he stands at the table as he tells it   <- show the user
+beat 55 picture waiver 'give': Hale's offer to give it back is told, not shown: Dad smiles and shakes his head   <- show the user
+beat 64 picture waiver 'slept': she sits awake on her bed; a top-down shot of her lying in bed showed only bedding (still of 10 Dec)   <- show the user
+beat  0 b00             0.00- 3.09 school_hall      ok
+beat  1 b01             3.09- 4.87 school_hall      ok
+beat  2 b02             4.87- 6.13 school_hall      ok
+beat  3 b03             6.13- 7.55 school_front     ok
+beat  4 b04             7.55- 8.90 school_front     ok
+beat  5 b05             8.90-12.16 school_front     ok
+beat  6 b06            12.16-16.34 school_front     
+    - PROP: box is never clearly in frame (the line names it): add a shot on "prop:box"
+beat  7 b07            16.34-17.99 school_front     ok
+beat  8 b08            17.99-19.55 school_front     ok
+beat  9 b09            19.55-22.80 driveway         ok
+beat 10 b10            22.80-25.05 school_front     ok
+beat 11 b11            25.05-26.31 school_front     ok
+beat 12 b12            26.31-29.88 driveway         ok
+beat 13 b13            29.88-32.71 dining_room      
+    - PROP: newspaper is never clearly in frame (the line names it): add a shot on "prop:newspaper"
+beat 14 b14            32.71-34.86 driveway         ok
+beat 15 b15            34.86-37.32 bedroom          ok
+beat 16 b16            37.32-41.58 school_front     ok
+beat 17 b17            41.58-42.76 school_front     ok
+beat 18 b18            42.76-43.31 school_front     ok
+beat 19 b19            43.31-46.78 school_front     ok
+beat 20 b20            46.78-47.72 school_front     ok
+beat 21 b21            47.72-48.39 school_front     ok
+beat 22 b22            48.39-49.60 driveway         ok
+beat 23 b23            49.60-51.93 dining_room      ok
+beat 24 b24            51.93-53.74 dining_room      ok
+beat 25 b25            53.74-55.65 dining_room      ok
+beat 26 b26            55.65-56.52 dining_room      ok
+beat 27 b27            56.52-59.45 dining_room      ok
+beat 28 b28            59.45-62.19 dining_room      ok
+beat 29 b29            62.19-65.01 dining_room      ok
+beat 30 b30            65.01-69.40 school_hall      ok
+beat 31 b31            69.40-70.56 school_hall      ok
+beat 32 b32            70.56-73.91 school_hall      ok
+beat 33 b33            73.91-76.84 school_hall      ok
+beat 34 b34            76.84-77.79 school_hall      ok
+beat 35 b35            77.79-79.08 school_hall      ok
+beat 36 b36            79.08-79.94 school_hall      ok
+beat 37 b37            79.94-81.18 school_hall      ok
+beat 38 b38            81.18-82.27 school_hall      ok
+beat 39 b39            82.27-82.81 school_hall      ok
+beat 40 b40            82.81-86.18 school_hall      ok
+beat 41 b41            86.18-87.62 school_hall      ok
+beat 42 b42            87.62-89.31 school_hall      ok
+beat 43 b43            89.31-90.38 school_hall      ok
+beat 44 b44            90.38-92.08 school_hall      ok
+beat 45 b45            92.08-92.32 school_hall      ok
+beat 46 b46            92.32-94.28 school_hall      ok
+beat 47 b47            94.28-97.31 school_hall      ok
+beat 48 b48            97.31-100.59 dining_room      ok
+beat 49 b49            100.59-101.46 dining_room      ok
+beat 50 b50            101.46-102.62 dining_room      ok
+beat 51 b51            102.62-104.91 dining_room      ok
+beat 52 b52            104.91-105.83 dining_room      ok
+beat 53 b53            105.83-108.34 dining_room      ok
+beat 54 b54            108.34-112.06 dining_room      
+    - PROP: paper is never clearly in frame (the line names it): add a shot on "prop:paper"
+beat 55 b55            112.06-114.84 dining_room      ok
+beat 56 b56            114.84-117.04 dining_room      ok
+beat 57 b57            117.04-119.09 dining_room      ok
+beat 58 b58            119.09-122.26 dining_room      ok
+beat 59 b59            122.26-123.40 dining_room      ok
+beat 60 b60            123.40-125.09 dining_room      ok
+beat 61 b61            125.09-126.28 dining_room      ok
+beat 62 b62            126.28-127.16 dining_room      ok
+beat 63 b63            127.16-128.96 dining_room      ok
+beat 64 b64            128.96-130.56 bedroom          ok
+beat 65 b65            130.56-133.41 bedroom          ok
+beat 66 b66            133.41-135.58 driveway         ok
+beat 67 b67            135.58-136.46 driveway         ok
+beat 68 b68            136.46-138.20 driveway         ok
+beat 69 b69            138.20-139.23 driveway         ok
+beat 70 b70            139.23-142.71 school_front     ok
+beat 71 b71            142.71-144.68 school_front     ok
+beat 72 b72            144.68-144.95 school_front     ok
+beat 73 b73            144.95-145.97 school_front     ok
+beat 74 b74            145.97-147.10 school_front     ok
+beat 75 b75            147.10-148.35 school_front     ok
+beat 76 b76            148.35-151.77 school_front     ok
+beat 77 b77            151.77-153.31 school_front     ok
+beat 78 b78            153.31-155.33 school_front     ok
+
+3 problem(s)
+
+3. OUR PLAN CHECKER (python3 -m studio.engine_plan_lint clips/dads-real-score/plan.json --timings clips/dads-real-score/timings.json)
+Exit 0. 0 errors, 142 warnings. What they are:
+- head-low (128): every medium or close shot on one person. The engine pins the head top 34 % down; the plan cannot
+  move it (playbook rule 5).
+- named-not-on-screen (7): beats 16, 20, 47 and 66 name Dad while he is away (in his truck, or at work: that is the
+  point of 66). Beat 32 is a memory of his voice. Beat 57 is Nora calling him "Dad" (he is at the table, the shot is
+  on her). Beat 50 names Hale while Nora and Dad talk about him at home. All intended. Beat 70 is fixed: Dad is now
+  on screen when his truck rolls past.
+- never-shown (5): lunch, mia, jax, ivy, milo are people in the street or the hall, beside or behind the main person.
+  Intended.
+- shot-too-short (2): beats 45 and 72 are the one word "Mr.", 0.24 s and 0.27 s long. The engine makes them beats on
+  its own. Each uses the same framing as the beat after it, so the cut should not show.
+- No closed-eye faces, no wide shots on one person, no shot over 3.05 s, no beat without a shot, no shot on a prop.
+
+plan: clips/dads-real-score/plan.json  (79 beats, timings given)
+beat 0: 12 words, 3.1 s, 2 shots
+beat 1: 7 words, 1.8 s, 2 shots
+beat 2: 6 words, 1.3 s, 1 shots
+beat 3: 5 words, 1.4 s, 1 shots
+beat 4: 4 words, 1.4 s, 1 shots
+beat 5: 12 words, 3.3 s, 2 shots
+beat 6: 15 words, 4.2 s, 2 shots
+beat 7: 5 words, 1.6 s, 1 shots
+beat 8: 8 words, 1.6 s, 2 shots
+beat 9: 14 words, 3.2 s, 2 shots
+beat 10: 12 words, 2.2 s, 2 shots
+beat 11: 4 words, 1.3 s, 1 shots
+beat 12: 15 words, 3.6 s, 3 shots
+beat 13: 13 words, 2.8 s, 2 shots
+beat 14: 9 words, 2.1 s, 2 shots
+beat 15: 11 words, 2.5 s, 2 shots
+beat 16: 17 words, 4.3 s, 2 shots
+beat 17: 5 words, 1.2 s, 1 shots
+beat 18: 1 words, 0.6 s, 1 shots
+beat 19: 11 words, 3.5 s, 2 shots
+beat 20: 5 words, 0.9 s, 1 shots
+beat 21: 3 words, 0.7 s, 1 shots
+beat 22: 4 words, 1.2 s, 1 shots
+beat 23: 10 words, 2.3 s, 2 shots
+beat 24: 7 words, 1.8 s, 2 shots
+beat 25: 13 words, 1.9 s, 2 shots
+beat 26: 3 words, 0.9 s, 1 shots
+beat 27: 13 words, 2.9 s, 3 shots
+beat 28: 11 words, 2.7 s, 2 shots
+beat 29: 10 words, 2.8 s, 2 shots
+beat 30: 17 words, 4.4 s, 3 shots
+beat 31: 4 words, 1.2 s, 1 shots
+beat 32: 13 words, 3.4 s, 2 shots
+beat 33: 13 words, 2.9 s, 2 shots
+beat 34: 2 words, 0.9 s, 1 shots
+beat 35: 7 words, 1.3 s, 2 shots
+beat 36: 2 words, 0.9 s, 1 shots
+beat 37: 3 words, 1.2 s, 1 shots
+beat 38: 5 words, 1.1 s, 1 shots
+beat 39: 1 words, 0.5 s, 1 shots
+beat 40: 15 words, 3.4 s, 3 shots
+beat 41: 6 words, 1.4 s, 2 shots
+beat 42: 6 words, 1.7 s, 1 shots
+beat 43: 6 words, 1.1 s, 1 shots
+beat 44: 8 words, 1.7 s, 2 shots
+beat 45: 1 words, 0.2 s, 1 shots
+beat 46: 7 words, 2.0 s, 2 shots
+beat 47: 11 words, 3.0 s, 3 shots
+beat 48: 13 words, 3.3 s, 2 shots
+beat 49: 5 words, 0.9 s, 1 shots
+beat 50: 3 words, 1.2 s, 1 shots
+beat 51: 9 words, 2.3 s, 2 shots
+beat 52: 4 words, 0.9 s, 1 shots
+beat 53: 10 words, 2.5 s, 2 shots
+beat 54: 15 words, 3.7 s, 3 shots
+beat 55: 13 words, 2.8 s, 2 shots
+beat 56: 8 words, 2.2 s, 2 shots
+beat 57: 8 words, 2.0 s, 2 shots
+beat 58: 10 words, 3.2 s, 2 shots
+beat 59: 3 words, 1.1 s, 1 shots
+beat 60: 5 words, 1.7 s, 1 shots
+beat 61: 5 words, 1.2 s, 1 shots
+beat 62: 4 words, 0.9 s, 1 shots
+beat 63: 8 words, 1.8 s, 2 shots
+beat 64: 3 words, 1.6 s, 1 shots
+beat 65: 12 words, 2.9 s, 2 shots
+beat 66: 10 words, 2.2 s, 2 shots
+beat 67: 4 words, 0.9 s, 1 shots
+beat 68: 6 words, 1.7 s, 2 shots
+beat 69: 3 words, 1.0 s, 1 shots
+beat 70: 11 words, 3.5 s, 3 shots
+beat 71: 8 words, 2.0 s, 1 shots
+beat 72: 1 words, 0.3 s, 1 shots
+beat 73: 2 words, 1.0 s, 1 shots
+beat 74: 3 words, 1.1 s, 1 shots
+beat 75: 6 words, 1.2 s, 1 shots
+beat 76: 13 words, 3.4 s, 2 shots
+beat 77: 3 words, 1.5 s, 1 shots
+beat 78: 7 words, 2.0 s, 1 shots
+
+WARNING [head-low] beat 0, shot 1 of 2 (on "nora", at 0): the engine puts the head top about 34% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 0, shot 2 of 2 (on "nora", at w8): the engine puts the head top about 35% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 1, shot 1 of 2 (on "teacher", at 0): the engine puts the head top about 34% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 1, shot 2 of 2 (on "nora", at w6): the engine puts the head top about 35% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 2, shot 1 of 1 (on "nora", at 0): the engine puts the head top about 34% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 3, shot 1 of 1 (on "big", at 0): the engine puts the head top about 34% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 4, shot 1 of 1 (on "driver", at 0): the engine puts the head top about 34% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [never-shown] 'lunch' is in the clip (first in beat 4) but no shot in any beat is on them. Give them a shot, or take them out.
+WARNING [head-low] beat 5, shot 1 of 2 (on "big", at 0): the engine puts the head top about 34% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [never-shown] 'mia' is in the clip (first in beat 5) but no shot in any beat is on them. Give them a shot, or take them out.
+WARNING [head-low] beat 5, shot 2 of 2 (on "big", at w8): the engine puts the head top about 34% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 6, shot 1 of 2 (on "driver", at 0): the engine puts the head top about 34% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 6, shot 2 of 2 (on "driver", at w10): the engine puts the head top about 34% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 7, shot 1 of 1 (on "dad", at 0): the engine puts the head top about 34% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 8, shot 1 of 2 (on "dad", at 0): the engine puts the head top about 34% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 8, shot 2 of 2 (on "dad", at w4): the engine puts the head top about 34% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 9, shot 1 of 2 (on "dad", at 0): the engine puts the head top about 34% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 9, shot 2 of 2 (on "dad", at w7): the engine puts the head top about 34% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 10, shot 1 of 2 (on "dad", at 0): the engine puts the head top about 34% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 10, shot 2 of 2 (on "driver", at w8): the engine puts the head top about 34% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 11, shot 1 of 1 (on "dad", at 0): the engine puts the head top about 34% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 12, shot 1 of 3 (on "dad", at 0): the engine puts the head top about 34% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 12, shot 2 of 3 (on "kid", at w10): the engine puts the head top about 34% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 12, shot 3 of 3 (on "dad", at w14): the engine puts the head top about 34% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 13, shot 1 of 2 (on "dad", at 0): the engine puts the head top about 35% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 13, shot 2 of 2 (on "dad", at w8): the engine puts the head top about 35% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 14, shot 1 of 2 (on "dad", at 0): the engine puts the head top about 34% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 14, shot 2 of 2 (on "dad", at w5): the engine puts the head top about 35% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 15, shot 1 of 2 (on "dad", at 0): the engine puts the head top about 34% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 15, shot 2 of 2 (on "nora", at w7): the engine puts the head top about 34% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 16, shot 1 of 2 (on "hale", at 0): the engine puts the head top about 34% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [named-not-on-screen] beat 16: the text names 'dad', who is not in the beat at all.
+WARNING [head-low] beat 16, shot 2 of 2 (on "hale", at w10): the engine puts the head top about 34% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 17, shot 1 of 1 (on "hale", at 0): the engine puts the head top about 34% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 18, shot 1 of 1 (on "hale", at 0): the engine puts the head top about 35% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 19, shot 1 of 2 (on "hale", at 0): the engine puts the head top about 34% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 19, shot 2 of 2 (on "hale", at w6): the engine puts the head top about 34% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 20, shot 1 of 1 (on "hale", at 0): the engine puts the head top about 34% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [named-not-on-screen] beat 20: the text names 'dad', who is not in the beat at all.
+WARNING [head-low] beat 21, shot 1 of 1 (on "dad", at 0): the engine puts the head top about 34% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 22, shot 1 of 1 (on "nora", at 0): the engine puts the head top about 34% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 23, shot 1 of 2 (on "nora", at 0): the engine puts the head top about 35% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 23, shot 2 of 2 (on "dad", at w5): the engine puts the head top about 35% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 24, shot 1 of 2 (on "dad", at 0): the engine puts the head top about 35% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 24, shot 2 of 2 (on "nora", at w4): the engine puts the head top about 35% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 25, shot 1 of 2 (on "nora", at 0): the engine puts the head top about 35% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 25, shot 2 of 2 (on "nora", at w9): the engine puts the head top about 35% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 26, shot 1 of 1 (on "dad", at 0): the engine puts the head top about 35% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 27, shot 1 of 3 (on "nora", at 0): the engine puts the head top about 35% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 27, shot 2 of 3 (on "dad", at w6): the engine puts the head top about 35% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 27, shot 3 of 3 (on "dad", at w11): the engine puts the head top about 35% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 28, shot 1 of 2 (on "nora", at 0): the engine puts the head top about 35% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 28, shot 2 of 2 (on "dad", at w8): the engine puts the head top about 35% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 29, shot 1 of 2 (on "dad", at 0): the engine puts the head top about 35% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 29, shot 2 of 2 (on "nora", at w9): the engine puts the head top about 35% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 30, shot 1 of 3 (on "nora", at 0): the engine puts the head top about 34% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 30, shot 2 of 3 (on "nora", at w8): the engine puts the head top about 34% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 30, shot 3 of 3 (on "nora", at w14): the engine puts the head top about 34% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 31, shot 1 of 1 (on "nora", at 0): the engine puts the head top about 35% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 32, shot 1 of 2 (on "nora", at 0): the engine puts the head top about 35% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [named-not-on-screen] beat 32: the text names 'dad', who is not in the beat at all.
+WARNING [head-low] beat 32, shot 2 of 2 (on "nora", at w8): the engine puts the head top about 34% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 33, shot 1 of 2 (on "teacher", at 0): the engine puts the head top about 34% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [never-shown] 'ivy' is in the clip (first in beat 33) but no shot in any beat is on them. Give them a shot, or take them out.
+WARNING [never-shown] 'jax' is in the clip (first in beat 33) but no shot in any beat is on them. Give them a shot, or take them out.
+WARNING [never-shown] 'milo' is in the clip (first in beat 33) but no shot in any beat is on them. Give them a shot, or take them out.
+WARNING [head-low] beat 33, shot 2 of 2 (on "nora", at w6): the engine puts the head top about 34% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 34, shot 1 of 1 (on "nora", at 0): the engine puts the head top about 34% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 35, shot 1 of 2 (on "nora", at 0): the engine puts the head top about 34% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 35, shot 2 of 2 (on "dad", at w4): the engine puts the head top about 34% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 36, shot 1 of 1 (on "nora", at 0): the engine puts the head top about 34% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 37, shot 1 of 1 (on "nora", at 0): the engine puts the head top about 34% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 38, shot 1 of 1 (on "nora", at 0): the engine puts the head top about 34% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 39, shot 1 of 1 (on "hale", at 0): the engine puts the head top about 34% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 40, shot 1 of 3 (on "kai", at 0): the engine puts the head top about 34% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 40, shot 2 of 3 (on "dad", at w3): the engine puts the head top about 34% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 40, shot 3 of 3 (on "dad", at w10): the engine puts the head top about 35% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 41, shot 1 of 2 (on "teacher", at 0): the engine puts the head top about 34% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 41, shot 2 of 2 (on "nora", at w5): the engine puts the head top about 34% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 42, shot 1 of 1 (on "nora", at 0): the engine puts the head top about 34% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 43, shot 1 of 1 (on "nora", at 0): the engine puts the head top about 35% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 44, shot 1 of 2 (on "dad", at 0): the engine puts the head top about 34% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 44, shot 2 of 2 (on "dad", at w5): the engine puts the head top about 35% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 45, shot 1 of 1 (on "hale", at 0): the engine puts the head top about 34% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [shot-too-short] beat 45, shot 1 of 1 (on "hale", at 0) lasts only 0.24 s (under 0.5 s).
+WARNING [head-low] beat 46, shot 1 of 2 (on "hale", at 0): the engine puts the head top about 34% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 46, shot 2 of 2 (on "nora", at w5): the engine puts the head top about 34% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 47, shot 1 of 3 (on "hale", at 0): the engine puts the head top about 34% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [named-not-on-screen] beat 47: the text names 'dad', who is not in the beat at all.
+WARNING [head-low] beat 47, shot 2 of 3 (on "hale", at w6): the engine puts the head top about 35% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 47, shot 3 of 3 (on "nora", at w10): the engine puts the head top about 35% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 48, shot 1 of 2 (on "dad", at 0): the engine puts the head top about 35% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 48, shot 2 of 2 (on "nora", at w8): the engine puts the head top about 35% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 49, shot 1 of 1 (on "nora", at 0): the engine puts the head top about 35% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 50, shot 1 of 1 (on "dad", at 0): the engine puts the head top about 35% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [named-not-on-screen] beat 50: the text names 'hale', who is not in the beat at all.
+WARNING [head-low] beat 51, shot 1 of 2 (on "dad", at 0): the engine puts the head top about 35% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 51, shot 2 of 2 (on "dad", at w7): the engine puts the head top about 35% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 52, shot 1 of 1 (on "dad", at 0): the engine puts the head top about 35% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 53, shot 1 of 2 (on "dad", at 0): the engine puts the head top about 35% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 53, shot 2 of 2 (on "dad", at w7): the engine puts the head top about 35% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 54, shot 1 of 3 (on "dad", at 0): the engine puts the head top about 35% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 54, shot 2 of 3 (on "dad", at w5): the engine puts the head top about 35% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 54, shot 3 of 3 (on "dad", at w12): the engine puts the head top about 35% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 55, shot 1 of 2 (on "dad", at 0): the engine puts the head top about 35% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 55, shot 2 of 2 (on "dad", at w10): the engine puts the head top about 35% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 56, shot 1 of 2 (on "nora", at 0): the engine puts the head top about 35% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 56, shot 2 of 2 (on "dad", at w4): the engine puts the head top about 35% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 57, shot 1 of 2 (on "nora", at 0): the engine puts the head top about 35% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [named-not-on-screen] beat 57: the text names 'dad', who is in the beat but in no shot.
+WARNING [head-low] beat 57, shot 2 of 2 (on "nora", at w6): the engine puts the head top about 35% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 58, shot 1 of 2 (on "dad", at 0): the engine puts the head top about 35% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 58, shot 2 of 2 (on "nora", at w6): the engine puts the head top about 35% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 59, shot 1 of 1 (on "dad", at 0): the engine puts the head top about 35% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 60, shot 1 of 1 (on "dad", at 0): the engine puts the head top about 35% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 61, shot 1 of 1 (on "nora", at 0): the engine puts the head top about 35% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 62, shot 1 of 1 (on "dad", at 0): the engine puts the head top about 35% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 63, shot 1 of 2 (on "dad", at 0): the engine puts the head top about 35% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 63, shot 2 of 2 (on "dad", at w4): the engine puts the head top about 35% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 64, shot 1 of 1 (on "nora", at 0): the engine puts the head top about 34% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 65, shot 1 of 2 (on "nora", at 0): the engine puts the head top about 34% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 65, shot 2 of 2 (on "nora", at w9): the engine puts the head top about 34% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 66, shot 1 of 2 (on "nora", at 0): the engine puts the head top about 34% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [named-not-on-screen] beat 66: the text names 'dad', who is not in the beat at all.
+WARNING [head-low] beat 66, shot 2 of 2 (on "nora", at w5): the engine puts the head top about 35% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 67, shot 1 of 1 (on "nora", at 0): the engine puts the head top about 34% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 68, shot 1 of 2 (on "nora", at 0): the engine puts the head top about 34% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 68, shot 2 of 2 (on "hale", at w3): the engine puts the head top about 34% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 69, shot 1 of 1 (on "nora", at 0): the engine puts the head top about 34% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 70, shot 1 of 3 (on "hale", at 0): the engine puts the head top about 34% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 70, shot 2 of 3 (on "nora", at w3): the engine puts the head top about 34% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 70, shot 3 of 3 (on "dad", at w7): the engine puts the head top about 34% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 71, shot 1 of 1 (on "nora", at 0): the engine puts the head top about 34% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 72, shot 1 of 1 (on "hale", at 0): the engine puts the head top about 34% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [shot-too-short] beat 72, shot 1 of 1 (on "hale", at 0) lasts only 0.27 s (under 0.5 s).
+WARNING [head-low] beat 73, shot 1 of 1 (on "hale", at 0): the engine puts the head top about 34% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 74, shot 1 of 1 (on "dad", at 0): the engine puts the head top about 34% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 75, shot 1 of 1 (on "nora", at 0): the engine puts the head top about 34% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 76, shot 1 of 2 (on "nora", at 0): the engine puts the head top about 34% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 76, shot 2 of 2 (on "nora", at w9): the engine puts the head top about 35% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 77, shot 1 of 1 (on "dad", at 0): the engine puts the head top about 34% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+WARNING [head-low] beat 78, shot 1 of 1 (on "dad", at 0): the engine puts the head top about 34% down the frame, not in the top third. Height does not change it, only size (xclose or a size over 1.0 gives 33%); the plan cannot set it.
+
+0 errors, 142 warnings

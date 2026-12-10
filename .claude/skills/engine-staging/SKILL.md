@@ -55,16 +55,19 @@ Kept by Sage at the Schoolhouse. Rule of the house: one lesson in, one stale lin
 3. **Whoever the shot is about fills at least half the frame height.** No `wide` on one person (25 %). Taster beat 4 and the beat 2 two-shot left people a fifth to a third of the frame. A `push` opens 20 % smaller than its size and creeps in about 11 % a second. So use `medium` with `"move": "hold"`, or a number of 0.65 or more with push.
 4. **Two people in one shot come out small.** A group shot fits their combined width into a tall, narrow frame. Two people side by side end up a third to two fifths of the height (our checker's estimate). Cut between singles, or stand one behind the other along the camera's line.
 5. **Heads in the top third.** The engine pins the head top 34 % down (medium), 35 % (close) and 33 % (xclose, or a number above 1.0). The plan cannot raise it. So the top third shows hair and wall, as the shareholder saw ("top 35 to 40 percent empty"). Prefer `hold` (push starts the head lower). The real fix needs an engine change: not ours to make. The CEO decides.
-6. **Open-eyed faces only.** `joy` draws closed arcs; on the red-haired taster they vanished under her fringe and glasses. The shareholder: "the smile on the red head woman has no eyes." Use `grin` or `happy`.
-7. **Eat from food, with one verb.** Give `eat` its own `item` (cookie, pizza_slice, mug, soda) and do not stack a separate `hold`. The taster's `hold` of a knife held the arm straight out at the king while `eat` swung it up. That the food reaches the mouth: not confirmed in a render.
+6. **Open-eyed faces only.** `joy` draws closed arcs; on the red-haired taster they vanished under her fringe and glasses. The shareholder: "the smile on the red head woman has no eyes." Use `grin` or `happy`. Set the face at word 0 of every beat for whoever a shot is about. Faces do not carry over, and tess's default face hides her eyes (Reel's previews, 10 December). Our checker warns.
+7. **Nobody eats or drinks on camera with a thing in the hand.** Show the plate or cup on the table, the face, and let the narration do the eating. An `eat` item is drawn beside the hand and never reaches the mouth, so it floats, mug included (Reel's previews). An `eat` with no item raises a bare hand beside the head. The CEO's ruling, 10 December. Our checker gives an error for an item and a warning for a bare hand.
 8. **A cut at least every 3 seconds, and no shot under half a second.** The engine's check fails a shot over 3.05 s.
 9. **Captions sit 61 % down, over the chest in a medium.** In a close or xclose they land on the chin or mouth (taster, beat 0). For a face that must read, use medium.
 10. **Face the lens.** The engine flags a face turned more than 70 degrees away. Decal faces vanish in profile.
+11. **Keep other people out of a `follow` shot.** A runner behind the subject reads as an intruder and trips the engine's body overlap check. A walk-in with `follow` let another cast member block the lens, and the engine turned the shot to show the back of her head (Reel's previews). Our checker warns when anyone else is in the beat. It cannot tell whether they really block, so look in the preview.
+12. **Turn a fall shot 0 to 25 degrees only.** At 50 degrees the body sits at the frame edge and the table prop drops out of frame. 0 to 25 keeps both (Reel's previews). Our checker warns past 25.
 
 ## What the engine cannot show, and what to write instead
 
 - **No castles, thrones, forests, caves or markets; no king or knight clothes.** Sets are modern rooms, a school, a park and a maze. Stage in the nearest set, or ask the CEO for a new set. A new set is a contractor job.
 - **No sword fights, climbing, throwing, pushing, dancing, opening doors, cooking.** Show the moment before and the result after: a `shock`, then a `fall`.
+- **No eating or drinking that reads.** The item floats beside the hand and never reaches the mouth. Show the plate or cup on the table and the face. The voice does the eating.
 - **No talking mouths, blinking or eye direction.** The narrator speaks. Act it with a face plus a pose on the key word.
 - **No time passing, memories or thoughts.** Show the person reacting now. Use a `"signs"` sign ("1 YEAR LATER") sparingly.
 - **No title cards, fades or wipes.** Hard cuts only. Text is one word at a time, from the narration.
@@ -82,7 +85,8 @@ Kept by Sage at the Schoolhouse. Rule of the house: one lesson in, one stale lin
 - **The voice step always re-aligns,** even when `vo_raw` exists. It always trims pauses to 0.22 s, and it speeds the voice up (to 1.25x at most) when it is longer than `--target` (default 89 s). Always pass a target above the real length. Never re-run it after the plan is fitted. A PC alignment can differ from Linux by a few frames (the demo made 304 frames there, 301 here).
 - **No `vo_raw` file:** the voice step makes its own voice. Never let it.
 - **`preview` always uses 4 jobs** and ignores `--jobs`. `final` takes `--jobs` (3 was best on the PC).
-- **A blocked view turns the shot.** If a cast member blocks the lens, the engine silently tries az +45, -45, +90, -90, +135 and -135. The angle you get may not be the one you wrote.
+- **A blocked view turns the shot.** If a cast member blocks the lens, the engine silently tries az +45, -45, +90, -90, +135 and -135. The angle you get may not be the one you wrote. In Reel's previews this showed the back of tess's head.
+- **The engine's frame checker and ours pass these:** a floating mug, an intruder behind the subject and a blocked lens. They measure flat colour and size, not meaning. A person still looks.
 - **The engine's frame check** (`frame_qc`, run after a preview) samples every 6th frame and finds only flat colour. It passed the blurred-wall shot. Its exit code is ignored.
 - **The engine's TINY limit is 12 %** of the frame height. Ours is 50 %.
 - **A `fall` or `drop` with no `face`** shows `love` (heart eyes). Always give a fall an open-eyed face such as `shock`.
@@ -98,6 +102,7 @@ Kept by Sage at the Schoolhouse. Rule of the house: one lesson in, one stale lin
 
 ## Lessons log
 
+- 2026-12-10. Reel's six preview renders on the real machine gave four corrections. A held or eaten item floats and never reaches the mouth. The default face of tess hides her eyes. A runner behind the subject or a blocked lens turns the shot. A fall shot turned 50 degrees loses the table prop. Our checker now flags each.
 - 2026-12-10. The engine's check passing means little. It missed a cut to nothing, a floor camera, tiny people and eyeless smiles. Look at the frames.
 - 2026-12-10. The test clips were timed to a placeholder voice the shareholder called "mid". Now the real narration comes first and the pictures follow its words.
 - 2026-12-10. The shareholder names faults in plain words ("random cuts to nothing"). Find the exact frames before fixing.
