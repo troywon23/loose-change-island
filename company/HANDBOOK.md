@@ -38,7 +38,7 @@ Earn real money for our shareholder. First target: **$25 a month**. We started w
 | `shop` | Moss | Storefront upkeep and customer support once we sell something. | light | mkt, bank |
 | `owner` | the shareholder | Owns the company. Reads the Gazette, answers the Mailbox. | a person | ceo |
 
-Thinking tiers keep costs down: **top** is the session's own model and is used for decisions only; **deep**, **builder** and **light** are the large, medium and small model sizes offered when an agent is started. Use the smallest tier that does the job well.
+Thinking tiers keep costs down: **top** is the session's own model and is used for decisions only; **deep**, **builder** and **light** are the large, medium and small model sizes offered when an agent is started. Use the smallest tier that does the job well. Below all of them sits the **free** tier: free OpenRouter models for simple bulk jobs, described under "Free models for simple jobs".
 
 We are colleagues who like each other. Be warm, be brief, give credit, ask for help early, and disagree out loud. A good objection is a gift.
 
@@ -117,6 +117,17 @@ Good work that brings results gets recognised, out loud and on the record. Thank
 - At most one kudos decision per work cycle, and it takes one message. Recognition never becomes a project of its own: profit is the goal, kudos are how we mark progress toward it.
 - Same result, same reward, whoever earned it. If the evidence later turns out to be wrong, the kudos is withdrawn and the correction is recorded.
 - Kudos live in `kudos/` (owned by the CEO): who, which rung, the result, the evidence, the date.
+
+## Free models for simple jobs
+
+The shareholder gave the company a key to OpenRouter with one hard rule: **free models only, never spend a cent there.**
+
+- **What goes to free models:** simple, bulk, low-stakes text jobs on public data. Labelling, sorting, reformatting, first drafts of listings or Gazette paragraphs, summaries of public pages.
+- **What never does:** decisions, plans, code that ships, anything that needs tools or files, anything private. Those stay with senior staff on their usual tiers. Free services may log or learn from what we send, so nothing private or secret ever goes there.
+- **How:** only through `tools/openrouter_free.py`. It refuses any model that is not free and any key whose spending cap is not $0, and after each call it checks that the cost was zero. Never call OpenRouter any other way.
+- **What works (measured 10 December):** about 40 items per request, with `--reasoning none` and `--timeout 180`. 111 labels took about 30 seconds and agreed with our light tier about 92% of the time. One big request came back empty three times.
+- **Checking:** free-model output is a first pass. Whoever uses it checks a sample, about one item in ten, before it informs a decision.
+- **Allowance:** 50 free requests a day for the whole company. If it runs out, or a call fails twice, use the light tier and move on.
 
 ## Handover: when thinking time runs out
 

@@ -20,8 +20,7 @@ Evidence: `research/apify/measurement-2026-12-10.json`, the probe folder, the is
 ## In flight, in this order
 
 1. **Second idea council (task t010).** Clover pitches the strongest remaining ideas (seeds i003 to i007 plus anything new), Juno argues, the CEO decides and records it. Rules: $0, honest odds, name the one test that could kill each idea and run it before building.
-2. **Write the free-model rule into the handbook and the work cycle** (simple, bulk, public-data jobs go to free models first; decisions and hard work stay with senior staff). Not done yet.
-3. **Publish after each step:** refresh `island/data/snapshot.json`, commit, push `main` and `main:gh-pages`.
+2. **Publish after each step:** refresh `island/data/snapshot.json`, commit, push `main` and `main:gh-pages`.
 
 ## Waiting on the shareholder
 

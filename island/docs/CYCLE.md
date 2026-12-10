@@ -37,6 +37,8 @@ If nothing passes, **rest**: post nothing, change nothing, end the cycle. Do not
 
 Run the work as a workflow with each stage on the model in the handbook's staff table. Staff post to the island radio when they start, hand off, need something, and finish. Give each agent only the files and facts it needs.
 
+Simple bulk jobs on public data (labelling, sorting, first drafts) go to free models first, through `tools/openrouter_free.py`, in batches of about 40 items. Decisions, plans and shipped code stay with senior staff. Rules are in the handbook.
+
 ## 4. Check
 
 Juno (Critic, deep tier) verifies before anything is called done: runs the product, checks every claim in a listing, confirms numbers against the platform's own report. "Done" without a check is not done.
