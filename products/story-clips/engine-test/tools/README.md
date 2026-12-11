@@ -7,6 +7,8 @@ Two small scripts used for the inspection gate on a whole preview. They hold no 
 
 - `review_sheets.py <plan.json> <timings.json> <stills folder pattern with {n}> <out prefix> <ffmpeg.exe> [beat,beat,...]`: for the stager's own look before a whole render, from per-beat stills: every shot's first, fourth, middle and last frame; every cut inside a beat as a before and after pair; and frames 1, 2, 3 and 6 of every beat.
 
+- `idle_audit.py <plan.json> <timings.json>`: lists every shot of two seconds or more in which the person on screen has no change of face, no pose and no head move inside it. This is the condition the CEO set on 2026-12-11 for accepting 'one person standing and facing us' as the look of the form. It prints beat, shot and word numbers only.
+
 Since the second round `qc_kit.py` splits the clip into quarters of its running time, not of its beats, and its "starts" sheets hold the first twelve frames of every shot, because a joined plan has few beats and many shots.
 
 Limits: written in one sitting and run on one clip. The phone zones are approximate (top 8%, bottom 22%, right 15% from 40% to 78% down). The sound table reads the engine's `sfx.json` from the clip folder and treats the sound name `none` as silent. `qc_kit.py` loads `shot_lists.py` from its own folder.
