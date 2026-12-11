@@ -484,3 +484,38 @@ The automatic frame checker found one empty run and four weak ones in version 1,
 **Left as they are:** the gaps listed in the island's `NEEDS.md` (no car, van, clock, desks, old grey dog, or dog poses), the sit hop (5), the sign pop at the start of each beat, and held things rising from the floor (13).
 
 **For whoever picks this up.** Plans are `out\goodboy-plan-v1.json` to `-v7.json` on the PC; each version was made from the one before by a short script with the reason on each line. Checkers' reports are `out\goodboy-v1-inspection.json` and `out\goodboy-v4-inspection.json`. The preview videos are `out\goodboy-v1-preview.mp4`, `out\goodboy-v4-preview.mp4` and `out\goodboy-SECOND-VERSION-preview.mp4` (the newest). To see a beat: put the plan in the clip folder, set `SEG` to the beat number, and run `bounce\run.py bounce\clips\good-boy\story.py --fps 24 --res 540x960 --samples 8 --sheet-only --out bounce\out\<a new folder>`; frames are numbered from 1 inside the beat.
+
+## 18. The first clip staged on the PC from a list in words (numbers only)
+
+The clip is the shareholder's own story and is private: its script, beat list, picture list, plans, pictures and the checkers' reports are on the PC only, by the CEO's rule, until the shareholder says it can be public. This section holds no story content.
+
+**The split.** The island sent the approved script, the narration (through the private records), the word timings, and a picture list in words: one sentence per beat, the ten pictures that matter most, a cast sheet, and the box props to accept or strike. No coordinates. The contractor wrote the positions, angles and timings on the PC against stills.
+
+| Step | Result |
+|---|---|
+| Narration | 19 parts joined, size and SHA-256 as sent |
+| Voice step on the PC | 146 s; the same line as the island's; timings equal to the last digit; 84 beats, 3,773 frames |
+| Stills of the ten key pictures (12 beats) | 46 s |
+| Stills of all 84 beats, 4 at a time | 287 s |
+| First whole preview (plan version 3) | 651 s, no empty frame |
+| Seven-way check of it, 332 frames opened | 38 beats clean, 46 minor, 0 serious |
+| Second whole preview (plan version 4) | 602 s, no empty frame |
+
+For comparison, Good Boy's first whole preview, from a plan written without pictures, had 18 seriously faulted beats (section 17).
+
+**State.** Plan version 4 went to the shareholder as the first version. Version 3 had the seven-way check; version 4 differs in 18 beats, checked in stills by the contractor only. By the CEO's word nothing more is changed or rendered until the shareholder has watched it and said what they see.
+
+**The engine's own check on version 4:** 4 problems, all accepted by the CEO for the first version: a side-on hand-over counted twice as a back view, and a brief arm overlap in two beats as someone hops onto the bed beside a standing person.
+
+**More that the engine does** (added to the playbook by the CEO):
+
+15. A walk that the camera follows looks like standing still. Let the camera wait where the walk ends (`pose_at`).
+16. Library props set on a table stand on end; one hid the person seated behind it. Use a flat plain box.
+17. A number over someone seated must sit higher or the hair hides its digit: z 6.9 on the school-front bench, 7.6 on the bed.
+18. A shot's `height` can be a number of studs. At 5.5 the camera looks over bedroom furniture that fills the foreground at chest height.
+19. The bed's only seat faces along the room, and a sign faces the room's open side only. A seated person and a readable sign share a frame only from a diagonal (az 45 from the sitter's front); a second person stands level with the sitter across that diagonal, about 4 studs away.
+20. `give` turns both people to face each other. Shoot it with `world_az` from the open side.
+21. Something held while walking stays at the feet.
+22. The `angry` face reads as worried; `furious` reads as angry. `cry` and `teary` keep open eyes.
+
+**For whoever picks this up.** On the PC: the builder is `out\plot001_build.py` (one function per beat, the reason on each line); it reads `out\plot001-plan-skeleton.json` and the clip's `timings.json` and writes `out\plot001-plan-<tag>.json`. The picture list is `out\plot-001-pictures.md`. The checkers' reports are `out\plot001-v3-inspection.json`. The clip folder is `bounce\clips\plot-001`. None of these may be committed.
