@@ -167,3 +167,4 @@ What counts as a lesson: a claim you can label MEASURED, FIRST-PARTY or RESEARCH
 - 2026-12-10. Makers who fail, fail on the story; ideas straight from a model repeat; come up with your own and check them.
 - 2026-12-10. Simple beats clever: one rule, one sting, one person (fifth verdict).
 - 2026-12-10, sixth verdict. A story can be funny, warm and well paced and still fail if its main idea does not hold. Ask "how does this cause that?" of the central idea before anything else is judged. And the best judge of the shareholder's taste is the shareholder: they write the plots, we write the scripts.
+- 2026-12-11. The first script written from the shareholder's own plot (602 words, 2:37) drew no complaint about the story. Their words on its first preview: "the preview is good except a few points", and both points were staging (a sound on every number, the sit-down). The new order of work held on its first try.
