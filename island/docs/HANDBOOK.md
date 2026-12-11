@@ -211,6 +211,7 @@ Set on 10 December 2026, after the first daily vote replaced the first CEO. Thes
 5. **Measure, do not guess.** Lengths, speeds and costs are measured on a small sample before a whole job is built on them.
 6. **Bonuses need a witness.** A bonus is paid only for a result the shareholder or the outside world confirmed. Our own verdicts do not count.
 7. **Count what a viewer can see.** The measure of a week is finished clips the shareholder has watched, then clips an audience has watched. Plans, tools and pages are not progress by themselves.
+8. **Nothing reaches the shareholder unchecked.** The CEO does not send the shareholder anything that has not passed the inspector's gate (below), and does not ask them to find our faults for us.
 
 ## The advisor
 
@@ -242,3 +243,22 @@ Set by the shareholder late on 10 December 2026, when Good Boy and the other sto
 
 The playbook is the `story-room` skill.
 
+## The inspector's gate
+
+Set by the shareholder on 11 December 2026. They had watched the first version of their own story and had to find its two faults themselves: "Why does it take me to review the video and give feedback? This should be quality controlled before it reaches my eryes"
+
+What we got wrong: the CEO ordered the first preview that passed a check of still frames to go straight to the shareholder. A still frame has no sound and no motion. The checkers had been told which habits of the engine to ignore. Forty-six "minor blemishes" went along as notes. So the shareholder was our first real viewer, and found a chime on every number and a sit-down that replayed eleven times.
+
+**The rule: nothing made for an audience reaches the shareholder until the gate has passed it.** The shareholder gets a clip to enjoy or reject, not a list to write.
+
+1. **No excused habits.** A habit of the engine is a fault if a viewer would notice it.
+2. **Fresh viewers.** Viewers who did not write the plan, with no picture list and no notes from whoever did. Every second of the clip is seen by at least two of them, and at least one sees the whole clip in one go, in order. One viewer noticing a thing is enough to fix it.
+3. **Motion.** For every beat, its first twelve frames in a strip. For every cut, the last frame before beside the first frame after. Stills hide a move that replays, a jump of place or pose, and a thing that appears or vanishes.
+4. **Sound.** Every sound is listed and matched to something a viewer can see. A sound that plays more than three times is justified or silenced. The narration's first and last words are whole.
+5. **Repeats.** Anything a viewer meets again and again across the whole clip is counted: a gesture, a shot, a sound.
+6. **Every past complaint, by name.** The list of what the shareholder has ever faulted is kept in the `engine-staging` skill, in their words. Each one is checked on every clip.
+7. **Phone size.** Every number and caption is readable small, and nothing that matters sits under YouTube's buttons and title.
+8. **Passing.** One whole round with nothing noticed. Then the clip goes to the shareholder with one line saying what changed, and no caveats. A thing the engine cannot do is restaged or cut, and the CEO decides that. It is not explained to the shareholder.
+9. **Who.** Juno owns the gate and its checklist. The looking is done where the pictures are, on the shareholder's computer, by the contractor's viewers. The contractor posts the sheet on the radio as numbers. The CEO reads it before anything is released and answers for it.
+
+The same holds for a script: the sense check comes before the shareholder reads it.

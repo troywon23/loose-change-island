@@ -18,7 +18,7 @@ Kept by Sage at the Schoolhouse. Rule of the house: one lesson in, one stale lin
 7. **Our plan checker**, from `products/story-clips`: `python3 -m studio.engine_plan_lint <plan.json> --timings <timings.json>`. No errors. Read every warning.
 8. **A preview** on the PC: `make_video.py preview <clip>` (540x960).
 9. **Look**: the first, middle and last frame of every shot. Ask: who is this shot about, are they at least half the frame high, are their eyes open and readable, is there anything to see at all?
-10. **Count the sounds.** Nobody who checks frames hears the mix. Before a preview goes to the shareholder, list every sound the plan makes, the engine's own defaults included, and keep only those the story needs (house rule 13).
+10. **The inspector's gate** (its own section below): fresh viewers, motion strips, the sound sheet, repeats, phone size, the shareholder's past complaints. Nothing goes to the shareholder before it passes.
 11. **Our frame checker**: `python3 -m studio.engine_frame_qc <frames folder> --sheet <out.jpg>`. No "empty" runs. Look at the sheet; it is a smoke alarm, not a judge.
 12. **One final**: `make_video.py final <clip> --jobs 3`. Fix staging between previews, never after the final.
 
@@ -103,6 +103,27 @@ Kept by Sage at the Schoolhouse. Rule of the house: one lesson in, one stale lin
 - **The `angry` face reads as worried.** For anger use `furious`. `cry` and `teary` keep open eyes.
 - **Our plan checker's eat list** still names spoon, fork and cup, which the engine does not have. They never match a real item, so they do no harm.
 
+## The inspector's gate: before anything reaches the shareholder
+
+The shareholder, 11 December 2026: "Why does it take me to review the video and give feedback? This should be quality controlled before it reaches my eryes". The handbook holds the rule ("The inspector's gate"). This is how it is run on a clip.
+
+- **Who looks:** viewers who did not write the plan. They get the clip and the words the narrator speaks. They get no picture list, no plan, no notes from the planner and no list of engine habits to forgive. Brief: "You are a stranger watching this on a phone. Name anything awkward, repeated, distracting, confusing or wrong, and say where."
+- **Cover:** every second seen by at least two viewers; at least one sees the whole clip in one go, in order.
+- **Motion strips:** the first twelve frames of every beat, side by side; and for every cut, the last frame before beside the first frame after. This is where a replayed sit-down, a jump from seated to standing, or a thing that appears from nowhere shows.
+- **Sound sheet:** every sound in the mix with its time, its name and what on screen causes it. More than three of one sound: justify it or silence it. Check the narration's first and last words are whole.
+- **Repeats:** count, across the clip, each gesture, each shot set-up and each sound. The eleventh time is what a viewer complains about.
+- **Phone size:** shrink the frames to phone size. Every number over a head and every caption must read. Keep what matters away from the bottom fifth and the right edge, where YouTube puts its title and buttons (rough guide; check against a real Short).
+- **The shareholder's complaints, each checked by name on every clip:**
+  - "zooms into a random background object and cuts back, which is weird."
+  - "random cuts to nothing"
+  - "top 35 to 40 percent empty"
+  - "the smile on the red head woman has no eyes."
+  - A placeholder voice: "mid".
+  - "EAch time the score shows up, a sound effect plays which is distracting. Only should be used for emphasis whenever it's important to the plot."
+  - "the main character keeps sitting down awkwardly"
+- **Passing:** one whole round with nothing noticed. Fix, render and look again until then. The clip then goes with one line saying what changed. No caveats, no list of known problems. What the engine cannot do is restaged or cut, by the CEO's decision.
+- **The sheet on the radio:** viewers, frames opened, things noticed, things fixed, rounds, and the sound count. Numbers and beat numbers only, nothing of the story.
+
 ## Who does what
 
 - **The split, from 10 December 2026.** We used to write the first plan.json here, on a machine that cannot see a picture. Good Boy's plan took a team 44 minutes that way and the first preview still had a serious fault in 18 of 65 beats, all of them places and angles, none a story decision. So the numbers are now written where the pictures are.
@@ -127,3 +148,4 @@ Kept by Sage at the Schoolhouse. Rule of the house: one lesson in, one stale lin
 - 2026-12-10. Good Boy was stopped by the shareholder for its story, not its pictures. Stage nothing until the shareholder has revised the script and said go.
 - 2026-12-11. The first clip under the new split (picture list in words from here, numbers written on the PC against stills). Stills of all 84 beats took 287 seconds; the first whole preview 651 seconds for 157 seconds of clip. Seven checkers opened 332 frames: 38 beats clean, 46 with a minor blemish, none serious. Good Boy's first preview, planned blind from here, had 18 serious. Where a still and the picture list disagreed, the still won, ten times.
 - 2026-12-11. The shareholder on the first version of their own plot: "the preview is good except a few points." The two points were a ding on every number and the main character sitting down again in every seated beat. Both are engine defaults, and both passed seven checkers, because the checkers open frames and no one hears the mix or watches a beat's first eight frames in motion. Rules 13 and 14, and the sound count in the order of work.
+- 2026-12-11. The shareholder: "Why does it take me to review the video and give feedback? This should be quality controlled before it reaches my eryes". We had sent them the first preview that passed a still-frame check, with its blemishes listed as notes. The gate above replaces that. A caveat handed to the shareholder is a fault we chose not to fix.
