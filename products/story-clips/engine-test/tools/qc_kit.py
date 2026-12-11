@@ -1,9 +1,10 @@
 """Viewer-check kit for a whole preview: sheets and a sound table for independent checkers. No story text in this file,
 but the sheets show the clip, so the output folder is as private as the clip.
 Run:  python -I qc_kit.py <clip folder> <plan.json> <out folder> <ffmpeg.exe>
-Per quarter of the beats (q1..q4):
+Per quarter of the clip's running time (q1..q4):
   seq-qK-NN.jpg     every 6th frame in order, 6 x 5 tiles
-  starts-qK-NN.jpg  the first 12 frames of each beat, one beat per row, 6 rows
+  starts-qK-NN.jpg  the first 12 frames of every SHOT, one shot per row, 6 rows (a shot starts at a cut; a beat's first
+                    shot is also where the engine restarts everything)
   cuts-qK-NN.jpg    each cut as two tiles (last frame before, first frame after); two cuts per row, 4 rows
   index-qK.json     which frame is in which tile
 For the whole clip:
@@ -58,25 +59,26 @@ def main(clip, plan_path, out, ffmpeg):
             if s["last"] is None:
                 s["last"] = e["last"]; s["mid"] = (s["first"] + s["last"]) // 2
     assert beats[-1]["last"] == total, (beats[-1]["last"], total)
-    jobs, per = [], -(-len(beats) // 4)
+    jobs = []
     shots = [(e["beat"], s) for e in beats for s in e["shots"]]
     cuts = [{"before": shots[k - 1][1]["last"], "after": s["first"], "into_beat": b,
-             "kind": "new beat" if s["shot"] == 1 else "inside a beat"} for k, (b, s) in enumerate(shots) if k]
+             "kind": "to a new scene" if s["shot"] == 1 else "inside a scene"} for k, (b, s) in enumerate(shots) if k]
     for q in range(4):
-        bs = beats[q * per:(q + 1) * per]
-        a, z = bs[0]["first"], bs[-1]["last"]
-        idx = {"quarter": q + 1, "beats": [bs[0]["beat"], bs[-1]["beat"]], "frames": [a, z],
+        a, z = q * total // 4 + 1, (q + 1) * total // 4
+        mine_shots = [(b, s) for b, s in shots if a <= s["first"] <= z]
+        idx = {"quarter": q + 1, "frames": [a, z],
                "seconds": [round((a - 1) / FPS, 1), round(z / FPS, 1)], "seq": [], "starts": [], "cuts": []}
         for k, c in enumerate(chunks(list(range(a, z + 1, STEP)), 30)):
             name = "seq-q%d-%02d.jpg" % (q + 1, k + 1)
             jobs.append((c, 6, 5, 180, 320, name, ""))
             idx["seq"].append({"sheet": name, "tiles_left_to_right_top_to_bottom": c})
-        for k, c in enumerate(chunks(bs, 6)):
+        for k, c in enumerate(chunks(mine_shots, 6)):
             name = "starts-q%d-%02d.jpg" % (q + 1, k + 1)
-            rows = [[min(e["first"] + j, e["last"]) for j in range(12)] for e in c]
+            rows = [[min(s["first"] + j, s["last"]) for j in range(12)] for _, s in c]
             jobs.append(([n for r in rows for n in r], 12, 6, 132, 234, name, ""))
-            idx["starts"].append({"sheet": name, "rows_top_to_bottom": [{"beat": e["beat"], "frames": [e["first"], min(e["first"] + 11, e["last"])],
-                                                                         "beat_length_frames": e["last"] - e["first"] + 1} for e in c]})
+            idx["starts"].append({"sheet": name, "rows_top_to_bottom": [{"frames": [s["first"], min(s["first"] + 11, s["last"])],
+                                                                         "shot_length_frames": s["last"] - s["first"] + 1,
+                                                                         "starts_a_new_scene": s["shot"] == 1} for _, s in c]})
         mine = [c for c in cuts if a <= c["after"] <= z]
         for k, c in enumerate(chunks(mine, 8)):
             name = "cuts-q%d-%02d.jpg" % (q + 1, k + 1)
