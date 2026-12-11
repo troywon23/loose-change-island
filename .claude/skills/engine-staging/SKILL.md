@@ -60,7 +60,7 @@ Kept by Sage at the Schoolhouse. Rule of the house: one lesson in, one stale lin
 8. **A cut at least every 3 seconds, and no shot under half a second.** The engine's check fails a shot over 3.05 s.
 9. **Captions sit 61 % down, over the chest in a medium.** In a close or xclose they land on the chin or mouth (taster, beat 0). For a face that must read, use medium.
 10. **Face the lens.** The engine flags a face turned more than 70 degrees away. Decal faces vanish in profile.
-11. **Keep other people out of a `follow` shot.** A runner behind the subject reads as an intruder and trips the engine's body overlap check. A walk-in with `follow` let another cast member block the lens, and the engine turned the shot to show the back of her head (Reel's previews). Our checker warns when anyone else is in the beat. It cannot tell whether they really block, so look in the preview.
+11. **Keep other people out of a `follow` shot.** A runner behind the subject reads as an intruder and trips the engine's body overlap check. A walk-in with `follow` let another cast member block the lens, and the engine turned the shot to show the back of her head (Reel's previews). Our checker warns when anyone else is in the beat. It cannot tell whether they really block, so look in the preview. **And a walk the camera follows looks like standing still,** because only the background moves. To show a walk, let the camera wait where the walk ends (stills of the first shareholder-plot clip, beats 0, 17, 49 and 68).
 12. **Turn a fall shot 0 to 25 degrees only.** At 50 degrees the body sits at the frame edge and the table prop drops out of frame. 0 to 25 keeps both (Reel's previews). Our checker warns past 25.
 
 ## What the engine cannot show, and what to write instead
@@ -69,6 +69,7 @@ Kept by Sage at the Schoolhouse. Rule of the house: one lesson in, one stale lin
 - **No sword fights, climbing, throwing, pushing, dancing, opening doors, cooking.** Show the moment before and the result after: a `shock`, then a `fall`.
 - **No eating or drinking that reads.** The item floats beside the hand and never reaches the mouth. Show the plate or cup on the table and the face. The voice does the eating.
 - **No talking mouths, blinking or eye direction.** The narrator speaks. Act it with a face plus a pose on the key word.
+- **No empty place where someone was.** A shot of the spot shows a smear of ground. Show a single of the person looking to where the other stood.
 - **No time passing, memories or thoughts.** Show the person reacting now. Use a `"signs"` sign ("1 YEAR LATER") sparingly.
 - **No title cards, fades or wipes.** Hard cuts only. Text is one word at a time, from the narration.
 - **A word the picture cannot honour:** add `"not_shown": {"word": "why"}`. The check prints it for the record.
@@ -90,6 +91,10 @@ Kept by Sage at the Schoolhouse. Rule of the house: one lesson in, one stale lin
 - **The engine's frame check** (`frame_qc`, run after a preview) samples every 6th frame and finds only flat colour. It passed the blurred-wall shot. Its exit code is ignored.
 - **The engine's TINY limit is 12 %** of the frame height. Ours is 50 %.
 - **A `fall` or `drop` with no `face`** shows `love` (heart eyes). Always give a fall an open-eyed face such as `shock`.
+- **Table props from the library stand on end.** The pizza box hid the person behind it, open or closed. Use a flat plain box, or lay a sheet on the table.
+- **A number over someone seated needs more height,** or the hair hides the digit: 6.9 on the bench, 7.6 on the bed (Reel's stills, 11 December).
+- **A shot's height can be given in studs,** to look over furniture that fills the foreground. Raise the camera and move it closer.
+- **The `angry` face reads as worried.** For anger use `furious`.
 - **Our plan checker's eat list** still names spoon, fork and cup, which the engine does not have. They never match a real item, so they do no harm.
 
 ## Who does what
@@ -114,3 +119,4 @@ Kept by Sage at the Schoolhouse. Rule of the house: one lesson in, one stale lin
 - 2026-12-10, Good Boy, plan version 6 (Reel's results, section 17, each seen in a picture). When someone stands between the camera and the subject, the engine turns the shot; a close can pass where a medium fails, because the nearer camera sits in front of the person in the way. A time before the beat is clamped to the first frame, so `w0-0.5` means exactly at the start. The default faces of mom, lily, gary and lunchlady have no eyes. A pose given to a seated person in the first 0.4 seconds, while the sit hop is still playing, drops them through the floor: give it later. A sign that shows on the same word as a cut appears one frame before the cut: show it a word later or hide it on the cut. A sign is at least 2 studs wide; over the dog, size 0.6 reads well and size 1.0 fills the frame. A follow shot on a walker can start with the camera inside a counter or a wall: walk people toward the open side. Plain box props work (`pos`, `size`, `color`, `name`); the engine's check notes them as placeholders. A held thing lies at the feet for the first frame or two, and starting the hold earlier does not change it. The school-front set has a seat called `bench` but draws no bench. A whole preview of a 2:39 clip costs about ten and a half minutes; stills of 15 beats cost 79 seconds.
 - 2026-12-10, Good Boy, plan version 7 (Reel). On a seated person a close puts the caption word across the mouth, so the smile in "she smiled" was hidden. Widen those shots.
 - 2026-12-10. Good Boy was stopped by the shareholder for its story, not its pictures. Stage nothing until the shareholder has revised the script and said go.
+- 2026-12-11. The first clip under the new split (picture list in words from here, numbers written on the PC against stills). Stills of all 84 beats took 287 seconds; the first whole preview 651 seconds for 157 seconds of clip. Seven checkers opened 332 frames: 38 beats clean, 46 with a minor blemish, none serious. Good Boy's first preview, planned blind from here, had 18 serious. Where a still and the picture list disagreed, the still won, ten times.
