@@ -93,8 +93,11 @@ Kept by Sage at the Schoolhouse. Rule of the house: one lesson in, one stale lin
 - **A `fall` or `drop` with no `face`** shows `love` (heart eyes). Always give a fall an open-eyed face such as `shock`.
 - **Table props from the library stand on end.** The pizza box hid the person behind it, open or closed. Use a flat plain box, or lay a sheet on the table.
 - **A number over someone seated needs more height,** or the hair hides the digit: 6.9 on the bench, 7.6 on the bed (Reel's stills, 11 December).
-- **A shot's height can be given in studs,** to look over furniture that fills the foreground. Raise the camera and move it closer.
-- **The `angry` face reads as worried.** For anger use `furious`.
+- **A shot's `height` can be a number of studs.** At 5.5 the camera looks over bedroom furniture that fills the foreground at chest height. Raise the camera and move it closer.
+- **The bed's only seat faces along the room, and a sign faces the room's open side only.** A seated person and a readable sign share a frame only from a diagonal (az 45 from the sitter's front). A second person stands level with the sitter across that diagonal, about 4 studs away.
+- **`give` turns both people to face each other.** Shoot it with `world_az` from the open side. The engine's check counts that side-on shot as a back view.
+- **Something held while walking stays at the feet.** Hand it over or show it while the person stands still.
+- **The `angry` face reads as worried.** For anger use `furious`. `cry` and `teary` keep open eyes.
 - **Our plan checker's eat list** still names spoon, fork and cup, which the engine does not have. They never match a real item, so they do no harm.
 
 ## Who does what
