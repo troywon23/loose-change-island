@@ -15,7 +15,7 @@ Kept by Sage at the Schoolhouse. Rule of the house: one lesson in, one stale lin
 4. **Align on the PC.** The contractor puts it at `bounce/clips/<clip>/audio/vo_raw.wav` (the only `vo_raw.*` file there), writes `script.txt` with exactly the spoken words, and runs `make_video.py voice <clip> --target <a number above the clip's length in seconds>`. Out come `audio/vo.wav` and `timings.json`.
 5. **Fit the plan to the word times.** `timings.json` is the clock. Each beat starts on its first word and lasts until the next beat's first word. Cut on words.
 6. **The engine's check**: `make_video.py check <clip>`. Zero problems, or each one explained.
-7. **Our plan checker**, from `products/story-clips`: `python3 -m studio.engine_plan_lint <plan.json> --timings <timings.json>`. No errors. Read every warning.
+7. **Our plan checker**, from `products/story-clips`: `python3 -m studio.engine_plan_lint <plan.json> --timings <timings.json>`. No errors. Read every warning. It now counts the dings (more than three is an error), and flags a sit in two beats running, any sit on camera, a pose on a seated person, a face at word 0 and a sign shown on a cut. Then `python3 -m studio.engine_sound_report <clip folder or --plan plan.json>`: with only a plan it lists every sign that will ding, before any render; after a render it lists every sound, per beat, and measures the mix.
 8. **A preview** on the PC: `make_video.py preview <clip>` (540x960).
 9. **Look**: the first, middle and last frame of every shot. Ask: who is this shot about, are they at least half the frame high, are their eyes open and readable, is there anything to see at all?
 10. **The inspector's gate** (its own section below): fresh viewers, motion strips, the sound sheet, repeats, phone size, the shareholder's past complaints. Nothing goes to the shareholder before it passes.
@@ -56,7 +56,7 @@ Kept by Sage at the Schoolhouse. Rule of the house: one lesson in, one stale lin
 3. **Whoever the shot is about fills at least half the frame height.** No `wide` on one person (25 %). Taster beat 4 and the beat 2 two-shot left people a fifth to a third of the frame. A `push` opens 20 % smaller than its size and creeps in about 11 % a second. So use `medium` with `"move": "hold"`, or a number of 0.65 or more with push.
 4. **Two people in one shot come out small.** A group shot fits their combined width into a tall, narrow frame. Two people side by side end up a third to two fifths of the height (our checker's estimate). Cut between singles, or stand one behind the other along the camera's line.
 5. **Heads in the top third.** The engine pins the head top 34 % down (medium), 35 % (close) and 33 % (xclose, or a number above 1.0). The plan cannot raise it. So the top third shows hair and wall, as the shareholder saw ("top 35 to 40 percent empty"). Prefer `hold` (push starts the head lower). The real fix needs an engine change: not ours to make. The CEO decides.
-6. **Open-eyed faces only.** `joy` draws closed arcs; on the red-haired taster they vanished under her fringe and glasses. The shareholder: "the smile on the red head woman has no eyes." Use `grin` or `happy`. Set the face at word 0 of every beat for whoever a shot is about. Faces do not carry over, and tess's default face hides her eyes (Reel's previews, 10 December). Our checker warns.
+6. **Open-eyed faces only.** `joy` draws closed arcs; on the red-haired taster they vanished under her fringe and glasses. The shareholder: "the smile on the red head woman has no eyes." Use `grin` or `happy`. Set the face at the start of every beat for whoever a shot is about, written as `w0-0.5`: a face at exactly word 0 shows the default face for one frame. Faces do not carry over, and tess's default face hides her eyes (Reel's previews, 10 December). Our checker warns.
 7. **Nobody eats or drinks on camera with a thing in the hand.** Show the plate or cup on the table, the face, and let the narration do the eating. An `eat` item is drawn beside the hand and never reaches the mouth, so it floats, mug included (Reel's previews). An `eat` with no item raises a bare hand beside the head. The CEO's ruling, 10 December. Our checker gives an error for an item and a warning for a bare hand.
 8. **A cut at least every 3 seconds, and no shot under half a second.** The engine's check fails a shot over 3.05 s.
 9. **Captions sit 61 % down, over the chest in a medium.** In a close or xclose they land on the chin or mouth (taster, beat 0). For a face that must read, use medium.
@@ -104,6 +104,21 @@ Kept by Sage at the Schoolhouse. Rule of the house: one lesson in, one stale lin
 - **The `angry` face reads as worried.** For anger use `furious`. `cry` and `teary` keep open eyes.
 - **Our plan checker's eat list** still names spoon, fork and cup, which the engine does not have. They never match a real item, so they do no harm.
 
+## What the engine does by itself
+
+Both faults the shareholder found were things the engine does with nobody asking. Two readers went through its code on 11 December 2026 and listed 33 such defaults, each with file and line: `research/engine-defaults-audit-2026-12-11.md`. Nothing was run; rows that only a picture can settle say so. The ones that matter most:
+
+- **Every beat is a fresh scene.** Nothing carries over: everyone starts standing at their place, signs bounce in again, faces reset. Whatever a beat needs, the beat must say.
+- **A ding on every sign, and every sign bounces in** (a fifth of its size to full in about a fifth of a second) at its show time. A number that "stays" over a head does both again in every beat. The ding has a switch (the sign's own `sfx`; use a text name the mixer does not know, never `null`, which stops the mixer). The bounce has none.
+- **Extras nobody chose.** On sets with lanes, `life` defaults to four walkers and two standing extras, with their footsteps. `"life": [0, 0]` on the beat removes them.
+- **A music bed nobody chose.** With no `audio/music.*` file in the clip folder, the mixer makes its own synthetic bed, about 21 dB under the voice. The plan has no switch for it.
+- **Only the music ducks under the voice.** Effects do not.
+- **A footstep on every foot contact, a whoosh at every change of set, fixed sounds inside many verbs** (fall, pop, sink, selfie and more). None has a plan switch except by not using the verb.
+- **A plain pose relaxes to neutral after 1.6 seconds** unless it carries `"keep": true` or `"hold": seconds`.
+- **Every shot pushes in** unless it says `"move": "hold"`. A beat with no shots gets the engine's own cuts.
+- **Hands get a default item**: `hold` a phone, `give` a cookie. Name the `item`.
+- **A fall's face:** our note that a fall with no `face` shows heart eyes may be wrong. The code suggests the heart is one frame and the move's own scream and pain faces follow whatever `face` the verb carries. Look at the frames of a fall before trusting either.
+
 ## The inspector's gate: before anything reaches the shareholder
 
 The shareholder, 11 December 2026: "Why does it take me to review the video and give feedback? This should be quality controlled before it reaches my eryes". The handbook holds the rule ("The inspector's gate"). This is how it is run on a clip.
@@ -123,6 +138,7 @@ The shareholder, 11 December 2026: "Why does it take me to review the video and 
   - "EAch time the score shows up, a sound effect plays which is distracting. Only should be used for emphasis whenever it's important to the plot."
   - "the main character keeps sitting down awkwardly"
 - **Passing:** one whole round with nothing noticed. Fix, render and look again until then. The clip then goes with one line saying what changed. No caveats, no list of known problems. What the engine cannot do is restaged or cut, by the CEO's decision.
+- **Tools:** the contractor's kit in `products/story-clips/engine-test/tools` (`qc_kit.py`, `shot_lists.py`), which the first gate ran on; and ours in `products/story-clips/studio`, with tests: `engine_sound_report` and `engine_motion_sheets` (beat-start strips, cut pairs, a phone-size sheet, and a ranking of the beats whose first frames are busiest). The sheets show the clip and its captions, so they stay on the PC.
 - **The sheet on the radio:** viewers, frames opened, things noticed, things fixed, rounds, and the sound count. Numbers and beat numbers only, nothing of the story.
 
 ## Who does what
@@ -151,3 +167,4 @@ The shareholder, 11 December 2026: "Why does it take me to review the video and 
 - 2026-12-11. The shareholder on the first version of their own plot: "the preview is good except a few points." The two points were a ding on every number and the main character sitting down again in every seated beat. Both are engine defaults, and both passed seven checkers, because the checkers open frames and no one hears the mix or watches a beat's first eight frames in motion. Rules 13 and 14, and the sound count in the order of work.
 - 2026-12-11. The shareholder: "Why does it take me to review the video and give feedback? This should be quality controlled before it reaches my eryes". We had sent them the first preview that passed a still-frame check, with its blemishes listed as notes. The gate above replaces that. A caveat handed to the shareholder is a fault we chose not to fix.
 - 2026-12-11. The engine's mix also carries a music bed nobody chose (about -44 dB under the voice on the first shareholder-plot clip) and can carry an ambience bed per set (empty on that clip). The sound sheet lists beds as well as events. Before a clip is published, the bed's file and its licence are known, or it is switched off.
+- 2026-12-11. Had the plan checker's new rules existed a day earlier, Good Boy's plan would have failed before any render: 37 default dings and 15 repeated sit-downs. A fault the shareholder names becomes a rule in the checker the same day.

@@ -7,7 +7,7 @@ Run it from the product folder (the one that holds build.py). It reads the plan,
 shots) and then every problem. Exit code 1 when any rule of level "error" fires, 2 when a file cannot be read.
 
 The rules follow what the engine really does (bounce/tools/plan_story.py build_beat and _time_beats, and
-bounce/camera/shots.py frame). Beats are numbered from 0, like the engine. Shot numbers in messages count from 1.
+bounce/camera/shots.py frame; bounce/moves/sit.py for the sit-down). Beats are numbered from 0, like the engine. Shot numbers in messages count from 1.
 
 ERRORS
   no-shots            a beat with no shots (the engine then picks its own, often a camera on the floor)
@@ -25,6 +25,14 @@ ERRORS
   eat-with-item       eat or drink with an item (its own, or one held at that time). The item is drawn beside the hand and
                       never reaches the mouth, so it floats. House ruling, 10 Dec 2026: nobody eats or drinks on camera
                       with a thing in the hand
+  sign-sfx-bad        a sign whose "sfx" is not a name in quotes (a number, null, a list): the mixer cannot read it and stops
+  sign-ding-many      more than 3 signs in the whole plan will play the engine's default "ding" (a sign with no "sfx" of its
+                      own). The shareholder called a ding on every number distracting. Give a sign an "sfx" name the mixer
+                      does not know and it is silent; keep the default on the one or two the story turns on
+  sit-replay          the same person has a "sit" in two beats in a row. The whole sit-down (lean, drop, head whip, arms
+                      flung out) plays again at the second one, because every beat starts with the person standing
+  pose-during-sit     a "pose" for someone less than 0.4 s after their "sit" in the same beat. The sit hop is still playing
+                      and, on the PC, the person dropped through the floor
 
 WARNINGS
   closed-eyes-face    a face that draws closed eyes (joy, pain, sob, sleep), crosses (dizzy) or hearts (love)
@@ -52,6 +60,22 @@ WARNINGS
   acts-not-placed     someone acts in a beat but has no "place" (the engine picks a spot)
   not-in-cast         someone not listed in "cast" (the engine then uses the name as an avatar name)
   never-shown         someone who is placed or acts in the clip but is in no shot of any beat
+  sign-ding           a beat with a sign that has no "sfx" of its own: that sign will play a ding (one line per beat; the
+                      whole-plan count is printed as the "signs:" line and kept in the JSON as "signs")
+  sit-unspoken        a "sit" in a beat whose spoken text has no word of sitting (sat, sit, sits, sitting, seated)
+  sit-on-camera       any other "sit": the engine's sit-down reads as awkward even once (house rule 14). Stand the person
+                      beside the seat, chest-up, with a not_shown note on the word
+  pose-on-seated      a "pose" for someone later in the same beat than their "sit" (and not stood up in between). On the PC
+                      this stood the person up again. Within 0.4 s of the sit it is the error pose-during-sit
+  face-at-w0          a "face" action set at exactly word 0 or time 0 (or with no "at"): the default face shows for one
+                      frame. Write "w0-0.5". (no-start-face accepts "w0-0.5": both read it as the start of the beat)
+  sign-sfx-audible    a sign whose own "sfx" is a name the mixer knows (see KNOWN_SOUNDS): it still makes a sound, as a ding would
+  sign-on-cut         a sign that shows on the same word or time as a later shot's cut in its beat: it appears one frame
+                      before the cut. Show it a word later or hide it on the cut
+
+Not checked, because the plan has no data for it: whether a subject faces the open side of the room (needs set geometry).
+Only "pose" is checked for standing a seated person up: the engine source does not say that wave, point, shock or the
+others do (they key arms, head and a small sink, not the legs; moves/act.py pose() is the one that keys the body).
 
 Which heights put the head mid-frame? None of them. In shots.py frame() the head top is pinned by the SIZE
 (medium 34 %, close 35 %, xclose 33 % from the top) whatever the height; height only changes the camera angle
@@ -84,6 +108,18 @@ FALL_DEFAULT_LOVE = ("fall", "drop")
 FALL_VERBS = ("fall", "fall_back")
 FACE_AT_START = 0.06          # a face keyed at or before this many seconds counts as set at the start of the beat
 FALL_FACE_LEAD = 0.2          # plan_story fall_now() keys the face 6 frames before the fall
+MAX_DEFAULT_DINGS = 3         # plan_story.py signs loop: a sign with no "sfx" plays "ding" (house rule 13)
+SIT_WORDS = {"sat", "sit", "sits", "sitting", "seated"}
+# audio_tools/mix.py:47-70: a sound name is played when assets/sfx has a sample of that name, or the mixer's own synth has it
+# (mix.py:19-31); any other name is silently skipped. A sign with one of these names is not silent. (Read 11 Dec 2026.)
+KNOWN_SOUNDS = set("""whoosh pop sparkle ding boing thud sad rise fall tick amb_house amb_night amb_park amb_school_hall amb_street
+    amb_suburb bird bodyfall bus_pass cloth door_close door_open fire_alarm hit_soft hit_soft_light metal metal_heavy plate punch
+    punch_light step_carpet step_concrete step_grass step_tile step_wood ui_confirm ui_drop ui_error ui_glitch ui_maximize ui_pop
+    ui_question ui_scratch ui_toggle wood_knock""".split())
+_SAFE_NAME = re.compile(r"[A-Za-z0-9_.:\-]{1,24}$")
+_SAFE_AT = re.compile(r"w\d{0,3}\s*([+-]\s*[\d.]{0,6})?$")
+SIT_HOP = 0.4                 # a pose this soon after a sit drops the person through the floor (lesson of 10 Dec 2026)
+FPS = 24
 DEFAULT_FACE_VERBS = {"wave": "happy", "selfie": "smug", "photo": "happy", "sleep": "sleep"}   # default faces, plan_story
 MAX_FALL_AZ = 25
 
@@ -94,12 +130,46 @@ def names(fname):
     p = os.path.join(DATA, fname)
     if not os.path.exists(p):
         raise SystemExit("engine_plan_lint: %s is missing. Run: python3 -m studio.engine_lists" % p)
-    with open(p) as f:
+    with open(p, encoding="utf8") as f:
         return [l.strip() for l in f if l.strip()]
+
+
+def at_start(v):
+    """True for an "at" that is exactly the beat start: 0, no "at" at all, "w0" or "w0+0". "w0-0.5" is not (it is the cure)."""
+    if v is None:
+        return True
+    if _is_num(v):
+        return abs(v) < 1e-9
+    m = _AT.match(str(v).strip())
+    if not m or int(m.group(1)) != 0:
+        return False
+    try:
+        return not m.group(2) or abs(float(m.group(2).replace(" ", ""))) < 1e-9
+    except ValueError:
+        return False
 
 
 def _is_num(v):
     return isinstance(v, (int, float)) and not isinstance(v, bool)
+
+
+def safe(v):
+    """A plan value that is printed in a message. Only short plain names and numbers are echoed: anything else may be story text."""
+    if _is_num(v):
+        return repr(v)
+    if isinstance(v, str) and (_SAFE_NAME.match(v) or _SAFE_AT.match(v.strip())):
+        return "'%s'" % v
+    return "<%s of %d characters>" % (type(v).__name__, len(str(v)))
+
+
+def safe_on(on):
+    if on is None:
+        return "everyone"
+    if isinstance(on, list):
+        return "[" + ", ".join(safe(o) for o in on) + "]"
+    if isinstance(on, dict):
+        return "a spot"
+    return safe(on)
 
 
 def words_of(text):
@@ -121,17 +191,18 @@ def time_beats(beats, timings):
         dur = len(words) / PLACEHOLDER_WPS + 0.5
     out, k = [], 0
     for b in beats:
-        wt, miss = [], []
-        for w in words_of(b.get("text", "")):
+        wt, miss, miss_at = [], [], []
+        for n_, w in enumerate(words_of(b.get("text", ""))):
             j = k
             while j < min(len(words), k + 4) and norm(words[j]) != norm(w):
                 j += 1
             if j >= len(words) or norm(words[j]) != norm(w):
                 miss.append(w)
+                miss_at.append(n_)
                 j = min(k, len(words) - 1)
             wt.append(times[j][0] if words else 0.0)
             k = j + 1
-        out.append(dict(wt=wt, miss=miss))
+        out.append(dict(wt=wt, miss=miss, miss_at=miss_at))
     for i, o in enumerate(out):
         o["t0"] = 0.0 if i == 0 or not o["wt"] else o["wt"][0]
         o["t1"] = out[i + 1]["wt"][0] if i + 1 < len(out) and out[i + 1]["wt"] else dur
@@ -166,11 +237,14 @@ class Lint:
         self.sizes, self.heights, self.moves = set(names("sizes.txt")), set(names("heights.txt")), set(names("moves.txt"))
         self.closed, self.eat_ok = set(names("closed_eye_faces.txt")), set(names("eat_ok_items.txt"))
         self.issues, self.summary = [], []
+        self.sign_beats = []      # (beat, signs that play the default ding, signs with their own sfx)
+        self.seat_log = {}        # beat -> {who: (time of the last sit, stood up after it)}
 
     def add(self, level, rule, beat, msg, shot=None):
         self.issues.append(dict(level=level, rule=rule, beat=beat, shot=shot, message=msg))
 
     def run(self):
+        check_shape(self.plan, self.timings)
         beats = self.plan.get("beats") or []
         cast = self.plan.get("cast") or {}
         bts, total, exact = time_beats(beats, self.timings)
@@ -178,6 +252,7 @@ class Lint:
         self.present, self.shown = {}, set()
         for i, b in enumerate(beats):
             self.beat(i, b, bts[i], cast, exact)
+        self.plan_checks()
         for n in sorted(set(self.present) - self.shown):
             self.add(WARNING, "never-shown", self.present[n], "'%s' is in the clip (first in beat %d) but no shot in any beat is on "
                      "them. Give them a shot, or take them out." % (n, self.present[n]))
@@ -197,29 +272,30 @@ class Lint:
             return
         place = b.get("place") or {}
         acts = [d for d in (b.get("do") or []) if isinstance(d, dict)]
-        actors = set(place) | {d["who"] for d in acts if "who" in d}
+        actors = set(place) | {d["who"] for d in acts if isinstance(d.get("who"), str) and d["who"]}
         for n in actors:
             self.present.setdefault(n, i)
         for n in sorted(actors):
             if n not in cast:
                 A(WARNING, "not-in-cast", i, "beat %d: '%s' is not in \"cast\", so the engine uses it as an avatar name." % (i, n))
-        for n in sorted({d["who"] for d in acts if "who" in d} - set(place)):
+        for n in sorted({d["who"] for d in acts if isinstance(d.get("who"), str) and d["who"]} - set(place)):
             A(WARNING, "acts-not-placed", i, "beat %d: '%s' acts but has no \"place\", so the engine picks a spot." % (i, n))
         if exact and bt["miss"]:
-            A(WARNING, "timing-mismatch", i, "beat %d: %d word(s) of the text are not in the timings (%s). The engine then falls back "
-              "to the wrong time. The plan text and the narration must be the same words." % (i, len(bt["miss"]), ", ".join(bt["miss"][:4])))
+            A(WARNING, "timing-mismatch", i, "beat %d: %d word(s) of the text are not in the timings (word numbers %s of the beat, counting from 0). The engine then falls back "
+              "to the wrong time. The plan text and the narration must be the same words." % (i, len(bt["miss"]), ", ".join(str(n) for n in bt["miss_at"][:6])))
 
         def at(v, where, shot=None):
             t, prob = resolve_at(v, bt, nw)
             if prob == "format":
-                A(ERROR, "at-bad-format", i, "beat %d, %s: \"at\" value %r is not a number or \"wN\" or \"wN+0.3\"; the engine would use the start of the beat." % (i, where, v), shot)
+                A(ERROR, "at-bad-format", i, "beat %d, %s: \"at\" value %s is not a number or \"wN\" or \"wN+0.3\"; the engine would use the start of the beat." % (i, where, safe(v)), shot)
             elif prob == "word":
-                A(ERROR, "at-missing-word", i, "beat %d, %s: %r names a word the beat does not have (the beat has %d words, w0 to w%d); the engine would use the last word." % (i, where, v, nw, nw - 1), shot)
+                A(ERROR, "at-missing-word", i, "beat %d, %s: %s names a word the beat does not have (the beat has %d words, w0 to w%d); the engine would use the last word." % (i, where, safe(v), nw, nw - 1), shot)
             elif exact and t is not None and t > secs + 0.05:
-                A(WARNING, "at-after-beat-end", i, "beat %d, %s: %r is %.2f s after the start, but the beat lasts %.2f s." % (i, where, v, t, secs), shot)
+                A(WARNING, "at-after-beat-end", i, "beat %d, %s: %s is %.2f s after the start, but the beat lasts %.2f s." % (i, where, safe(v), t, secs), shot)
             return t
 
         # actions
+        sits, stands, poses = [], [], []     # (who, seconds, index) for the sit / stand / pose verbs
         held = []        # (who, item, from, until)
         eats = []        # (who, time, item, index)
         faced = {}       # who -> earliest second a face is keyed (faces do not carry over between beats)
@@ -230,7 +306,7 @@ class Lint:
                 A(ERROR, "bad-action", i, "beat %d, action %d has no %s." % (i, j + 1, "\"do\"" if not verb else "\"who\""))
                 continue
             if verb not in self.verbs:
-                A(ERROR, "unknown-verb", i, "beat %d, %s: the engine has no verb '%s'." % (i, tag, verb))
+                A(ERROR, "unknown-verb", i, "beat %d, %s: the engine has no verb %s." % (i, tag, safe(verb)))
             t0 = at(d.get("at", 0.0), tag)
             t1 = None
             for k in AT_KEYS[1:]:
@@ -239,7 +315,7 @@ class Lint:
                     if k == "until":
                         t1 = tk
             if verb in ACTOR_REF and d.get(ACTOR_REF[verb]) not in actors:
-                A(ERROR, "action-unknown-actor", i, "beat %d, %s: aimed at %r, who is not in the beat." % (i, tag, d.get(ACTOR_REF[verb])))
+                A(ERROR, "action-unknown-actor", i, "beat %d, %s: aimed at %s, who is not in the beat." % (i, tag, safe(d.get(ACTOR_REF[verb]))))
             f = d.get("face")
             if f is None and verb in FALL_DEFAULT_LOVE:
                 f = "love"                       # plan_story fall_now(): a fall or drop with no face shows "love" (hearts)
@@ -252,6 +328,17 @@ class Lint:
                 for w_ in fwho:
                     if w_ is not None:
                         faced[w_] = min(faced.get(w_, ft), ft)
+            if verb == "sit":
+                sits.append((who, t0, j))
+            elif verb == "stand":
+                stands.append((who, t0, j))
+            elif verb == "pose":
+                poses.append((who, t0, j))
+            # plan_story.py:552-553 (verb "face": a.face(t, ...), t from at(d.get("at", 0.0))). Beat 10 Dec 2026, plan version 4:
+            # a face keyed at the beat start shows the default face for one frame; "w0-0.5" is clamped to the first frame.
+            if verb == "face" and at_start(d.get("at", 0.0)):
+                A(WARNING, "face-at-w0", i, "beat %d, %s: a face set at exactly word 0 (or time 0) shows the character's default face for one frame at the "
+                  "start of the beat. Write \"at\": \"w0-0.5\" and it is on from the first frame." % (i, tag))
             if verb == "hold":
                 held.append((who, d.get("item", "phone"), t0, t1))
             if verb in EAT_DRINK:
@@ -270,16 +357,17 @@ class Lint:
                 A(WARNING, "eat-bare-hand", i, "beat %d, %s: '%s' %ss with nothing in the hand, so a bare hand rises beside the head. Show the plate or cup "
                   "on the table, the face, and let the narration do the eating." % (i, tag, who, verb))
 
+        self.seats(i, bt, nw, text, sits, stands, poses)
         # shots
         if not shots:
             A(ERROR, "no-shots", i, "beat %d has no shots. The engine would pick its own, with a wide shot at floor level on every fall. Write at least one shot." % i)
         subj_all = sorted(actors)
-        fallers = {d["who"] for d in acts if d.get("do") in FALL_VERBS and d.get("who")}
+        fallers = {d["who"] for d in acts if d.get("do") in FALL_VERBS and isinstance(d.get("who"), str) and d["who"]}
         times, infos = [], []
         for j, s in enumerate(shots):
             n = j + 1
             on = s.get("on") if isinstance(s, dict) else None
-            tag = "shot %d of %d (on %s, at %s)" % (n, len(shots), json.dumps(on) if on is not None else "everyone", s.get("at", 0))
+            tag = "shot %d of %d (on %s, at %s)" % (n, len(shots), safe_on(on), safe(s.get("at", 0)))
             ts = at(s.get("at", 0.0), tag, j)
             for k in ("pose_at", "kick", "punch"):
                 if k in s:
@@ -288,15 +376,15 @@ class Lint:
             times.append(ts)
             size, height, move = s.get("size", "medium"), s.get("height", "chest"), s.get("move", "push")
             if isinstance(size, str) and size not in self.sizes:
-                A(ERROR, "unknown-size", i, "beat %d, %s: size '%s' is not one of %s or a number." % (i, tag, size, ", ".join(sorted(self.sizes))), j)
+                A(ERROR, "unknown-size", i, "beat %d, %s: size %s is not one of %s or a number." % (i, tag, safe(size), ", ".join(sorted(self.sizes))), j)
             elif not isinstance(size, str) and not (_is_num(size) and 0.05 < size < 3):
-                A(ERROR, "unknown-size", i, "beat %d, %s: size %r must be a name or a number between 0.05 and 3." % (i, tag, size), j)
+                A(ERROR, "unknown-size", i, "beat %d, %s: size %s must be a name or a number between 0.05 and 3." % (i, tag, safe(size)), j)
             if isinstance(height, str) and height not in self.heights:
-                A(ERROR, "unknown-height", i, "beat %d, %s: height '%s' is not one of %s or a number of studs." % (i, tag, height, ", ".join(sorted(self.heights))), j)
+                A(ERROR, "unknown-height", i, "beat %d, %s: height %s is not one of %s or a number of studs." % (i, tag, safe(height), ", ".join(sorted(self.heights))), j)
             elif not isinstance(height, str) and not _is_num(height):
-                A(ERROR, "unknown-height", i, "beat %d, %s: height %r must be a name or a number of studs." % (i, tag, height), j)
+                A(ERROR, "unknown-height", i, "beat %d, %s: height %s must be a name or a number of studs." % (i, tag, safe(height)), j)
             if move not in self.moves:
-                A(ERROR, "unknown-move", i, "beat %d, %s: move '%s' is not one of %s." % (i, tag, move, ", ".join(sorted(self.moves))), j)
+                A(ERROR, "unknown-move", i, "beat %d, %s: move %s is not one of %s." % (i, tag, safe(move), ", ".join(sorted(self.moves))), j)
             # who is it about
             ons = on if isinstance(on, list) else ([] if on is None else [on])
             subs, spot = [], isinstance(on, dict)
@@ -307,9 +395,9 @@ class Lint:
                     if o in actors:
                         subs.append(o)
                     else:
-                        A(ERROR, "shot-on-unplaced", i, "beat %d, %s is aimed at '%s', who is not in this beat (in the beat: %s)." % (i, tag, o, ", ".join(subj_all) or "nobody"), j)
+                        A(ERROR, "shot-on-unplaced", i, "beat %d, %s is aimed at %s, who is not in this beat (in the beat: %s)." % (i, tag, safe(o), ", ".join(subj_all) or "nobody"), j)
                 elif not isinstance(o, dict):
-                    A(ERROR, "shot-on-unplaced", i, "beat %d, %s: \"on\" %r is not a name, a list of names or a spot." % (i, tag, o), j)
+                    A(ERROR, "shot-on-unplaced", i, "beat %d, %s: \"on\" %s is not a name, a list of names or a spot." % (i, tag, safe(o)), j)
             if on is None:
                 subs = subj_all
             self.shown |= set(subs)
@@ -329,12 +417,13 @@ class Lint:
         for n in sorted({n for inf in infos for n in inf["subs"]}):
             if faced.get(n, 99.0) > FACE_AT_START:
                 A(WARNING, "no-start-face", i, "beat %d: '%s' is in a shot but has no face set at the start of the beat (word 0). Faces do not carry over from an "
-                  "earlier beat, and the default face of some characters (tess is the known one) hides the eyes. Set an open-eyed face at \"at\": 0." % (i, n))
+                  "earlier beat, and the default face of some characters (tess is the known one) hides the eyes. Set an open-eyed face at \"at\": \"w0-0.5\" "
+                  "(not \"w0\" or 0: see face-at-w0)." % (i, n))
         # time order and lengths
         known = [t for t in times if t is not None]
         for j in range(1, len(times)):
             if times[j] is not None and times[j - 1] is not None and times[j] <= times[j - 1] + 1e-6:
-                A(ERROR, "shots-out-of-order", i, "beat %d, shot %d (at %s) starts at %.2f s, not after shot %d (%.2f s). Write the shots in time order, each later than the last." % (i, j + 1, shots[j].get("at", 0), times[j], j, times[j - 1]), j)
+                A(ERROR, "shots-out-of-order", i, "beat %d, shot %d (at %s) starts at %.2f s, not after shot %d (%.2f s). Write the shots in time order, each later than the last." % (i, j + 1, safe(shots[j].get("at", 0)), times[j], j, times[j - 1]), j)
         if shots and known and min(known) > 0.06 and times[0] is not None:
             A(ERROR, "first-shot-late", i, "beat %d: the first shot starts at %.2f s. Until then the engine's fixed default camera looks at the middle of the set, not at anyone. Start the first shot at 0." % (i, min(known)), 0)
         if exact and known:
@@ -350,6 +439,7 @@ class Lint:
                     A(WARNING, "shot-too-short", i, "beat %d, %s lasts only %.2f s (under %.1f s)." % (i, infos[j]["tag"], length, MIN_SHOT), j)
             if secs > MAX_BEAT_ONE_SHOT and len(shots) == 1:
                 A(WARNING, "long-beat-one-shot", i, "beat %d lasts %.1f s with one shot. Add a cut." % (i, secs))
+        self.signs(i, b, bt, nw, times)
         # who is named but never on screen
         if shots:
             seen = set()
@@ -360,9 +450,98 @@ class Lint:
                     where = "is not in the beat at all" if role not in actors else "is in the beat but in no shot"
                     A(WARNING, "named-not-on-screen", i, "beat %d: the text names '%s', who %s." % (i, role, where))
 
+    # ---- sit, pose (plan_story.py:620-631 verb "sit" -> moves/sit.py sit(); plan_story.py:538-540 verb "pose" -> moves/act.py pose())
+    def seats(self, i, bt, nw, text, sits, stands, poses):
+        A = self.add
+        spoken = set(re.findall(r"[a-z]+", text.lower()))     # "sit-down" counts as two words
+        log = {}
+        for who, t, j in sits:
+            # plan_story.py:620-631 and moves/sit.py: the sit verb plays the whole sit-down (lean, drop, head whip, arms
+            # flung out) at its time, with nobody having to be told of it in the narration. House rule 14.
+            if not (spoken & SIT_WORDS):
+                A(WARNING, "sit-unspoken", i, "beat %d, action %d: '%s' sits down, but the spoken text has no word of sitting (sat, sit, sits, sitting, "
+                  "seated). The viewer sees a sit-down nobody mentioned. Say it in the narration, or stand them behind the table or beside the bed." % (i, j + 1, who))
+            else:
+                # House rule 14, 11 December 2026: three judges with no notes called even one spoken-of sit awkward.
+                A(WARNING, "sit-on-camera", i, "beat %d, action %d: '%s' sits down on camera. The engine's sit is a hop with the legs kicked up, a head whip "
+                  "and the arms flung out, and it reads as awkward even once. Stand them beside the seat, framed from the chest up, with a "
+                  "not_shown note on the word." % (i, j + 1, who))
+            stood = any(w == who and (ts is not None and t is not None and (ts > t or (ts == t and k > j))) for w, ts, k in stands)
+            log[who] = (t, stood)
+            for w, tp, k in poses:
+                if w != who or tp is None or t is None:
+                    continue
+                if tp < t or (tp == t and k < j):
+                    continue
+                if any(w2 == who and ts is not None and (ts > t or (ts == t and k2 > j)) and (ts < tp or (ts == tp and k2 < k)) for w2, ts, k2 in stands):
+                    continue          # stood up in between, so the pose is not on a seated person
+                if tp - t < SIT_HOP:
+                    A(ERROR, "pose-during-sit", i, "beat %d, action %d: '%s' gets a pose %.2f s after sitting. The sit hop is still playing (it lasts about "
+                      "0.4 s), and on the PC this dropped the person through the floor. Give the pose later than 0.4 s after the sit, or leave it out." % (i, k + 1, who, tp - t))
+                else:
+                    A(WARNING, "pose-on-seated", i, "beat %d, action %d: '%s' gets a pose after sitting down in the same beat. On the PC this stood the person up "
+                      "again. Leave the pose out, or stand them on purpose with a stand." % (i, k + 1, who))
+        self.seat_log[i] = log
+
+    # ---- signs (plan_story.py:792-804: "show" default 0.0, sfx name = sg.get("sfx", "ding"), gain 0.5)
+    def signs(self, i, b, bt, nw, shot_times):
+        signs = [s for s in (b.get("signs") or []) if isinstance(s, dict)]
+        dings = [s for s in signs if s.get("sfx", "ding") == "ding"]
+        # audio_tools/mix.py:62-75 (read 11 Dec 2026): a name the mixer has (a sample in assets/sfx or its own synth) plays; any other
+        # name is skipped without a sound. A name that is not text goes into a file pattern there and stops the mixer.
+        badname = [n for n, s in enumerate(signs) if "sfx" in s and not isinstance(s["sfx"], str)]
+        audible = [s for s in signs if isinstance(s.get("sfx"), str) and s["sfx"] != "ding" and s["sfx"] in KNOWN_SOUNDS]
+        self.sign_beats.append((i, len(dings), len(signs) - len(dings), len(audible)))
+        for n in badname:
+            self.add(ERROR, "sign-sfx-bad", i, "beat %d, sign %d: \"sfx\" is not a name in quotes. The mixer cannot read it and stops. Write a name it does not "
+                     "know (silent), or leave \"sfx\" out." % (i, n + 1))
+        if audible:
+            self.add(WARNING, "sign-sfx-audible", i, "beat %d: %d sign%s an \"sfx\" name the mixer knows (%s), so %s a sound when %s shows, as "
+                     "a ding would. Use a name it does not know to keep the sign silent." % (
+                         i, len(audible), "has" if len(audible) == 1 else "s have", ", ".join(sorted({s["sfx"] for s in audible})),
+                         "it plays" if len(audible) == 1 else "each plays", "it" if len(audible) == 1 else "each"))
+        if dings:
+            self.add(WARNING, "sign-ding", i, "beat %d: %d sign%s with no \"sfx\" of its own will play a ding when %s shows. Give %s an \"sfx\" name the mixer "
+                     "does not know to keep it silent; keep the ding only where the story turns on the number." % (
+                         i, len(dings), "" if len(dings) == 1 else "s", "it" if len(dings) == 1 else "each", "it" if len(dings) == 1 else "each"))
+        # plan_story.py:792-804 a sign shows at its "show" time; the shot cut at the same time lands one frame after it
+        # (lesson of plan version 6, 10 Dec 2026). The first shot is the beat start, not a cut.
+        known = [t for t in shot_times if t is not None]
+        cuts = sorted(set(known))[1:] if known else []
+        for n, s in enumerate(signs):
+            t, prob = resolve_at(s.get("show", 0.0), bt, nw)
+            if t is None:
+                continue
+            hit = [c for c in cuts if abs(c - t) < 0.5 / FPS]
+            if hit:
+                self.add(WARNING, "sign-on-cut", i, "beat %d, sign %d shows at %.2f s, the same moment as a shot cut. It appears one frame before the cut. "
+                         "Show it a word later (\"show\": \"w5+0.2\"), or hide it on the cut." % (i, n + 1, t))
+
+    def plan_checks(self):
+        total = sum(x[1] for x in self.sign_beats)
+        own = sum(x[2] for x in self.sign_beats)
+        self.signs_summary = dict(default_ding=total, own_sfx=own, own_audible=sum(x[3] for x in self.sign_beats))
+        if total > MAX_DEFAULT_DINGS:
+            run, where = 0, 0
+            for bi, d, _, _ in self.sign_beats:
+                run += d
+                if run > MAX_DEFAULT_DINGS:
+                    where = bi
+                    break
+            self.add(ERROR, "sign-ding-many", where, "%d signs in the plan will play the default ding (more than %d). A ding on every number is distracting, "
+                     "and the shareholder said so. Give each sign an \"sfx\" name the mixer does not know to silence it, and keep the default on the one or two "
+                     "the story turns on." % (total, MAX_DEFAULT_DINGS))
+        # a person who sits in one beat and again in the next: every beat starts with them standing, so the whole sit-down plays again
+        for i in sorted(self.seat_log):
+            for who, (t, stood) in sorted(self.seat_log[i].items()):
+                if not stood and who in self.seat_log.get(i + 1, {}):
+                    self.add(ERROR, "sit-replay", i + 1, "beat %d: '%s' sits again, having sat in beat %d. The whole sit-down (lean, drop, head whip, arms flung "
+                             "out) plays again at the start of this beat. Stand them in this beat (behind the table, beside the bed) or keep them out of its "
+                             "first frames." % (i + 1, who, i))
+
     def face(self, i, tag, f):
         if f not in self.faces:
-            self.add(ERROR, "unknown-face", i, "beat %d, %s: the engine has no face '%s' (it has: %s)." % (i, tag, f, ", ".join(sorted(self.faces))))
+            self.add(ERROR, "unknown-face", i, "beat %d, %s: the engine has no face %s (it has: %s)." % (i, tag, safe(f), ", ".join(sorted(self.faces))))
         elif f in self.closed:
             self.add(WARNING, "closed-eyes-face", i, "beat %d, %s: face '%s' draws no open eyes (closed eyes, crosses or hearts). Under a fringe or glasses they vanish. Use an open-eyed face such as grin or happy." % (i, tag, f))
 
@@ -418,6 +597,41 @@ class Lint:
         return min(est, frac) if frac else est
 
 
+def check_shape(plan, timings):
+    """Stop with a plain message (exit code 2 from main) when the files are not the shape the engine reads, rather than a traceback."""
+    def bad(m):
+        raise ValueError(m)
+    if not isinstance(plan, dict):
+        bad("the plan is not a JSON object")
+    beats = plan.get("beats") or []
+    if not beats:
+        bad('the plan has no "beats", so there is nothing to check')
+    if not isinstance(beats, list) or not all(isinstance(b, dict) for b in beats):
+        bad('"beats" must be a list of objects')
+    if not isinstance(plan.get("cast") or {}, dict):
+        bad('"cast" must be an object')
+    for n, b in enumerate(beats):
+        for k in ("do", "shots", "signs"):
+            v = b.get(k)
+            if v is not None and (not isinstance(v, list) or not all(isinstance(x, dict) for x in v)):
+                bad('beat %d: "%s" must be a list of objects' % (n, k))
+        for x in b.get("do") or []:
+            if x.get("who") is not None and not isinstance(x["who"], str):
+                bad('beat %d: "who" must be a name in quotes' % n)
+            if x.get("do") is not None and not isinstance(x["do"], str):
+                bad('beat %d: "do" must be a word in quotes' % n)
+        if b.get("place") is not None and not isinstance(b["place"], dict):
+            bad('beat %d: "place" must be an object' % n)
+        if not isinstance(b.get("text", ""), str):
+            bad('beat %d: "text" must be a string' % n)
+    if timings is not None:
+        ok = isinstance(timings, dict) and isinstance(timings.get("words"), list) and isinstance(timings.get("times"), list) \
+            and len(timings["words"]) == len(timings["times"]) and _is_num(timings.get("duration")) \
+            and all(isinstance(t, list) and len(t) >= 2 and _is_num(t[0]) for t in timings["times"])
+        if not ok:
+            bad('the timings must have "words", "times" (one [start, end] for each word) and "duration"')
+
+
 def lint(plan, timings=None):
     return Lint(plan, timings).run()
 
@@ -427,6 +641,10 @@ def render_text(L, path):
     out = ["plan: %s  (%d beats, %s)" % (path, len(L.summary), "timings given" if L.exact else "no timings: seconds are estimates, length rules skipped")]
     for s in L.summary:
         out.append("beat %d: %d words, %s%.1f s, %d shots" % (s["beat"], s["words"], "" if s["exact"] else "~", s["seconds"], s["shots"]))
+    out.append("")
+    sg = L.signs_summary
+    out.append("signs: %d play the default ding, %d carry their own sfx%s" % (sg["default_ding"], sg["own_sfx"],
+               " (%d of those still make a sound the mixer knows)" % sg["own_audible"] if sg["own_audible"] else ""))
     out.append("")
     for x in L.issues:
         out.append("%-7s [%s] %s" % (x["level"].upper(), x["rule"], x["message"]))
@@ -444,19 +662,23 @@ def main(argv=None):
     ap.add_argument("--json", action="store_true", help="print the result as JSON")
     a = ap.parse_args(argv)
     try:
-        with open(a.plan, encoding="utf8") as f:
+        with open(a.plan, encoding="utf-8-sig") as f:
             plan = json.load(f)
         timings = None
         if a.timings:
-            with open(a.timings, encoding="utf8") as f:
+            with open(a.timings, encoding="utf-8-sig") as f:
                 timings = json.load(f)
     except (OSError, ValueError) as e:
         print("engine_plan_lint: cannot read input: %s" % e, file=sys.stderr)
         return 2
-    L = lint(plan, timings)
+    try:
+        L = lint(plan, timings)
+    except ValueError as e:
+        print("engine_plan_lint: cannot check this plan: %s" % e, file=sys.stderr)
+        return 2
     ne = sum(1 for x in L.issues if x["level"] == ERROR)
     if a.json:
-        print(json.dumps(dict(plan=a.plan, timings=bool(timings), beats=L.summary, issues=L.issues, errors=ne,
+        print(json.dumps(dict(plan=a.plan, timings=bool(timings), beats=L.summary, signs=L.signs_summary, issues=L.issues, errors=ne,
                               warnings=len(L.issues) - ne), indent=2))
     else:
         print(render_text(L, a.plan))

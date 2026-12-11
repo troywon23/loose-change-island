@@ -5,7 +5,7 @@ The taster plan and timings in tests/data are ours. The demo plan is the engine'
 the repo: the demo tests read it from ENGINE_DEMO_DIR (a folder holding plan.json and timings.json), or from
 $ENGINE_DIR/examples/demo, and are skipped when it is not there.
 """
-import json, os, subprocess, sys
+import json, os, shutil, subprocess, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -277,7 +277,7 @@ def test_eat_with_nothing_in_the_hand_is_a_warning():
 def test_subject_with_no_face_at_the_start():
     assert has(L.lint(one()), "no-start-face", 0, L.WARNING)
     # a face at word 0, or at 0 seconds, is enough
-    for at in (0, "w0"):
+    for at in (0, "w0", "w0-0.5"):
         assert not has(L.lint(one(do=[dict(who="leo", do="face", face="grin", at=at)])), "no-start-face"), at
     # a face set later in the beat is not "at the start"
     assert has(L.lint(one(do=[dict(who="leo", do="face", face="grin", at="w3")])), "no-start-face", 0)
@@ -393,6 +393,183 @@ def test_first_shot_late_names_the_default_camera_correctly():
     assert "middle of the set" in msg and "floor" not in msg
 
 
+# ------------------------------------------------------------------ signs, sits, poses, faces at word 0 (the 11 Dec 2026 gate)
+def with_signs(signs, **kw):
+    return one(text="Seven days left on the clock now.", signs=signs, do=[dict(who="leo", do="face", face="grin", at="w0-0.5")], **kw)
+
+
+def test_sign_ding_one_line_per_beat_and_the_counts():
+    res = L.lint(with_signs([dict(text="A", over="leo"), dict(text="B", over="leo", sfx="ding"), dict(text="C", over="leo", sfx="quiet")]))
+    dings = [x for x in res.issues if x["rule"] == "sign-ding"]
+    assert len(dings) == 1 and dings[0]["level"] == L.WARNING and dings[0]["beat"] == 0 and "2 signs" in dings[0]["message"]
+    assert res.signs_summary == dict(default_ding=2, own_sfx=1, own_audible=0)
+    assert not has(res, "sign-ding-many")
+    quiet = L.lint(with_signs([dict(text="A", over="leo", sfx="quiet")]))
+    assert not has(quiet, "sign-ding") and quiet.signs_summary == dict(default_ding=0, own_sfx=1, own_audible=0)
+    assert L.lint(one()).signs_summary == dict(default_ding=0, own_sfx=0, own_audible=0)
+
+
+def test_sign_ding_many_is_an_error_past_three():
+    three = [dict(text="n%d" % k, over="leo") for k in range(3)]
+    assert not has(L.lint(with_signs(three)), "sign-ding-many")
+    res = L.lint(with_signs(three + [dict(text="n9", over="leo")]))
+    assert has(res, "sign-ding-many", 0, L.ERROR) and res.signs_summary["default_ding"] == 4
+    # four signs that carry their own sfx are fine
+    assert not has(L.lint(with_signs([dict(text="x", over="leo", sfx="none") for _ in range(4)])), "sign-ding-many")
+    # counted across beats: the error is on the beat where the count passes three
+    p = with_signs(three[:2])
+    p["beats"].append(dict(p["beats"][0], signs=three[:2]))
+    res = L.lint(p)
+    assert has(res, "sign-ding-many", 1, L.ERROR) and res.signs_summary["default_ding"] == 4
+
+
+def two(do0, do1, text0="Leo sat on the bed.", text1="Then he sat still."):
+    face = dict(who="leo", do="face", face="grin", at="w0-0.5")
+    p = one(text=text0, do=[face] + do0)
+    p["beats"].append(dict(p["beats"][0], text=text1, do=[face] + do1))
+    return p
+
+
+def test_sit_replay_in_two_beats_in_a_row():
+    sit = dict(who="leo", do="sit", on="bed", at="w1")
+    res = L.lint(two([sit], [sit]))
+    bad = [x for x in res.issues if x["rule"] == "sit-replay"]
+    assert len(bad) == 1 and bad[0]["level"] == L.ERROR and bad[0]["beat"] == 1 and "beat 0" in bad[0]["message"]
+    assert not has(L.lint(two([sit], [])), "sit-replay")                                   # sits once
+    assert not has(L.lint(two([sit], [dict(who="leo", do="stand", at="w3")], )), "sit-replay")   # (second beat has no sit)
+    # stood up at the end of the first beat: the second sit is a new one
+    assert not has(L.lint(two([sit, dict(who="leo", do="stand", at="w3")], [sit])), "sit-replay")
+    # another person sits in the second beat: no replay for leo
+    assert not has(L.lint(two([sit], [dict(who="mia", do="sit", on="bed", at="w1")])), "sit-replay")
+    # not in a row: a beat between
+    p = two([sit], [])
+    p["beats"].append(dict(p["beats"][0], do=[sit]))
+    assert not has(L.lint(p), "sit-replay")
+
+
+def test_sit_unspoken():
+    sit = dict(who="leo", do="sit", on="bed", at="w1")
+    res = L.lint(one(text="Leo walks to the door.", do=[sit]))
+    assert has(res, "sit-unspoken", 0, L.WARNING)
+    for word in ("sat", "sit", "sits", "sitting", "seated", "Sat."):
+        assert not has(L.lint(one(text="Leo %s there now." % word, do=[sit])), "sit-unspoken"), word
+    assert not has(L.lint(one(do=[])), "sit-unspoken")
+
+
+def test_sit_on_camera_warns_for_a_spoken_sit_and_never_twice_for_one_sit():
+    sit = dict(who="leo", do="sit", on="bed", at="w1")
+    spoken = L.lint(one(text="Leo sat on the bed now.", do=[sit]))
+    assert has(spoken, "sit-on-camera", 0, L.WARNING) and not has(spoken, "sit-unspoken")
+    unspoken = L.lint(one(text="Leo walks to the door.", do=[sit]))
+    assert has(unspoken, "sit-unspoken", 0, L.WARNING) and not has(unspoken, "sit-on-camera")
+    assert not has(L.lint(one(do=[])), "sit-on-camera")
+
+
+def test_pose_after_a_sit_and_during_it():
+    sit = dict(who="leo", do="sit", on="bed", at="w1")
+    late = dict(who="leo", do="pose", pose="neutral", at="w4")
+    res = L.lint(one(text="Leo sat on the bed now.", do=[sit, late]))
+    assert has(res, "pose-on-seated", 0, L.WARNING) and not has(res, "pose-during-sit")
+    # a pose 0.2 s after the sit (placeholder timing 2.6 words a second): an error, and not also the warning
+    soon = dict(who="leo", do="pose", pose="neutral", at="w1+0.2")
+    res = L.lint(one(text="Leo sat on the bed now.", do=[sit, soon]))
+    assert has(res, "pose-during-sit", 0, L.ERROR) and not has(res, "pose-on-seated")
+    # a pose before the sit, another person's pose, and a pose after a stand are all fine
+    ok = [dict(who="leo", do="pose", pose="neutral", at=0), sit, dict(who="mia", do="pose", pose="neutral", at="w4")]
+    res = L.lint(one(text="Leo sat on the bed now.", do=ok))
+    assert not has(res, "pose-on-seated") and not has(res, "pose-during-sit")
+    res = L.lint(one(text="Leo sat on the bed now.", do=[sit, dict(who="leo", do="stand", at="w3"), late]))
+    assert not has(res, "pose-on-seated") and not has(res, "pose-during-sit")
+    # other verbs are not checked (the engine source does not show that they stand a person up)
+    res = L.lint(one(text="Leo sat on the bed now.", do=[sit, dict(who="leo", do="wave", at="w4")]))
+    assert not has(res, "pose-on-seated") and not has(res, "pose-during-sit")
+
+
+def test_face_at_word_zero():
+    def faces(at):
+        d = dict(who="leo", do="face", face="grin")
+        if at is not None:
+            d["at"] = at
+        return L.lint(one(do=[d]))
+    for at in (0, 0.0, "w0", "w0+0", None):
+        assert has(faces(at), "face-at-w0", 0, L.WARNING), at
+    for at in ("w0-0.5", "w2", 0.3, "w0+0.3"):
+        assert not has(faces(at), "face-at-w0"), at
+    # "w0-0.5" is also the start of the beat for no-start-face: the two rules agree
+    assert not has(faces("w0-0.5"), "no-start-face")
+    # only a face action: a pose with a face at 0 is not flagged
+    assert not has(L.lint(one(do=[dict(who="leo", do="pose", pose="shrug", face="smug", at=0)])), "face-at-w0")
+    msg = [x for x in L.lint(one()).issues if x["rule"] == "no-start-face"][0]["message"]
+    assert "w0-0.5" in msg
+
+
+def test_sign_on_a_cut():
+    shots = [dict(on="leo", at=0), dict(on="leo", at="w3")]
+    def plan(show, **kw):
+        return with_signs([dict(text="A", over="leo", show=show, sfx="quiet")], shots=shots, **kw)
+    res = L.lint(plan("w3"))
+    assert has(res, "sign-on-cut", 0, L.WARNING)
+    assert not has(L.lint(plan("w4")), "sign-on-cut")
+    assert not has(L.lint(plan("w0")), "sign-on-cut")          # the first shot is the beat start, not a cut
+    assert not has(L.lint(plan(0.0)), "sign-on-cut")
+    # a number of seconds equal to the cut time (placeholder timing: word 3 is at 3 / 2.6 s)
+    assert has(L.lint(plan(3 / 2.6)), "sign-on-cut")
+    # no "show" at all and no cut at 0: nothing
+    assert not has(L.lint(with_signs([dict(text="A", over="leo", sfx="quiet")], shots=shots)), "sign-on-cut")
+
+
+def test_nothing_of_the_story_is_printed():
+    secret = ["zebra", "quokka", "marmalade"]
+    p = with_signs([dict(text="QUOKKA-SIGN", over="leo"), dict(text="marmalade-sign", over="leo")] * 2,
+                   shots=[dict(on="leo", at=0), dict(on="leo", at="w3")])
+    p["beats"][0]["text"] = "Zebra marmalade quokka walks and sits in the quokka hall."
+    p["beats"][0]["signs"][0]["show"] = "w3"
+    p["beats"][0]["do"] += [dict(who="leo", do="sit", on="bed", at="w1"), dict(who="leo", do="pose", pose="neutral", at="w1+0.1"),
+                            dict(who="leo", do="face", face="grin", at=0)]
+    p["beats"].append(dict(p["beats"][0], text="Zebra quokka marmalade stood."))
+    tmp = tempfile.mkdtemp()
+    path = os.path.join(tmp, "secret_plan.json")
+    with open(path, "w") as f:
+        json.dump(p, f)
+    try:
+        for extra in ([], ["--json"]):
+            r = run_cli(path, *extra)
+            out = (r.stdout + r.stderr).lower()
+            for rule in ("sign-ding", "sign-ding-many", "sit-replay", "sit-unspoken", "pose-during-sit", "face-at-w0", "sign-on-cut"):
+                assert "[%s]" % rule in out or '"%s"' % rule in out, (rule, out)
+            for w in secret:
+                assert w not in out, w
+            assert "signs: 8 play the default ding, 0 carry" in out or '"default_ding": 8' in out, out
+    finally:
+        shutil.rmtree(tmp)
+
+
+def test_summary_line_in_text_and_json():
+    plan = os.path.join(HERE, "data", "_signs_plan.json")
+    with open(plan, "w") as f:
+        json.dump(with_signs([dict(text="A", over="leo"), dict(text="B", over="leo", sfx="quiet")]), f)
+    try:
+        r = run_cli(plan)
+        assert "signs: 1 play the default ding, 1 carry their own sfx" in r.stdout, r.stdout
+        assert json.loads(run_cli(plan, "--json").stdout)["signs"] == dict(default_ding=1, own_sfx=1, own_audible=0)
+    finally:
+        os.remove(plan)
+
+
+def test_the_two_data_files_gain_only_explained_findings():
+    new = {"sign-ding", "sign-ding-many", "sit-replay", "sit-unspoken", "pose-on-seated", "pose-during-sit", "face-at-w0", "sign-on-cut"}
+    res = L.lint(load(DATA, "taster_plan.json"), load(DATA, "taster_timings.json"))
+    got = sorted((x["rule"], x["beat"]) for x in res.issues if x["rule"] in new)
+    # beats 1 to 4 each set a face at "at": 0 (numeric time 0): the default face shows for one frame
+    assert got == [("face-at-w0", b) for b in (1, 2, 3, 4)], got
+    assert res.signs_summary == dict(default_ding=0, own_sfx=0, own_audible=0)
+    plan, tm = _demo()
+    if plan is not None:
+        res = L.lint(plan, tm)
+        got = sorted((x["rule"], x["beat"]) for x in res.issues if x["rule"] in new)
+        assert got == [("face-at-w0", 2), ("face-at-w0", 3)], got      # two face actions written at "at": 0
+
+
 if __name__ == "__main__":
     n = 0
     for k, v in sorted(globals().items()):
@@ -401,3 +578,81 @@ if __name__ == "__main__":
             n += 1
             print("ok", k)
     print("%d tests passed" % n)
+
+
+# ---- review fixes, 11 Dec 2026
+def story_beat(**kw):
+    b = dict(text="The zebra quokka sat down", place={"leo": [0, 0, 0]}, shots=[dict(on="leo", at=0)])
+    b.update(kw)
+    return dict(cast={"leo": "leo"}, beats=[b])
+
+
+def test_timing_mismatch_and_odd_values_print_no_story_words():
+    tm = {"words": ["the", "dog"], "times": [[0, 1], [1, 2]], "duration": 3}
+    p = story_beat(do=[dict(do="face", who="leo", face="marmalade pie", at="quokka walks home", size="zebra")],
+                   shots=[dict(on="leo", at="marmalade is nice", size="quokka sandwich", height="zebra stripes", move="yak yak")])
+    res = L.lint(p, tm)
+    text = " ".join(x["message"] for x in res.issues).lower()
+    assert has(res, "timing-mismatch") and has(res, "at-bad-format") and has(res, "unknown-face")
+    for w in ("zebra", "quokka", "marmalade", "yak", "sandwich", "stripes"):
+        assert w not in text, (w, text)
+
+
+def test_malformed_files_stop_with_exit_2_not_a_traceback():
+    tmp = tempfile.mkdtemp()
+    try:
+        cases = [[1, 2], {"beats": [5]}, {"beats": []}, {}, {"beats": [dict(text="a b", signs=5)]},
+                 {"beats": [dict(text="a b", do=[dict(do="sit", who=["x"])])]}, {"beats": [dict(text=7)]}]
+        for n, c in enumerate(cases):
+            path = os.path.join(tmp, "p%d.json" % n)
+            with open(path, "w") as f:
+                json.dump(c, f)
+            r = run_cli(path)
+            assert r.returncode == 2 and "Traceback" not in r.stderr and "engine_plan_lint:" in r.stderr, (c, r.stdout, r.stderr)
+        good = os.path.join(tmp, "good.json")
+        with open(good, "w") as f:
+            json.dump(story_beat(), f)
+        bad_tm = os.path.join(tmp, "tm.json")
+        with open(bad_tm, "w") as f:
+            json.dump({"words": ["a"]}, f)
+        r = run_cli(good, "--timings", bad_tm)
+        assert r.returncode == 2 and "Traceback" not in r.stderr
+    finally:
+        shutil.rmtree(tmp)
+
+
+def test_a_file_saved_with_a_byte_order_mark_is_read():
+    tmp = tempfile.mkdtemp()
+    try:
+        path = os.path.join(tmp, "bom.json")
+        with open(path, "wb") as f:
+            f.write(b"\xef\xbb\xbf" + json.dumps(story_beat()).encode("utf8"))
+        assert run_cli(path).returncode in (0, 1)
+    finally:
+        shutil.rmtree(tmp)
+
+
+def test_a_missing_who_does_not_crash():
+    res = L.lint(story_beat(do=[dict(do="sit", who=None), dict(do="sit")]))
+    assert has(res, "bad-action", 0, L.ERROR)
+
+
+def test_sign_with_a_sound_the_mixer_knows_is_not_silent():
+    res = L.lint(with_signs([dict(text="A", over="leo", sfx="sparkle"), dict(text="B", over="leo", sfx="quiet")]))
+    assert has(res, "sign-sfx-audible", 0, L.WARNING) and "sparkle" in [x for x in res.issues if x["rule"] == "sign-sfx-audible"][0]["message"]
+    assert res.signs_summary == dict(default_ding=0, own_sfx=2, own_audible=1)
+    assert not has(L.lint(with_signs([dict(text="B", over="leo", sfx="quiet")])), "sign-sfx-audible")
+    r = L.lint(with_signs([dict(text="A", over="leo", sfx=None), dict(text="B", over="leo", sfx=5)]))
+    assert count(r, "sign-sfx-bad") == 2 and has(r, "sign-sfx-bad", 0, L.ERROR)
+    assert not has(L.lint(with_signs([dict(text="B", over="leo", sfx="quiet")])), "sign-sfx-bad")
+
+
+def test_sit_down_written_with_a_hyphen_counts_as_spoken():
+    p = one(text="Leo made a sit-down on the bed.", do=[dict(who="leo", do="sit", on="bed", at="w1")])
+    assert not has(L.lint(p), "sit-unspoken")
+    assert has(L.lint(one(text="Leo made a stand on the bed.", do=[dict(who="leo", do="sit", on="bed", at="w1")])), "sit-unspoken")
+
+
+def test_two_shots_at_zero_do_not_make_a_sign_at_zero_a_cut():
+    p = with_signs([dict(text="A", over="leo", sfx="quiet")], shots=[dict(on="leo", at=0), dict(on="leo", at=0)])
+    assert not has(L.lint(p), "sign-on-cut")
