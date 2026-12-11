@@ -258,7 +258,7 @@ What we got wrong: the CEO ordered the first preview that passed a check of stil
 5. **Repeats.** Anything a viewer meets again and again across the whole clip is counted: a gesture, a shot, a sound.
 6. **Every past complaint, by name.** The list of what the shareholder has ever faulted is kept in the `engine-staging` skill, in their words. Each one is checked on every clip.
 7. **Phone size.** Every number and caption is readable small, and nothing that matters sits under YouTube's buttons and title.
-8. **Passing.** One whole round with nothing noticed, apart from the look of the form (the short list below). Then the clip goes to the shareholder with one line saying what changed, and no caveats. A thing the engine cannot do is restaged or cut, and the CEO decides that. It is not explained to the shareholder.
+8. **Passing.** One whole round with nothing noticed, apart from the look of the form (the short list below). A round fails on anything two viewers mark as noticed, or one viewer marks and the CEO agrees is a fault. A single mark that the CEO rules to be taste is written down with the reason and does not fail the round. Then the clip goes to the shareholder with one line saying what changed, and no caveats. A thing the engine cannot do is restaged or cut, and the CEO decides that. It is not explained to the shareholder.
 9. **Who.** Juno owns the gate and its checklist. The looking is done where the pictures are, on the shareholder's computer, by the contractor's viewers. The contractor posts the sheet on the radio as numbers. The CEO reads it before anything is released and answers for it.
 
 ### The look of the form
