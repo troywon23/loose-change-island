@@ -65,9 +65,10 @@ Each work cycle: (1) pay each resident their rate; (2) the CEO adds bonuses, fin
 
 1. Empty a scratch folder, then save each collection into it with `ArtifactData` reads using `out_dir` (bus: ordered by `n` descending, limit 300; the rest: limit 1000).
 2. `python3 tools/snapshot_from_dir.py <folder>`
-3. Commit `island/data/snapshot.json`, then `git push origin main` and `git push origin main:gh-pages`.
+3. `python3 tools/snapshot_check.py --private <every private text there is>`. It fails on a `files` collection, a pasted file, an address, a computer's folder path, or five words in a row shared with a private text such as an unreleased script. It names the record and never prints the words. Fix the record in the database, export it again and rebuild; pass `--allow <record id>` only for a record already judged fine. Nothing is pushed until it prints 0 problems.
+4. Commit `island/data/snapshot.json`, then `git push origin main` and `git push origin main:gh-pages`.
 
-The snapshot tool removes email addresses and the answers in `asks`. It does not know what else is private, so that is on the writer.
+The snapshot tool removes email addresses and the answers in `asks`. It does not know what else is private, so that is on the writer. While a story is unreleased, a radio post names beats by number and never quotes a line.
 
 ## Privacy, every time
 
@@ -81,6 +82,7 @@ Only when `island/index.html` or its scripts change. Publish with the `Artifact`
 
 - 2026-12-10. The radio went quiet for an hour during a long build and the shareholder noticed. Post at milestones, not at the end.
 - 2026-12-10. The feed showed everything since founding. It now shows the latest twelve, with older ones a click away; nothing is deleted.
+- 2026-12-11. A radio post from the CEO quoted two lines of an unreleased script. A check run by hand caught it before the public copy was rebuilt. The check is now a tool and a step: `tools/snapshot_check.py`.
 
 ## Working live with the contractor
 
