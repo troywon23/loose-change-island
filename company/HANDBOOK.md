@@ -258,7 +258,23 @@ What we got wrong: the CEO ordered the first preview that passed a check of stil
 5. **Repeats.** Anything a viewer meets again and again across the whole clip is counted: a gesture, a shot, a sound.
 6. **Every past complaint, by name.** The list of what the shareholder has ever faulted is kept in the `engine-staging` skill, in their words. Each one is checked on every clip.
 7. **Phone size.** Every number and caption is readable small, and nothing that matters sits under YouTube's buttons and title.
-8. **Passing.** One whole round with nothing noticed. Then the clip goes to the shareholder with one line saying what changed, and no caveats. A thing the engine cannot do is restaged or cut, and the CEO decides that. It is not explained to the shareholder.
+8. **Passing.** One whole round with nothing noticed, apart from the look of the form (the short list below). Then the clip goes to the shareholder with one line saying what changed, and no caveats. A thing the engine cannot do is restaged or cut, and the CEO decides that. It is not explained to the shareholder.
 9. **Who.** Juno owns the gate and its checklist. The looking is done where the pictures are, on the shareholder's computer, by the contractor's viewers. The contractor posts the sheet on the radio as numbers. The CEO reads it before anything is released and answers for it.
+
+### The look of the form
+
+Added on 11 December 2026, after two gate rounds on the shareholder's first plot. Fresh viewers will always notice a few things that no staging can remove. A list of excused habits is how the sit-down was missed, so this list is kept narrow:
+
+- Only the CEO adds to it, here, with the evidence.
+- A thing gets on it only if the shareholder has seen it in a version and did not fault it, and the plan cannot change it (shown by the engine's code or by a still that was tried).
+- The viewers never see the list. They report everything, and the sheet counts these items on a line of their own.
+- The shareholder is told the list and can strike any item.
+
+A round passes when nothing else is noticed.
+
+1. **Almost every shot is one person standing and facing us, in two sizes.** Faces vanish in profile, and the shareholder has liked two clips that look this way. Condition: no shot of two seconds or more shows a person doing nothing (a change of face or a pose on its key word), and two people share a shot wherever two stand together.
+2. **A number grows in when a person or a place arrives.** The engine has no switch for it. The shareholder saw it seventy times in a first version and faulted only the sound.
+3. **The top of the frame is bare before a number,** for a story about numbers over heads only: there the numbers fill that space and the empty one is the plot. In any other story a bare top third is a fault; the shareholder once named exactly that.
+4. **The narration names something nobody does on screen** (a sit, a walk under a number, a hand on a shoulder), for a clip whose words are already recorded and approved. From the next script on, the story room marks such lines before anything is recorded.
 
 The same holds for a script: the sense check comes before the shareholder reads it.
