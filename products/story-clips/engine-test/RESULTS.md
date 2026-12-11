@@ -510,7 +510,7 @@ For comparison, Good Boy's first whole preview, from a plan written without pict
 **More that the engine does** (added to the playbook by the CEO):
 
 15. A walk that the camera follows looks like standing still. Let the camera wait where the walk ends (`pose_at`).
-16. Library props set on a table stand on end; a pizza box hid the person behind it, open or closed. Use a flat plain box.
+16. Library props set on a table stand on end; one hid the person seated behind it. Use a flat plain box.
 17. A number over someone seated must sit higher or the hair hides its digit: z 6.9 on the school-front bench, 7.6 on the bed.
 18. A shot's `height` can be a number of studs. At 5.5 the camera looks over bedroom furniture that fills the foreground at chest height.
 19. The bed's only seat faces along the room, and a sign faces the room's open side only. A seated person and a readable sign share a frame only from a diagonal (az 45 from the sitter's front); a second person stands level with the sitter across that diagonal, about 4 studs away.
