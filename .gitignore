@@ -6,3 +6,7 @@ secrets/
 research/apify/store.jsonl
 research/apify/chunk-*.json
 __pycache__/
+.pytest_cache/
+island/data/records.json
+products/story-clips/build/
+products/roblox-tag-schema-studio/build/

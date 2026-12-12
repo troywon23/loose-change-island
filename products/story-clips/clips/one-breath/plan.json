@@ -1,0 +1,1811 @@
+{
+ "cast": {
+  "leo": "jax",
+  "maya": "nora",
+  "kane": "kane",
+  "hero": "kai",
+  "hero2": "ben",
+  "hero3": "remy",
+  "rival": "milo",
+  "coach": "teacher",
+  "bully": "red"
+ },
+ "beats": [
+  {
+   "text": "I can copy any superpower I look at, with one brutal catch: it only stays active for as long as I can hold my breath. The second I let out even a tiny gasp, the stolen power vanishes and leaves me completely ordinary again.",
+   "set": "baseplate",
+   "place": {
+    "leo": [
+     0,
+     -2.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "face",
+     "face": "grin",
+     "at": "w0-0.5"
+    },
+    {
+     "who": "leo",
+     "do": "walk",
+     "to": [
+      0,
+      1.5
+     ],
+     "at": 0
+    },
+    {
+     "who": "leo",
+     "do": "pose",
+     "pose": "flex_r",
+     "face": "grin",
+     "keep": true,
+     "at": "w8"
+    },
+    {
+     "who": "leo",
+     "do": "look",
+     "turn": -10,
+     "nod": 0,
+     "at": "w16"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "face": "shock",
+     "at": "w25"
+    },
+    {
+     "who": "leo",
+     "do": "pose",
+     "pose": "shrug",
+     "face": "teary",
+     "keep": true,
+     "at": "w32"
+    },
+    {
+     "who": "leo",
+     "do": "look",
+     "turn": 0,
+     "nod": -12,
+     "at": "w38"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "leo",
+     "size": 0.8,
+     "height": "chest",
+     "az": 0,
+     "move": "hold",
+     "pose_at": "w5"
+    },
+    {
+     "at": "w8",
+     "on": "leo",
+     "size": 0.95,
+     "height": "chest",
+     "az": 15,
+     "move": "hold"
+    },
+    {
+     "at": "w15",
+     "on": "leo",
+     "size": 0.72,
+     "height": "chest",
+     "az": 0,
+     "move": "hold"
+    },
+    {
+     "at": "w25",
+     "on": "leo",
+     "size": 0.8,
+     "height": "chest",
+     "az": 0,
+     "move": "hold"
+    },
+    {
+     "at": "w32",
+     "on": "leo",
+     "size": 1.05,
+     "height": "chest",
+     "az": -15,
+     "move": "hold"
+    },
+    {
+     "at": "w38",
+     "on": "leo",
+     "size": 0.72,
+     "height": "chest",
+     "az": 0,
+     "move": "hold"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "In a city where top heroes soar over rooftops throwing shockwaves and lifting armored trucks, a twelve-second hero is basically a joke.",
+   "set": "school_front",
+   "place": {
+    "hero": [
+     -12.0,
+     -20.0,
+     -40
+    ],
+    "hero2": [
+     12.0,
+     -20.0,
+     38
+    ],
+    "leo": [
+     -3.0,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "hero",
+     "do": "turn",
+     "yaw": 0,
+     "at": 0
+    },
+    {
+     "who": "hero2",
+     "do": "turn",
+     "yaw": 0,
+     "at": 0
+    },
+    {
+     "who": "hero",
+     "do": "face",
+     "face": "grin",
+     "at": "w0-0.5"
+    },
+    {
+     "who": "hero2",
+     "do": "face",
+     "face": "furious",
+     "at": "w0-0.5"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "face": "worried",
+     "at": "w0-0.5"
+    },
+    {
+     "who": "hero",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "face": "grin",
+     "keep": true,
+     "at": "w4"
+    },
+    {
+     "who": "leo",
+     "do": "look",
+     "turn": 0,
+     "nod": 18,
+     "at": "w11"
+    },
+    {
+     "who": "leo",
+     "do": "pose",
+     "pose": "arms_crossed",
+     "face": "sus",
+     "keep": true,
+     "at": "w15"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "hero",
+     "size": 0.66,
+     "height": 7.3,
+     "az": 10,
+     "move": "hold",
+     "pose_at": "w5"
+    },
+    {
+     "at": "w10",
+     "on": "leo",
+     "size": 0.85,
+     "height": "chest",
+     "az": 0,
+     "move": "hold"
+    },
+    {
+     "at": "w16",
+     "on": "leo",
+     "size": 0.72,
+     "height": "chest",
+     "az": 18,
+     "move": "hold"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "At Hero Academy, kids with fire, flight, and super-strength get sponsors before they turn sixteen. I get shoved into metal lockers before third period with a yellow sticky note slapped across my chest that reads: twelve-second wonder. Even my younger sister Maya has to walk behind me in the hallway just to keep older kids from knocking my backpack out of my hands.",
+   "set": "school_hall",
+   "place": {
+    "bully": [
+     3.5,
+     -2.5,
+     0
+    ],
+    "leo": [
+     -1.5,
+     0.0,
+     0
+    ],
+    "maya": [
+     -8.0,
+     -4.5,
+     -28
+    ]
+   },
+   "do": [
+    {
+     "who": "bully",
+     "do": "face",
+     "face": "smug",
+     "at": "w0-0.5"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "face": "worried",
+     "at": "w0-0.5"
+    },
+    {
+     "who": "maya",
+     "do": "face",
+     "face": "worried",
+     "at": "w0-0.5"
+    },
+    {
+     "who": "bully",
+     "do": "pose",
+     "pose": "flex_r",
+     "face": "grin",
+     "keep": true,
+     "at": "w2"
+    },
+    {
+     "who": "bully",
+     "do": "nod",
+     "at": "w9"
+    },
+    {
+     "who": "leo",
+     "do": "shock",
+     "at": "w17"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "face": "teary",
+     "at": "w20"
+    },
+    {
+     "who": "leo",
+     "do": "pose",
+     "pose": "arms_crossed",
+     "face": "teary",
+     "keep": true,
+     "at": "w25"
+    },
+    {
+     "who": "maya",
+     "do": "walk",
+     "to": [
+      -7.5,
+      0.5
+     ],
+     "at": "w37"
+    },
+    {
+     "who": "maya",
+     "do": "turn",
+     "yaw": 0,
+     "at": "w43"
+    },
+    {
+     "who": "maya",
+     "do": "pose",
+     "pose": "hips",
+     "face": "furious",
+     "keep": true,
+     "at": "w45"
+    },
+    {
+     "who": "leo",
+     "do": "look",
+     "turn": -12,
+     "nod": -6,
+     "at": "w53"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "bully",
+     "size": 0.8,
+     "height": "chest",
+     "az": 15,
+     "move": "hold"
+    },
+    {
+     "at": "w6",
+     "on": "bully",
+     "size": 0.72,
+     "height": "chest",
+     "az": 0,
+     "move": "hold"
+    },
+    {
+     "at": "w10",
+     "on": "bully",
+     "size": 0.8,
+     "height": "chest",
+     "az": 15,
+     "move": "hold"
+    },
+    {
+     "at": "w15",
+     "on": "leo",
+     "size": 0.8,
+     "height": "chest",
+     "az": 0,
+     "move": "hold"
+    },
+    {
+     "at": "w20",
+     "on": "leo",
+     "size": 0.72,
+     "height": "chest",
+     "az": 18,
+     "move": "hold"
+    },
+    {
+     "at": "w26",
+     "on": "leo",
+     "size": 0.95,
+     "height": "chest",
+     "az": -12,
+     "move": "hold"
+    },
+    {
+     "at": "w33",
+     "on": "leo",
+     "size": 0.72,
+     "height": "chest",
+     "az": 0,
+     "move": "hold"
+    },
+    {
+     "at": "w37",
+     "on": "maya",
+     "size": 0.8,
+     "height": "chest",
+     "az": 0,
+     "move": "hold",
+     "pose_at": "w44"
+    },
+    {
+     "at": "w43",
+     "on": "maya",
+     "size": 0.72,
+     "height": "chest",
+     "az": 18,
+     "move": "hold",
+     "pose_at": "w44"
+    },
+    {
+     "at": "w51",
+     "on": "leo",
+     "size": 0.85,
+     "height": "chest",
+     "az": 10,
+     "move": "hold"
+    },
+    {
+     "at": "w58",
+     "on": "leo",
+     "size": 0.72,
+     "height": "chest",
+     "az": 0,
+     "move": "hold"
+    }
+   ],
+   "signs": [
+    {
+     "text": "12s",
+     "over": "leo",
+     "show": "w28",
+     "hide": "w36",
+     "color": "#facc15",
+     "size": 0.8,
+     "sfx": "none"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "not_shown": {
+    "hands": "shown via backpack-blocking posture instead of give"
+   }
+  },
+  {
+   "text": "During sparring practice in the park, I took one deep breath, copied my classmate's super-strength, and shattered a practice boulder in half. Twelve seconds later, my chest burned, I gasped for air, and my opponent flicked me off the mat like a paper cup. Everyone in the bleachers laughed so hard that even the coaches shook their heads and told me to quit before I got hurt.",
+   "set": "park",
+   "place": {
+    "leo": [
+     -1.5,
+     11.0,
+     -35
+    ],
+    "rival": [
+     2.2,
+     8.6,
+     32
+    ],
+    "coach": [
+     4.2,
+     13.5,
+     15
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "face",
+     "face": "furious",
+     "at": "w0-0.5"
+    },
+    {
+     "who": "rival",
+     "do": "face",
+     "face": "smug",
+     "at": "w0-0.5"
+    },
+    {
+     "who": "coach",
+     "do": "face",
+     "face": "neutral",
+     "at": "w0-0.5"
+    },
+    {
+     "who": "leo",
+     "do": "pose",
+     "pose": "flex_r",
+     "face": "grin",
+     "keep": true,
+     "at": "w4"
+    },
+    {
+     "who": "leo",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "face": "furious",
+     "keep": true,
+     "at": "w13"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "face": "shock",
+     "at": "w22"
+    },
+    {
+     "who": "leo",
+     "do": "fall_back",
+     "at": "w29"
+    },
+    {
+     "who": "rival",
+     "do": "pose",
+     "pose": "point",
+     "face": "grin",
+     "keep": true,
+     "at": "w35"
+    },
+    {
+     "who": "coach",
+     "do": "pose",
+     "pose": "arms_crossed",
+     "face": "worried",
+     "keep": true,
+     "at": "w44"
+    },
+    {
+     "who": "coach",
+     "do": "look",
+     "turn": 15,
+     "nod": -10,
+     "at": "w53"
+    },
+    {
+     "who": "coach",
+     "do": "look",
+     "turn": -15,
+     "nod": -10,
+     "at": "w59"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "leo",
+     "size": 0.8,
+     "height": "chest",
+     "az": 0,
+     "world_az": true,
+     "move": "hold"
+    },
+    {
+     "at": "w9",
+     "on": "leo",
+     "size": 0.72,
+     "height": "chest",
+     "az": 18,
+     "world_az": true,
+     "move": "hold"
+    },
+    {
+     "at": "w15",
+     "on": "leo",
+     "size": 0.8,
+     "height": "chest",
+     "az": 0,
+     "world_az": true,
+     "move": "hold"
+    },
+    {
+     "at": "w22",
+     "on": "leo",
+     "size": 0.65,
+     "height": "chest",
+     "az": 10,
+     "world_az": true,
+     "move": "hold"
+    },
+    {
+     "at": "w27",
+     "on": "leo",
+     "size": 0.72,
+     "height": "chest",
+     "az": 0,
+     "world_az": true,
+     "move": "hold"
+    },
+    {
+     "at": "w34",
+     "on": "rival",
+     "size": 0.82,
+     "height": "chest",
+     "az": -10,
+     "world_az": true,
+     "move": "hold"
+    },
+    {
+     "at": "w44",
+     "on": "coach",
+     "size": 0.82,
+     "height": "chest",
+     "az": 0,
+     "world_az": true,
+     "move": "hold"
+    },
+    {
+     "at": "w51",
+     "on": "coach",
+     "size": 0.72,
+     "height": "chest",
+     "az": 18,
+     "world_az": true,
+     "move": "hold"
+    },
+    {
+     "at": "w58",
+     "on": "coach",
+     "size": 0.82,
+     "height": "chest",
+     "az": 0,
+     "world_az": true,
+     "move": "hold"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "not_shown": {
+    "bleachers": "park grass sparring area stands in"
+   }
+  },
+  {
+   "text": "Instead of quitting, I walked home and started training the only muscle nobody else bothered to check: my lungs. Every night in my bedroom, I timed myself with a stopwatch\u2014pushing fifteen seconds, then thirty, then a full minute without moving a muscle.",
+   "set": "bedroom",
+   "place": {
+    "leo": [
+     0.5,
+     -2.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "face",
+     "face": "furious",
+     "at": "w0-0.5"
+    },
+    {
+     "who": "leo",
+     "do": "walk",
+     "to": [
+      0.5,
+      1.5
+     ],
+     "at": 0
+    },
+    {
+     "who": "leo",
+     "do": "pose",
+     "pose": "arms_crossed",
+     "face": "sus",
+     "keep": true,
+     "at": "w11"
+    },
+    {
+     "who": "leo",
+     "do": "look",
+     "turn": 0,
+     "nod": -12,
+     "at": "w23"
+    },
+    {
+     "who": "leo",
+     "do": "pose",
+     "pose": "hips",
+     "face": "furious",
+     "keep": true,
+     "at": "w30"
+    },
+    {
+     "who": "leo",
+     "do": "nod",
+     "at": "w37"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "leo",
+     "size": 0.8,
+     "height": "chest",
+     "az": 0,
+     "move": "hold"
+    },
+    {
+     "at": "w8",
+     "on": "leo",
+     "size": 0.72,
+     "height": "chest",
+     "az": 18,
+     "move": "hold"
+    },
+    {
+     "at": "w14",
+     "on": "leo",
+     "size": 0.8,
+     "height": "chest",
+     "az": 0,
+     "move": "hold"
+    },
+    {
+     "at": "w19",
+     "on": "leo",
+     "size": 0.8,
+     "height": "chest",
+     "az": 12,
+     "move": "hold"
+    },
+    {
+     "at": "w29",
+     "on": "leo",
+     "size": 0.72,
+     "height": "chest",
+     "az": 0,
+     "move": "hold"
+    },
+    {
+     "at": "w34",
+     "on": "leo",
+     "size": 0.8,
+     "height": "chest",
+     "az": 12,
+     "move": "hold"
+    }
+   ],
+   "signs": [
+    {
+     "text": "60s",
+     "over": "leo",
+     "show": "w33",
+     "z": 6.0,
+     "color": "#38bdf8",
+     "size": 0.72,
+     "sfx": "none"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "Every morning before school, I ran laps around the park holding one long breath to teach my body how to fight even while starving for oxygen.",
+   "set": "park",
+   "place": {
+    "leo": [
+     -3.0,
+     -4.0,
+     -28
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "face",
+     "face": "furious",
+     "at": "w0-0.5"
+    },
+    {
+     "who": "leo",
+     "do": "run",
+     "to": [
+      1.5,
+      2.5
+     ],
+     "at": 0
+    },
+    {
+     "who": "leo",
+     "do": "turn",
+     "yaw": 0,
+     "at": "w11"
+    },
+    {
+     "who": "leo",
+     "do": "look",
+     "turn": 0,
+     "nod": 0,
+     "at": "w13"
+    },
+    {
+     "who": "leo",
+     "do": "pose",
+     "pose": "flex_r",
+     "face": "grin",
+     "keep": true,
+     "at": "w18"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "leo",
+     "size": 0.78,
+     "height": "chest",
+     "az": 0,
+     "move": "hold",
+     "pose_at": "w10"
+    },
+    {
+     "at": "w6",
+     "on": "leo",
+     "size": 0.72,
+     "height": "chest",
+     "az": 18,
+     "move": "hold",
+     "pose_at": "w10"
+    },
+    {
+     "at": "w12",
+     "on": "leo",
+     "size": 0.95,
+     "height": "chest",
+     "az": 0,
+     "move": "hold"
+    },
+    {
+     "at": "w20",
+     "on": "leo",
+     "size": 0.72,
+     "height": "chest",
+     "az": 18,
+     "move": "hold"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "Nobody noticed the skinny kid counting silently in the back row of the hallway.",
+   "set": "school_hall",
+   "place": {
+    "leo": [
+     -3.3,
+     0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "face",
+     "face": "sus",
+     "at": "w0-0.5"
+    },
+    {
+     "who": "leo",
+     "do": "pose",
+     "pose": "arms_crossed",
+     "face": "sus",
+     "keep": true,
+     "at": "w2"
+    },
+    {
+     "who": "leo",
+     "do": "nod",
+     "at": "w9"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "leo",
+     "size": 0.9,
+     "height": "chest",
+     "az": 0,
+     "move": "hold"
+    },
+    {
+     "at": "w6",
+     "on": "leo",
+     "size": 0.72,
+     "height": "chest",
+     "az": 18,
+     "move": "hold"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "Until Friday afternoon, when Kane\u2014an S-rank villain who escaped prison with flight and unstoppable super-strength\u2014attacked the city square right outside school. Three pro heroes flew up to stop him, and Kane batted all three straight into the pavement with a single wave of his hand. Crowds scattered down the street as Kane floated ten feet above the sidewalk, blocking the front gate where my younger sister Maya was trapped behind an overturned bus.",
+   "set": "school_front",
+   "place": {
+    "kane": [
+     4.5,
+     -2.0,
+     0
+    ],
+    "hero": [
+     -5.5,
+     -2.5,
+     -32
+    ],
+    "hero2": [
+     -0.5,
+     -2.5,
+     -12
+    ],
+    "hero3": [
+     10.5,
+     -2.5,
+     32
+    ],
+    "maya": [
+     17.0,
+     2.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "hero",
+     "do": "turn",
+     "yaw": 0,
+     "at": 0
+    },
+    {
+     "who": "hero2",
+     "do": "turn",
+     "yaw": 0,
+     "at": 0
+    },
+    {
+     "who": "hero3",
+     "do": "turn",
+     "yaw": 0,
+     "at": 0
+    },
+    {
+     "who": "kane",
+     "do": "face",
+     "face": "evil",
+     "at": "w0-0.5"
+    },
+    {
+     "who": "hero",
+     "do": "face",
+     "face": "furious",
+     "at": "w0-0.5"
+    },
+    {
+     "who": "hero2",
+     "do": "face",
+     "face": "furious",
+     "at": "w0-0.5"
+    },
+    {
+     "who": "hero3",
+     "do": "face",
+     "face": "furious",
+     "at": "w0-0.5"
+    },
+    {
+     "who": "maya",
+     "do": "face",
+     "face": "terror",
+     "at": "w0-0.5"
+    },
+    {
+     "who": "kane",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "face": "evil",
+     "keep": true,
+     "at": "w4"
+    },
+    {
+     "who": "hero",
+     "do": "fly",
+     "h": 5.0,
+     "dur": 0.4,
+     "at": "w21"
+    },
+    {
+     "who": "kane",
+     "do": "wave",
+     "side": "r",
+     "face": "evil",
+     "at": "w24"
+    },
+    {
+     "who": "hero",
+     "do": "fall_back",
+     "at": "w31"
+    },
+    {
+     "who": "hero2",
+     "do": "fall_back",
+     "at": "w32"
+    },
+    {
+     "who": "hero3",
+     "do": "fall_back",
+     "at": "w33"
+    },
+    {
+     "who": "kane",
+     "do": "pose",
+     "pose": "arms_crossed",
+     "face": "smug",
+     "keep": true,
+     "at": "w45"
+    },
+    {
+     "who": "maya",
+     "do": "pose",
+     "pose": "shrug",
+     "face": "terror",
+     "keep": true,
+     "at": "w55"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "kane",
+     "size": 0.72,
+     "height": 7.5,
+     "az": 8,
+     "world_az": true,
+     "move": "hold"
+    },
+    {
+     "at": "w5",
+     "on": "kane",
+     "size": 0.72,
+     "height": 7.5,
+     "az": 0,
+     "world_az": true,
+     "move": "hold"
+    },
+    {
+     "at": "w12",
+     "on": "kane",
+     "size": 0.72,
+     "height": 7.5,
+     "az": 8,
+     "world_az": true,
+     "move": "hold"
+    },
+    {
+     "at": "w15",
+     "on": "kane",
+     "size": 0.72,
+     "height": 7.5,
+     "az": 0,
+     "world_az": true,
+     "move": "hold"
+    },
+    {
+     "at": "w21",
+     "on": "hero",
+     "size": 0.68,
+     "height": 2.4,
+     "az": 8,
+     "world_az": true,
+     "move": "hold"
+    },
+    {
+     "at": "w29",
+     "on": "hero",
+     "size": 0.72,
+     "height": 2.4,
+     "az": 0,
+     "world_az": true,
+     "move": "hold"
+    },
+    {
+     "at": "w35",
+     "on": "kane",
+     "size": 0.72,
+     "height": 7.5,
+     "az": -8,
+     "world_az": true,
+     "move": "hold"
+    },
+    {
+     "at": "w45",
+     "on": "kane",
+     "size": 0.78,
+     "height": 7.5,
+     "az": 0,
+     "world_az": true,
+     "move": "hold"
+    },
+    {
+     "at": "w50",
+     "on": "kane",
+     "size": 0.72,
+     "height": 7.5,
+     "az": 18,
+     "world_az": true,
+     "move": "hold"
+    },
+    {
+     "at": "w55",
+     "on": "maya",
+     "size": 0.85,
+     "height": "chest",
+     "az": 0,
+     "world_az": true,
+     "move": "hold"
+    },
+    {
+     "at": "w61",
+     "on": "maya",
+     "size": 0.72,
+     "height": "chest",
+     "az": 18,
+     "world_az": true,
+     "move": "hold"
+    },
+    {
+     "at": "w68",
+     "on": "maya",
+     "size": 0.85,
+     "height": "chest",
+     "az": 0,
+     "world_az": true,
+     "move": "hold"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "not_shown": {
+    "bus": "Maya hides at the school_front edge",
+    "gate": "school_front entrance serves as gate"
+   }
+  },
+  {
+   "text": "I stepped out onto the concrete alone. Kane looked down, recognized my Academy jacket, and burst out laughing. He knew all about the kid who couldn't last fifteen seconds without passing out. Kane floated higher above the cracked pavement, arms crossed with a cruel grin, shouting so every camera could hear he didn't even need to throw a punch\u2014just wait until I turned purple and dropped. I filled my lungs completely, locked eyes on Kane, and kicked straight off the ground using Kane's own flight. Kane stopped laughing for half a second\u2014then smirked and rocketed backward, stalling while counting out loud: ten, eleven, twelve. At thirteen seconds, right on cue, I pretended my chest had seized up and let myself plummet half a story toward the grass like my lungs had finally given out. Seeing his chance to humiliate the Academy in front of every watching crowd, Kane dove straight down within arm's reach to deliver one flashy final blow with a grinning fist raised. I opened my eyes mid-fall, caught Kane's wrist, and unleashed his own full-power super-strength strike straight back into the villain\u2014without breathing out a single drop of air. Kane crashed into the concrete out cold before he could even raise his hands.",
+   "set": "school_front",
+   "place": {
+    "leo": [
+     -1.5,
+     -3.5,
+     0
+    ],
+    "kane": [
+     4.5,
+     -4.5,
+     38
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "face",
+     "face": "furious",
+     "at": "w0-0.5"
+    },
+    {
+     "who": "kane",
+     "do": "face",
+     "face": "smug",
+     "at": "w0-0.5"
+    },
+    {
+     "who": "leo",
+     "do": "walk",
+     "to": [
+      -1.0,
+      0.5
+     ],
+     "at": 0
+    },
+    {
+     "who": "leo",
+     "do": "turn",
+     "yaw": 0,
+     "at": "w5"
+    },
+    {
+     "who": "kane",
+     "do": "pose",
+     "pose": "hips",
+     "face": "grin",
+     "keep": true,
+     "at": "w7"
+    },
+    {
+     "who": "kane",
+     "do": "point",
+     "xy": [
+      -1.0,
+      2.5
+     ],
+     "face": "grin",
+     "at": "w18"
+    },
+    {
+     "who": "kane",
+     "do": "turn",
+     "yaw": 0,
+     "at": "w28"
+    },
+    {
+     "who": "kane",
+     "do": "fly",
+     "h": 5.0,
+     "dur": 0.6,
+     "at": "w32"
+    },
+    {
+     "who": "kane",
+     "do": "pose",
+     "pose": "arms_crossed",
+     "face": "evil",
+     "keep": true,
+     "at": "w40"
+    },
+    {
+     "who": "leo",
+     "do": "look",
+     "turn": 0,
+     "nod": 18,
+     "at": "w52"
+    },
+    {
+     "who": "leo",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "face": "furious",
+     "keep": true,
+     "at": "w66"
+    },
+    {
+     "who": "leo",
+     "do": "fly",
+     "h": 5.0,
+     "dur": 0.5,
+     "at": "w76"
+    },
+    {
+     "who": "kane",
+     "do": "shock",
+     "at": "w85"
+    },
+    {
+     "who": "kane",
+     "do": "backwards",
+     "dist": 3.0,
+     "dur": 1.0,
+     "at": "w91"
+    },
+    {
+     "who": "kane",
+     "do": "pose",
+     "pose": "arms_crossed",
+     "face": "smug",
+     "keep": true,
+     "at": "w98"
+    },
+    {
+     "who": "leo",
+     "do": "pose",
+     "pose": "shrug",
+     "face": "terror",
+     "keep": true,
+     "at": "w104"
+    },
+    {
+     "who": "leo",
+     "do": "fly",
+     "h": 1.5,
+     "dur": 0.65,
+     "at": "w112"
+    },
+    {
+     "who": "kane",
+     "do": "fly",
+     "h": 1.8,
+     "dur": 0.55,
+     "at": "w134"
+    },
+    {
+     "who": "kane",
+     "do": "pose",
+     "pose": "hips",
+     "face": "grin",
+     "keep": true,
+     "at": "w146"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "face": "furious",
+     "at": "w165"
+    },
+    {
+     "who": "leo",
+     "do": "pose",
+     "pose": "hips",
+     "face": "furious",
+     "keep": true,
+     "at": "w167"
+    },
+    {
+     "who": "leo",
+     "do": "fly",
+     "h": 1.8,
+     "dur": 0.35,
+     "at": "w171"
+    },
+    {
+     "who": "leo",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "face": "furious",
+     "keep": true,
+     "at": "w175"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "face": "furious",
+     "at": "w180"
+    },
+    {
+     "who": "kane",
+     "do": "face",
+     "face": "shock",
+     "at": "w192"
+    },
+    {
+     "who": "kane",
+     "do": "land",
+     "dur": 0.25,
+     "at": "w192"
+    },
+    {
+     "who": "kane",
+     "do": "fall_back",
+     "at": "w194"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "leo",
+     "size": 0.78,
+     "height": "chest",
+     "az": 0,
+     "move": "hold",
+     "pose_at": "w5"
+    },
+    {
+     "at": "w7",
+     "on": "kane",
+     "size": 0.82,
+     "height": "chest",
+     "az": 0,
+     "move": "hold"
+    },
+    {
+     "at": "w13",
+     "on": "kane",
+     "size": 0.72,
+     "height": "chest",
+     "az": 18,
+     "move": "hold"
+    },
+    {
+     "at": "w18",
+     "on": "kane",
+     "size": 0.82,
+     "height": "chest",
+     "az": 0,
+     "move": "hold"
+    },
+    {
+     "at": "w27",
+     "on": "kane",
+     "size": 0.72,
+     "height": "chest",
+     "az": 18,
+     "move": "hold"
+    },
+    {
+     "at": "w32",
+     "on": "kane",
+     "size": 0.68,
+     "height": 7.8,
+     "az": 10,
+     "move": "hold",
+     "pose_at": "w44"
+    },
+    {
+     "at": "w38",
+     "on": "kane",
+     "size": 0.72,
+     "height": 7.8,
+     "az": 0,
+     "move": "hold",
+     "pose_at": "w44"
+    },
+    {
+     "at": "w44",
+     "on": "kane",
+     "size": 0.68,
+     "height": 7.8,
+     "az": 10,
+     "move": "hold",
+     "pose_at": "w44"
+    },
+    {
+     "at": "w50",
+     "on": "leo",
+     "size": 0.85,
+     "height": "chest",
+     "az": 0,
+     "move": "hold"
+    },
+    {
+     "at": "w60",
+     "on": "leo",
+     "size": 0.72,
+     "height": "chest",
+     "az": 18,
+     "move": "hold"
+    },
+    {
+     "at": "w66",
+     "on": "leo",
+     "size": 0.72,
+     "height": "chest",
+     "az": -10,
+     "move": "hold"
+    },
+    {
+     "at": "w71",
+     "on": "leo",
+     "size": 0.72,
+     "height": "chest",
+     "az": 0,
+     "move": "hold"
+    },
+    {
+     "at": "w76",
+     "on": "leo",
+     "size": 0.66,
+     "height": 7.8,
+     "az": -8,
+     "move": "hold",
+     "pose_at": "w82"
+    },
+    {
+     "at": "w85",
+     "on": "kane",
+     "size": 0.66,
+     "height": 7.8,
+     "az": 8,
+     "move": "hold",
+     "pose_at": "w99"
+    },
+    {
+     "at": "w92",
+     "on": "kane",
+     "size": 0.72,
+     "height": 7.8,
+     "az": 0,
+     "move": "hold",
+     "pose_at": "w99"
+    },
+    {
+     "at": "w97",
+     "on": "kane",
+     "size": 0.66,
+     "height": 7.8,
+     "az": 8,
+     "move": "hold",
+     "pose_at": "w99"
+    },
+    {
+     "at": "w102",
+     "on": "kane",
+     "size": 0.72,
+     "height": 7.8,
+     "az": 0,
+     "move": "hold",
+     "pose_at": "w99"
+    },
+    {
+     "at": "w104",
+     "on": "leo",
+     "size": 0.68,
+     "height": 7.5,
+     "az": 0,
+     "move": "hold"
+    },
+    {
+     "at": "w112",
+     "on": "leo",
+     "size": 0.72,
+     "height": 4.5,
+     "az": 0,
+     "move": "hold",
+     "pose_at": "w120"
+    },
+    {
+     "at": "w120",
+     "on": "leo",
+     "size": 0.72,
+     "height": 4.5,
+     "az": 18,
+     "move": "hold",
+     "pose_at": "w120"
+    },
+    {
+     "at": "w127",
+     "on": "leo",
+     "size": 0.72,
+     "height": 4.5,
+     "az": 0,
+     "move": "hold",
+     "pose_at": "w120"
+    },
+    {
+     "at": "w134",
+     "on": "kane",
+     "size": 0.72,
+     "height": 4.5,
+     "az": 10,
+     "move": "hold",
+     "pose_at": "w146"
+    },
+    {
+     "at": "w144",
+     "on": "kane",
+     "size": 0.72,
+     "height": 4.5,
+     "az": 0,
+     "move": "hold",
+     "pose_at": "w146"
+    },
+    {
+     "at": "w151",
+     "on": "kane",
+     "size": 0.72,
+     "height": 4.5,
+     "az": 10,
+     "move": "hold",
+     "pose_at": "w146"
+    },
+    {
+     "at": "w158",
+     "on": "kane",
+     "size": 0.72,
+     "height": 4.5,
+     "az": 0,
+     "move": "hold",
+     "pose_at": "w146"
+    },
+    {
+     "at": "w165",
+     "on": "leo",
+     "size": 0.74,
+     "height": 4.8,
+     "az": 0,
+     "move": "hold",
+     "pose_at": "w180"
+    },
+    {
+     "at": "w173",
+     "on": "leo",
+     "size": 0.72,
+     "height": 4.8,
+     "az": 18,
+     "move": "hold",
+     "pose_at": "w180"
+    },
+    {
+     "at": "w179",
+     "on": "leo",
+     "size": 0.74,
+     "height": 4.8,
+     "az": 0,
+     "move": "hold",
+     "pose_at": "w180"
+    },
+    {
+     "at": "w185",
+     "on": "leo",
+     "size": 0.72,
+     "height": 4.8,
+     "az": 18,
+     "move": "hold",
+     "pose_at": "w180"
+    },
+    {
+     "at": "w192",
+     "on": "kane",
+     "size": 0.56,
+     "height": 2.8,
+     "az": 8,
+     "move": "hold"
+    },
+    {
+     "at": "w200",
+     "on": "leo",
+     "size": 0.82,
+     "height": "chest",
+     "az": -10,
+     "move": "hold"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "not_shown": {
+    "camera": "dialogue action, no held camera prop",
+    "hands": "combat strike, not a give",
+    "crowd": "focus kept on Leo and Kane"
+   }
+  },
+  {
+   "text": "The entire street went dead silent as I touched down calmly beside Maya, checked the stopwatch on my wrist, and finally let out one slow breath. Fifty-eight seconds. I can only keep a superpower for as long as I hold my breath\u2014and it turned out one breath was all I ever needed.",
+   "set": "school_front",
+   "place": {
+    "leo": [
+     4.0,
+     0.0,
+     0
+    ],
+    "maya": [
+     -1.0,
+     1.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "face",
+     "face": "happy",
+     "at": "w0-0.5"
+    },
+    {
+     "who": "maya",
+     "do": "face",
+     "face": "happy",
+     "at": "w0-0.5"
+    },
+    {
+     "who": "leo",
+     "do": "land",
+     "dur": 0.4,
+     "at": "w2"
+    },
+    {
+     "who": "leo",
+     "do": "walk",
+     "to": [
+      4.0,
+      1.5
+     ],
+     "at": "w5"
+    },
+    {
+     "who": "leo",
+     "do": "turn",
+     "yaw": 0,
+     "at": "w8"
+    },
+    {
+     "who": "leo",
+     "do": "look",
+     "turn": 0,
+     "nod": -12,
+     "at": "w14"
+    },
+    {
+     "who": "maya",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "face": "grin",
+     "keep": true,
+     "at": "w10"
+    },
+    {
+     "who": "leo",
+     "do": "pose",
+     "pose": "flex_r",
+     "face": "grin",
+     "keep": true,
+     "at": "w26"
+    },
+    {
+     "who": "leo",
+     "do": "nod",
+     "at": "w34"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "face": "grin",
+     "at": "w43"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "leo",
+     "size": 0.76,
+     "height": "chest",
+     "az": 0,
+     "move": "hold",
+     "pose_at": "w9"
+    },
+    {
+     "at": "w10",
+     "on": "maya",
+     "size": 0.82,
+     "height": "chest",
+     "az": 0,
+     "move": "hold"
+    },
+    {
+     "at": "w15",
+     "on": "maya",
+     "size": 0.72,
+     "height": "chest",
+     "az": 18,
+     "move": "hold"
+    },
+    {
+     "at": "w22",
+     "on": "maya",
+     "size": 0.82,
+     "height": "chest",
+     "az": 0,
+     "move": "hold"
+    },
+    {
+     "at": "w26",
+     "on": "leo",
+     "size": 0.8,
+     "height": "chest",
+     "az": 0,
+     "move": "hold"
+    },
+    {
+     "at": "w30",
+     "on": "leo",
+     "size": 0.72,
+     "height": "chest",
+     "az": 18,
+     "move": "hold"
+    },
+    {
+     "at": "w38",
+     "on": "leo",
+     "size": 0.92,
+     "height": "chest",
+     "az": 0,
+     "move": "hold"
+    },
+    {
+     "at": "w46",
+     "on": "leo",
+     "size": 0.72,
+     "height": "chest",
+     "az": 18,
+     "move": "hold"
+    }
+   ],
+   "signs": [
+    {
+     "text": "58s",
+     "over": "leo",
+     "show": "w27",
+     "z": 6.0,
+     "color": "#22c55e",
+     "size": 0.78
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  }
+ ]
+}

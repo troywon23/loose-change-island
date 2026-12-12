@@ -111,18 +111,54 @@ def cache_put(key, audio_bytes, meta, alignment, normalized):
 
 
 # ----------------------------------------------------------------------------- the account
-def _curl(args, body=None, timeout=300):
-    cmd = ["curl", "-sS", "--max-time", str(timeout), "-w", "\n%{http_code}"] + args
-    r = subprocess.run(cmd, input=body, capture_output=True)
-    if r.returncode: raise RuntimeError("curl failed (%d): %s" % (r.returncode, r.stderr.decode(errors="replace")[-300:]))
-    raw = r.stdout
-    i = raw.rfind(b"\n")
-    return int(raw[i + 1:] or 0), raw[:i]
+def _load_api_key():
+    """Read ELEVENLABS_API_KEY from env, repo-checkout/.env, or engine-test/engine/keys.env without printing it."""
+    val = os.environ.get("ELEVENLABS_API_KEY", "").strip()
+    if val:
+        return val
+    repo_root = os.path.dirname(os.path.dirname(ROOT))
+    candidates = [
+        os.path.join(repo_root, ".env"),
+        os.path.join(os.path.dirname(repo_root), "engine-test", "engine", "keys.env"),
+    ]
+    for path in candidates:
+        if not os.path.isfile(path):
+            continue
+        try:
+            with open(path, encoding="utf-8") as f:
+                for line in f:
+                    s = line.strip()
+                    if not s or s.startswith("#") or "=" not in s:
+                        continue
+                    k, v = s.split("=", 1)
+                    if k.strip() == "ELEVENLABS_API_KEY" and v.strip():
+                        return v.strip().strip('"').strip("'")
+        except OSError:
+            pass
+    return ""
+
+
+def _http(url, body=None, timeout=300):
+    import urllib.error, urllib.request
+    headers = {}
+    key = _load_api_key()
+    if key:
+        headers["xi-api-key"] = key
+    if body is not None:
+        headers["Content-Type"] = "application/json"
+    req = urllib.request.Request(url, data=body, headers=headers, method="POST" if body is not None else "GET")
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return r.status, r.read()
+    except urllib.error.HTTPError as e:
+        return e.code, e.read()
+    except Exception as e:
+        raise RuntimeError("ElevenLabs request failed: %s" % type(e).__name__)
 
 
 def subscription():
     """-> (characters used, characters allowed). Raises when the balance cannot be read."""
-    code, body = _curl(["%s/v1/user/subscription" % API], timeout=30)
+    code, body = _http("%s/v1/user/subscription" % API, timeout=30)
     if code != 200: raise RuntimeError("the subscription endpoint answered HTTP %d" % code)
     d = json.loads(body)
     return int(d["character_count"]), int(d["character_limit"])
@@ -144,8 +180,8 @@ def fetch(voice_id, model, settings, text, max_chars=DEFAULT_CAP, verbose=True):
     if n > left: raise Refused("refused: %d characters is more than the %d left on the account. Nothing was sent." % (n, left))
     body = {"text": text, "model_id": model}
     if settings: body["voice_settings"] = settings
-    code, raw = _curl(["-X", "POST", "%s/v1/text-to-speech/%s/with-timestamps?output_format=%s" % (API, voice_id, OUTPUT_FORMAT),
-                       "-H", "Content-Type: application/json", "--data-binary", "@-"], body=json.dumps(body, ensure_ascii=False).encode("utf-8"))
+    code, raw = _http("%s/v1/text-to-speech/%s/with-timestamps?output_format=%s" % (API, voice_id, OUTPUT_FORMAT),
+                      body=json.dumps(body, ensure_ascii=False).encode("utf-8"))
     if code != 200:
         raise RuntimeError("ElevenLabs answered HTTP %d (not retried, a retry could be charged again): %s" % (code, raw[:300].decode(errors="replace")))
     d = json.loads(raw)

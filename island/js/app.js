@@ -368,7 +368,7 @@
     pane.textContent = '';
     pane.appendChild(el('h2', { text: 'Your mailbox' }));
     var locked = S.canWrite === false || !S.db;
-    pane.appendChild(el('p', { class: 'note', text: S.web ? 'This is the public web view, so it is read-only. To answer the company, open the island inside Claude or reply in the chat.' : locked ? 'Only the owner can reply here, and only while the island’s records are connected.' : 'The company asks you only when it truly needs you: an account only a person can open, or any spending of real money.' }));
+    pane.appendChild(el('p', { class: 'note', text: S.web ? 'This is the public web view, so it is read-only. To answer the company, run tools/island_server.py locally or reply in the chat.' : locked ? 'Only the owner can reply here, and only while the island’s records are connected.' : 'The company asks you only when it truly needs you: an account only a person can open, or any spending of real money.' }));
     var open = S.asks.filter(function (a) { return a.status === 'open'; }), old = S.asks.filter(function (a) { return a.status !== 'open'; });
     pane.appendChild(el('h3', { text: 'Waiting for you (' + open.length + ')' }));
     if (!open.length) pane.appendChild(el('p', { class: 'empty', text: 'Nothing is waiting for you.' }));
@@ -753,7 +753,12 @@
   }
   function connect() {
     var c = window.claude;
-    if (!c || typeof c.use !== 'function') { webMode(); return; }
+    if (!c || typeof c.use !== 'function') {
+      fetch('/api/status', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (st) {
+        if (st && st.ok && st.local) localMode(); else webMode();
+      }).catch(function () { webMode(); });
+      return;
+    }
     timer = setTimeout(function () { if (!S.got) pill('wait', 'The island’s records can’t be reached yet. Still trying'); }, 10000);
     // optional: a collection that may not exist yet (votes). If it fails, it shows as empty and the connection pill is left alone.
     function sub(q, fn, optional) {
@@ -787,6 +792,57 @@
       sub(db.collection('kudos'), function (s) { S.kudos = docsOf(s).map(stamp).sort(function (a, b) { return b.n - a.n; }); renderArchive(); renderCard(); });
       sub(db.collection('ideas'), function (s) { S.ideas = docsOf(s).map(stamp).sort(function (a, b) { return b.n - a.n; }); renderBoard(); });
       sub(db.collection('products'), function (s) { S.products = docsOf(s).map(stamp).sort(function (a, b) { return a.n - b.n; }); renderHud(); renderBoard(); });
+  }
+
+  /* Local interactive mode (tools/island_server.py): live polling + Mailbox writes backed by records.json. */
+  function localMode() {
+    S.web = false; S.canWrite = true;
+    var data = {}, subs = [], loaded = false, last = null;
+    function snapOf(q) {
+      var docs = (data[q.name] || []).slice();
+      if (q.field) docs.sort(function (a, b) { var x = a.data[q.field], y = b.data[q.field]; return (x < y ? -1 : x > y ? 1 : 0) * q.dir; });
+      if (q.lim) docs = docs.slice(0, q.lim);
+      return { docs: docs.map(function (d) { return { id: d.id, exists: true, data: function () { return d.data; } }; }) };
+    }
+    function coll(name) {
+      var q = { name: name, field: null, dir: 1, lim: 0 };
+      q.orderBy = function (f, d) { q.field = f; q.dir = d === 'desc' ? -1 : 1; return q; };
+      q.limit = function (n) { q.lim = n; return q; };
+      q.onSnapshot = function (cb) { subs.push([q, cb]); if (loaded) cb(snapOf(q)); return function () {}; };
+      q.doc = function () {
+        return {
+          set: function (payload) {
+            return fetch('/api/bus', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); load(); return r.json(); });
+          }
+        };
+      };
+      return q;
+    }
+    S.db = {
+      collection: coll,
+      doc: function (path) {
+        var askId = String(path || '').replace(/^asks\//, '');
+        return {
+          update: function (payload) {
+            return fetch('/api/asks/' + encodeURIComponent(askId) + '/answer', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); load(); return r.json(); });
+          }
+        };
+      }
+    };
+    function label() { if (loaded && !playing) pill('live', 'Local live mode. Interactive Mailbox enabled'); }
+    function load() {
+      fetch('/api/records?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+        if (!j || !j.collections) return;
+        if (j.exportedAt === last) { label(); return; }
+        last = j.exportedAt; data = j.collections; loaded = true; S.got = true; S.connected = true;
+        subs.forEach(function (x) { try { x[1](snapOf(x[0])); } catch (e) { if (window.console) console.error(e); } });
+        label();
+      }).catch(function () { if (!loaded) pill('off', 'Could not reach local records API'); });
+    }
+    subscribeAll({ collection: coll }, function (q, fn) { q.onSnapshot(fn); });
+    idlePill = label;
+    load(); setInterval(load, 5000);
+    renderMail();
   }
 
   /* Plain web (outside Claude): read-only, fed by data/snapshot.json, which the company refreshes every work cycle. */
